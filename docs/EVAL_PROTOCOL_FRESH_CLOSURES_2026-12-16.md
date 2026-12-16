@@ -239,3 +239,35 @@ Eleven tasks at a 45-minute limit reserve 495 GPU-minutes. Runs of these arms
 took 23 to 30 minutes each on an RTX 8000, so about 255 to 330 are expected.
 The four batches run side by side, one GPU each, so at most four GPUs at once.
 Storage is about 0.4 GB per run. Scoring is CPU work.
+
+## Submission — December 16, 2026
+
+Submitted at 09:51 from `9067dd4`. That commit holds this protocol, its scorer
+and the registers unchanged from the registration commit `bab4fa3`, and adds
+only the branch finder's registration. CI was green at both. All four batches
+froze `9067dd4`.
+
+The user asked for the runs to start at 4 to 5 pm. The batches wait on a
+placeholder job that becomes eligible at 16:00 (`22430950`); each batch runs
+one task at a time, so at most four GPUs are in use at once. `gpu,ampere`,
+constraint `a40|rtx8000`, 45 minutes per task.
+
+| Batch | Arm | Runs | Array job | Reserved |
+|---|---|---|---|---|
+| `fresh-hold-tree0-20261216` | `planned_pose_jaw_hold_ground` | 5 | `22430953` | 225 GPU-min |
+| `fresh-hold-tree1-20261216` | `planned_pose_jaw_hold_ground` | 3 | `22430954` | 135 |
+| `fresh-straight-20261216` | `baseline_ground` | 2 | `22430955` | 90 |
+| `ground-stop-530-20261216` | `planned_pose_jaw_hold_ground`, `--allow-beneath-ground` | 1 | `22430957` | 45 |
+
+CPU job `22430958` runs when all four have ended, whatever their outcome. From
+a clean clone of `9067dd4` it rebuilds the gate cycles of the three fresh
+batches, casts the jaw beams, scores both centre limits and runs the
+registered scorer. It writes outside the repository and overwrites nothing.
+
+**The scoring pipeline was dry-run first.** CPU job `22430913` ran the same
+steps on two recordings that are not registered here: the smoke run above and
+the November 25 switch run on 14944. Every step ran, both recordings came out
+with the ground listed and nothing beneath it, and the jaw reading of the
+14944 closure was found and joined. Nothing from the dry run is evidence. The
+path taken by a run that stops at frame 0, as 530 is predicted to, has no
+recording to dry-run on and is covered by unit tests only.

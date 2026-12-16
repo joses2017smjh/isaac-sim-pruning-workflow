@@ -22,10 +22,17 @@ DEC 16 2026 — USER SAID "lets do all 3" + learned work + Practice_Website + qu
     DONE simulator smoke (never scored): batch smoke-ground-default-20261216, job 22430810, 18143 with
       planned_pose_jaw_hold_ground: ground mesh in the ToF list, no ToF stop, vision_invalid at frame 21 as in October,
       configuration matched, 21 min 52 s.
-    TO SUBMIT at 4-5 pm (user's window): fresh-hold-tree0-20261216, fresh-hold-tree1-20261216,
-      fresh-straight-20261216, ground-stop-530-20261216 (the last with --allow-beneath-ground), all
-      --partition gpu,ampere --constraint 'a40|rtx8000' --minutes-per-task 45, from the pushed registration commit.
-      A placeholder job with --begin=16:00 plus the launcher's --after defers the start without a live session.
+    SUBMITTED 09:51 from 9067dd4, HELD UNTIL 16:00 (user's window) by placeholder job 22430950 (--begin=16:00):
+      fresh-hold-tree0-20261216 = 22430953 (5 runs), fresh-hold-tree1-20261216 = 22430954 (3),
+      fresh-straight-20261216 = 22430955 (2), ground-stop-530-20261216 = 22430957 (1, --allow-beneath-ground).
+      CPU scoring 22430958 runs after all four (pruning_work/fresh_closures_20261216/score_all.sbatch 9067dd4) and
+      writes pruning_work/fresh_closures_20261216/scored_9067dd4_22430958/fresh_closures_verdicts.json.
+      Branch finder: training 22430959 (--begin=16:00, any GPU partition, 75 min), then CPU scoring 22430960 ->
+      pruning_work/branch_finder_20261216/run_9067dd4/branch_finder_verdicts_22430960.json.
+      NEXT SESSION: check sacct for those ids, read the two verdict files, copy them byte-for-byte into
+      docs/evidence/ (cmp), write the Result sections, update README/RESULTS/ROADMAP/PENDING and the study guide.
+      To start them sooner: scontrol update jobid=22430950 StartTime=now ; scontrol update jobid=22430959 StartTime=now
+      GPU-minutes: smoke 22:48 used; 570 reserved; cap 700.
     DONE registration of the branch finder (learned seed, offline only): perception/branch_finder.py,
       tools/build_branch_finder_index.py, tools/train_branch_finder.py, tools/score_branch_finder.py,
       docs/EVAL_PROTOCOL_BRANCH_FINDER_2026-12-16.md (L0-L3; folds tree0->tree1 and tree1->tree0; hit = within 8 mm

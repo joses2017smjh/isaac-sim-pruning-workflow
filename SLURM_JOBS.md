@@ -952,3 +952,39 @@ The repeats used 75 min 10 s of their 135 GPU-minute cap and the switch run
 registered scorer ran from a clean clone of `d351016` as CPU job `22153680`
 (35 s, node `cn-e02`): R0 to R5 all supported
 ([result](docs/EVAL_PROTOCOL_CONTROL_RERUN_2026-11-25.md#result--november-25-2026)).
+
+### Fresh closures, the 530 ground stop and the branch finder (submitted December 16)
+
+On December 16 the user approved 700 GPU-minutes for the day: 450 for ten
+fresh runs, 45 for one run on 530, 70 for smoke runs and 120 for training the
+branch finder. One GPU per task.
+
+Smoke and dry runs, none of them scored:
+
+| Job | What | Outcome |
+|---|---|---|
+| `22430810` | Simulator smoke, `smoke-ground-default-20261216`: 18143 with `planned_pose_jaw_hold_ground`, from `5e99dc0` | 21:52 on an RTX 8000. Ground mesh in the ToF list, no ToF stop, `vision_invalid` at frame 21 as in October |
+| `22430852` | Branch-finder training smoke | Aborted after 32 s in cuDNN: the login shell's CUDA modules were ahead of the torch wheel's libraries. The job script now clears that path |
+| `22430861` | The same, resubmitted | Cancelled while pending; no GPU time |
+| `22430891` | The same, on any GPU partition | 24 s on an H100: two epochs on 16 tree0 recordings, four validation previews predicted |
+| `22430909`, `22430913` | CPU dry run of the fresh-closures scoring pipeline on two unregistered recordings | The second ran every step; the first stopped in the dry run's own driver |
+
+Smoke runs used 22 min 48 s of GPU time.
+
+Registered jobs, all from `9067dd4`, held until 16:00 as the user asked
+([fresh closures](docs/EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md#submission--december-16-2026),
+[branch finder](docs/EVAL_PROTOCOL_BRANCH_FINDER_2026-12-16.md#submission--december-16-2026)):
+
+| Job | What | Limit |
+|---|---|---|
+| `22430950` | Placeholder (CPU) that becomes eligible at 16:00; the four batches wait on it | 2 min |
+| `22430953` | `fresh-hold-tree0-20261216`, 5 runs, `planned_pose_jaw_hold_ground` | 225 GPU-min |
+| `22430954` | `fresh-hold-tree1-20261216`, 3 runs, `planned_pose_jaw_hold_ground` | 135 GPU-min |
+| `22430955` | `fresh-straight-20261216`, 2 runs, `baseline_ground` | 90 GPU-min |
+| `22430957` | `ground-stop-530-20261216`, 1 run, `--allow-beneath-ground` | 45 GPU-min |
+| `22430958` | CPU scoring of the four batches, after they end | 2 h |
+| `22430959` | Branch-finder training, both folds, one GPU | 75 GPU-min |
+| `22430960` | CPU scoring of the branch finder, if training succeeds | 30 min |
+
+The batches use `gpu,ampere` with the constraint `a40|rtx8000`, one task at a
+time each. Reserved: 570 GPU-minutes; with the smoke runs, 593 of the 700.

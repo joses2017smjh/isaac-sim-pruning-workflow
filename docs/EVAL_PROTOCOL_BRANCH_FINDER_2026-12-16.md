@@ -186,3 +186,22 @@ method, and which targets were missed.
 The cap is 120 GPU-minutes of the day's 700. One job trains both folds, with a
 25-minute limit on each fold's training and a 75-minute limit on the job.
 Building the index and scoring are CPU work.
+
+## Submission — December 16, 2026
+
+Registered at `9067dd4`; CI was green there.
+
+- **Index.** Built on a CPU from a clean clone of `9067dd4`: 204 recordings,
+  1,329 approach frames on tree0 and 4,093 on tree1, 196 usable previews
+  (sha256 `1bbae03c…`). A CPU check then loaded every preview through the
+  trainer's own loader: 70 of 70 on tree0 and 126 of 126 on tree1, none
+  dropped, the same set the scorer expects.
+- **Training.** Job `22430959`, one GPU, both folds one after the other from
+  the same clean clone, held until 16:00 as the user asked. It may run on any
+  of `gpu`, `ampere`, `dgxh` or `share`, so the GPU model is not fixed; the
+  predictions file records it. 75-minute limit.
+- **Scoring.** CPU job `22430960` runs the registered scorer from the same
+  clone if the training job succeeds.
+
+With validation held out, the tree0 fold trains on 59 recordings of 18 targets
+and the tree1 fold on 81 recordings of 20 targets.

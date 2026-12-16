@@ -5,18 +5,21 @@ and results in the [roadmap](ROADMAP.md).
 
 ## Queued
 
-Registered December 16, 2026 and not yet submitted. Cap: 700 GPU-minutes in
-all, approved by the user that day.
+Registered and submitted December 16, 2026, held until 16:00 that day as the
+user asked. Cap: 700 GPU-minutes in all, approved by the user that day; 570 are
+reserved by these jobs and 23 were used by smoke runs.
 
 - [Fresh closures](EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md): one new run on
   each of the ten spurs with a recorded closure, with the ToF ground on, and one
   run on 530 to test the frame-0 stop the replay predicted. The same runs give
   the wider 8 mm centre limit closures it has not seen. Eleven runs, 495
-  GPU-minutes at most.
+  GPU-minutes at most. Array jobs `22430953`, `22430954`, `22430955` and
+  `22430957`; CPU scoring job `22430958` follows them.
 - [Branch finder](EVAL_PROTOCOL_BRANCH_FINDER_2026-12-16.md): a small network
   that finds the cut point in the first wrist image, trained on one tree's
-  recordings and tested offline on the other's. One GPU job, 120 GPU-minutes at
-  most. No closed-loop run.
+  recordings and tested offline on the other's. One GPU job with a 75-minute
+  limit (`22430959`); CPU scoring job `22430960` follows it. No closed-loop
+  run.
 
 Finished and published:
 - [control rerun on a reachable spur](EVAL_PROTOCOL_CONTROL_RERUN_2026-11-25.md#result--november-25-2026),
