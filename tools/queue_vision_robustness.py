@@ -229,6 +229,29 @@ STRATEGIES = {
         "tof_ground": True,
         "frames": 200,
     },
+    # The fresh closures of December 16: two existing arms with the ground relief in the ToF sensors' mesh list,
+    # which became the recorder's default that day. The first is planned_pose_jaw_hold plus the ground; the second
+    # is the baseline plus the ground, for the two spurs whose recorded closures came from the straight approach.
+    # Neither changes a gate, tracker or controller setting.
+    "planned_pose_jaw_hold_ground": {
+        "name": "planned_pose_jaw_hold_ground",
+        "mode": "planned_pose_standoff",
+        "standoff_m": 0.06,
+        "max_step_m": 0.004,
+        "max_rotation_deg": 1.5,
+        "jaw_self_mask": True,
+        "closure_hold": True,
+        "tof_ground": True,
+        "frames": 200,
+    },
+    "baseline_ground": {
+        "name": "baseline_ground",
+        "mode": "straight",
+        "standoff_m": 0.0,
+        "max_step_m": 0.004,
+        "tof_ground": True,
+        "frames": 200,
+    },
     # The depth-aware appearance check D_strict + J (perception/depth_appearance.py) on three existing approaches.
     # It changes the 0.35 appearance gate's rule, so its results are never pooled with unchanged-gate runs. The
     # jaw keeps casting its shadow; nothing else changes.
@@ -296,6 +319,7 @@ AGREEMENT_LOOP_PROTOCOL = "docs/EVAL_PROTOCOL_AGREEMENT_ARM_CLOSED_LOOP_2026-10-
 HOLD_GEN_PROTOCOL = "docs/EVAL_PROTOCOL_HOLD_GENERALIZATION_2026-10-04.md"
 HOLD_SWEEP_PROTOCOL = "docs/EVAL_PROTOCOL_HOLD_SWEEP_2026-10-06.md"
 CONTROL_RERUN_PROTOCOL = "docs/EVAL_PROTOCOL_CONTROL_RERUN_2026-11-25.md"
+FRESH_CLOSURES_PROTOCOL = "docs/EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md"
 STRATEGY_PROTOCOLS = {
     "planned_pose": "docs/EVAL_PROTOCOL_PLANNED_APPROACH_2026-09-27.md",
     "jaw_no_shadow": "docs/EVAL_PROTOCOL_JAW_SHADOW_2026-09-30.md",
@@ -311,11 +335,73 @@ STRATEGY_PROTOCOLS = {
     "planned_pose_jaw_hold_sweep": HOLD_SWEEP_PROTOCOL,
     "planned_pose_jaw_hold_ctl": CONTROL_RERUN_PROTOCOL,
     "planned_pose_jaw_hold_ctl_tof_ground": CONTROL_RERUN_PROTOCOL,
+    "planned_pose_jaw_hold_ground": FRESH_CLOSURES_PROTOCOL,
+    "baseline_ground": FRESH_CLOSURES_PROTOCOL,
 }
 
 #: Keys a strategy row may carry and their baseline values; a row that omits
 #: one runs the baseline for it.
 STRATEGY_DEFAULTS = {"motion_model": "translation", "mount_side_rule": "fixed"}
+
+#: Strategies registered before December 16, 2026, when the ground relief became the ToF sensors' default. They
+#: recorded against the trees alone and still do: tools/run_vision_experiment.py turns the ground off for a row
+#: that does not name it. Every strategy added after that date must state ``tof_ground`` itself.
+TREES_ONLY_STRATEGIES = frozenset(
+    {
+        "baseline",
+        "tool_axis_standoff",
+        "horizontal_standoff",
+        "fine_step",
+        "similarity_tracker",
+        "mount_side",
+        "similarity_mount",
+        "planned_pose",
+        "jaw_no_shadow",
+        "planned_pose_jaw_hold",
+        "planned_pose_jaw_hold_gen",
+        "planned_pose_jaw_hold_gen_s100",
+        "planned_pose_jaw_hold_sweep",
+        "planned_pose_jaw_hold_ctl",
+        "baseline_depth_appearance",
+        "planned_pose_depth_appearance",
+        "tool_axis_standoff_depth_appearance",
+        "baseline_depth_agreement",
+        "planned_pose_depth_agreement",
+        "tool_axis_standoff_depth_agreement",
+    }
+)
+
+#: The pool screen of November 25 (tools/screen_ground.py): for each spur, whether any part of the robot at its
+#: home pose is beneath the orchard's ground once that spur is at the target point.
+GROUND_SCREEN = Path(__file__).resolve().parents[1] / "docs/evidence/ground_screen_2026-11-25.json"
+
+
+def beneath_ground_targets(targets, screen_path=GROUND_SCREEN):
+    """Registered targets the ground screen puts the robot beneath the ground for, as (tree, first vertex)."""
+    rows = json.loads(Path(screen_path).read_text(encoding="utf-8"))["rows"]
+    beneath = {(int(row["tree"]), int(row["first_vertex"])) for row in rows if row["any_beneath"]}
+    keys = [(int(target["target_tree_index"]), int(target["component_first_vertex"])) for target in targets]
+    return [key for key in keys if key in beneath]
+
+
+def refuse_beneath_ground(targets, allow, screen_path=GROUND_SCREEN):
+    """Stop a batch whose target puts the robot beneath the ground, unless the caller asked for exactly that.
+
+    Returns the record that goes into the plan. A scene with the robot beneath the ground is not a physical
+    scene (docs/GROUND_AUDIT_2026-11-25.md), so it is run only on purpose, for example to check that the ToF
+    clearance stop fires there."""
+    beneath = beneath_ground_targets(targets, screen_path)
+    if beneath and not allow:
+        listed = ", ".join(f"tree{tree} {vertex}" for tree, vertex in beneath)
+        raise ValueError(
+            f"The ground screen puts the robot beneath the orchard's ground for: {listed}. "
+            "Pass --allow-beneath-ground only if that is the point of the run."
+        )
+    return {
+        "screen": "docs/evidence/ground_screen_2026-11-25.json",
+        "beneath_ground": [list(key) for key in beneath],
+        "allowed": bool(allow),
+    }
 
 
 def _strategy_row(strategy, target):
@@ -591,6 +677,11 @@ def main():
     parser.add_argument("--partition", help="Override the script's partition, e.g. gpu,ampere")
     parser.add_argument("--constraint", help="Override the script's feature constraint, e.g. 'a40|rtx8000'")
     parser.add_argument("--minutes-per-task", type=int, help="Override the per-task time limit")
+    parser.add_argument(
+        "--allow-beneath-ground",
+        action="store_true",
+        help="Run a target the ground screen puts the robot beneath the ground for; refused otherwise",
+    )
     args = parser.parse_args()
     placement = None
     if args.partition or args.constraint or args.minutes_per_task:
@@ -603,6 +694,7 @@ def main():
     targets, provenance = (None, None)
     if args.targets_file is not None:
         targets, provenance = load_targets(args.targets_file)
+        provenance["ground_screen"] = refuse_beneath_ground(targets, args.allow_beneath_ground)
 
     if args.submit:
         result = queue_batch(

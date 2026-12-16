@@ -63,10 +63,6 @@ def run_environment(plan, row, batch, output, inherited):
             env["PRUNING_JAW_SELF_MASK"] = "1" if strategy["jaw_self_mask"] else "0"
         if "closure_hold" in strategy:
             env["PRUNING_CLOSURE_HOLD"] = "1" if strategy["closure_hold"] else "0"
-        if "tof_ground" in strategy:
-            # The ground relief in the ToF sensors' mesh list (isaaclab_pruning.sim.tof_targets). A row that
-            # does not name it leaves the variable unset, and the recorder's default is off.
-            env["PRUNING_TOF_GROUND"] = "1" if strategy["tof_ground"] else "0"
         if "depth_appearance" in strategy:
             arm = strategy.get("depth_appearance_arm", "strict")
             if arm not in ("strict", "agreement"):
@@ -75,6 +71,10 @@ def run_environment(plan, row, batch, output, inherited):
             env["PRUNING_DEPTH_APPEARANCE"] = (
                 ("agreement" if arm == "agreement" else "1") if strategy["depth_appearance"] else "0"
             )
+    # The ground relief in the ToF sensors' mesh list (isaaclab_pruning.sim.tof_targets). Every run states it,
+    # because the recorder's own default changed on December 16, 2026 and is now on. A row that does not name it
+    # was registered before that and recorded against the trees alone, so it still does.
+    env["PRUNING_TOF_GROUND"] = "1" if row.get("strategy", {}).get("tof_ground", False) else "0"
     # A ROS 2 live-loop row: the controller and the C++ safety gate run as ROS 2 nodes beside Isaac,
     # and the arm moves only on the gated command (hpc/slurm/ros2_live_loop.sbatch starts them).
     if "ros2_loop" in row:

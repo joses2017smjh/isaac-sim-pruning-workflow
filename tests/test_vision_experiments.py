@@ -543,16 +543,73 @@ def test_the_control_rerun_strategies_are_the_jaw_hold_arm_and_only_one_adds_the
                 report, row, plan
             )
         else:
-            # The plain arm never sets the switch, even when the caller's environment carries it, and a capture
-            # that used it is not this condition.
-            assert "PRUNING_TOF_GROUND" not in env
+            # The plain arm turns the ground off, whatever the caller's environment carries, because the
+            # recorder's own default is now on. A capture that used the ground is not this condition.
+            assert env["PRUNING_TOF_GROUND"] == "0"
             assert run.configuration_matches(report, row, plan) and not run.configuration_matches(
                 with_ground, row, plan
             )
-    # No earlier strategy asks for the ground.
-    assert [name for name, row in launcher.STRATEGIES.items() if "tof_ground" in row] == [
-        "planned_pose_jaw_hold_ctl_tof_ground"
-    ]
+    # No strategy registered before the default changed asks for the ground, and none of them names the key.
+    assert not [name for name in launcher.TREES_ONLY_STRATEGIES if "tof_ground" in launcher.STRATEGIES[name]]
+
+
+FRESH_CLOSURES_PROTOCOL = "docs/EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md"
+
+
+def test_every_strategy_states_the_tof_ground_or_is_frozen_trees_only(tmp_path, scripts):
+    launcher, run = scripts
+    # A strategy is either on the frozen list of arms that recorded against the trees alone, or it says itself
+    # whether the ground is among the ToF targets. Nothing relies on the recorder's default.
+    for name, row in launcher.STRATEGIES.items():
+        assert (name in launcher.TREES_ONLY_STRATEGIES) != ("tof_ground" in row), name
+    assert not launcher.TREES_ONLY_STRATEGIES - set(launcher.STRATEGIES)
+    # A plan with no strategy at all (the lighting pilot) also records against the trees alone.
+    pilot = launcher.experiment_plan()
+    assert run.run_environment(pilot, pilot["runs"][0], tmp_path, tmp_path / "out", {})["PRUNING_TOF_GROUND"] == "0"
+
+
+def test_the_fresh_closure_strategies_are_two_earlier_arms_plus_the_ground(tmp_path, scripts):
+    launcher, run = scripts
+    hold = {k: v for k, v in launcher.STRATEGIES["planned_pose_jaw_hold_ground"].items() if k != "name"}
+    straight = {k: v for k, v in launcher.STRATEGIES["baseline_ground"].items() if k != "name"}
+    reference_hold = {k: v for k, v in launcher.STRATEGIES["planned_pose_jaw_hold"].items() if k != "name"}
+    reference_straight = {k: v for k, v in launcher.STRATEGIES["baseline"].items() if k != "name"}
+    assert hold == {**reference_hold, "tof_ground": True}
+    assert straight == {**reference_straight, "tof_ground": True}
+    targets = [{"target_tree_index": 0, "component_first_vertex": 8235}]
+    for name in ("planned_pose_jaw_hold_ground", "baseline_ground"):
+        assert launcher.STRATEGY_PROTOCOLS[name] == FRESH_CLOSURES_PROTOCOL
+        plan = launcher.experiment_plan(targets, "source", "raw", name)
+        env = run.run_environment(plan, plan["runs"][0], tmp_path, tmp_path / "out", {"PRUNING_TOF_GROUND": "0"})
+        assert plan["protocol"] == FRESH_CLOSURES_PROTOCOL and env["PRUNING_TOF_GROUND"] == "1"
+
+
+def test_the_launcher_refuses_a_target_that_puts_the_robot_beneath_the_ground(tmp_path, scripts):
+    launcher, _ = scripts
+    screen = tmp_path / "screen.json"
+    screen.write_text(
+        json.dumps(
+            {
+                "rows": [
+                    {"tree": 0, "first_vertex": 530, "any_beneath": True},
+                    {"tree": 0, "first_vertex": 21386, "any_beneath": False},
+                    {"tree": 1, "first_vertex": 530, "any_beneath": False},
+                ]
+            }
+        )
+    )
+    above = [{"target_tree_index": 0, "component_first_vertex": 21386}]
+    beneath = [{"target_tree_index": 0, "component_first_vertex": 530}]
+    same_vertex_other_tree = [{"target_tree_index": 1, "component_first_vertex": 530}]
+    assert launcher.refuse_beneath_ground(above, False, screen)["beneath_ground"] == []
+    assert launcher.refuse_beneath_ground(same_vertex_other_tree, False, screen)["beneath_ground"] == []
+    with pytest.raises(ValueError, match="beneath the orchard's ground for: tree0 530"):
+        launcher.refuse_beneath_ground(beneath, False, screen)
+    record = launcher.refuse_beneath_ground(beneath, True, screen)
+    assert record["beneath_ground"] == [[0, 530]] and record["allowed"] is True
+    # The committed screen: control 530 is refused, and the November control rerun's spur is not.
+    assert launcher.beneath_ground_targets(beneath) == [(0, 530)]
+    assert launcher.beneath_ground_targets(above) == []
 
 
 def test_the_hold_sweep_strategy_is_the_jaw_hold_arm_under_its_own_protocol(scripts):
@@ -606,6 +663,7 @@ def test_jaw_hold_strategy_forwards_both_flags_and_the_capture_must_show_them(tm
         if name in (
             "planned_pose_jaw_hold",
             "planned_pose_jaw_hold_sweep",
+            "planned_pose_jaw_hold_ground",
             *HOLD_GEN_STRATEGIES,
             *CONTROL_RERUN_STRATEGIES,
         ):

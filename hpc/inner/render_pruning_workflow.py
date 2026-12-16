@@ -467,8 +467,8 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
                         tree_count=2,
                     )
                     selected = self.blender_scene.selected_mesh_prim_path
-                    # Off by default: the ground relief joins the ToF mesh set only when asked for
-                    # (isaaclab_pruning.sim.tof_targets). Without it the list is what every earlier run used.
+                    # On by default since December 16, 2026 (isaaclab_pruning.sim.tof_targets): PRUNING_TOF_GROUND=0
+                    # leaves the ground relief out, which is the list every recording before November 25 used.
                     ground_paths = []
                     if tof_ground_requested(os.environ):
                         ground_root = stage.GetPrimAtPath("/World/Orchard/ground")
@@ -478,7 +478,7 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
                             if prim.IsA(UsdGeom.Mesh)
                         ]
                         if not ground_paths:
-                            raise RuntimeError("PRUNING_TOF_GROUND=1, but the orchard has no ground mesh")
+                            raise RuntimeError("PRUNING_TOF_GROUND is on, but the orchard has no ground mesh")
                         self.blender_scene.evidence["tof_ground_mesh_paths"] = ground_paths
                     targets = tof_ray_targets(
                         self.blender_scene.evidence["collision_mesh_paths"],
