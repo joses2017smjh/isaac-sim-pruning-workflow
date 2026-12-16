@@ -90,8 +90,13 @@ Finished and published:
   with a recorded closure
   ([protocol](EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md)). They are the same
   spurs, not unseen ones: the three unseen spurs with a plan need a
-  shortened-plan mode the runner does not have. Building the rule into the gate
-  is not done yet.
+  shortened-plan mode the runner does not have.
+  **Built into the gate December 16** (off by default; the centre limit is a
+  parameter, 6 mm as registered). The node matches the Python reference on
+  every replayed cycle at 6 and 8 mm
+  ([section](ROS2_SIL.md#december-16-the-ranged-jaw-reading-in-the-gate)).
+  Still open: nothing publishes the reading in a live run, and the 8 mm default
+  waits for the fresh-closures verdict.
 - **The cut closes near the jaw tips (found November 25).** In the nine usable
   runs of the mouth study the spur's centre was 9.4 to 12.8 mm ahead of the mouth
   centre when the cut became ready. Whether to change the approach so it closes

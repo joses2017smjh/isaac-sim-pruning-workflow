@@ -1003,3 +1003,17 @@ six minutes for two seeds.
 | Job | What | Outcome |
 |---|---|---|
 | `22431035` | Registered run of seeds 101–105 and the scorer, from a clean clone of `ce33ac0` (CPU, dgxh-1, 4 CPUs) | COMPLETED in 16:35. J0–J3, J5, J6 supported; J4 refuted. [Result](docs/EVAL_PROTOCOL_JERK_REWARD_2026-12-16.md#result--december-16-2026) |
+
+The ranged jaw reading in the gate
+([section](docs/ROS2_SIL.md#december-16-the-ranged-jaw-reading-in-the-gate))
+used CPU jobs only, each building the ROS 2 packages in the SIL container from
+the checkout. The `share` partition was at the group's CPU limit, so the jobs
+were allowed onto `dgxh` as well.
+
+| Job | What | Outcome |
+|---|---|---|
+| `22431152` | Build and test of the uncommitted change (colcon build, pytest, gtests) | COMPLETED in 1:56; 35 of 35 colcon tests. The new gtests were then run directly in the worker job: 12 of 12, 363 of 363 fixture readings |
+| `22431184` | Harness, reading off: parity sweep and the default faults, at `e54447a` | COMPLETED in 11:07. 48,223 of 48,223 cycles; 23 of 23 faults held |
+| `22431185` | Harness, jaw presence and the jaw reading on, at `e54447a` | FAILED (harness verdict) in 18:30. The jaw reading matched on every cycle; 2 of 261 jaw-presence scenarios reported one late command as missing. Kept in `pruning_work/jaw_reading_gate_20261216/first_run_e54447a` |
+| `22431278` | Harness, reading off, rerun at `ad89b04` (late commands counted) | COMPLETED in 11:21. 48,223 of 48,223 cycles; 23 of 23 faults held; 1 late command filled in |
+| `22431279` | Harness, jaw presence and the jaw reading on, rerun at `ad89b04` | COMPLETED in 23:44. Jaw reading: 53,733 of 53,733 cycles in 261 scenarios, 87 of 87 short jaws refused, 3 of 3 input faults held. Jaw presence: every check passed, no late commands |

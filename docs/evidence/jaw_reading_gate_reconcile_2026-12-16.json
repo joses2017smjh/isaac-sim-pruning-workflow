@@ -1,0 +1,48 @@
+{
+ "centre_max_m": 0.006,
+ "sides": {
+  "design": {
+   "differences": [],
+   "tally": {
+    "closure_captures": 39,
+    "closure_captures_same": 39,
+    "displaced_with_target_accepted": 487,
+    "displaced_with_target_refused": 464,
+    "displaced_without_target_accepted": 21,
+    "displaced_without_target_refused": 612,
+    "recorded_kept": 33,
+    "short_refused": 39
+   }
+  },
+  "test": {
+   "differences": [
+    {
+     "capture": "artifacts/vision_robustness/hold-sweep-20261006/run_01_source_tree0_v7049_planned_pose_jaw_hold_sweep",
+     "displaced": [
+      {
+       "with_target_accepted": 13,
+       "with_target_refused": 9,
+       "without_target_refused": 14
+      },
+      {
+       "with_target_accepted": 12,
+       "with_target_refused": 10,
+       "without_target_refused": 14
+      }
+     ]
+    }
+   ],
+   "tally": {
+    "closure_captures": 48,
+    "closure_captures_same": 48,
+    "displaced_with_target_accepted": 614,
+    "displaced_with_target_refused": 515,
+    "displaced_without_target_accepted": 14,
+    "displaced_without_target_refused": 693,
+    "recorded_kept": 42,
+    "short_refused": 48
+   }
+  }
+ },
+ "tool": "tools/reconcile_jaw_reading_gate.py"
+}

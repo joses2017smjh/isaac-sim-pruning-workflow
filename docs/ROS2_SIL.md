@@ -421,13 +421,66 @@ nothing else. On held-out captures it refused 48 of 48 jaws that stopped short a
 accepted 14 of 707 displaced poses without the target (the one-beam rule: 105).
 It also stopped one recorded cut on a target other than 8235 (42 of 43 kept; the
 prediction was all), and it refuses every recorded cut that has other wood between the
-jaws. It is Python only and was not built into the gate.
+jaws. It is Python only and was not built into the gate. *(On December 16 it
+was; see the next section.)*
 
 The same cast put the ground relief in the mesh set and checked every capture:
 in 28 of 233 the tool point is beneath the orchard's visual ground, on six
 targets including 530. Those captures were set aside here and are listed in the
 result. A fuller [audit](GROUND_AUDIT_2026-11-25.md) followed: it adds the arm's
 links, checks every capture against its own depth images, and counts 29.
+
+### December 16: the ranged jaw reading in the gate
+
+The user decided that a cut with other wood between the jaws should be refused,
+so the November 25 rule is now an optional input to both gates (`e54447a`),
+off by default. With `jaw_reading_enabled`, the node reads
+`/pruning/jaw/ranges`: the jaw gap and, for each beam, the range from each jaw
+to the first surface (-1 when a side sees nothing). A beam blocked from both
+sides counts as the spur when its obstruction is centred within the limit and
+is no thicker than the target's diameter plus 2 mm; any other blocked beam is
+foreign. Closure is authorized only with at least two spur beams and no foreign
+beam. A closure that continues on any other reading stops and latches
+(`jaw_reading_refused_during_closure`); a missing or non-finite reading holds
+(`jaw_reading_missing`); a malformed message is an input fault
+(`invalid_jaw_ranges`). The centre limit is a parameter: 6 mm as registered,
+8 mm under test on [fresh closures](EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md).
+
+| Check | Result |
+|---|---|
+| Off: the node against the verdicts exported on November 25 | 48,223 of 48,223 cycles over 237 captures; 23 of 23 faults held |
+| The rule against recorded readings, Python and C++ | 363 of 363 fixture readings at 6 mm and at 8 mm; in Python, all 3,224 distinct readings give the exact answer |
+| On: the node against the Python reference, recorded pose at 6 and 8 mm and tool 20 mm short | 53,733 of 53,733 cycles in 261 scenarios (87 closure captures × 3) |
+| Same outcome per capture as the November 25 scorer (6 mm) | 87 of 87 closure captures |
+| Tool 20 mm short: closures refused before the jaw moved | 87 of 87 |
+| A dropped or malformed reading holds | 3 of 3 |
+
+These are checks that the gate implements the rule, not new evidence that the
+rule is right: both halves of the recordings had already been seen, and the
+readings are cast offline with exact geometry. On recorded poses the gate stops
+12 of 87 closures at 6 mm and 11 at 8 mm (the 8175 cut is kept at 8 mm). Those
+counts pool both halves and are not a result.
+
+**One difference from the registered code.** The gate compares its limits
+inclusively with a 1 nm allowance. Casts round ranges to 0.1 mm, so many beams
+sit exactly on the 6 mm limit; without the allowance, float rounding refused 131
+readings at recorded poses that the registered millimetre code accepts. With it
+the gate gives the exact answer on every recorded reading. The registered code
+itself differs from the exact answer on one: a displaced open-jaw pose with the
+target between the jaws, at exactly 6.0 mm, which it refused and the gate
+accepts. Details and the per-capture reconciliation are in the
+[protocol addendum](EVAL_PROTOCOL_JAW_READING_2026-11-25.md#addendum--december-16-2026-built-into-the-gate).
+
+The first harness run (`22431185`) matched every jaw-reading cycle but failed
+its jaw-presence part: in 2 of 261 presence scenarios one command was reported
+missing while the decision and jaw had arrived. The node publishes the three on
+separate topics and rclpy does not order callbacks across topics, so the harness
+now fills in commands that arrive after the last cycle and counts them
+(`late_commands`). The node did not change. In the rerun (`22431278`, `22431279`, at `ad89b04`)
+one command arrived late in the parity sweep and none with the jaw readings on; every
+check passed. Evidence: [reading off](evidence/jaw_reading_gate_off_2026-12-16.json),
+[readings on](evidence/jaw_reading_gate_harness_2026-12-16.json),
+[reconciliation](evidence/jaw_reading_gate_reconcile_2026-12-16.json).
 
 ## Running it
 

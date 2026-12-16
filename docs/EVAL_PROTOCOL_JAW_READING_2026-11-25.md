@@ -180,3 +180,36 @@ exist yet, on targets neither side used.
 
 Nothing in the gate, the messages or the C++ node changed. The ranged reading
 is still a calculation on recorded geometry.
+
+## Addendum — December 16, 2026: built into the gate
+
+Added after the result; nothing above was changed. The user decided that a cut
+with other wood between the jaws should be refused, and the rule was built into
+both gates as an optional input, off by default (`e54447a`; see
+[ROS2_SIL.md](ROS2_SIL.md#december-16-the-ranged-jaw-reading-in-the-gate)).
+The centre limit is a parameter: 6 mm as registered here, 8 mm under test on
+fresh closures ([protocol](EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md)).
+
+**One difference from the code scored above.** The gate compares its limits
+inclusively with a 1 nm allowance. The casts round ranges to 0.1 mm, so many
+beams sit exactly on the 6 mm limit, and then floating-point rounding decides
+the answer. Without the allowance, the gate's metre arithmetic refused 131
+readings at recorded poses that the registered millimetre code accepts. With it,
+the gate gives the exact decimal answer on all 3,224 distinct recorded readings. The
+registered code differs from that answer on one: a displaced open-jaw pose on
+the test side (hold-sweep run 01, target 7049) whose spur sits at exactly
+6.0 mm, which the registered code refused and the gate accepts. That pose has
+the target between the jaws.
+
+**Reconciled with the scored rows** (an unregistered check, not a new result).
+The gate's Python reference was replayed on every capture both halves scored,
+joined to the same casts:
+
+| | Design half | Test half |
+|---|---|---|
+| Closure captures with the same outcome (kept or changed, first held cycle, tool-short refusal) | 39 of 39 | 48 of 48 |
+| Displaced poses without the target accepted | 21, as scored | 14 of 707, as scored (K4 unchanged) |
+| Displaced poses with the target accepted | 487, as scored | 614 of 1,129 (scored: 613; the pose above) |
+
+So K1–K4 read the same with the gate's rule. The limits were still chosen on
+these recordings; matching them again is not new evidence that they are right.

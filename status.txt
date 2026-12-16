@@ -52,8 +52,18 @@ DEC 16 2026 — USER SAID "lets do all 3" + learned work + Practice_Website + qu
       shell's CUDA 12.4 / cuDNN-for-CUDA-13 modules were on LD_LIBRARY_PATH; pruning_work/branch_finder_20261216/
       train.sbatch now unsets it. The registered index and both trainings run from a clean clone at this commit;
       the scorer refuses anything else (L0).
-    NOT STARTED: centred-spur rule inside the gate (Python reference, C++ node, message); RL comparison in a fast
-      non-rendered environment; Practice_Website learning section; study guide update.
+    DONE decision 2 (~12:20): the ranged centred-spur rule is an optional gate input in task/jaw_reading.py +
+      task/safety_gate.py and the C++ node (safety_gates.*, safety_gate_node.cpp; message JawRanges, topic
+      /pruning/jaw/ranges; params jaw_reading_enabled (false), jaw_reading_centre_max_m (0.006), ...). Commits
+      e54447a (gate) and ad89b04 (harness counts late commands; replay tests; tools/reconcile_jaw_reading_gate.py).
+      Fixture ros2/pruning_sil_cpp/test/jaw_reading_fixture.txt (363 readings, exact answers at 6 and 8 mm) read by
+      tests/test_jaw_reading_gate.py and test_jaw_reading.cpp. Limits inclusive with a 1 nm allowance (0.1 mm casts
+      put many beams exactly on 6 mm). Harness at ad89b04: off 48,223/48,223 + 23/23 faults (22431278); on 53,733/
+      53,733 in 261 scenarios, 87/87 short refused, 3/3 input faults (22431279). Reconciled with Nov 25 scoring:
+      87/87 closure captures; one tie pose WITH the target accepted (613 -> 614), K4 unchanged. CI green on e54447a.
+      AFTER 16:00 (advisor): W1-W3 are scored by the registered float code; count fresh readings where it and the
+      gate's exact rule disagree and report that beside the verdicts, labelled unregistered. Do not touch the scorer.
+    NOT STARTED: RL inside Isaac; study guide update.
     Tooling: pruning_work/worker/worker.sbatch runs shell scripts dropped in worker/queue on a compute node (commits
       need it: the pre-commit hook's ruff cannot start on the login node).
   FACTS: at ~08:55 on Dec 16 the share was at 1,562,292,012 kB, UNDER the 1.5 TiB soft limit (it was 1,917,252,956 kB

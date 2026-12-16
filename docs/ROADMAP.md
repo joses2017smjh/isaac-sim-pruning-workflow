@@ -429,6 +429,15 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       wider 8 mm centre limit of the ranged jaw reading on closures it has not
       seen. Same spurs, new runs; not new geometry.
       [Protocol](EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md).
+- [x] The ranged jaw reading built into the gate (December 16), as the user
+      decided: a cut with other wood between the jaws is refused. Optional
+      input in the Python reference and the C++ node, off by default, centre
+      limit a parameter. Held to 363 recorded readings in both languages; the
+      node matched the reference on every replayed cycle, with the reading off
+      and on. Not yet fed by a simulated sensor.
+      [Section](ROS2_SIL.md#december-16-the-ranged-jaw-reading-in-the-gate).
+- [ ] Publish the jaw-range reading from the simulated tool, so a live run can
+      use the gate's new input (needs GPU time; not asked for).
 - [ ] A learned seed (registered December 16): a small network finds the cut
       point in the first wrist image, replacing the one projection of the known
       target point. Trained on one tree's recordings, tested offline on the
