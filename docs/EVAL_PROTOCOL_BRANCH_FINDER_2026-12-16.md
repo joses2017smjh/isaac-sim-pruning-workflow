@@ -205,3 +205,12 @@ Registered at `9067dd4`; CI was green there.
 
 With validation held out, the tree0 fold trains on 59 recordings of 18 targets
 and the tree1 fold on 81 recordings of 20 targets.
+
+**Changed before the start, December 16, about 10:10.** The training job was
+restricted to the `dgxh` partition (`scontrol update jobid=22430959
+partition=dgxh`). The aborted smoke run and the passing one differed in two
+things at once, the library path and the GPU type, and only an H100 has run
+this trainer and timed it. A fold cut short by its 25-minute limit cannot be
+trained again under this protocol, so the job now waits for the GPU type it was
+timed on. Nothing else about the job changed, and the sentence above about
+"any of" four partitions no longer applies.

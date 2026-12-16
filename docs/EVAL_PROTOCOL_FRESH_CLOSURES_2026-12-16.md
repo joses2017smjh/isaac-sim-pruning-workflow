@@ -271,3 +271,16 @@ with the ground listed and nothing beneath it, and the jaw reading of the
 14944 closure was found and joined. Nothing from the dry run is evidence. The
 path taken by a run that stops at frame 0, as 530 is predicted to, has no
 recording to dry-run on and is covered by unit tests only.
+
+**Added before the start, December 16, about 10:12: captures that never
+moved.** The last sentence above is too strong. No recording has a ToF stop at
+frame 0, but four October targets have recordings in which the run stopped at
+frame 0 for another reason (the target was not visible) and the arm stayed
+where it was. The scorer's per-run step was run on two of them, tree0 4438 and
+3721 (`pruning_work/fresh_closures_20261216/dryrun_frame0`, CPU). On both it
+finished, built the gate replay with the first hold at frame 0 in the
+recording and in both casts, measured 0.45 mm of tool travel and classed the
+robot as beneath the ground. Both came out unscored, as they must: they are
+not registered, and their ToF sensors did not have the ground. Nothing from
+this is evidence. A frame-0 stop **by the ToF check** still has no recording;
+the fields G1 reads for it are covered by unit tests.

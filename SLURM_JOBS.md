@@ -988,3 +988,14 @@ Registered jobs, all from `9067dd4`, held until 16:00 as the user asked
 
 The batches use `gpu,ampere` with the constraint `a40|rtx8000`, one task at a
 time each. Reserved: 570 GPU-minutes; with the smoke runs, 593 of the 700.
+
+Changed before the start: at about 10:10 the training job `22430959` was
+restricted to `dgxh`, the only GPU type the trainer was smoke-tested and timed
+on. A CPU dry run of the fresh-closures scorer on two October captures that
+stopped at frame 0 (4438 and 3721) ran inside the CPU worker job `22430808`
+and finished on both; neither is evidence.
+
+The jerk-reward study
+([protocol](docs/EVAL_PROTOCOL_JERK_REWARD_2026-12-16.md)) uses no GPU. Its
+pilots on development seeds ran inside the CPU worker job `22430808`, about
+six minutes for two seeds.

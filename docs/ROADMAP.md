@@ -435,6 +435,15 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       other's, against three baselines that learn nothing. A closed-loop run is
       proposed only if it hits 80% of held-out targets in each fold.
       [Protocol](EVAL_PROTOCOL_BRANCH_FINDER_2026-12-16.md).
+- [ ] A jerk term in the reward, on a toy (registered December 16): a small
+      policy on a fast cut-approach task with exact positions is cloned from a
+      scripted demonstrator, then fine-tuned with a group-relative update on
+      three rewards: sparse success, success scaled by a jerk term, and success
+      scaled by an action-rate term. It borrows the shape of the SmoothVLA
+      experiment and nothing else. In the pilot the jerk arm got smooth by
+      pinning its command at the limit and repeating its last command, and
+      its noise-free policy got rougher; five new seeds test that.
+      [Protocol](EVAL_PROTOCOL_JERK_REWARD_2026-12-16.md).
 - [x] Amended mask-fidelity check for future runs: pixels within 0.01 px of
       the jaw's outline are not judged. The user approved it on October 2,
       and it is registered in the

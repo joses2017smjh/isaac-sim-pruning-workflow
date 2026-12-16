@@ -33,6 +33,16 @@ DEC 16 2026 — USER SAID "lets do all 3" + learned work + Practice_Website + qu
       docs/evidence/ (cmp), write the Result sections, update README/RESULTS/ROADMAP/PENDING and the study guide.
       To start them sooner: scontrol update jobid=22430950 StartTime=now ; scontrol update jobid=22430959 StartTime=now
       GPU-minutes: smoke 22:48 used; 570 reserved; cap 700.
+    CHANGED ~10:10: training job 22430959 restricted to dgxh (the only GPU type the trainer was timed on).
+      A scorer dry run on two October frame-0 captures (4438, 3721) finished; recorded as an addendum.
+    RL STUDY (toy, CPU): policies/cut_approach_env.py + policies/grpo.py, tools/run_jerk_reward_study.py,
+      tools/score_jerk_reward_study.py, docs/EVAL_PROTOCOL_JERK_REWARD_2026-12-16.md (J0-J6, seeds 101-105).
+      Pilot (seeds 1-2): jerk arm success 94% vs sparse 98%, sampled jerk 0.37 vs 0.84, but by pinning the command
+      at the limit (80% of cycles) and repeating its last command; its mean-action jerk went UP 5x.
+      Registered run + scoring: pruning_work/jerk_reward_20261216/ (see run.sbatch there once submitted).
+    LEARNING SITE: /nfs/hpc/share/sanchej7/Practice_Website (private repo joses2017smjh/Practice_Website, branch main):
+      index.html, pruning/{index,safety-gate,ros-architecture,experiment-structure,rl-environment,learned-seed}.html,
+      assets/{site.css,checks.js}, tools/check_site.py. Lessons 4 and 5 need their Result once the runs are scored.
     DONE registration of the branch finder (learned seed, offline only): perception/branch_finder.py,
       tools/build_branch_finder_index.py, tools/train_branch_finder.py, tools/score_branch_finder.py,
       docs/EVAL_PROTOCOL_BRANCH_FINDER_2026-12-16.md (L0-L3; folds tree0->tree1 and tree1->tree0; hit = within 8 mm
