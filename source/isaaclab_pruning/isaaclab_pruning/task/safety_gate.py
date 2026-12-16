@@ -21,6 +21,16 @@ least that many beams are blocked, and a closure that continues with fewer
 stops. The rule lives here and not in ``evaluate_cut_gate``, which stays a
 mirror of the controller's own check. With it off, every verdict is the same as
 before the rule existed.
+
+Jaw reading (optional, off by default; December 16, 2026). Counting blocked
+beams cannot tell the target from neighbouring wood, and that rule was refuted
+on November 25. ``jaw_reading`` asks more of the same grid: each beam's range
+from both jaw faces (``task.jaw_reading``). With it on, closure is authorized
+only while the reading shows one centred spur of the claimed thickness and
+nothing else between the jaws, and a closure that continues without that stops.
+The claimed radius is the target estimate's. The two jaw channels are
+independent; with both on, both must agree. With it off, every verdict is the
+same as before this rule existed.
 """
 
 from __future__ import annotations
@@ -29,6 +39,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from . import jaw_reading as jaw_reading_rule
+from .jaw_reading import JawRanges, JawReadingConfig
 from .simulated_cut import CutCertificate, CutConfig, CutObservation, evaluate_cut_gate
 
 #: Below this measured ToF range the arm stops. A demo limit, not a hardware rating.
@@ -43,6 +55,11 @@ JAW_PRESENCE_MISSING = "jaw_presence_missing"
 #: The cutter is closing and fewer beams than required are blocked.
 JAW_EMPTY_DURING_CLOSURE = "jaw_empty_during_closure"
 JAW_PRESENCE_REASONS = (JAW_PRESENCE_MISSING, JAW_EMPTY_DURING_CLOSURE)
+#: The jaw-reading channel is required and this cycle has no usable ranges.
+JAW_READING_MISSING = "jaw_reading_missing"
+#: The cutter is closing and the ranges do not show one centred spur and nothing else.
+JAW_READING_REFUSED_DURING_CLOSURE = "jaw_reading_refused_during_closure"
+JAW_READING_REASONS = (JAW_READING_MISSING, JAW_READING_REFUSED_DURING_CLOSURE)
 
 
 def sensor_guard(ranges, valid, consecutive_missing, *, minimum_clearance_m=MINIMUM_CLEARANCE_M):
@@ -77,6 +94,8 @@ class GateCycle:
     operator_hold: bool = False
     #: Blocked beams of the jaw-gap grid in this cycle; None when there is no reading.
     jaw_beams_blocked: int | None = None
+    #: Each beam's range from both jaw faces in this cycle; None when there is no reading.
+    jaw_ranges: JawRanges | None = None
 
 
 @dataclass(frozen=True)
@@ -91,6 +110,8 @@ class GateVerdict:
     closure_authorized: bool
     #: None when the jaw-presence channel is off; otherwise whether enough beams were blocked.
     jaw_presence_ok: bool | None = None
+    #: None when the jaw-reading channel is off; otherwise whether the ranges show one centred spur and no more.
+    jaw_reading_ok: bool | None = None
 
 
 class SafetyGateReference:
@@ -102,6 +123,7 @@ class SafetyGateReference:
         *,
         minimum_clearance_m: float = MINIMUM_CLEARANCE_M,
         jaw_presence_min_beams: int = 0,
+        jaw_reading: JawReadingConfig | None = None,
     ):
         if isinstance(jaw_presence_min_beams, bool) or not isinstance(jaw_presence_min_beams, int):
             raise ValueError("jaw_presence_min_beams must be an integer")
@@ -111,6 +133,12 @@ class SafetyGateReference:
         self.minimum_clearance_m = float(minimum_clearance_m)
         #: 0 switches the jaw-presence channel off.
         self.jaw_presence_min_beams = jaw_presence_min_beams
+        if jaw_reading is not None:
+            if not isinstance(jaw_reading, JawReadingConfig):
+                raise ValueError("jaw_reading must be a JawReadingConfig or None")
+            jaw_reading.validate()
+        #: None switches the jaw-reading channel off.
+        self.jaw_reading = jaw_reading
         self.missing = 0
         self.latched_reason: str | None = None
 
@@ -125,6 +153,13 @@ class SafetyGateReference:
         blocked = cycle.jaw_beams_blocked
         reading = blocked is not None and blocked >= 0
         present = (reading and blocked >= self.jaw_presence_min_beams) if required else None
+        ranged = self.jaw_reading is not None
+        ranges_usable = ranged and jaw_reading_rule.usable(cycle.jaw_ranges)
+        accepted = None
+        if ranged:
+            accepted = ranges_usable and jaw_reading_rule.accepts(
+                cycle.jaw_ranges, cycle.observation.target_radius_m, self.jaw_reading
+            )
 
         # Precedence follows the recorder: the operator, then ToF (checked before the
         # observation), then the cut gate inside SimulatedCutController.update.
@@ -141,10 +176,14 @@ class SafetyGateReference:
             reason = certificate.reasons[0]
         elif required and not reading:
             reason = JAW_PRESENCE_MISSING
+        elif ranged and not ranges_usable:
+            reason = JAW_READING_MISSING
         elif cycle.prior_cut_phase == "closing" and not certificate.ready_to_close:
             reason = GATE_LOST_DURING_CLOSURE
         elif cycle.prior_cut_phase == "closing" and required and not present:
             reason = JAW_EMPTY_DURING_CLOSURE
+        elif cycle.prior_cut_phase == "closing" and ranged and not accepted:
+            reason = JAW_READING_REFUSED_DURING_CLOSURE
         if reason is not None and self.latched_reason is None:
             self.latched_reason = reason
         passed = self.latched_reason is None
@@ -157,6 +196,10 @@ class SafetyGateReference:
             tof_min_range_m=float(usable.min()) if usable.size else None,
             certificate=certificate,
             closure_authorized=passed
-            and (cycle.prior_detached or (certificate.ready_to_close and (not required or bool(present)))),
+            and (
+                cycle.prior_detached
+                or (certificate.ready_to_close and (not required or bool(present)) and (not ranged or bool(accepted)))
+            ),
             jaw_presence_ok=present,
+            jaw_reading_ok=accepted,
         )

@@ -12,6 +12,10 @@ latch is written into the reference, as the node's ``gate_->latch`` writes it in
 Jaw presence: a record may carry ``jaw_beams``, nine characters, one per beam of
 ``isaaclab_pruning.sensors.jaw_beam_grid`` ('.' clear, anything else blocked). ``jaw_min_beams`` above 0 switches
 the reference's jaw-presence rule on and feeds it the count of blocked beams.
+
+Jaw reading (December 16, 2026): a record may carry ``jaw_ranges``, ``{"gap_mm": ..., "ranges": [[near_mm,
+far_mm], ...]}`` from the same casts. ``jaw_reading`` (a ``JawReadingConfig``) switches the reference's ranged
+rule on. ``ranges_m`` is the one conversion to metres, used here and by the harness for the node's messages.
 """
 
 from __future__ import annotations
@@ -28,6 +32,7 @@ REPO = Path(__file__).resolve().parents[1]
 if str(REPO / "source/isaaclab_pruning") not in sys.path:
     sys.path.insert(0, str(REPO / "source/isaaclab_pruning"))
 
+from isaaclab_pruning.task.jaw_reading import JawRanges  # noqa: E402
 from isaaclab_pruning.task.safety_gate import GateCycle, SafetyGateReference  # noqa: E402
 from isaaclab_pruning.task.simulated_cut import CutConfig, CutObservation, tool_mouth_geometry  # noqa: E402
 
@@ -81,6 +86,32 @@ def attach_beams(records, reading, key="beams", jaw_key="jaw_beams"):
     return out
 
 
+def attach_ranges(records, reading, key="ranges", jaw_key="jaw_ranges"):
+    """Copies of ``records`` carrying one capture's ranged reading for each cycle, checked like ``attach_beams``.
+
+    ``key`` is ``ranges`` (the recorded pose) or ``back_ranges`` (the tool 20 mm short)."""
+    joined = attach_beams(records, reading, "gap_mm", "_gap_mm")  # checks the join; returns copies
+    out = []
+    for record, ranges in zip(joined, reading[key]):
+        gap_mm = record.pop("_gap_mm")
+        out.append({**record, jaw_key: {"gap_mm": gap_mm, "ranges": ranges}})
+    return out
+
+
+def ranges_m(value):
+    """A record's ``jaw_ranges`` as the gate's ``JawRanges`` in metres; None when the record has none.
+
+    Casts give millimetres and -1 for a side that sees nothing; a negative range stays negative."""
+    if value is None:
+        return None
+    pairs = value["ranges"]
+    return JawRanges(
+        gap_m=float(value["gap_mm"]) / 1000.0,
+        near_m=tuple(near / 1000.0 if near >= 0 else -1.0 for near, _ in pairs),
+        far_m=tuple(far / 1000.0 if far >= 0 else -1.0 for _, far in pairs),
+    )
+
+
 def tool_above_the_ground(reading):
     """False when the tool point is beneath the ground relief in any cycle: not a physical scene."""
     return not any(flags[0] == "1" for flags in reading["beneath"])
@@ -91,7 +122,7 @@ def blocked_count(codes):
     return None if codes is None else sum(1 for code in codes if code != CLEAR)
 
 
-def cycle_of(record, jaw_key=None):
+def cycle_of(record, jaw_key=None, ranges_key=None):
     """One record as the gate sees it."""
     target = record["target"]
     mouth, closing = tool_mouth_geometry(
@@ -122,18 +153,21 @@ def cycle_of(record, jaw_key=None):
         prior_cut_phase=record["prior_cut_phase"],
         prior_detached=record["prior_detached"],
         jaw_beams_blocked=blocked_count(record.get(jaw_key)) if jaw_key else None,
+        jaw_ranges=ranges_m(record.get(ranges_key)) if ranges_key else None,
     )
 
 
-def replay(records, *, jaw_min_beams=0, jaw_key=None, node_rules=False):
+def replay(records, *, jaw_min_beams=0, jaw_key=None, node_rules=False, jaw_reading=None, ranges_key=None):
     """Verdict dicts, one per record. With ``node_rules`` each also carries the node's ``gated_jaw``."""
     first = records[0]
-    reference = SafetyGateReference(demo_config(first["target"]["id"]), jaw_presence_min_beams=int(jaw_min_beams))
+    reference = SafetyGateReference(
+        demo_config(first["target"]["id"]), jaw_presence_min_beams=int(jaw_min_beams), jaw_reading=jaw_reading
+    )
     reference.missing = seeded_missing(first)
     gated_jaw = 0.0
     out = []
     for record in records:
-        verdict = reference.step(cycle_of(record, jaw_key))
+        verdict = reference.step(cycle_of(record, jaw_key, ranges_key))
         passed, reason, latched = verdict.passed, verdict.reason, verdict.latched_reason
         authorized = verdict.closure_authorized
         if node_rules and passed:
@@ -158,6 +192,7 @@ def replay(records, *, jaw_min_beams=0, jaw_key=None, node_rules=False):
             "tof_min_range_m": verdict.tof_min_range_m,
             "closure_authorized": authorized,
             "jaw_presence_ok": verdict.jaw_presence_ok,
+            "jaw_reading_ok": verdict.jaw_reading_ok,
             "certificate": {
                 "safe_to_approach": certificate.safe_to_approach,
                 "ready_to_close": certificate.ready_to_close,

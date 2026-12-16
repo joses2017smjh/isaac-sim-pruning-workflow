@@ -505,6 +505,7 @@ viewer should never mistake it for something the robot executed.
 | `/pruning/perception/target` | `pruning_sil_msgs/TargetEstimate` | `world` | reliable |
 | `/pruning/proposed/proposal` | `pruning_sil_msgs/ControllerProposal` | `world` | reliable |
 | `/pruning/jaw/presence` | `pruning_sil_msgs/JawPresence` (nine beam flags); read only when `jaw_presence_min_beams` is above 0 | `mock_pruner__tool0` | reliable |
+| `/pruning/jaw/ranges` | `pruning_sil_msgs/JawRanges` (gap and per-beam near and far ranges, metres, -1 = no return); read only when `jaw_reading_enabled` is true | `mock_pruner__tool0` | reliable |
 | `/pruning/safety/decision` | `pruning_sil_msgs/SafetyDecision` (+ `decision_json` mirror) | — | reliable |
 | `/pruning/gated/command_pose` | `geometry_msgs/PoseStamped`, the only command the simulated arm obeys | `world` | reliable |
 | `/pruning/gated/jaw` | `sensor_msgs/JointState` (`mock_pruner__jaw_closure`, 0–1) | — | reliable |
@@ -581,6 +582,10 @@ Those are different numbers and neither is a latency claim.
   that either is correct.
 - The jaw-presence input is a gate rule tested on readings computed offline. No
   simulated or physical sensor produces it, and no live run has used it.
+- The same holds for the jaw reading (ranges): it is checked on readings cast
+  offline from recorded poses, with exact geometry and no sensor noise. Nothing
+  publishes `/pruning/jaw/ranges` in a live run, and its limits were chosen on
+  recordings, not on hardware.
 
 ## C++ component
 

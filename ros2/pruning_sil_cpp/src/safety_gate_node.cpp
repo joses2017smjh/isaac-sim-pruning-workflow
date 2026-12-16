@@ -8,6 +8,8 @@
 //   /pruning/proposed/proposal             pruning_sil_msgs/ControllerProposal
 //   /pruning/jaw/presence                  pruning_sil_msgs/JawPresence, only when the parameter
 //                                          jaw_presence_min_beams is above 0 (off by default)
+//   /pruning/jaw/ranges                    pruning_sil_msgs/JawRanges, only when the parameter
+//                                          jaw_reading_enabled is true (off by default)
 // runs the two checks (SafetyGate: ToF clearance, then the cut check), and publishes
 //   /pruning/gated/command_pose            the proposal if it passes, else the measured pose
 //   /pruning/gated/jaw                     sensor_msgs/JointState, jaw closure in [0, 1]
@@ -38,6 +40,7 @@
 #include "pruning_sil_cpp/tof_deprojection.hpp"
 #include "pruning_sil_msgs/msg/controller_proposal.hpp"
 #include "pruning_sil_msgs/msg/jaw_presence.hpp"
+#include "pruning_sil_msgs/msg/jaw_ranges.hpp"
 #include "pruning_sil_msgs/msg/operator_hold.hpp"
 #include "pruning_sil_msgs/msg/safety_decision.hpp"
 #include "pruning_sil_msgs/msg/target_estimate.hpp"
@@ -53,6 +56,7 @@ using geometry_msgs::msg::PoseStamped;
 using geometry_msgs::msg::WrenchStamped;
 using pruning_sil_msgs::msg::ControllerProposal;
 using pruning_sil_msgs::msg::JawPresence;
+using JawRangesMessage = pruning_sil_msgs::msg::JawRanges;
 using pruning_sil_msgs::msg::OperatorHold;
 using pruning_sil_msgs::msg::SafetyDecision;
 using pruning_sil_msgs::msg::TargetEstimate;
@@ -185,8 +189,23 @@ public:
     if (jaw_min_beams_ < 0) {
       throw std::invalid_argument("jaw_presence_min_beams must be non-negative");
     }
+    // Jaw reading: off by default; the topic is then not subscribed. The limits are the
+    // registered ones (6 mm centre); a wider centre limit is a parameter, not a code change.
+    jaw_reading_enabled_ = declare_parameter<bool>("jaw_reading_enabled", false);
+    jaw_ranges_frame_ = declare_parameter<std::string>("jaw_reading_frame", "mock_pruner__tool0");
+    std::optional<JawReadingConfig> jaw_reading;
+    if (jaw_reading_enabled_) {
+      JawReadingConfig reading_config;
+      reading_config.centre_max_m = declare_parameter<double>("jaw_reading_centre_max_m", 0.006);
+      reading_config.thickness_slack_m =
+        declare_parameter<double>("jaw_reading_thickness_slack_m", 0.002);
+      reading_config.min_spur_beams =
+        static_cast<int>(declare_parameter<int64_t>("jaw_reading_min_spur_beams", 2));
+      reading_config.validate();
+      jaw_reading = reading_config;
+    }
     gate_ = std::make_unique<SafetyGate>(
-      config, clearance, initial_missing, std::string(), jaw_min_beams_);
+      config, clearance, initial_missing, std::string(), jaw_min_beams_, jaw_reading);
 
     // Commands and decisions must not be dropped, so every gate input is reliable;
     // a reliable publisher also serves the best-effort RViz and servo subscribers.
@@ -224,6 +243,13 @@ public:
           store(stamp_ns(m->header.stamp)).jaw = m; process();
         });
     }
+    if (jaw_reading_enabled_) {
+      ranges_subscription_ = create_subscription<JawRangesMessage>(
+        "/pruning/jaw/ranges", reliable,
+        [this](JawRangesMessage::ConstSharedPtr m) {
+          store(stamp_ns(m->header.stamp)).ranges = m; process();
+        });
+    }
     hold_subscription_ = create_subscription<OperatorHold>(
       "/pruning/operator/hold", latched, [this](OperatorHold::ConstSharedPtr m) {on_hold(*m);});
 
@@ -258,12 +284,16 @@ private:
     JawPresence::ConstSharedPtr jaw;
     /// Set when the jaw-presence channel is on; the cycle then waits for a reading too.
     bool need_jaw{false};
+    JawRangesMessage::ConstSharedPtr ranges;
+    /// Set when the jaw-reading channel is on; the cycle then waits for the ranges too.
+    bool need_ranges{false};
     rclcpp::Time first_seen;
     rclcpp::Time last_seen;
 
     bool complete() const
     {
-      return tof[0] && tof[1] && pose && contact && target && proposal && (!need_jaw || jaw);
+      return tof[0] && tof[1] && pose && contact && target && proposal && (!need_jaw || jaw) &&
+             (!need_ranges || ranges);
     }
 
     std::string missing() const
@@ -274,7 +304,8 @@ private:
       if (!tof[1]) {return "tof_right";}
       if (!contact) {return "contact";}
       if (!target) {return "target";}
-      return "jaw_presence";
+      if (need_jaw && !jaw) {return "jaw_presence";}
+      return "jaw_ranges";
     }
   };
 
@@ -291,6 +322,7 @@ private:
     if (inserted) {
       it->second.first_seen = now;
       it->second.need_jaw = jaw_min_beams_ > 0;
+      it->second.need_ranges = jaw_reading_enabled_;
     }
     it->second.last_seen = now;
     return it->second;
@@ -352,6 +384,7 @@ private:
   {
     gate_->latch(reason);
     last_jaw_blocked_ = -1;
+    last_reading_ = {};
     SafetyDecision decision;
     decision.header.stamp = rclcpp::Time(stamp);
     decision.header.frame_id = world_frame_;
@@ -412,6 +445,27 @@ private:
       jaw_blocked = static_cast<int>(std::count(reading.blocked.begin(), reading.blocked.end(), true));
     }
     last_jaw_blocked_ = jaw_blocked.value_or(-1);
+    std::optional<JawRanges> jaw_ranges;
+    last_reading_ = {};
+    if (jaw_reading_enabled_) {
+      const auto & reading = *cycle.ranges;
+      // A malformed message is an input fault; a well-formed one with an unusable value
+      // (a non-finite range or gap) reaches the gate, which holds on it.
+      if (reading.header.frame_id != jaw_ranges_frame_ || reading.beams == 0 ||
+        reading.near_m.size() != reading.beams || reading.far_m.size() != reading.beams)
+      {
+        return decide_fault(stamp, cycle, "invalid_jaw_ranges");
+      }
+      JawRanges reading_m;
+      reading_m.gap_m = reading.gap_m;
+      reading_m.near_m.assign(reading.near_m.begin(), reading.near_m.end());
+      reading_m.far_m.assign(reading.far_m.begin(), reading.far_m.end());
+      if (jaw_ranges_usable(reading_m)) {
+        last_reading_ = read_jaw_ranges(
+          reading_m, cycle.target->radius_m, *gate_->jaw_reading());
+      }
+      jaw_ranges = std::move(reading_m);
+    }
 
     GateInputs inputs;
     inputs.tof_ranges = ranges;
@@ -444,6 +498,7 @@ private:
     inputs.prior_detached = prior_detached_;
     inputs.operator_hold = operator_hold_;
     inputs.jaw_beams_blocked = jaw_blocked;
+    inputs.jaw_ranges = jaw_ranges;
 
     auto verdict = gate_->step(inputs);
     last_good_pose_ = pose_message;
@@ -581,6 +636,10 @@ private:
         << ",\"gated_jaw\":" << json_number(gated_closure_)
         << ",\"jaw_presence_min_beams\":" << jaw_min_beams_
         << ",\"jaw_beams_blocked\":" << last_jaw_blocked_
+        << ",\"jaw_reading_enabled\":" << (jaw_reading_enabled_ ? "true" : "false")
+        << ",\"jaw_reading_spur_beams\":" << (last_reading_ ? last_reading_->spur_beams : -1)
+        << ",\"jaw_reading_foreign_beams\":" << (last_reading_ ? last_reading_->foreign_beams : -1)
+        << ",\"jaw_reading_accept\":" << (last_reading_ && last_reading_->accept ? "true" : "false")
         << ",\"evaluation_latency_s\":" << json_number(d.evaluation_latency_s)
         << ",\"operator_hold_stamp_ns\":" << operator_hold_stamp_ns_
         << ",\"publish_wall_ns\":" << wall << "}";
@@ -605,6 +664,10 @@ private:
   std::string jaw_frame_;
   /// Blocked beams in the last decided cycle; -1 when the channel is off or the reading was unusable.
   int last_jaw_blocked_{-1};
+  bool jaw_reading_enabled_{false};
+  std::string jaw_ranges_frame_;
+  /// The last decided cycle's ranged reading; empty when the channel is off or unusable.
+  std::optional<JawReadingResult> last_reading_;
 
   std::map<int64_t, Pending> pending_;
   Pending scratch_;
@@ -621,6 +684,7 @@ private:
   rclcpp::Subscription<TargetEstimate>::SharedPtr target_subscription_;
   rclcpp::Subscription<ControllerProposal>::SharedPtr proposal_subscription_;
   rclcpp::Subscription<JawPresence>::SharedPtr jaw_subscription_;
+  rclcpp::Subscription<JawRangesMessage>::SharedPtr ranges_subscription_;
   rclcpp::Subscription<OperatorHold>::SharedPtr hold_subscription_;
   rclcpp::Publisher<SafetyDecision>::SharedPtr decision_publisher_;
   rclcpp::Publisher<PoseStamped>::SharedPtr command_publisher_;

@@ -52,6 +52,11 @@ if(BUILD_TESTING)
   target_link_libraries(test_safety_gates safety_gates)
   target_compile_definitions(test_safety_gates PRIVATE
     PRUNING_SIL_CPP_FIXTURE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/test")
+
+  ament_add_gtest(test_jaw_reading test/test_jaw_reading.cpp)
+  target_link_libraries(test_jaw_reading safety_gates)
+  target_compile_definitions(test_jaw_reading PRIVATE
+    PRUNING_SIL_CPP_FIXTURE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/test")
 endif()
 
 ament_package()

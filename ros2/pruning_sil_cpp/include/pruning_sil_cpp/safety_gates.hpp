@@ -5,6 +5,7 @@
 //   evaluate_cut_gate    isaaclab_pruning.task.simulated_cut.evaluate_cut_gate
 //   tool_mouth_geometry  isaaclab_pruning.task.simulated_cut.tool_mouth_geometry
 //   SafetyGate           isaaclab_pruning.task.safety_gate.SafetyGateReference
+//   read_jaw_ranges      isaaclab_pruning.task.jaw_reading.read
 //
 // The port is checked against the Python on recorded Isaac cycles
 // (test/test_safety_gates.cpp and tools/validate_safety_gate.py), not against itself.
@@ -37,6 +38,52 @@ inline const char * const kGateLostDuringClosure = "gate_lost_during_closure";
 inline const char * const kJawPresenceMissing = "jaw_presence_missing";
 /// The cutter is closing and fewer beams than required are blocked.
 inline const char * const kJawEmptyDuringClosure = "jaw_empty_during_closure";
+/// The jaw-reading channel is required and this cycle has no usable ranges.
+inline const char * const kJawReadingMissing = "jaw_reading_missing";
+/// The cutter is closing and the ranges do not show one centred spur and nothing else.
+inline const char * const kJawReadingRefusedDuringClosure = "jaw_reading_refused_during_closure";
+
+/// Limits of the ranged jaw reading (isaaclab_pruning.task.jaw_reading.JawReadingConfig).
+/// Demo limits, not hardware ratings. 6 mm is the registered centre limit.
+struct JawReadingConfig
+{
+  /// An obstruction's centre may be this far from the middle of the gap.
+  double centre_max_m{0.006};
+  /// An obstruction may be this much thicker than the claimed spur's diameter.
+  double thickness_slack_m{0.002};
+  /// Spur-like beams needed to accept.
+  int min_spur_beams{2};
+
+  void validate() const;
+};
+
+/// One ranged reading of the beam grid across the jaw gap. Beam i's first obstruction is
+/// near_m[i] from the first jaw face and far_m[i] from the second; negative when that side
+/// sees none. gap_m is the distance between the faces.
+struct JawRanges
+{
+  double gap_m{0.0};
+  std::vector<double> near_m;
+  std::vector<double> far_m;
+};
+
+enum class JawBeamKind {kClear, kSpur, kForeign};
+
+struct JawReadingResult
+{
+  bool accept{false};
+  int spur_beams{0};
+  int foreign_beams{0};
+};
+
+/// Whether the rule can be applied: a finite positive gap and one finite pair per beam.
+bool jaw_ranges_usable(const JawRanges & ranges);
+JawBeamKind jaw_beam_kind(
+  double near_m, double far_m, double gap_m, double radius_m, const JawReadingConfig & config);
+/// One centred spur of the claimed radius, and nothing else between the jaws.
+/// Call only on usable ranges.
+JawReadingResult read_jaw_ranges(
+  const JawRanges & ranges, double radius_m, const JawReadingConfig & config);
 
 /// Result of one time-of-flight check. `reason` is empty when the check passes.
 struct SensorGuardResult
@@ -122,6 +169,8 @@ struct GateInputs
   bool operator_hold{false};
   /// Blocked beams of the jaw-gap grid this cycle; empty when there is no reading.
   std::optional<int> jaw_beams_blocked;
+  /// Each beam's range from both jaw faces this cycle; empty when there is no reading.
+  std::optional<JawRanges> jaw_ranges;
 };
 
 struct GateVerdict
@@ -134,6 +183,9 @@ struct GateVerdict
   bool closure_authorized{false};
   /// Empty when the jaw-presence channel is off; otherwise whether enough beams were blocked.
   std::optional<bool> jaw_presence_ok;
+  /// Empty when the jaw-reading channel is off; otherwise whether the ranges show one
+  /// centred spur and nothing else.
+  std::optional<bool> jaw_reading_ok;
 };
 
 /// Combines the two checks as the Isaac recorder and SimulatedCutController do, and
@@ -143,6 +195,11 @@ struct GateVerdict
 /// is authorized only while at least that many beams of the jaw-gap grid are blocked,
 /// and a closure that continues with fewer stops. It is an input the controller does
 /// not produce. With it off, every verdict is what it was before the rule existed.
+///
+/// The ranged jaw reading is optional and off when `jaw_reading` is empty. With it on,
+/// closure is authorized only while the ranges show one centred spur of the target's
+/// claimed radius and nothing else between the jaws, and a closure that continues without
+/// that stops. The two jaw channels are independent; with both on, both must agree.
 class SafetyGate
 {
 public:
@@ -151,7 +208,8 @@ public:
     double minimum_clearance_m = kMinimumClearanceM,
     int initial_missing = 0,
     std::string initial_latched_reason = {},
-    int jaw_presence_min_beams = 0);
+    int jaw_presence_min_beams = 0,
+    std::optional<JawReadingConfig> jaw_reading = std::nullopt);
 
   GateVerdict step(const GateInputs & inputs);
 
@@ -162,6 +220,7 @@ public:
   bool latched() const {return !latched_reason_.empty();}
   int consecutive_missing() const {return missing_;}
   int jaw_presence_min_beams() const {return jaw_presence_min_beams_;}
+  const std::optional<JawReadingConfig> & jaw_reading() const {return jaw_reading_;}
   const CutConfig & config() const {return config_;}
 
 private:
@@ -170,6 +229,7 @@ private:
   int missing_;
   std::string latched_reason_;
   int jaw_presence_min_beams_;
+  std::optional<JawReadingConfig> jaw_reading_;
 };
 
 }  // namespace pruning_sil_cpp

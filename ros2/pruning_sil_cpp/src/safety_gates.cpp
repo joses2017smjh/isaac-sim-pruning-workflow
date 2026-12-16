@@ -232,17 +232,94 @@ std::pair<Vec3, Vec3> tool_mouth_geometry(
   return {mouth, closing};
 }
 
+void JawReadingConfig::validate() const
+{
+  if (!std::isfinite(centre_max_m) || centre_max_m <= 0.0) {
+    throw std::invalid_argument("centre_max_m must be finite and positive");
+  }
+  if (!std::isfinite(thickness_slack_m) || thickness_slack_m < 0.0) {
+    throw std::invalid_argument("thickness_slack_m must be finite and non-negative");
+  }
+  if (min_spur_beams < 1) {
+    throw std::invalid_argument("min_spur_beams must be at least 1");
+  }
+}
+
+bool jaw_ranges_usable(const JawRanges & ranges)
+{
+  if (ranges.near_m.empty() || ranges.near_m.size() != ranges.far_m.size()) {
+    return false;
+  }
+  if (!std::isfinite(ranges.gap_m) || ranges.gap_m <= 0.0) {
+    return false;
+  }
+  for (std::size_t i = 0; i < ranges.near_m.size(); ++i) {
+    if (!std::isfinite(ranges.near_m[i]) || !std::isfinite(ranges.far_m[i])) {
+      return false;
+    }
+  }
+  return true;
+}
+
+JawBeamKind jaw_beam_kind(
+  double near_m, double far_m, double gap_m, double radius_m, const JawReadingConfig & config)
+{
+  // Same operations in the same order as isaaclab_pruning.task.jaw_reading.beam_kind. Limits are
+  // inclusive with a 1 nm allowance for rounding: recorded ranges are quantised to 0.1 mm, so
+  // many beams sit exactly on a limit (see LIMIT_ROUNDING_ALLOWANCE_M there).
+  constexpr double kAllowanceM = 1.0e-9;
+  if (near_m < 0.0 && far_m < 0.0) {
+    return JawBeamKind::kClear;
+  }
+  if (near_m < 0.0 || far_m < 0.0) {
+    return JawBeamKind::kForeign;
+  }
+  const double thickness = gap_m - near_m - far_m;
+  const double centre = near_m + thickness / 2.0 - gap_m / 2.0;
+  if (std::abs(centre) <= config.centre_max_m + kAllowanceM &&
+    thickness <= 2.0 * radius_m + config.thickness_slack_m + kAllowanceM)
+  {
+    return JawBeamKind::kSpur;
+  }
+  return JawBeamKind::kForeign;
+}
+
+JawReadingResult read_jaw_ranges(
+  const JawRanges & ranges, double radius_m, const JawReadingConfig & config)
+{
+  JawReadingResult result;
+  for (std::size_t i = 0; i < ranges.near_m.size(); ++i) {
+    switch (jaw_beam_kind(ranges.near_m[i], ranges.far_m[i], ranges.gap_m, radius_m, config)) {
+      case JawBeamKind::kSpur:
+        ++result.spur_beams;
+        break;
+      case JawBeamKind::kForeign:
+        ++result.foreign_beams;
+        break;
+      case JawBeamKind::kClear:
+        break;
+    }
+  }
+  result.accept = result.spur_beams >= config.min_spur_beams && result.foreign_beams == 0;
+  return result;
+}
+
 SafetyGate::SafetyGate(
   CutConfig config, double minimum_clearance_m, int initial_missing,
-  std::string initial_latched_reason, int jaw_presence_min_beams)
+  std::string initial_latched_reason, int jaw_presence_min_beams,
+  std::optional<JawReadingConfig> jaw_reading)
 : config_(std::move(config)),
   minimum_clearance_m_(minimum_clearance_m),
   missing_(initial_missing),
   latched_reason_(std::move(initial_latched_reason)),
-  jaw_presence_min_beams_(jaw_presence_min_beams)
+  jaw_presence_min_beams_(jaw_presence_min_beams),
+  jaw_reading_(std::move(jaw_reading))
 {
   if (jaw_presence_min_beams_ < 0) {
     throw std::invalid_argument("jaw_presence_min_beams must be non-negative");
+  }
+  if (jaw_reading_) {
+    jaw_reading_->validate();
   }
   config_.validate();
   if (!std::isfinite(minimum_clearance_m_) || minimum_clearance_m_ <= 0.0) {
@@ -275,6 +352,14 @@ GateVerdict SafetyGate::step(const GateInputs & inputs)
   if (required) {
     verdict.jaw_presence_ok = present;
   }
+  const bool ranged = jaw_reading_.has_value();
+  const bool ranges_usable = ranged && inputs.jaw_ranges && jaw_ranges_usable(*inputs.jaw_ranges);
+  bool accepted = false;
+  if (ranged) {
+    accepted = ranges_usable &&
+      read_jaw_ranges(*inputs.jaw_ranges, inputs.observation.target_radius_m, *jaw_reading_).accept;
+    verdict.jaw_reading_ok = accepted;
+  }
 
   std::string reason;
   if (inputs.operator_hold) {
@@ -290,10 +375,14 @@ GateVerdict SafetyGate::step(const GateInputs & inputs)
     reason = verdict.certificate.reasons.front();
   } else if (required && !reading) {
     reason = kJawPresenceMissing;
+  } else if (ranged && !ranges_usable) {
+    reason = kJawReadingMissing;
   } else if (inputs.prior_cut_phase == "closing" && !verdict.certificate.ready_to_close) {
     reason = kGateLostDuringClosure;
   } else if (inputs.prior_cut_phase == "closing" && required && !present) {
     reason = kJawEmptyDuringClosure;
+  } else if (inputs.prior_cut_phase == "closing" && ranged && !accepted) {
+    reason = kJawReadingRefusedDuringClosure;
   }
   if (!reason.empty()) {
     latch(reason);
@@ -304,7 +393,8 @@ GateVerdict SafetyGate::step(const GateInputs & inputs)
     verdict.reason = reason.empty() ? latched_reason_ : reason;
   }
   verdict.closure_authorized = verdict.passed &&
-    (inputs.prior_detached || (verdict.certificate.ready_to_close && (!required || present)));
+    (inputs.prior_detached ||
+    (verdict.certificate.ready_to_close && (!required || present) && (!ranged || accepted)));
   return verdict;
 }
 

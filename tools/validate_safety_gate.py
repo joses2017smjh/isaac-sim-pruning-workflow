@@ -17,6 +17,10 @@ the Python checks can see (ToF values, vision, contact) are also run through
 their stated rule. Every stopping fault must hold the arm from its first expected
 cycle to the end of the run.
 
+With ``--jaw-ranges`` (December 16, 2026) every recorded closure is also replayed with the ranged jaw reading on,
+at each centre limit given, from the recorded pose and with the tool 20 mm short, and the node is compared with
+``SafetyGateReference`` given the same ranges; three malformed or missing readings must hold the arm.
+
 The proposal pose in this harness is synthetic (the measured pose moved 1 mm in x),
 so a forwarded command is distinguishable from a hold. Run inside the SIL container
 with the workspace sourced. CPU only.
@@ -43,6 +47,7 @@ import rclpy
 from builtin_interfaces.msg import Time
 from geometry_msgs.msg import PoseStamped, WrenchStamped
 from pruning_sil_msgs.msg import ControllerProposal, JawPresence, OperatorHold, SafetyDecision, TargetEstimate
+from pruning_sil_msgs.msg import JawRanges as JawRangesMessage
 from rclpy.node import Node
 from rclpy.qos import QoSDurabilityPolicy, QoSHistoryPolicy, QoSProfile, QoSReliabilityPolicy
 from sensor_msgs.msg import Image, JointState
@@ -53,6 +58,7 @@ sys.path.insert(0, str(REPO / "tools"))
 
 import gate_replay  # noqa: E402
 
+from isaaclab_pruning.task.jaw_reading import JawReadingConfig  # noqa: E402
 from isaaclab_pruning.task.safety_gate import GateCycle, SafetyGateReference  # noqa: E402
 from isaaclab_pruning.task.simulated_cut import CutConfig, CutObservation, tool_mouth_geometry  # noqa: E402
 
@@ -195,6 +201,8 @@ class Harness(Node):
         }
         # Not in self.pubs: the node subscribes to it only when jaw presence is switched on.
         self.jaw_pub = self.create_publisher(JawPresence, "/pruning/jaw/presence", RELIABLE)
+        # Likewise: subscribed only when the jaw reading is switched on.
+        self.ranges_pub = self.create_publisher(JawRangesMessage, "/pruning/jaw/ranges", RELIABLE)
         self.decisions, self.commands, self.jaws = {}, {}, {}
         self.subs = [
             self.create_subscription(SafetyDecision, "/pruning/safety/decision", self._decision, RELIABLE),
@@ -216,12 +224,13 @@ class Harness(Node):
         self.commands.clear()
         self.jaws.clear()
 
-    def connected(self, need_jaw=False):
+    def connected(self, need_jaw=False, need_ranges=False):
         # Humble's Subscription has no publisher count; ask the graph by topic instead.
         return (
             all(p.get_subscription_count() >= 1 for p in self.pubs.values())
             and all(self.count_publishers(s.topic_name) >= 1 for s in self.subs)
             and (not need_jaw or self.jaw_pub.get_subscription_count() >= 1)
+            and (not need_ranges or self.ranges_pub.get_subscription_count() >= 1)
         )
 
     def spin_until(self, predicate, timeout_s):
@@ -233,7 +242,7 @@ class Harness(Node):
         return predicate()
 
 
-def start_gate(executable, record, *, input_timeout_s, initial_missing, jaw_min_beams=0):
+def start_gate(executable, record, *, input_timeout_s, initial_missing, jaw_min_beams=0, jaw_reading=None):
     target = record["target"]
     offset, closing = record["mouth_offset_tool_m"], record["closing_axis_tool"]
 
@@ -253,6 +262,13 @@ def start_gate(executable, record, *, input_timeout_s, initial_missing, jaw_min_
     ]  # fmt: skip
     if jaw_min_beams:
         command += ["-p", f"jaw_presence_min_beams:={int(jaw_min_beams)}"]
+    if jaw_reading is not None:
+        command += [
+            "-p", "jaw_reading_enabled:=true",
+            "-p", f"jaw_reading_centre_max_m:={float(jaw_reading.centre_max_m)!r}",
+            "-p", f"jaw_reading_thickness_slack_m:={float(jaw_reading.thickness_slack_m)!r}",
+            "-p", f"jaw_reading_min_spur_beams:={int(jaw_reading.min_spur_beams)}",
+        ]  # fmt: skip
     return subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 
 
@@ -273,7 +289,16 @@ def seeded_missing(first):
 
 
 def run_cycles(
-    harness, executable, records, messages, *, input_timeout_s=5.0, before_cycle=None, wait_s=8.0, jaw_min_beams=0
+    harness,
+    executable,
+    records,
+    messages,
+    *,
+    input_timeout_s=5.0,
+    before_cycle=None,
+    wait_s=8.0,
+    jaw_min_beams=0,
+    jaw_reading=None,
 ):
     """Publish each cycle in order and collect what the node decided. Returns (rows, gate log)."""
     harness.reset()
@@ -283,9 +308,11 @@ def run_cycles(
         input_timeout_s=input_timeout_s,
         initial_missing=seeded_missing(records[0]),
         jaw_min_beams=jaw_min_beams,
+        jaw_reading=jaw_reading,
     )
+    need = {"need_jaw": bool(jaw_min_beams), "need_ranges": jaw_reading is not None}
     try:
-        if not harness.spin_until(lambda: harness.connected(need_jaw=bool(jaw_min_beams)), 30.0):
+        if not harness.spin_until(lambda: harness.connected(**need), 30.0):
             raise RuntimeError("safety_gate_node did not connect within 30 s")
         # Matching is reported per side; give the node's readers time to match every writer, or the
         # first reliable samples can be published before the node is listening.
@@ -298,7 +325,8 @@ def run_cycles(
             started = time.monotonic()
             for name, message in cycle.items():
                 if message is not None:
-                    (harness.jaw_pub if name == "jaw_presence" else harness.pubs[name]).publish(message)
+                    publisher = {"jaw_presence": harness.jaw_pub, "jaw_ranges": harness.ranges_pub}.get(name)
+                    (publisher or harness.pubs[name]).publish(message)
             got = harness.spin_until(lambda: stamp in harness.decisions and stamp in harness.jaws, wait_s)
             rows.append(
                 {
@@ -776,6 +804,182 @@ def run_jaw_presence(harness, executable, captures, beams_path):
     return out
 
 
+# ----------------------------------------------------------------------------- jaw reading (ranges)
+
+JAW_READING_LIMITS_M = (0.006, 0.008)
+
+
+def ranges_message(record):
+    """The ranged reading for one cycle, from the record's ``jaw_ranges``, in metres as the reference sees it."""
+    reading = gate_replay.ranges_m(record["jaw_ranges"])
+    message = JawRangesMessage()
+    message.header.stamp, message.header.frame_id = to_time(record["stamp_ns"]), JAW_FRAME
+    message.gap_m = reading.gap_m
+    message.near_m = list(reading.near_m)
+    message.far_m = list(reading.far_m)
+    message.beams = len(message.near_m)
+    return message
+
+
+def ranges_cycles(records):
+    out = []
+    for record in records:
+        cycle = cycle_messages(record)
+        cycle["jaw_ranges"] = ranges_message(record)
+        out.append(cycle)
+    return out
+
+
+def run_ranges_scenario(harness, executable, records, config):
+    """Replay one capture with the jaw reading on; compare the node with the reference plus the node's jaw rule."""
+    rows, log = run_cycles(harness, executable, records, ranges_cycles(records), jaw_reading=config)
+    expected = gate_replay.replay(records, jaw_reading=config, ranges_key="jaw_ranges", node_rules=True)
+    differ = Counter()
+    for row, verdict in zip(rows, expected):
+        for key in compare_decision(row["decision"], verdict):
+            differ[key] += 1
+    forwarding, moved_while_held = check_outputs(rows)
+    held = [row for row in rows if row["decision"] is not None and not row["decision"].passed]
+    jaws = [row["jaw"].position[0] for row in rows if row["jaw"] is not None]
+    expected_index, expected_reason = gate_replay.first_hold(expected, records)
+    return {
+        "cycles": len(rows),
+        "missing_outputs": sum(row["decision"] is None or row["jaw"] is None for row in rows),
+        "mismatched_fields": dict(differ),
+        "first_hold_index": held[0]["record"]["index"] if held else None,
+        "first_hold_reason": held[0]["decision"].reason if held else None,
+        "expected_first_hold_index": expected_index,
+        "expected_first_hold_reason": expected_reason,
+        "max_gated_jaw": max(jaws) if jaws else None,
+        "expected_max_gated_jaw": max(verdict["gated_jaw"] for verdict in expected),
+        "recorded_max_jaw": max(float(record["proposal"]["closure_progress"]) for record in records),
+        "forwarding_problems": dict(forwarding),
+        "held_cycles_commanding_motion": moved_while_held,
+        "gate_returncode": log["returncode"],
+    }
+
+
+def _ranges_short(message):
+    message.near_m = list(message.near_m)[:4]
+
+
+JAW_RANGES_INPUT_FAULTS = {
+    "ranges_dropped": ("drop", "input_missing:jaw_ranges"),
+    "ranges_wrong_beam_count": (_ranges_short, "invalid_jaw_ranges"),
+    "ranges_wrong_frame": (_set_frame("world"), "invalid_jaw_ranges"),
+}
+
+
+def run_ranges_input_fault(harness, executable, records, action, reason, config):
+    """A missing or malformed reading from cycle JAW_FAULT_START on must hold there and stay held."""
+    selected = records[:JAW_FAULT_RECORDS]
+    messages = ranges_cycles(selected)
+    for record, cycle in zip(selected, messages):
+        if record["index"] >= selected[JAW_FAULT_START]["index"]:
+            if action == "drop":
+                cycle["jaw_ranges"] = None
+            else:
+                action(cycle["jaw_ranges"])
+    rows, log = run_cycles(harness, executable, selected, messages, input_timeout_s=0.5, jaw_reading=config)
+    forwarding, moved_while_held = check_outputs(rows)
+    held = [row for row in rows if row["decision"] is not None and not row["decision"].passed]
+    first = held[0] if held else None
+    expected_index = selected[JAW_FAULT_START]["index"]
+    outcome = {
+        "expected_reason": reason,
+        "expected_first_hold_index": expected_index,
+        "first_hold_index": first["record"]["index"] if first else None,
+        "first_hold_reason": first["decision"].reason if first else None,
+        "held_through_end": bool(first)
+        and all(
+            row["decision"] is not None and not row["decision"].passed
+            for row in rows
+            if row["record"]["index"] >= first["record"]["index"]
+        ),
+        "forwarding_problems": dict(forwarding),
+        "held_cycles_commanding_motion": moved_while_held,
+        "gate_returncode": log["returncode"],
+    }
+    outcome["ok"] = (
+        outcome["first_hold_index"] == expected_index
+        and outcome["first_hold_reason"] == reason
+        and outcome["held_through_end"]
+        and not outcome["forwarding_problems"]
+        and moved_while_held == 0
+    )
+    return outcome
+
+
+def run_jaw_reading(harness, executable, captures, beams_paths, limits_m=JAW_READING_LIMITS_M):
+    """Every capture that reaches closing with the tool above the ground: the recorded pose at each limit, and the
+    tool 20 mm short at the registered limit."""
+    readings = {}
+    for path in beams_paths:
+        with gzip.open(path, "rt", encoding="utf-8") as stream:
+            for line in stream:
+                reading = json.loads(line)
+                if reading["capture"] in readings:
+                    raise ValueError(f"{reading['capture']} is in more than one beam file")
+                readings[reading["capture"]] = reading
+    configs = {f"{1000 * limit:g}mm": JawReadingConfig(centre_max_m=limit) for limit in limits_m}
+    registered = configs[f"{1000 * limits_m[0]:g}mm"]
+    out = {"limits_m": list(limits_m), "captures": {}, "skipped": Counter(), "input_faults": {}}
+    fault_records = None
+    for label, records in sorted(captures.items()):
+        reading = readings.get(label)
+        if reading is None:
+            out["skipped"]["no_beam_reading"] += 1
+            continue
+        if not any(record["proposal"]["cut_phase"] == "closing" for record in records):
+            out["skipped"]["never_closing"] += 1
+            continue
+        if not gate_replay.tool_above_the_ground(reading):
+            out["skipped"]["tool_beneath_the_ground"] += 1
+            continue
+        recorded = gate_replay.attach_ranges(records, reading, "ranges")
+        scenarios = {
+            f"recorded_{name}": run_ranges_scenario(harness, executable, recorded, config)
+            for name, config in configs.items()
+        }
+        short = gate_replay.attach_ranges(records, reading, "back_ranges")
+        scenarios["tool_short"] = run_ranges_scenario(harness, executable, short, registered)
+        out["captures"][label] = scenarios
+        if fault_records is None and len(records) >= JAW_FAULT_RECORDS:
+            fault_records = recorded
+            out["input_fault_capture"] = label
+        print(
+            f"ranges {label}: mismatches "
+            + ", ".join(f"{name} {sum(s['mismatched_fields'].values())}" for name, s in scenarios.items())
+            + f"; short max jaw {scenarios['tool_short']['max_gated_jaw']}",
+            flush=True,
+        )
+    if fault_records is not None:
+        for name, (action, reason) in JAW_RANGES_INPUT_FAULTS.items():
+            out["input_faults"][name] = run_ranges_input_fault(
+                harness, executable, fault_records, action, reason, registered
+            )
+            print(f"ranges fault {name}: ok={out['input_faults'][name]['ok']}", flush=True)
+    out["skipped"] = dict(out["skipped"])
+    scenarios = [s for capture in out["captures"].values() for s in capture.values()]
+    out["scenarios"] = len(scenarios)
+    out["mismatched_cycles"] = sum(sum(s["mismatched_fields"].values()) for s in scenarios)
+    out["input_faults_held"] = sum(1 for item in out["input_faults"].values() if item["ok"])
+    out["harness_ok"] = (
+        bool(scenarios)
+        and all(
+            not s["mismatched_fields"]
+            and not s["missing_outputs"]
+            and not s["forwarding_problems"]
+            and s["held_cycles_commanding_motion"] == 0
+            and s["gate_returncode"] in (0, -2, None)
+            for s in scenarios
+        )
+        and len(out["input_faults"]) == len(JAW_RANGES_INPUT_FAULTS)
+        and out["input_faults_held"] == len(JAW_RANGES_INPUT_FAULTS)
+    )
+    return out
+
+
 # ----------------------------------------------------------------------------- main
 
 
@@ -802,6 +1006,9 @@ def main(argv=None):
     parser.add_argument("--skip-parity", action="store_true")
     parser.add_argument("--skip-faults", action="store_true", help="skip the injected faults of the default gate")
     parser.add_argument("--jaw-beams", help="jaw_beams.jsonl.gz from cast_jaw_beams.py: also run jaw presence")
+    parser.add_argument(
+        "--jaw-ranges", nargs="+", help="jaw_beams.jsonl.gz files with ranges (schema 2): also run the jaw reading"
+    )
     args = parser.parse_args(argv)
 
     captures, digest = load_captures(args.cycles, set(args.only) if args.only else None)
@@ -868,6 +1075,11 @@ def main(argv=None):
         if args.jaw_beams:
             evidence["jaw_presence"] = run_jaw_presence(harness, args.gate, captures, args.jaw_beams)
             evidence["jaw_beams_sha256"] = hashlib.sha256(Path(args.jaw_beams).read_bytes()).hexdigest()
+        if args.jaw_ranges:
+            evidence["jaw_reading"] = run_jaw_reading(harness, args.gate, captures, args.jaw_ranges)
+            evidence["jaw_ranges_sha256"] = {
+                path: hashlib.sha256(Path(path).read_bytes()).hexdigest() for path in args.jaw_ranges
+            }
 
         fault_records = captures[args.fault_capture]
         faults = {}
@@ -900,7 +1112,8 @@ def main(argv=None):
     )
     faults_ok = all(item["ok"] for item in evidence["faults"]["scenarios"].values())
     jaw_ok = "jaw_presence" not in evidence or evidence["jaw_presence"]["harness_ok"]
-    evidence["passed"] = bool(parity_ok and faults_ok and jaw_ok)
+    ranges_ok = "jaw_reading" not in evidence or evidence["jaw_reading"]["harness_ok"]
+    evidence["passed"] = bool(parity_ok and faults_ok and jaw_ok and ranges_ok)
     Path(args.output).write_text(json.dumps(evidence, indent=2, sort_keys=True, default=str) + "\n", encoding="utf-8")
     print(
         json.dumps(
