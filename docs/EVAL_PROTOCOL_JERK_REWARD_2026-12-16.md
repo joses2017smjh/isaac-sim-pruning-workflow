@@ -206,3 +206,63 @@ success, and the demonstrator on the same scenes.
 ## Cost
 
 No GPU. One CPU job, about three minutes a seed.
+
+## Result — December 16, 2026
+
+Registered at `ce33ac0`; CI was green there. CPU job `22431035` (dgxh-1, 4
+CPUs, 16 min 35 s) ran seeds 101 to 105 and the registered scorer from a clean
+clone of `ce33ac0`, which the verdict file confirms. Both files are copied
+unchanged: [study](evidence/jerk_reward_study_2026-12-16.json) (sha256
+`66bc69e0…`) and [verdicts](evidence/jerk_reward_verdicts_2026-12-16.json)
+(sha256 `2047790e…`).
+
+| Prediction | Verdict | By seed (101 to 105) |
+|---|---|---|
+| J0 — the registered run, starting policy in 60% to 95% | **supported** | starting success 89.6%, 85.2%, 86.4%, 86.4%, 89.2% |
+| J1 — sparse fine-tuning gains at least 5 points | **supported** | +9.4, +13.5, +12.5, +12.0, +10.2 points |
+| J2 — jerk arm's jerk at most 0.6 of the sparse arm's | **supported** | 0.42, 0.46, 0.42, 0.46, 0.44 |
+| J3 — the jerk arm costs 1 to 6 points of success on average | **supported** | 4.6, 3.7, 5.8, 2.9, 7.0 points; mean **4.8** |
+| J4 — the jerk arm beats the action-rate arm in at least 4 of 5 seeds | **refuted** | −1.2, +1.0, +1.7, +0.6, −0.2 points: ahead in 3 of 5 |
+| J5 — at the limit on at least 65% of cycles, repeat at least 0.4 | **supported** | at the limit 82%, 80%, 83%, 78%, 80%; repeat 0.67, 0.66, 0.65, 0.70, 0.71 |
+| J6 — without noise the jerk arm is rougher than the start and than sparse | **supported** | mean-action jerk 0.13, 0.12, 0.13, 0.13, 0.13 against start 0.02 and sparse 0.05 to 0.06 |
+
+Means over the five seeds, sampled evaluation unless marked:
+
+| Policy | Success | Jerk | Std | At the limit | Repeats last command | Jerk, mean action | Success, mean action |
+|---|---|---|---|---|---|---|---|
+| Demonstrator, no noise | 100% | 0.05 | — | 0% | 0.00 | 0.05 | 100% |
+| Starting policy | 87.4% | 1.11 | 0.30 | 22% | 0.11 | 0.024 | 97.6% |
+| `sparse` | 98.9% | 0.83 | 0.26 | 51% | 0.22 | 0.055 | 99.0% |
+| `jerk` | 94.1% | 0.36 | 0.21 | 81% | 0.68 | 0.128 | 96.8% |
+| `action_rate` | 93.7% | 0.38 | 0.21 | 81% | 0.57 | 0.098 | 97.6% |
+
+**What it says.**
+
+- **The pilot pattern repeated on five new seeds**, except J4. A jerk term
+  made the sampled policy less than half as jerky as sparse fine-tuning, at a
+  cost of about five points of success.
+- **It got there by the two routes J5 names.** The jerk arm's command was at
+  the limit on four cycles in five, and its mean repeated about two thirds of
+  its previous command. Its measured jerk was 44% of what independent noise
+  of its own standard deviation would give; the sparse arm's was 83%.
+- **Without its noise it was rougher.** The jerk arm's mean-action jerk was
+  about five times the starting policy's and more than twice the sparse arm's,
+  and its mean-action success was the lowest of the three fine-tuned arms. The
+  term was satisfied on the behaviour it was measured on, and the noise-free
+  behaviour got worse on the same measure.
+- **J4 is refuted: jerk and action rate were indistinguishable on success.**
+  The jerk arm was ahead in 3 of 5 seeds, by 0.4 points on average. Both
+  smoothness arms reached the same jerk by the same two routes. In this toy a
+  jerk term behaved like any smoothness penalty on the executed command; the
+  pilot's two-seed lead was noise.
+
+**What follows.** As registered: a smoothness term measured after the command
+limit is partly satisfied by saturating the command. Any such term in the
+Isaac scene would need to be measured before the limit, and its weight chosen
+against a stated success floor. The next experiment, not run, measures jerk on
+the command before the limit and evaluates the policy without noise.
+
+**What it does not show.** Everything under "What this cannot show" stands: a
+toy with exact positions, five seeds, one weight, one measure. It says nothing
+about SmoothVLA's method or about a vision-language-action model.
+

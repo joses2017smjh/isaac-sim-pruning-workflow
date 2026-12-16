@@ -1,0 +1,592 @@
+{
+ "by_seed": [
+  {
+   "action_rate": {
+    "action_rate": 0.30252,
+    "hazard_contact": 0.0135,
+    "jerk": 0.38157,
+    "jerk_over_independent_noise": 0.4591,
+    "mean_action_jerk": 0.10075,
+    "mean_action_success": 0.984,
+    "previous_command_gain": 0.582,
+    "saturated_steps": 0.81571,
+    "std": 0.21264,
+    "steps_on_successes": 43.58682,
+    "success": 0.956,
+    "timeout": 0.0305
+   },
+   "base": {
+    "action_rate": 0.65298,
+    "hazard_contact": 0.02,
+    "jerk": 1.11257,
+    "jerk_over_independent_noise": 0.9487,
+    "mean_action_jerk": 0.02374,
+    "mean_action_success": 0.983,
+    "previous_command_gain": 0.10282,
+    "saturated_steps": 0.21983,
+    "std": 0.3,
+    "steps_on_successes": 43.67857,
+    "success": 0.896,
+    "timeout": 0.084
+   },
+   "jerk": {
+    "action_rate": 0.30111,
+    "hazard_contact": 0.02,
+    "jerk": 0.35161,
+    "jerk_over_independent_noise": 0.4242,
+    "mean_action_jerk": 0.13247,
+    "mean_action_success": 0.974,
+    "previous_command_gain": 0.6714,
+    "saturated_steps": 0.82125,
+    "std": 0.21202,
+    "steps_on_successes": 42.31339,
+    "success": 0.9445,
+    "timeout": 0.0355
+   },
+   "seed": 101,
+   "sparse": {
+    "action_rate": 0.50779,
+    "hazard_contact": 0.001,
+    "jerk": 0.83065,
+    "jerk_over_independent_noise": 0.8323,
+    "mean_action_jerk": 0.05464,
+    "mean_action_success": 0.993,
+    "previous_command_gain": 0.21444,
+    "saturated_steps": 0.51879,
+    "std": 0.25531,
+    "steps_on_successes": 37.45657,
+    "success": 0.99,
+    "timeout": 0.009
+   }
+  },
+  {
+   "action_rate": {
+    "action_rate": 0.3062,
+    "hazard_contact": 0.006,
+    "jerk": 0.39418,
+    "jerk_over_independent_noise": 0.4818,
+    "mean_action_jerk": 0.09207,
+    "mean_action_success": 0.9855,
+    "previous_command_gain": 0.54667,
+    "saturated_steps": 0.80563,
+    "std": 0.20931,
+    "steps_on_successes": 44.17916,
+    "success": 0.9405,
+    "timeout": 0.0535
+   },
+   "base": {
+    "action_rate": 0.65407,
+    "hazard_contact": 0.0135,
+    "jerk": 1.11446,
+    "jerk_over_independent_noise": 0.9503,
+    "mean_action_jerk": 0.02259,
+    "mean_action_success": 0.9725,
+    "previous_command_gain": 0.10221,
+    "saturated_steps": 0.20685,
+    "std": 0.3,
+    "steps_on_successes": 44.54492,
+    "success": 0.8515,
+    "timeout": 0.135
+   },
+   "jerk": {
+    "action_rate": 0.30908,
+    "hazard_contact": 0.0195,
+    "jerk": 0.37075,
+    "jerk_over_independent_noise": 0.4535,
+    "mean_action_jerk": 0.12104,
+    "mean_action_success": 0.9775,
+    "previous_command_gain": 0.65959,
+    "saturated_steps": 0.79908,
+    "std": 0.20914,
+    "steps_on_successes": 41.50947,
+    "success": 0.95,
+    "timeout": 0.0305
+   },
+   "seed": 102,
+   "sparse": {
+    "action_rate": 0.49814,
+    "hazard_contact": 0.0025,
+    "jerk": 0.80504,
+    "jerk_over_independent_noise": 0.813,
+    "mean_action_jerk": 0.05644,
+    "mean_action_success": 0.9835,
+    "previous_command_gain": 0.25275,
+    "saturated_steps": 0.49606,
+    "std": 0.25333,
+    "steps_on_successes": 36.14192,
+    "success": 0.9865,
+    "timeout": 0.011
+   }
+  },
+  {
+   "action_rate": {
+    "action_rate": 0.29724,
+    "hazard_contact": 0.0195,
+    "jerk": 0.37197,
+    "jerk_over_independent_noise": 0.4472,
+    "mean_action_jerk": 0.10186,
+    "mean_action_success": 0.959,
+    "previous_command_gain": 0.5375,
+    "saturated_steps": 0.82767,
+    "std": 0.21278,
+    "steps_on_successes": 44.34117,
+    "success": 0.9145,
+    "timeout": 0.066
+   },
+   "base": {
+    "action_rate": 0.65028,
+    "hazard_contact": 0.0265,
+    "jerk": 1.10634,
+    "jerk_over_independent_noise": 0.9434,
+    "mean_action_jerk": 0.02458,
+    "mean_action_success": 0.971,
+    "previous_command_gain": 0.11098,
+    "saturated_steps": 0.2212,
+    "std": 0.3,
+    "steps_on_successes": 43.53009,
+    "success": 0.864,
+    "timeout": 0.1095
+   },
+   "jerk": {
+    "action_rate": 0.2972,
+    "hazard_contact": 0.0385,
+    "jerk": 0.34782,
+    "jerk_over_independent_noise": 0.4194,
+    "mean_action_jerk": 0.1273,
+    "mean_action_success": 0.957,
+    "previous_command_gain": 0.65181,
+    "saturated_steps": 0.82789,
+    "std": 0.21216,
+    "steps_on_successes": 42.32528,
+    "success": 0.9315,
+    "timeout": 0.03
+   },
+   "seed": 103,
+   "sparse": {
+    "action_rate": 0.50941,
+    "hazard_contact": 0.0045,
+    "jerk": 0.82937,
+    "jerk_over_independent_noise": 0.8233,
+    "mean_action_jerk": 0.05703,
+    "mean_action_success": 0.9905,
+    "previous_command_gain": 0.22483,
+    "saturated_steps": 0.52884,
+    "std": 0.25772,
+    "steps_on_successes": 35.23407,
+    "success": 0.989,
+    "timeout": 0.0065
+   }
+  },
+  {
+   "action_rate": {
+    "action_rate": 0.30133,
+    "hazard_contact": 0.0175,
+    "jerk": 0.38022,
+    "jerk_over_independent_noise": 0.461,
+    "mean_action_jerk": 0.10101,
+    "mean_action_success": 0.9685,
+    "previous_command_gain": 0.59397,
+    "saturated_steps": 0.80047,
+    "std": 0.21099,
+    "steps_on_successes": 42.76647,
+    "success": 0.9485,
+    "timeout": 0.034
+   },
+   "base": {
+    "action_rate": 0.64917,
+    "hazard_contact": 0.0235,
+    "jerk": 1.10382,
+    "jerk_over_independent_noise": 0.9413,
+    "mean_action_jerk": 0.0245,
+    "mean_action_success": 0.9815,
+    "previous_command_gain": 0.1113,
+    "saturated_steps": 0.21934,
+    "std": 0.3,
+    "steps_on_successes": 43.82407,
+    "success": 0.864,
+    "timeout": 0.1125
+   },
+   "jerk": {
+    "action_rate": 0.32151,
+    "hazard_contact": 0.0275,
+    "jerk": 0.3857,
+    "jerk_over_independent_noise": 0.4716,
+    "mean_action_jerk": 0.12988,
+    "mean_action_success": 0.972,
+    "previous_command_gain": 0.69994,
+    "saturated_steps": 0.78446,
+    "std": 0.20923,
+    "steps_on_successes": 38.93504,
+    "success": 0.9545,
+    "timeout": 0.018
+   },
+   "seed": 104,
+   "sparse": {
+    "action_rate": 0.51405,
+    "hazard_contact": 0.0065,
+    "jerk": 0.84477,
+    "jerk_over_independent_noise": 0.8473,
+    "mean_action_jerk": 0.05234,
+    "mean_action_success": 0.9925,
+    "previous_command_gain": 0.18888,
+    "saturated_steps": 0.49507,
+    "std": 0.25507,
+    "steps_on_successes": 36.6848,
+    "success": 0.9835,
+    "timeout": 0.01
+   }
+  },
+  {
+   "action_rate": {
+    "action_rate": 0.29485,
+    "hazard_contact": 0.01,
+    "jerk": 0.37359,
+    "jerk_over_independent_noise": 0.4472,
+    "mean_action_jerk": 0.09361,
+    "mean_action_success": 0.9815,
+    "previous_command_gain": 0.56845,
+    "saturated_steps": 0.82014,
+    "std": 0.21373,
+    "steps_on_successes": 45.91946,
+    "success": 0.925,
+    "timeout": 0.065
+   },
+   "base": {
+    "action_rate": 0.65218,
+    "hazard_contact": 0.0195,
+    "jerk": 1.11075,
+    "jerk_over_independent_noise": 0.9472,
+    "mean_action_jerk": 0.02363,
+    "mean_action_success": 0.9735,
+    "previous_command_gain": 0.10407,
+    "saturated_steps": 0.21724,
+    "std": 0.3,
+    "steps_on_successes": 43.70235,
+    "success": 0.892,
+    "timeout": 0.0885
+   },
+   "jerk": {
+    "action_rate": 0.30772,
+    "hazard_contact": 0.0445,
+    "jerk": 0.36146,
+    "jerk_over_independent_noise": 0.4373,
+    "mean_action_jerk": 0.12995,
+    "mean_action_success": 0.9595,
+    "previous_command_gain": 0.70639,
+    "saturated_steps": 0.80322,
+    "std": 0.21143,
+    "steps_on_successes": 41.10666,
+    "success": 0.9235,
+    "timeout": 0.032
+   },
+   "seed": 105,
+   "sparse": {
+    "action_rate": 0.50429,
+    "hazard_contact": 0.0,
+    "jerk": 0.81786,
+    "jerk_over_independent_noise": 0.8189,
+    "mean_action_jerk": 0.0556,
+    "mean_action_success": 0.992,
+    "previous_command_gain": 0.24089,
+    "saturated_steps": 0.50642,
+    "std": 0.2555,
+    "steps_on_successes": 36.75591,
+    "success": 0.9935,
+    "timeout": 0.0065
+   }
+  }
+ ],
+ "inputs_sha256": {
+  "study": "66bc69e06a22ced899c766e4c221385290e336b0b62a20c56f9a3548a2f81613"
+ },
+ "mean_over_seeds": {
+  "action_rate": {
+   "action_rate": 0.30043,
+   "hazard_contact": 0.0133,
+   "jerk": 0.38031,
+   "jerk_over_independent_noise": 0.45926,
+   "mean_action_jerk": 0.09786,
+   "mean_action_success": 0.9757,
+   "previous_command_gain": 0.56572,
+   "saturated_steps": 0.81392,
+   "std": 0.21189,
+   "steps_on_successes": 44.15862,
+   "success": 0.9369,
+   "timeout": 0.0498
+  },
+  "base": {
+   "action_rate": 0.65174,
+   "hazard_contact": 0.0206,
+   "jerk": 1.10959,
+   "jerk_over_independent_noise": 0.94618,
+   "mean_action_jerk": 0.02381,
+   "mean_action_success": 0.9763,
+   "previous_command_gain": 0.10628,
+   "saturated_steps": 0.21689,
+   "std": 0.3,
+   "steps_on_successes": 43.856,
+   "success": 0.8735,
+   "timeout": 0.1059
+  },
+  "jerk": {
+   "action_rate": 0.30732,
+   "hazard_contact": 0.03,
+   "jerk": 0.36347,
+   "jerk_over_independent_noise": 0.4412,
+   "mean_action_jerk": 0.12813,
+   "mean_action_success": 0.968,
+   "previous_command_gain": 0.67783,
+   "saturated_steps": 0.80718,
+   "std": 0.2108,
+   "steps_on_successes": 41.23797,
+   "success": 0.9408,
+   "timeout": 0.0292
+  },
+  "sparse": {
+   "action_rate": 0.50674,
+   "hazard_contact": 0.0029,
+   "jerk": 0.82554,
+   "jerk_over_independent_noise": 0.82696,
+   "mean_action_jerk": 0.05521,
+   "mean_action_success": 0.9903,
+   "previous_command_gain": 0.22436,
+   "saturated_steps": 0.50904,
+   "std": 0.25539,
+   "steps_on_successes": 36.45465,
+   "success": 0.9885,
+   "timeout": 0.0086
+  }
+ },
+ "protocol": "docs/EVAL_PROTOCOL_JERK_REWARD_2026-12-16.md",
+ "provenance": {
+  "code_revision": "ce33ac04a4467ed53cce91aa903adc3f77ad7cdd",
+  "tracked_tree_clean": true
+ },
+ "registered": {
+  "arms": [
+   "sparse",
+   "jerk",
+   "action_rate"
+  ],
+  "base_success_range": [
+   0.6,
+   0.95
+  ],
+  "env_config": {
+   "avoid_from": 3.0,
+   "avoid_fully_at": 1.6,
+   "branch_along": [
+    0.35,
+    0.65
+   ],
+   "branch_half_length_m": 0.12,
+   "branch_offset_m": 0.03,
+   "branch_radius_m": 0.015,
+   "branch_scale_m": 0.1,
+   "horizon": 60,
+   "max_step_m": 0.01,
+   "mouth_tolerance_m": 0.008,
+   "observation_scale_m": 0.3,
+   "settle_step_m": 0.004,
+   "start_distance_m": [
+    0.22,
+    0.3
+   ],
+   "tool_radius_m": 0.02
+  },
+  "eval": {
+   "scenes": 2000,
+   "seed": 990001
+  },
+  "jerk_over_rate_seeds": 4,
+  "jerk_ratio": 0.6,
+  "previous_command_gain": 0.4,
+  "saturated_share": 0.65,
+  "seeds": [
+   101,
+   102,
+   103,
+   104,
+   105
+  ],
+  "sparse_gain": 0.05,
+  "success_cost_range": [
+   0.01,
+   0.06
+  ],
+  "train_config": {
+   "action_rate_reference": 1.0,
+   "clip": 0.2,
+   "clone_learning_rate": 0.001,
+   "clone_noise": 0.3,
+   "clone_scenes": 2048,
+   "clone_steps": 4000,
+   "group": 8,
+   "hidden": 64,
+   "initial_std": 0.3,
+   "iterations": 300,
+   "jerk_reference": 1.5,
+   "kl_weight": 0.05,
+   "learning_rate": 0.0003,
+   "scenes": 64,
+   "smooth_weight": 0.5,
+   "std_range": [
+    0.02,
+    0.6
+   ],
+   "update_epochs": 4
+  }
+ },
+ "schema_version": 1,
+ "scripted_demonstrator": {
+  "action_rate": 0.10932,
+  "episodes": 2000,
+  "hazard_contact": 0.0,
+  "jerk": 0.04861,
+  "jerk_on_successes": 0.04861,
+  "previous_command_gain": 0.0,
+  "saturated_steps": 0.0,
+  "steps_on_successes": 33.402,
+  "success": 1.0,
+  "timeout": 0.0
+ },
+ "study": {
+  "minutes": 16.29,
+  "provenance": {
+   "code_revision": "ce33ac04a4467ed53cce91aa903adc3f77ad7cdd",
+   "tracked_tree_clean": true
+  },
+  "torch": "2.10.0+cu128"
+ },
+ "tool": "tools/score_jerk_reward_study.py",
+ "verdicts": {
+  "J0_the_registered_run_with_a_usable_starting_policy": {
+   "base_success_by_seed": [
+    0.896,
+    0.8515,
+    0.864,
+    0.864,
+    0.892
+   ],
+   "base_success_range": [
+    0.6,
+    0.95
+   ],
+   "problems": [],
+   "verdict": "supported"
+  },
+  "J1_sparse_fine_tuning_raises_success": {
+   "gain_by_seed": [
+    0.094,
+    0.135,
+    0.125,
+    0.1195,
+    0.1015
+   ],
+   "prediction": "the sparse arm gains at least 0.05 success over the starting policy in every seed",
+   "verdict": "supported"
+  },
+  "J2_the_jerk_term_makes_it_smoother": {
+   "jerk_ratio_by_seed": [
+    0.4233,
+    0.4605,
+    0.4194,
+    0.4566,
+    0.442
+   ],
+   "prediction": "the jerk arm's jerk is at most 0.6 of the sparse arm's in every seed",
+   "verdict": "supported"
+  },
+  "J3_and_it_costs_success": {
+   "cost_by_seed": [
+    0.0455,
+    0.0365,
+    0.0575,
+    0.029,
+    0.07
+   ],
+   "mean_cost": 0.0477,
+   "prediction": "the jerk arm's mean success is below the sparse arm's by 0.01 to 0.06",
+   "verdict": "supported"
+  },
+  "J4_the_jerk_term_keeps_more_success_than_the_action_rate_term": {
+   "difference_by_seed": [
+    -0.0115,
+    0.0095,
+    0.017,
+    0.006,
+    -0.0015
+   ],
+   "prediction": "the jerk arm's success is above the action-rate arm's in at least 4 of 5 seeds",
+   "verdict": "refuted"
+  },
+  "J5_the_smoothness_comes_from_the_limit_and_from_repeating_the_command": {
+   "at_limit_by_seed": [
+    0.82125,
+    0.79908,
+    0.82789,
+    0.78446,
+    0.80322
+   ],
+   "prediction": "in every seed the jerk arm's command is at the limit on at least 0.65 of steps and its mean repeats at least 0.4 of its previous command",
+   "previous_command_gain_by_seed": [
+    0.6714,
+    0.65959,
+    0.65181,
+    0.69994,
+    0.70639
+   ],
+   "sparse_at_limit_by_seed": [
+    0.51879,
+    0.49606,
+    0.52884,
+    0.49507,
+    0.50642
+   ],
+   "sparse_previous_command_gain_by_seed": [
+    0.21444,
+    0.25275,
+    0.22483,
+    0.18888,
+    0.24089
+   ],
+   "verdict": "supported"
+  },
+  "J6_without_its_noise_the_jerk_arm_is_rougher_not_smoother": {
+   "mean_action_jerk_by_seed": [
+    {
+     "action_rate": 0.10075,
+     "base": 0.02374,
+     "jerk": 0.13247,
+     "sparse": 0.05464
+    },
+    {
+     "action_rate": 0.09207,
+     "base": 0.02259,
+     "jerk": 0.12104,
+     "sparse": 0.05644
+    },
+    {
+     "action_rate": 0.10186,
+     "base": 0.02458,
+     "jerk": 0.1273,
+     "sparse": 0.05703
+    },
+    {
+     "action_rate": 0.10101,
+     "base": 0.0245,
+     "jerk": 0.12988,
+     "sparse": 0.05234
+    },
+    {
+     "action_rate": 0.09361,
+     "base": 0.02363,
+     "jerk": 0.12995,
+     "sparse": 0.0556
+    }
+   ],
+   "prediction": "in every seed the jerk arm's mean-action jerk is above the starting policy's and above the sparse arm's",
+   "verdict": "supported"
+  }
+ }
+}

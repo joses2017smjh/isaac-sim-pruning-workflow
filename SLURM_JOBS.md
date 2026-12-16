@@ -999,3 +999,7 @@ The jerk-reward study
 ([protocol](docs/EVAL_PROTOCOL_JERK_REWARD_2026-12-16.md)) uses no GPU. Its
 pilots on development seeds ran inside the CPU worker job `22430808`, about
 six minutes for two seeds.
+
+| Job | What | Outcome |
+|---|---|---|
+| `22431035` | Registered run of seeds 101–105 and the scorer, from a clean clone of `ce33ac0` (CPU, dgxh-1, 4 CPUs) | COMPLETED in 16:35. J0–J3, J5, J6 supported; J4 refuted. [Result](docs/EVAL_PROTOCOL_JERK_REWARD_2026-12-16.md#result--december-16-2026) |

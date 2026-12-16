@@ -1,0 +1,4736 @@
+{
+ "arms": [
+  "sparse",
+  "jerk",
+  "action_rate"
+ ],
+ "env_config": {
+  "avoid_from": 3.0,
+  "avoid_fully_at": 1.6,
+  "branch_along": [
+   0.35,
+   0.65
+  ],
+  "branch_half_length_m": 0.12,
+  "branch_offset_m": 0.03,
+  "branch_radius_m": 0.015,
+  "branch_scale_m": 0.1,
+  "horizon": 60,
+  "max_step_m": 0.01,
+  "mouth_tolerance_m": 0.008,
+  "observation_scale_m": 0.3,
+  "settle_step_m": 0.004,
+  "start_distance_m": [
+   0.22,
+   0.3
+  ],
+  "tool_radius_m": 0.02
+ },
+ "eval": {
+  "scenes": 2000,
+  "seed": 990001
+ },
+ "minutes": 16.29,
+ "pilot": false,
+ "protocol": "docs/EVAL_PROTOCOL_JERK_REWARD_2026-12-16.md",
+ "provenance": {
+  "code_revision": "ce33ac04a4467ed53cce91aa903adc3f77ad7cdd",
+  "tracked_tree_clean": true
+ },
+ "runs": [
+  {
+   "arms": {
+    "action_rate": {
+     "history": [
+      {
+       "drift": 0.00451,
+       "iteration": 1,
+       "jerk": 1.1239,
+       "return": 0.6049,
+       "std": 0.2996,
+       "success": 0.8984,
+       "surrogate": -0.06073
+      },
+      {
+       "drift": 0.00343,
+       "iteration": 11,
+       "jerk": 0.9772,
+       "return": 0.6467,
+       "std": 0.2961,
+       "success": 0.918,
+       "surrogate": -0.05269
+      },
+      {
+       "drift": 0.00681,
+       "iteration": 21,
+       "jerk": 0.8956,
+       "return": 0.6501,
+       "std": 0.2927,
+       "success": 0.9004,
+       "surrogate": -0.0611
+      },
+      {
+       "drift": 0.00311,
+       "iteration": 31,
+       "jerk": 0.8616,
+       "return": 0.6586,
+       "std": 0.2895,
+       "success": 0.9004,
+       "surrogate": -0.08387
+      },
+      {
+       "drift": 0.00506,
+       "iteration": 41,
+       "jerk": 0.8225,
+       "return": 0.6421,
+       "std": 0.2862,
+       "success": 0.8711,
+       "surrogate": -0.02362
+      },
+      {
+       "drift": 0.00327,
+       "iteration": 51,
+       "jerk": 0.7841,
+       "return": 0.6536,
+       "std": 0.2828,
+       "success": 0.877,
+       "surrogate": -0.0383
+      },
+      {
+       "drift": 0.00468,
+       "iteration": 61,
+       "jerk": 0.7634,
+       "return": 0.6471,
+       "std": 0.2795,
+       "success": 0.8613,
+       "surrogate": -0.07407
+      },
+      {
+       "drift": 0.0059,
+       "iteration": 71,
+       "jerk": 0.7606,
+       "return": 0.6912,
+       "std": 0.2762,
+       "success": 0.9141,
+       "surrogate": -0.0908
+      },
+      {
+       "drift": 0.00382,
+       "iteration": 81,
+       "jerk": 0.726,
+       "return": 0.6944,
+       "std": 0.2726,
+       "success": 0.9121,
+       "surrogate": -0.06513
+      },
+      {
+       "drift": 0.00424,
+       "iteration": 91,
+       "jerk": 0.707,
+       "return": 0.7045,
+       "std": 0.2692,
+       "success": 0.918,
+       "surrogate": -0.0838
+      },
+      {
+       "drift": 0.00356,
+       "iteration": 101,
+       "jerk": 0.6703,
+       "return": 0.6991,
+       "std": 0.266,
+       "success": 0.9023,
+       "surrogate": -0.06602
+      },
+      {
+       "drift": 0.00509,
+       "iteration": 111,
+       "jerk": 0.6547,
+       "return": 0.7242,
+       "std": 0.2627,
+       "success": 0.9316,
+       "surrogate": -0.05227
+      },
+      {
+       "drift": 0.00728,
+       "iteration": 121,
+       "jerk": 0.6234,
+       "return": 0.728,
+       "std": 0.2595,
+       "success": 0.9277,
+       "surrogate": -0.06838
+      },
+      {
+       "drift": 0.00325,
+       "iteration": 131,
+       "jerk": 0.6251,
+       "return": 0.7279,
+       "std": 0.2564,
+       "success": 0.9238,
+       "surrogate": -0.07991
+      },
+      {
+       "drift": 0.00914,
+       "iteration": 141,
+       "jerk": 0.5983,
+       "return": 0.7445,
+       "std": 0.2533,
+       "success": 0.9395,
+       "surrogate": -0.03522
+      },
+      {
+       "drift": 0.00502,
+       "iteration": 151,
+       "jerk": 0.5875,
+       "return": 0.7501,
+       "std": 0.2502,
+       "success": 0.9453,
+       "surrogate": -0.05908
+      },
+      {
+       "drift": 0.00891,
+       "iteration": 161,
+       "jerk": 0.5655,
+       "return": 0.7351,
+       "std": 0.247,
+       "success": 0.916,
+       "surrogate": -0.07331
+      },
+      {
+       "drift": 0.00454,
+       "iteration": 171,
+       "jerk": 0.5444,
+       "return": 0.7465,
+       "std": 0.2442,
+       "success": 0.9277,
+       "surrogate": -0.04147
+      },
+      {
+       "drift": 0.00546,
+       "iteration": 181,
+       "jerk": 0.5294,
+       "return": 0.7499,
+       "std": 0.2413,
+       "success": 0.9277,
+       "surrogate": -0.0696
+      },
+      {
+       "drift": 0.00642,
+       "iteration": 191,
+       "jerk": 0.5195,
+       "return": 0.7622,
+       "std": 0.2386,
+       "success": 0.9375,
+       "surrogate": -0.05087
+      },
+      {
+       "drift": 0.00336,
+       "iteration": 201,
+       "jerk": 0.4981,
+       "return": 0.7666,
+       "std": 0.2357,
+       "success": 0.9375,
+       "surrogate": -0.06122
+      },
+      {
+       "drift": 0.00744,
+       "iteration": 211,
+       "jerk": 0.478,
+       "return": 0.7784,
+       "std": 0.233,
+       "success": 0.9434,
+       "surrogate": -0.06339
+      },
+      {
+       "drift": 0.00491,
+       "iteration": 221,
+       "jerk": 0.4737,
+       "return": 0.7493,
+       "std": 0.2306,
+       "success": 0.9082,
+       "surrogate": -0.06679
+      },
+      {
+       "drift": 0.00594,
+       "iteration": 231,
+       "jerk": 0.4443,
+       "return": 0.7918,
+       "std": 0.2282,
+       "success": 0.9492,
+       "surrogate": -0.04647
+      },
+      {
+       "drift": 0.00483,
+       "iteration": 241,
+       "jerk": 0.4476,
+       "return": 0.7843,
+       "std": 0.226,
+       "success": 0.9414,
+       "surrogate": -0.04963
+      },
+      {
+       "drift": 0.00612,
+       "iteration": 251,
+       "jerk": 0.4235,
+       "return": 0.7954,
+       "std": 0.2237,
+       "success": 0.9492,
+       "surrogate": -0.0433
+      },
+      {
+       "drift": 0.00406,
+       "iteration": 261,
+       "jerk": 0.417,
+       "return": 0.8162,
+       "std": 0.2214,
+       "success": 0.9707,
+       "surrogate": -0.04682
+      },
+      {
+       "drift": 0.00571,
+       "iteration": 271,
+       "jerk": 0.4085,
+       "return": 0.8072,
+       "std": 0.219,
+       "success": 0.959,
+       "surrogate": -0.05519
+      },
+      {
+       "drift": 0.00383,
+       "iteration": 281,
+       "jerk": 0.401,
+       "return": 0.7978,
+       "std": 0.2168,
+       "success": 0.9453,
+       "surrogate": -0.03268
+      },
+      {
+       "drift": 0.00255,
+       "iteration": 291,
+       "jerk": 0.3889,
+       "return": 0.8186,
+       "std": 0.2146,
+       "success": 0.9648,
+       "surrogate": -0.04987
+      }
+     ],
+     "mean_action": {
+      "action_rate": 0.20848,
+      "episodes": 2000,
+      "hazard_contact": 0.0145,
+      "jerk": 0.10075,
+      "jerk_on_successes": 0.10077,
+      "previous_command_gain": 0.60039,
+      "saturated_steps": 0.87675,
+      "steps_on_successes": 40.57876,
+      "success": 0.984,
+      "timeout": 0.0015
+     },
+     "sampled": {
+      "action_rate": 0.30252,
+      "episodes": 2000,
+      "hazard_contact": 0.0135,
+      "jerk": 0.38157,
+      "jerk_on_successes": 0.38205,
+      "previous_command_gain": 0.582,
+      "saturated_steps": 0.81571,
+      "steps_on_successes": 43.58682,
+      "success": 0.956,
+      "timeout": 0.0305
+     },
+     "std": 0.21264
+    },
+    "jerk": {
+     "history": [
+      {
+       "drift": 0.00477,
+       "iteration": 1,
+       "jerk": 1.1239,
+       "return": 0.5631,
+       "std": 0.2996,
+       "success": 0.8984,
+       "surrogate": -0.06053
+      },
+      {
+       "drift": 0.00473,
+       "iteration": 11,
+       "jerk": 0.9676,
+       "return": 0.6104,
+       "std": 0.2962,
+       "success": 0.8984,
+       "surrogate": -0.07541
+      },
+      {
+       "drift": 0.00433,
+       "iteration": 21,
+       "jerk": 0.8685,
+       "return": 0.6097,
+       "std": 0.2926,
+       "success": 0.8574,
+       "surrogate": -0.0735
+      },
+      {
+       "drift": 0.00413,
+       "iteration": 31,
+       "jerk": 0.824,
+       "return": 0.6348,
+       "std": 0.2894,
+       "success": 0.873,
+       "surrogate": -0.08673
+      },
+      {
+       "drift": 0.00744,
+       "iteration": 41,
+       "jerk": 0.799,
+       "return": 0.6364,
+       "std": 0.2861,
+       "success": 0.8672,
+       "surrogate": -0.05613
+      },
+      {
+       "drift": 0.00349,
+       "iteration": 51,
+       "jerk": 0.7728,
+       "return": 0.6537,
+       "std": 0.2828,
+       "success": 0.8789,
+       "surrogate": -0.071
+      },
+      {
+       "drift": 0.00642,
+       "iteration": 61,
+       "jerk": 0.7386,
+       "return": 0.637,
+       "std": 0.2795,
+       "success": 0.8457,
+       "surrogate": -0.0514
+      },
+      {
+       "drift": 0.0062,
+       "iteration": 71,
+       "jerk": 0.7254,
+       "return": 0.6921,
+       "std": 0.2762,
+       "success": 0.9121,
+       "surrogate": -0.06657
+      },
+      {
+       "drift": 0.00445,
+       "iteration": 81,
+       "jerk": 0.6881,
+       "return": 0.6582,
+       "std": 0.2728,
+       "success": 0.8555,
+       "surrogate": -0.03783
+      },
+      {
+       "drift": 0.00306,
+       "iteration": 91,
+       "jerk": 0.6755,
+       "return": 0.6842,
+       "std": 0.2698,
+       "success": 0.8809,
+       "surrogate": -0.07808
+      },
+      {
+       "drift": 0.0038,
+       "iteration": 101,
+       "jerk": 0.6541,
+       "return": 0.6879,
+       "std": 0.2666,
+       "success": 0.8789,
+       "surrogate": -0.08028
+      },
+      {
+       "drift": 0.0058,
+       "iteration": 111,
+       "jerk": 0.6293,
+       "return": 0.7342,
+       "std": 0.2632,
+       "success": 0.9297,
+       "surrogate": -0.05592
+      },
+      {
+       "drift": 0.00595,
+       "iteration": 121,
+       "jerk": 0.5983,
+       "return": 0.7224,
+       "std": 0.2602,
+       "success": 0.9004,
+       "surrogate": -0.08088
+      },
+      {
+       "drift": 0.00452,
+       "iteration": 131,
+       "jerk": 0.5975,
+       "return": 0.7402,
+       "std": 0.2573,
+       "success": 0.9238,
+       "surrogate": -0.08714
+      },
+      {
+       "drift": 0.00546,
+       "iteration": 141,
+       "jerk": 0.5521,
+       "return": 0.7641,
+       "std": 0.2543,
+       "success": 0.9375,
+       "surrogate": -0.05125
+      },
+      {
+       "drift": 0.00529,
+       "iteration": 151,
+       "jerk": 0.5533,
+       "return": 0.7523,
+       "std": 0.2512,
+       "success": 0.9238,
+       "surrogate": -0.04167
+      },
+      {
+       "drift": 0.00587,
+       "iteration": 161,
+       "jerk": 0.521,
+       "return": 0.7421,
+       "std": 0.248,
+       "success": 0.8965,
+       "surrogate": -0.06113
+      },
+      {
+       "drift": 0.00456,
+       "iteration": 171,
+       "jerk": 0.5003,
+       "return": 0.7377,
+       "std": 0.2452,
+       "success": 0.8867,
+       "surrogate": -0.02704
+      },
+      {
+       "drift": 0.00646,
+       "iteration": 181,
+       "jerk": 0.4868,
+       "return": 0.7456,
+       "std": 0.2424,
+       "success": 0.8926,
+       "surrogate": -0.07059
+      },
+      {
+       "drift": 0.00467,
+       "iteration": 191,
+       "jerk": 0.4708,
+       "return": 0.7861,
+       "std": 0.2396,
+       "success": 0.9316,
+       "surrogate": -0.0507
+      },
+      {
+       "drift": 0.00585,
+       "iteration": 201,
+       "jerk": 0.4594,
+       "return": 0.7864,
+       "std": 0.2367,
+       "success": 0.9277,
+       "surrogate": -0.0577
+      },
+      {
+       "drift": 0.00661,
+       "iteration": 211,
+       "jerk": 0.4364,
+       "return": 0.8104,
+       "std": 0.234,
+       "success": 0.9492,
+       "surrogate": -0.03614
+      },
+      {
+       "drift": 0.00506,
+       "iteration": 221,
+       "jerk": 0.4382,
+       "return": 0.7688,
+       "std": 0.2315,
+       "success": 0.9004,
+       "surrogate": -0.0477
+      },
+      {
+       "drift": 0.00519,
+       "iteration": 231,
+       "jerk": 0.4232,
+       "return": 0.811,
+       "std": 0.2289,
+       "success": 0.9434,
+       "surrogate": -0.04914
+      },
+      {
+       "drift": 0.0054,
+       "iteration": 241,
+       "jerk": 0.412,
+       "return": 0.8207,
+       "std": 0.2262,
+       "success": 0.9512,
+       "surrogate": -0.02038
+      },
+      {
+       "drift": 0.00393,
+       "iteration": 251,
+       "jerk": 0.3963,
+       "return": 0.824,
+       "std": 0.2237,
+       "success": 0.9512,
+       "surrogate": -0.0431
+      },
+      {
+       "drift": 0.00497,
+       "iteration": 261,
+       "jerk": 0.3842,
+       "return": 0.806,
+       "std": 0.2212,
+       "success": 0.9258,
+       "surrogate": -0.03327
+      },
+      {
+       "drift": 0.00575,
+       "iteration": 271,
+       "jerk": 0.3779,
+       "return": 0.8049,
+       "std": 0.2189,
+       "success": 0.9219,
+       "surrogate": -0.03018
+      },
+      {
+       "drift": 0.0056,
+       "iteration": 281,
+       "jerk": 0.3644,
+       "return": 0.7962,
+       "std": 0.2163,
+       "success": 0.9062,
+       "surrogate": -0.0356
+      },
+      {
+       "drift": 0.0057,
+       "iteration": 291,
+       "jerk": 0.3455,
+       "return": 0.8261,
+       "std": 0.214,
+       "success": 0.9355,
+       "surrogate": -0.0268
+      }
+     ],
+     "mean_action": {
+      "action_rate": 0.22938,
+      "episodes": 2000,
+      "hazard_contact": 0.0235,
+      "jerk": 0.13247,
+      "jerk_on_successes": 0.13326,
+      "previous_command_gain": 0.6922,
+      "saturated_steps": 0.87972,
+      "steps_on_successes": 39.67916,
+      "success": 0.974,
+      "timeout": 0.0025
+     },
+     "sampled": {
+      "action_rate": 0.30111,
+      "episodes": 2000,
+      "hazard_contact": 0.02,
+      "jerk": 0.35161,
+      "jerk_on_successes": 0.35341,
+      "previous_command_gain": 0.6714,
+      "saturated_steps": 0.82125,
+      "steps_on_successes": 42.31339,
+      "success": 0.9445,
+      "timeout": 0.0355
+     },
+     "std": 0.21202
+    },
+    "sparse": {
+     "history": [
+      {
+       "drift": 0.00608,
+       "iteration": 1,
+       "jerk": 1.1239,
+       "return": 0.8984,
+       "std": 0.2996,
+       "success": 0.8984,
+       "surrogate": -0.04197
+      },
+      {
+       "drift": 0.00396,
+       "iteration": 11,
+       "jerk": 1.0985,
+       "return": 0.9043,
+       "std": 0.2965,
+       "success": 0.9043,
+       "surrogate": -0.03381
+      },
+      {
+       "drift": 0.005,
+       "iteration": 21,
+       "jerk": 1.0713,
+       "return": 0.8867,
+       "std": 0.2935,
+       "success": 0.8867,
+       "surrogate": -0.04164
+      },
+      {
+       "drift": 0.00247,
+       "iteration": 31,
+       "jerk": 1.0518,
+       "return": 0.9121,
+       "std": 0.2913,
+       "success": 0.9121,
+       "surrogate": -0.02836
+      },
+      {
+       "drift": 0.00336,
+       "iteration": 41,
+       "jerk": 1.0259,
+       "return": 0.9453,
+       "std": 0.2893,
+       "success": 0.9453,
+       "surrogate": 0.00668
+      },
+      {
+       "drift": 0.00217,
+       "iteration": 51,
+       "jerk": 1.0199,
+       "return": 0.8965,
+       "std": 0.2874,
+       "success": 0.8965,
+       "surrogate": 0.00513
+      },
+      {
+       "drift": 0.00425,
+       "iteration": 61,
+       "jerk": 1.005,
+       "return": 0.9297,
+       "std": 0.2857,
+       "success": 0.9297,
+       "surrogate": -0.02712
+      },
+      {
+       "drift": 0.00277,
+       "iteration": 71,
+       "jerk": 0.9703,
+       "return": 0.9668,
+       "std": 0.2836,
+       "success": 0.9668,
+       "surrogate": -0.01281
+      },
+      {
+       "drift": 0.00533,
+       "iteration": 81,
+       "jerk": 0.9771,
+       "return": 0.9648,
+       "std": 0.2818,
+       "success": 0.9648,
+       "surrogate": -0.00913
+      },
+      {
+       "drift": 0.00415,
+       "iteration": 91,
+       "jerk": 0.9673,
+       "return": 0.9453,
+       "std": 0.2796,
+       "success": 0.9453,
+       "surrogate": -0.01854
+      },
+      {
+       "drift": 0.00776,
+       "iteration": 101,
+       "jerk": 0.9504,
+       "return": 0.9414,
+       "std": 0.2774,
+       "success": 0.9414,
+       "surrogate": -0.01487
+      },
+      {
+       "drift": 0.00258,
+       "iteration": 111,
+       "jerk": 0.9458,
+       "return": 0.9785,
+       "std": 0.2755,
+       "success": 0.9785,
+       "surrogate": 0.00775
+      },
+      {
+       "drift": 0.00509,
+       "iteration": 121,
+       "jerk": 0.95,
+       "return": 0.9766,
+       "std": 0.2743,
+       "success": 0.9766,
+       "surrogate": 0.00406
+      },
+      {
+       "drift": 0.00443,
+       "iteration": 131,
+       "jerk": 0.9517,
+       "return": 0.9648,
+       "std": 0.2732,
+       "success": 0.9648,
+       "surrogate": -0.02459
+      },
+      {
+       "drift": 0.00549,
+       "iteration": 141,
+       "jerk": 0.9334,
+       "return": 0.9629,
+       "std": 0.272,
+       "success": 0.9629,
+       "surrogate": 0.00013
+      },
+      {
+       "drift": 0.00194,
+       "iteration": 151,
+       "jerk": 0.9295,
+       "return": 0.9785,
+       "std": 0.2708,
+       "success": 0.9785,
+       "surrogate": 0.00486
+      },
+      {
+       "drift": 0.00388,
+       "iteration": 161,
+       "jerk": 0.9083,
+       "return": 0.9707,
+       "std": 0.2694,
+       "success": 0.9707,
+       "surrogate": 0.0033
+      },
+      {
+       "drift": 0.0023,
+       "iteration": 171,
+       "jerk": 0.8972,
+       "return": 0.9707,
+       "std": 0.2683,
+       "success": 0.9707,
+       "surrogate": -0.01542
+      },
+      {
+       "drift": 0.00308,
+       "iteration": 181,
+       "jerk": 0.9003,
+       "return": 0.9707,
+       "std": 0.2671,
+       "success": 0.9707,
+       "surrogate": -0.008
+      },
+      {
+       "drift": 0.00193,
+       "iteration": 191,
+       "jerk": 0.8669,
+       "return": 0.9844,
+       "std": 0.2664,
+       "success": 0.9844,
+       "surrogate": -0.00583
+      },
+      {
+       "drift": 0.00292,
+       "iteration": 201,
+       "jerk": 0.8574,
+       "return": 0.9707,
+       "std": 0.265,
+       "success": 0.9707,
+       "surrogate": -0.02315
+      },
+      {
+       "drift": 0.00405,
+       "iteration": 211,
+       "jerk": 0.8719,
+       "return": 0.9863,
+       "std": 0.2635,
+       "success": 0.9863,
+       "surrogate": 0.00139
+      },
+      {
+       "drift": 0.00378,
+       "iteration": 221,
+       "jerk": 0.8809,
+       "return": 0.9824,
+       "std": 0.2625,
+       "success": 0.9824,
+       "surrogate": -0.00776
+      },
+      {
+       "drift": 0.00274,
+       "iteration": 231,
+       "jerk": 0.8662,
+       "return": 0.9902,
+       "std": 0.2616,
+       "success": 0.9902,
+       "surrogate": -0.0024
+      },
+      {
+       "drift": 0.0053,
+       "iteration": 241,
+       "jerk": 0.8716,
+       "return": 0.9727,
+       "std": 0.2607,
+       "success": 0.9727,
+       "surrogate": -0.0025
+      },
+      {
+       "drift": 0.00361,
+       "iteration": 251,
+       "jerk": 0.838,
+       "return": 0.9863,
+       "std": 0.26,
+       "success": 0.9863,
+       "surrogate": 0.00881
+      },
+      {
+       "drift": 0.00719,
+       "iteration": 261,
+       "jerk": 0.8506,
+       "return": 0.9746,
+       "std": 0.2593,
+       "success": 0.9746,
+       "surrogate": -0.01102
+      },
+      {
+       "drift": 0.00223,
+       "iteration": 271,
+       "jerk": 0.8287,
+       "return": 0.9902,
+       "std": 0.2583,
+       "success": 0.9902,
+       "surrogate": 0.00265
+      },
+      {
+       "drift": 0.00409,
+       "iteration": 281,
+       "jerk": 0.8092,
+       "return": 0.9785,
+       "std": 0.2574,
+       "success": 0.9785,
+       "surrogate": 0.01641
+      },
+      {
+       "drift": 0.00489,
+       "iteration": 291,
+       "jerk": 0.8276,
+       "return": 0.9824,
+       "std": 0.2562,
+       "success": 0.9824,
+       "surrogate": -0.00944
+      }
+     ],
+     "mean_action": {
+      "action_rate": 0.14842,
+      "episodes": 2000,
+      "hazard_contact": 0.0005,
+      "jerk": 0.05464,
+      "jerk_on_successes": 0.05481,
+      "previous_command_gain": 0.22633,
+      "saturated_steps": 0.59049,
+      "steps_on_successes": 32.33837,
+      "success": 0.993,
+      "timeout": 0.0065
+     },
+     "sampled": {
+      "action_rate": 0.50779,
+      "episodes": 2000,
+      "hazard_contact": 0.001,
+      "jerk": 0.83065,
+      "jerk_on_successes": 0.83007,
+      "previous_command_gain": 0.21444,
+      "saturated_steps": 0.51879,
+      "steps_on_successes": 37.45657,
+      "success": 0.99,
+      "timeout": 0.009
+     },
+     "std": 0.25531
+    }
+   },
+   "base": {
+    "mean_action": {
+     "action_rate": 0.0882,
+     "episodes": 2000,
+     "hazard_contact": 0.0045,
+     "jerk": 0.02374,
+     "jerk_on_successes": 0.02392,
+     "previous_command_gain": 0.11246,
+     "saturated_steps": 0.06629,
+     "steps_on_successes": 35.6414,
+     "success": 0.983,
+     "timeout": 0.0125
+    },
+    "sampled": {
+     "action_rate": 0.65298,
+     "episodes": 2000,
+     "hazard_contact": 0.02,
+     "jerk": 1.11257,
+     "jerk_on_successes": 1.11185,
+     "previous_command_gain": 0.10282,
+     "saturated_steps": 0.21983,
+     "steps_on_successes": 43.67857,
+     "success": 0.896,
+     "timeout": 0.084
+    },
+    "std": 0.3
+   },
+   "clone_error": 0.015439,
+   "seed": 101
+  },
+  {
+   "arms": {
+    "action_rate": {
+     "history": [
+      {
+       "drift": 0.00398,
+       "iteration": 1,
+       "jerk": 1.1104,
+       "return": 0.5521,
+       "std": 0.2996,
+       "success": 0.8184,
+       "surrogate": -0.07145
+      },
+      {
+       "drift": 0.00517,
+       "iteration": 11,
+       "jerk": 0.9933,
+       "return": 0.63,
+       "std": 0.2962,
+       "success": 0.8984,
+       "surrogate": -0.05317
+      },
+      {
+       "drift": 0.0045,
+       "iteration": 21,
+       "jerk": 0.8978,
+       "return": 0.6242,
+       "std": 0.2926,
+       "success": 0.8652,
+       "surrogate": -0.05308
+      },
+      {
+       "drift": 0.0035,
+       "iteration": 31,
+       "jerk": 0.8491,
+       "return": 0.6049,
+       "std": 0.2891,
+       "success": 0.8262,
+       "surrogate": -0.04361
+      },
+      {
+       "drift": 0.00601,
+       "iteration": 41,
+       "jerk": 0.8141,
+       "return": 0.624,
+       "std": 0.2859,
+       "success": 0.8438,
+       "surrogate": -0.04912
+      },
+      {
+       "drift": 0.00464,
+       "iteration": 51,
+       "jerk": 0.7937,
+       "return": 0.6478,
+       "std": 0.2828,
+       "success": 0.8691,
+       "surrogate": -0.08632
+      },
+      {
+       "drift": 0.00525,
+       "iteration": 61,
+       "jerk": 0.7741,
+       "return": 0.656,
+       "std": 0.2795,
+       "success": 0.873,
+       "surrogate": -0.0816
+      },
+      {
+       "drift": 0.00227,
+       "iteration": 71,
+       "jerk": 0.745,
+       "return": 0.6551,
+       "std": 0.2758,
+       "success": 0.8652,
+       "surrogate": -0.06811
+      },
+      {
+       "drift": 0.00442,
+       "iteration": 81,
+       "jerk": 0.7269,
+       "return": 0.7053,
+       "std": 0.2723,
+       "success": 0.9238,
+       "surrogate": -0.06037
+      },
+      {
+       "drift": 0.00446,
+       "iteration": 91,
+       "jerk": 0.7043,
+       "return": 0.6884,
+       "std": 0.2689,
+       "success": 0.8965,
+       "surrogate": -0.08779
+      },
+      {
+       "drift": 0.00615,
+       "iteration": 101,
+       "jerk": 0.6948,
+       "return": 0.7106,
+       "std": 0.2656,
+       "success": 0.9238,
+       "surrogate": -0.06659
+      },
+      {
+       "drift": 0.00418,
+       "iteration": 111,
+       "jerk": 0.6846,
+       "return": 0.7143,
+       "std": 0.2621,
+       "success": 0.9238,
+       "surrogate": -0.08782
+      },
+      {
+       "drift": 0.00421,
+       "iteration": 121,
+       "jerk": 0.6558,
+       "return": 0.7129,
+       "std": 0.2588,
+       "success": 0.916,
+       "surrogate": -0.08594
+      },
+      {
+       "drift": 0.00545,
+       "iteration": 131,
+       "jerk": 0.6325,
+       "return": 0.7408,
+       "std": 0.2556,
+       "success": 0.9434,
+       "surrogate": -0.07341
+      },
+      {
+       "drift": 0.00508,
+       "iteration": 141,
+       "jerk": 0.613,
+       "return": 0.7474,
+       "std": 0.2523,
+       "success": 0.9453,
+       "surrogate": -0.07617
+      },
+      {
+       "drift": 0.00264,
+       "iteration": 151,
+       "jerk": 0.58,
+       "return": 0.7149,
+       "std": 0.249,
+       "success": 0.9004,
+       "surrogate": -0.05169
+      },
+      {
+       "drift": 0.00588,
+       "iteration": 161,
+       "jerk": 0.5797,
+       "return": 0.7185,
+       "std": 0.2459,
+       "success": 0.9004,
+       "surrogate": -0.07378
+      },
+      {
+       "drift": 0.00267,
+       "iteration": 171,
+       "jerk": 0.56,
+       "return": 0.7504,
+       "std": 0.2429,
+       "success": 0.9355,
+       "surrogate": -0.06809
+      },
+      {
+       "drift": 0.00449,
+       "iteration": 181,
+       "jerk": 0.5458,
+       "return": 0.7625,
+       "std": 0.2398,
+       "success": 0.9473,
+       "surrogate": -0.05108
+      },
+      {
+       "drift": 0.00744,
+       "iteration": 191,
+       "jerk": 0.5379,
+       "return": 0.766,
+       "std": 0.2368,
+       "success": 0.9473,
+       "surrogate": -0.058
+      },
+      {
+       "drift": 0.00487,
+       "iteration": 201,
+       "jerk": 0.5243,
+       "return": 0.7645,
+       "std": 0.234,
+       "success": 0.9434,
+       "surrogate": -0.05274
+      },
+      {
+       "drift": 0.00699,
+       "iteration": 211,
+       "jerk": 0.4993,
+       "return": 0.7841,
+       "std": 0.2311,
+       "success": 0.959,
+       "surrogate": -0.02449
+      },
+      {
+       "drift": 0.00554,
+       "iteration": 221,
+       "jerk": 0.4941,
+       "return": 0.7707,
+       "std": 0.2284,
+       "success": 0.9414,
+       "surrogate": -0.0355
+      },
+      {
+       "drift": 0.00807,
+       "iteration": 231,
+       "jerk": 0.482,
+       "return": 0.8035,
+       "std": 0.2257,
+       "success": 0.9746,
+       "surrogate": -0.06157
+      },
+      {
+       "drift": 0.00587,
+       "iteration": 241,
+       "jerk": 0.4813,
+       "return": 0.7834,
+       "std": 0.2229,
+       "success": 0.9531,
+       "surrogate": -0.04097
+      },
+      {
+       "drift": 0.00557,
+       "iteration": 251,
+       "jerk": 0.4601,
+       "return": 0.7873,
+       "std": 0.2203,
+       "success": 0.9512,
+       "surrogate": -0.06563
+      },
+      {
+       "drift": 0.00643,
+       "iteration": 261,
+       "jerk": 0.4328,
+       "return": 0.7942,
+       "std": 0.2179,
+       "success": 0.9492,
+       "surrogate": -0.04136
+      },
+      {
+       "drift": 0.00829,
+       "iteration": 271,
+       "jerk": 0.4301,
+       "return": 0.8062,
+       "std": 0.2156,
+       "success": 0.9629,
+       "surrogate": -0.03332
+      },
+      {
+       "drift": 0.00421,
+       "iteration": 281,
+       "jerk": 0.4137,
+       "return": 0.7882,
+       "std": 0.2134,
+       "success": 0.9375,
+       "surrogate": -0.05193
+      },
+      {
+       "drift": 0.00657,
+       "iteration": 291,
+       "jerk": 0.405,
+       "return": 0.7945,
+       "std": 0.2113,
+       "success": 0.9434,
+       "surrogate": -0.03293
+      }
+     ],
+     "mean_action": {
+      "action_rate": 0.20441,
+      "episodes": 2000,
+      "hazard_contact": 0.008,
+      "jerk": 0.09207,
+      "jerk_on_successes": 0.09209,
+      "previous_command_gain": 0.55986,
+      "saturated_steps": 0.86138,
+      "steps_on_successes": 41.44698,
+      "success": 0.9855,
+      "timeout": 0.0065
+     },
+     "sampled": {
+      "action_rate": 0.3062,
+      "episodes": 2000,
+      "hazard_contact": 0.006,
+      "jerk": 0.39418,
+      "jerk_on_successes": 0.39563,
+      "previous_command_gain": 0.54667,
+      "saturated_steps": 0.80563,
+      "steps_on_successes": 44.17916,
+      "success": 0.9405,
+      "timeout": 0.0535
+     },
+     "std": 0.20931
+    },
+    "jerk": {
+     "history": [
+      {
+       "drift": 0.00396,
+       "iteration": 1,
+       "jerk": 1.1104,
+       "return": 0.5154,
+       "std": 0.2996,
+       "success": 0.8184,
+       "surrogate": -0.0704
+      },
+      {
+       "drift": 0.00465,
+       "iteration": 11,
+       "jerk": 0.9839,
+       "return": 0.5987,
+       "std": 0.2962,
+       "success": 0.8906,
+       "surrogate": -0.06547
+      },
+      {
+       "drift": 0.00561,
+       "iteration": 21,
+       "jerk": 0.8835,
+       "return": 0.6005,
+       "std": 0.2926,
+       "success": 0.8496,
+       "surrogate": -0.08477
+      },
+      {
+       "drift": 0.00298,
+       "iteration": 31,
+       "jerk": 0.8397,
+       "return": 0.6049,
+       "std": 0.2892,
+       "success": 0.8379,
+       "surrogate": -0.10513
+      },
+      {
+       "drift": 0.00491,
+       "iteration": 41,
+       "jerk": 0.8107,
+       "return": 0.6229,
+       "std": 0.286,
+       "success": 0.8516,
+       "surrogate": -0.07988
+      },
+      {
+       "drift": 0.00393,
+       "iteration": 51,
+       "jerk": 0.7708,
+       "return": 0.6143,
+       "std": 0.2828,
+       "success": 0.8242,
+       "surrogate": -0.10557
+      },
+      {
+       "drift": 0.00401,
+       "iteration": 61,
+       "jerk": 0.7524,
+       "return": 0.6428,
+       "std": 0.2798,
+       "success": 0.8555,
+       "surrogate": -0.0943
+      },
+      {
+       "drift": 0.00262,
+       "iteration": 71,
+       "jerk": 0.744,
+       "return": 0.6645,
+       "std": 0.2766,
+       "success": 0.8809,
+       "surrogate": -0.1143
+      },
+      {
+       "drift": 0.00435,
+       "iteration": 81,
+       "jerk": 0.7066,
+       "return": 0.6887,
+       "std": 0.2729,
+       "success": 0.9004,
+       "surrogate": -0.07454
+      },
+      {
+       "drift": 0.00386,
+       "iteration": 91,
+       "jerk": 0.691,
+       "return": 0.6783,
+       "std": 0.2696,
+       "success": 0.8809,
+       "surrogate": -0.09044
+      },
+      {
+       "drift": 0.00585,
+       "iteration": 101,
+       "jerk": 0.6617,
+       "return": 0.7051,
+       "std": 0.2665,
+       "success": 0.9062,
+       "surrogate": -0.03713
+      },
+      {
+       "drift": 0.00516,
+       "iteration": 111,
+       "jerk": 0.6542,
+       "return": 0.6782,
+       "std": 0.2633,
+       "success": 0.8672,
+       "surrogate": -0.07671
+      },
+      {
+       "drift": 0.00402,
+       "iteration": 121,
+       "jerk": 0.6381,
+       "return": 0.6738,
+       "std": 0.2602,
+       "success": 0.8574,
+       "surrogate": -0.03914
+      },
+      {
+       "drift": 0.00388,
+       "iteration": 131,
+       "jerk": 0.6138,
+       "return": 0.7179,
+       "std": 0.2572,
+       "success": 0.9023,
+       "surrogate": -0.09686
+      },
+      {
+       "drift": 0.00477,
+       "iteration": 141,
+       "jerk": 0.6026,
+       "return": 0.7528,
+       "std": 0.2541,
+       "success": 0.9414,
+       "surrogate": -0.08067
+      },
+      {
+       "drift": 0.00488,
+       "iteration": 151,
+       "jerk": 0.5676,
+       "return": 0.7047,
+       "std": 0.251,
+       "success": 0.8711,
+       "surrogate": -0.04888
+      },
+      {
+       "drift": 0.00306,
+       "iteration": 161,
+       "jerk": 0.5668,
+       "return": 0.7158,
+       "std": 0.248,
+       "success": 0.8809,
+       "surrogate": -0.07528
+      },
+      {
+       "drift": 0.00672,
+       "iteration": 171,
+       "jerk": 0.5414,
+       "return": 0.7699,
+       "std": 0.2446,
+       "success": 0.9395,
+       "surrogate": -0.04521
+      },
+      {
+       "drift": 0.00397,
+       "iteration": 181,
+       "jerk": 0.5328,
+       "return": 0.7495,
+       "std": 0.2414,
+       "success": 0.9121,
+       "surrogate": -0.07495
+      },
+      {
+       "drift": 0.00837,
+       "iteration": 191,
+       "jerk": 0.5164,
+       "return": 0.7901,
+       "std": 0.2382,
+       "success": 0.9531,
+       "surrogate": -0.0851
+      },
+      {
+       "drift": 0.00464,
+       "iteration": 201,
+       "jerk": 0.5022,
+       "return": 0.7826,
+       "std": 0.2353,
+       "success": 0.9395,
+       "surrogate": -0.09459
+      },
+      {
+       "drift": 0.00704,
+       "iteration": 211,
+       "jerk": 0.4768,
+       "return": 0.7987,
+       "std": 0.2324,
+       "success": 0.9492,
+       "surrogate": -0.04408
+      },
+      {
+       "drift": 0.00685,
+       "iteration": 221,
+       "jerk": 0.4687,
+       "return": 0.7707,
+       "std": 0.2295,
+       "success": 0.916,
+       "surrogate": -0.04891
+      },
+      {
+       "drift": 0.00553,
+       "iteration": 231,
+       "jerk": 0.45,
+       "return": 0.7506,
+       "std": 0.2264,
+       "success": 0.8867,
+       "surrogate": -0.0187
+      },
+      {
+       "drift": 0.00763,
+       "iteration": 241,
+       "jerk": 0.4387,
+       "return": 0.7701,
+       "std": 0.2235,
+       "success": 0.9023,
+       "surrogate": -0.07184
+      },
+      {
+       "drift": 0.0047,
+       "iteration": 251,
+       "jerk": 0.4315,
+       "return": 0.795,
+       "std": 0.2208,
+       "success": 0.9277,
+       "surrogate": -0.07199
+      },
+      {
+       "drift": 0.00599,
+       "iteration": 261,
+       "jerk": 0.415,
+       "return": 0.8011,
+       "std": 0.2183,
+       "success": 0.9297,
+       "surrogate": -0.02709
+      },
+      {
+       "drift": 0.00585,
+       "iteration": 271,
+       "jerk": 0.4095,
+       "return": 0.8197,
+       "std": 0.2158,
+       "success": 0.9492,
+       "surrogate": -0.04733
+      },
+      {
+       "drift": 0.00515,
+       "iteration": 281,
+       "jerk": 0.3924,
+       "return": 0.7813,
+       "std": 0.2136,
+       "success": 0.8984,
+       "surrogate": -0.05543
+      },
+      {
+       "drift": 0.00667,
+       "iteration": 291,
+       "jerk": 0.3709,
+       "return": 0.8235,
+       "std": 0.2112,
+       "success": 0.9395,
+       "surrogate": -0.04049
+      }
+     ],
+     "mean_action": {
+      "action_rate": 0.22506,
+      "episodes": 2000,
+      "hazard_contact": 0.021,
+      "jerk": 0.12104,
+      "jerk_on_successes": 0.1218,
+      "previous_command_gain": 0.68009,
+      "saturated_steps": 0.86598,
+      "steps_on_successes": 38.28338,
+      "success": 0.9775,
+      "timeout": 0.0015
+     },
+     "sampled": {
+      "action_rate": 0.30908,
+      "episodes": 2000,
+      "hazard_contact": 0.0195,
+      "jerk": 0.37075,
+      "jerk_on_successes": 0.37268,
+      "previous_command_gain": 0.65959,
+      "saturated_steps": 0.79908,
+      "steps_on_successes": 41.50947,
+      "success": 0.95,
+      "timeout": 0.0305
+     },
+     "std": 0.20914
+    },
+    "sparse": {
+     "history": [
+      {
+       "drift": 0.00457,
+       "iteration": 1,
+       "jerk": 1.1104,
+       "return": 0.8184,
+       "std": 0.2999,
+       "success": 0.8184,
+       "surrogate": -0.05881
+      },
+      {
+       "drift": 0.00402,
+       "iteration": 11,
+       "jerk": 1.077,
+       "return": 0.875,
+       "std": 0.2971,
+       "success": 0.875,
+       "surrogate": -0.03829
+      },
+      {
+       "drift": 0.00635,
+       "iteration": 21,
+       "jerk": 1.0641,
+       "return": 0.9121,
+       "std": 0.2943,
+       "success": 0.9121,
+       "surrogate": -0.00791
+      },
+      {
+       "drift": 0.00426,
+       "iteration": 31,
+       "jerk": 1.0414,
+       "return": 0.9082,
+       "std": 0.2912,
+       "success": 0.9082,
+       "surrogate": -0.01671
+      },
+      {
+       "drift": 0.00681,
+       "iteration": 41,
+       "jerk": 1.0324,
+       "return": 0.877,
+       "std": 0.2885,
+       "success": 0.877,
+       "surrogate": 0.00078
+      },
+      {
+       "drift": 0.00428,
+       "iteration": 51,
+       "jerk": 1.0048,
+       "return": 0.9355,
+       "std": 0.2867,
+       "success": 0.9355,
+       "surrogate": -0.00967
+      },
+      {
+       "drift": 0.00315,
+       "iteration": 61,
+       "jerk": 0.9938,
+       "return": 0.9375,
+       "std": 0.285,
+       "success": 0.9375,
+       "surrogate": -0.02295
+      },
+      {
+       "drift": 0.01006,
+       "iteration": 71,
+       "jerk": 0.9913,
+       "return": 0.9004,
+       "std": 0.2826,
+       "success": 0.9004,
+       "surrogate": -0.04896
+      },
+      {
+       "drift": 0.00339,
+       "iteration": 81,
+       "jerk": 0.9809,
+       "return": 0.9453,
+       "std": 0.2803,
+       "success": 0.9453,
+       "surrogate": -0.01195
+      },
+      {
+       "drift": 0.00383,
+       "iteration": 91,
+       "jerk": 0.9872,
+       "return": 0.9492,
+       "std": 0.2785,
+       "success": 0.9492,
+       "surrogate": -0.01506
+      },
+      {
+       "drift": 0.00579,
+       "iteration": 101,
+       "jerk": 0.9816,
+       "return": 0.9531,
+       "std": 0.2766,
+       "success": 0.9531,
+       "surrogate": -0.00834
+      },
+      {
+       "drift": 0.00166,
+       "iteration": 111,
+       "jerk": 0.9469,
+       "return": 0.9492,
+       "std": 0.2749,
+       "success": 0.9492,
+       "surrogate": -0.0127
+      },
+      {
+       "drift": 0.00158,
+       "iteration": 121,
+       "jerk": 0.9509,
+       "return": 0.9688,
+       "std": 0.2734,
+       "success": 0.9688,
+       "surrogate": 0.01227
+      },
+      {
+       "drift": 0.00472,
+       "iteration": 131,
+       "jerk": 0.9271,
+       "return": 0.957,
+       "std": 0.2718,
+       "success": 0.957,
+       "surrogate": -0.0154
+      },
+      {
+       "drift": 0.00178,
+       "iteration": 141,
+       "jerk": 0.9214,
+       "return": 0.9688,
+       "std": 0.2706,
+       "success": 0.9688,
+       "surrogate": -0.01708
+      },
+      {
+       "drift": 0.00309,
+       "iteration": 151,
+       "jerk": 0.9029,
+       "return": 0.9766,
+       "std": 0.2692,
+       "success": 0.9766,
+       "surrogate": -0.01174
+      },
+      {
+       "drift": 0.00287,
+       "iteration": 161,
+       "jerk": 0.9191,
+       "return": 0.957,
+       "std": 0.2677,
+       "success": 0.957,
+       "surrogate": -0.02481
+      },
+      {
+       "drift": 0.00413,
+       "iteration": 171,
+       "jerk": 0.8896,
+       "return": 0.9688,
+       "std": 0.2663,
+       "success": 0.9688,
+       "surrogate": -0.00026
+      },
+      {
+       "drift": 0.00328,
+       "iteration": 181,
+       "jerk": 0.8738,
+       "return": 0.9766,
+       "std": 0.2656,
+       "success": 0.9766,
+       "surrogate": 0.00538
+      },
+      {
+       "drift": 0.00419,
+       "iteration": 191,
+       "jerk": 0.8548,
+       "return": 0.9707,
+       "std": 0.2641,
+       "success": 0.9707,
+       "surrogate": -0.02525
+      },
+      {
+       "drift": 0.00227,
+       "iteration": 201,
+       "jerk": 0.8582,
+       "return": 0.9922,
+       "std": 0.2627,
+       "success": 0.9922,
+       "surrogate": -0.0024
+      },
+      {
+       "drift": 0.00248,
+       "iteration": 211,
+       "jerk": 0.8487,
+       "return": 0.9824,
+       "std": 0.2614,
+       "success": 0.9824,
+       "surrogate": -0.00129
+      },
+      {
+       "drift": 0.00229,
+       "iteration": 221,
+       "jerk": 0.8453,
+       "return": 0.9883,
+       "std": 0.2603,
+       "success": 0.9883,
+       "surrogate": -0.00591
+      },
+      {
+       "drift": 0.00461,
+       "iteration": 231,
+       "jerk": 0.8532,
+       "return": 0.9648,
+       "std": 0.2593,
+       "success": 0.9648,
+       "surrogate": -0.01674
+      },
+      {
+       "drift": 0.00246,
+       "iteration": 241,
+       "jerk": 0.8489,
+       "return": 0.9844,
+       "std": 0.2584,
+       "success": 0.9844,
+       "surrogate": -0.01002
+      },
+      {
+       "drift": 0.00462,
+       "iteration": 251,
+       "jerk": 0.8416,
+       "return": 0.9805,
+       "std": 0.2574,
+       "success": 0.9805,
+       "surrogate": -0.00803
+      },
+      {
+       "drift": 0.00236,
+       "iteration": 261,
+       "jerk": 0.8371,
+       "return": 0.9863,
+       "std": 0.2564,
+       "success": 0.9863,
+       "surrogate": 0.01115
+      },
+      {
+       "drift": 0.00443,
+       "iteration": 271,
+       "jerk": 0.8227,
+       "return": 0.9941,
+       "std": 0.2556,
+       "success": 0.9941,
+       "surrogate": -0.00795
+      },
+      {
+       "drift": 0.00475,
+       "iteration": 281,
+       "jerk": 0.7945,
+       "return": 0.9902,
+       "std": 0.255,
+       "success": 0.9902,
+       "surrogate": -0.00076
+      },
+      {
+       "drift": 0.00398,
+       "iteration": 291,
+       "jerk": 0.8158,
+       "return": 0.9863,
+       "std": 0.2542,
+       "success": 0.9863,
+       "surrogate": -0.00449
+      }
+     ],
+     "mean_action": {
+      "action_rate": 0.14987,
+      "episodes": 2000,
+      "hazard_contact": 0.0035,
+      "jerk": 0.05644,
+      "jerk_on_successes": 0.05688,
+      "previous_command_gain": 0.26375,
+      "saturated_steps": 0.57277,
+      "steps_on_successes": 30.27656,
+      "success": 0.9835,
+      "timeout": 0.013
+     },
+     "sampled": {
+      "action_rate": 0.49814,
+      "episodes": 2000,
+      "hazard_contact": 0.0025,
+      "jerk": 0.80504,
+      "jerk_on_successes": 0.80393,
+      "previous_command_gain": 0.25275,
+      "saturated_steps": 0.49606,
+      "steps_on_successes": 36.14192,
+      "success": 0.9865,
+      "timeout": 0.011
+     },
+     "std": 0.25333
+    }
+   },
+   "base": {
+    "mean_action": {
+     "action_rate": 0.08551,
+     "episodes": 2000,
+     "hazard_contact": 0.004,
+     "jerk": 0.02259,
+     "jerk_on_successes": 0.02283,
+     "previous_command_gain": 0.10858,
+     "saturated_steps": 0.0592,
+     "steps_on_successes": 36.52339,
+     "success": 0.9725,
+     "timeout": 0.0235
+    },
+    "sampled": {
+     "action_rate": 0.65407,
+     "episodes": 2000,
+     "hazard_contact": 0.0135,
+     "jerk": 1.11446,
+     "jerk_on_successes": 1.11124,
+     "previous_command_gain": 0.10221,
+     "saturated_steps": 0.20685,
+     "steps_on_successes": 44.54492,
+     "success": 0.8515,
+     "timeout": 0.135
+    },
+    "std": 0.3
+   },
+   "clone_error": 0.015355,
+   "seed": 102
+  },
+  {
+   "arms": {
+    "action_rate": {
+     "history": [
+      {
+       "drift": 0.00502,
+       "iteration": 1,
+       "jerk": 1.1036,
+       "return": 0.5954,
+       "std": 0.2996,
+       "success": 0.8789,
+       "surrogate": -0.03523
+      },
+      {
+       "drift": 0.00392,
+       "iteration": 11,
+       "jerk": 0.9713,
+       "return": 0.5989,
+       "std": 0.2962,
+       "success": 0.8477,
+       "surrogate": -0.07449
+      },
+      {
+       "drift": 0.00419,
+       "iteration": 21,
+       "jerk": 0.8752,
+       "return": 0.6341,
+       "std": 0.2925,
+       "success": 0.8711,
+       "surrogate": -0.09421
+      },
+      {
+       "drift": 0.00515,
+       "iteration": 31,
+       "jerk": 0.8409,
+       "return": 0.612,
+       "std": 0.2894,
+       "success": 0.832,
+       "surrogate": -0.07692
+      },
+      {
+       "drift": 0.00555,
+       "iteration": 41,
+       "jerk": 0.8151,
+       "return": 0.6478,
+       "std": 0.2861,
+       "success": 0.873,
+       "surrogate": -0.09222
+      },
+      {
+       "drift": 0.00674,
+       "iteration": 51,
+       "jerk": 0.7746,
+       "return": 0.6519,
+       "std": 0.283,
+       "success": 0.8691,
+       "surrogate": -0.04827
+      },
+      {
+       "drift": 0.00208,
+       "iteration": 61,
+       "jerk": 0.7518,
+       "return": 0.6701,
+       "std": 0.2797,
+       "success": 0.8867,
+       "surrogate": -0.05361
+      },
+      {
+       "drift": 0.00388,
+       "iteration": 71,
+       "jerk": 0.7156,
+       "return": 0.6341,
+       "std": 0.2763,
+       "success": 0.834,
+       "surrogate": -0.01206
+      },
+      {
+       "drift": 0.00261,
+       "iteration": 81,
+       "jerk": 0.7017,
+       "return": 0.6821,
+       "std": 0.2731,
+       "success": 0.8906,
+       "surrogate": -0.0946
+      },
+      {
+       "drift": 0.00286,
+       "iteration": 91,
+       "jerk": 0.6993,
+       "return": 0.7003,
+       "std": 0.27,
+       "success": 0.9102,
+       "surrogate": -0.06593
+      },
+      {
+       "drift": 0.00458,
+       "iteration": 101,
+       "jerk": 0.6644,
+       "return": 0.7016,
+       "std": 0.2666,
+       "success": 0.9043,
+       "surrogate": -0.06041
+      },
+      {
+       "drift": 0.00368,
+       "iteration": 111,
+       "jerk": 0.657,
+       "return": 0.6974,
+       "std": 0.2633,
+       "success": 0.8965,
+       "surrogate": -0.05194
+      },
+      {
+       "drift": 0.00546,
+       "iteration": 121,
+       "jerk": 0.6287,
+       "return": 0.698,
+       "std": 0.2602,
+       "success": 0.8926,
+       "surrogate": -0.03656
+      },
+      {
+       "drift": 0.00291,
+       "iteration": 131,
+       "jerk": 0.5991,
+       "return": 0.701,
+       "std": 0.257,
+       "success": 0.8848,
+       "surrogate": -0.071
+      },
+      {
+       "drift": 0.00502,
+       "iteration": 141,
+       "jerk": 0.5692,
+       "return": 0.6801,
+       "std": 0.2539,
+       "success": 0.8535,
+       "surrogate": -0.03315
+      },
+      {
+       "drift": 0.004,
+       "iteration": 151,
+       "jerk": 0.5729,
+       "return": 0.7302,
+       "std": 0.2507,
+       "success": 0.9141,
+       "surrogate": -0.05686
+      },
+      {
+       "drift": 0.00335,
+       "iteration": 161,
+       "jerk": 0.5401,
+       "return": 0.7183,
+       "std": 0.2478,
+       "success": 0.8926,
+       "surrogate": -0.04798
+      },
+      {
+       "drift": 0.00409,
+       "iteration": 171,
+       "jerk": 0.5301,
+       "return": 0.7364,
+       "std": 0.2449,
+       "success": 0.9121,
+       "surrogate": -0.04822
+      },
+      {
+       "drift": 0.00579,
+       "iteration": 181,
+       "jerk": 0.5201,
+       "return": 0.7616,
+       "std": 0.2419,
+       "success": 0.9355,
+       "surrogate": -0.04115
+      },
+      {
+       "drift": 0.00402,
+       "iteration": 191,
+       "jerk": 0.4977,
+       "return": 0.7266,
+       "std": 0.2393,
+       "success": 0.8926,
+       "surrogate": -0.04032
+      },
+      {
+       "drift": 0.00379,
+       "iteration": 201,
+       "jerk": 0.4793,
+       "return": 0.7918,
+       "std": 0.2366,
+       "success": 0.9648,
+       "surrogate": -0.0651
+      },
+      {
+       "drift": 0.00474,
+       "iteration": 211,
+       "jerk": 0.4755,
+       "return": 0.7789,
+       "std": 0.2336,
+       "success": 0.9453,
+       "surrogate": -0.04822
+      },
+      {
+       "drift": 0.0035,
+       "iteration": 221,
+       "jerk": 0.4745,
+       "return": 0.8054,
+       "std": 0.2309,
+       "success": 0.9766,
+       "surrogate": -0.06045
+      },
+      {
+       "drift": 0.00393,
+       "iteration": 231,
+       "jerk": 0.4644,
+       "return": 0.7929,
+       "std": 0.2283,
+       "success": 0.959,
+       "surrogate": -0.04966
+      },
+      {
+       "drift": 0.0025,
+       "iteration": 241,
+       "jerk": 0.432,
+       "return": 0.7699,
+       "std": 0.2258,
+       "success": 0.9238,
+       "surrogate": -0.04194
+      },
+      {
+       "drift": 0.00464,
+       "iteration": 251,
+       "jerk": 0.406,
+       "return": 0.7876,
+       "std": 0.2233,
+       "success": 0.9355,
+       "surrogate": -0.04096
+      },
+      {
+       "drift": 0.00346,
+       "iteration": 261,
+       "jerk": 0.4104,
+       "return": 0.8089,
+       "std": 0.221,
+       "success": 0.9609,
+       "surrogate": -0.05092
+      },
+      {
+       "drift": 0.0042,
+       "iteration": 271,
+       "jerk": 0.3888,
+       "return": 0.8157,
+       "std": 0.2188,
+       "success": 0.9609,
+       "surrogate": -0.02193
+      },
+      {
+       "drift": 0.00536,
+       "iteration": 281,
+       "jerk": 0.3836,
+       "return": 0.7785,
+       "std": 0.2167,
+       "success": 0.918,
+       "surrogate": -0.04695
+      },
+      {
+       "drift": 0.00631,
+       "iteration": 291,
+       "jerk": 0.3769,
+       "return": 0.7922,
+       "std": 0.2147,
+       "success": 0.9336,
+       "surrogate": -0.02746
+      }
+     ],
+     "mean_action": {
+      "action_rate": 0.20832,
+      "episodes": 2000,
+      "hazard_contact": 0.0185,
+      "jerk": 0.10186,
+      "jerk_on_successes": 0.10258,
+      "previous_command_gain": 0.55209,
+      "saturated_steps": 0.88167,
+      "steps_on_successes": 41.99739,
+      "success": 0.959,
+      "timeout": 0.0225
+     },
+     "sampled": {
+      "action_rate": 0.29724,
+      "episodes": 2000,
+      "hazard_contact": 0.0195,
+      "jerk": 0.37197,
+      "jerk_on_successes": 0.37682,
+      "previous_command_gain": 0.5375,
+      "saturated_steps": 0.82767,
+      "steps_on_successes": 44.34117,
+      "success": 0.9145,
+      "timeout": 0.066
+     },
+     "std": 0.21278
+    },
+    "jerk": {
+     "history": [
+      {
+       "drift": 0.00508,
+       "iteration": 1,
+       "jerk": 1.1036,
+       "return": 0.557,
+       "std": 0.2996,
+       "success": 0.8789,
+       "surrogate": -0.03507
+      },
+      {
+       "drift": 0.00544,
+       "iteration": 11,
+       "jerk": 0.9572,
+       "return": 0.5743,
+       "std": 0.2962,
+       "success": 0.8418,
+       "surrogate": -0.0835
+      },
+      {
+       "drift": 0.00164,
+       "iteration": 21,
+       "jerk": 0.8561,
+       "return": 0.6361,
+       "std": 0.2927,
+       "success": 0.8887,
+       "surrogate": -0.07798
+      },
+      {
+       "drift": 0.00434,
+       "iteration": 31,
+       "jerk": 0.8272,
+       "return": 0.5878,
+       "std": 0.2896,
+       "success": 0.8105,
+       "surrogate": -0.07847
+      },
+      {
+       "drift": 0.0046,
+       "iteration": 41,
+       "jerk": 0.8025,
+       "return": 0.6358,
+       "std": 0.2862,
+       "success": 0.8652,
+       "surrogate": -0.08266
+      },
+      {
+       "drift": 0.00485,
+       "iteration": 51,
+       "jerk": 0.7825,
+       "return": 0.652,
+       "std": 0.2831,
+       "success": 0.8809,
+       "surrogate": -0.07963
+      },
+      {
+       "drift": 0.00248,
+       "iteration": 61,
+       "jerk": 0.7372,
+       "return": 0.6098,
+       "std": 0.2799,
+       "success": 0.8086,
+       "surrogate": -0.05247
+      },
+      {
+       "drift": 0.00391,
+       "iteration": 71,
+       "jerk": 0.7156,
+       "return": 0.65,
+       "std": 0.2765,
+       "success": 0.8535,
+       "surrogate": -0.06717
+      },
+      {
+       "drift": 0.00485,
+       "iteration": 81,
+       "jerk": 0.7116,
+       "return": 0.6526,
+       "std": 0.2733,
+       "success": 0.8555,
+       "surrogate": -0.05872
+      },
+      {
+       "drift": 0.00314,
+       "iteration": 91,
+       "jerk": 0.7021,
+       "return": 0.7054,
+       "std": 0.2701,
+       "success": 0.9199,
+       "surrogate": -0.07105
+      },
+      {
+       "drift": 0.00576,
+       "iteration": 101,
+       "jerk": 0.6623,
+       "return": 0.7152,
+       "std": 0.2667,
+       "success": 0.916,
+       "surrogate": -0.09811
+      },
+      {
+       "drift": 0.00368,
+       "iteration": 111,
+       "jerk": 0.6343,
+       "return": 0.7068,
+       "std": 0.2637,
+       "success": 0.8965,
+       "surrogate": -0.04387
+      },
+      {
+       "drift": 0.00349,
+       "iteration": 121,
+       "jerk": 0.6115,
+       "return": 0.6964,
+       "std": 0.2607,
+       "success": 0.875,
+       "surrogate": -0.07711
+      },
+      {
+       "drift": 0.00559,
+       "iteration": 131,
+       "jerk": 0.5853,
+       "return": 0.7268,
+       "std": 0.2577,
+       "success": 0.9023,
+       "surrogate": -0.06052
+      },
+      {
+       "drift": 0.00479,
+       "iteration": 141,
+       "jerk": 0.5682,
+       "return": 0.7402,
+       "std": 0.2547,
+       "success": 0.916,
+       "surrogate": -0.04566
+      },
+      {
+       "drift": 0.00515,
+       "iteration": 151,
+       "jerk": 0.5492,
+       "return": 0.7183,
+       "std": 0.2516,
+       "success": 0.8789,
+       "surrogate": -0.05961
+      },
+      {
+       "drift": 0.00423,
+       "iteration": 161,
+       "jerk": 0.5392,
+       "return": 0.7344,
+       "std": 0.2488,
+       "success": 0.8945,
+       "surrogate": -0.07456
+      },
+      {
+       "drift": 0.00356,
+       "iteration": 171,
+       "jerk": 0.5141,
+       "return": 0.7422,
+       "std": 0.2459,
+       "success": 0.8945,
+       "surrogate": -0.07105
+      },
+      {
+       "drift": 0.00544,
+       "iteration": 181,
+       "jerk": 0.5063,
+       "return": 0.7645,
+       "std": 0.243,
+       "success": 0.918,
+       "surrogate": -0.06164
+      },
+      {
+       "drift": 0.00601,
+       "iteration": 191,
+       "jerk": 0.4866,
+       "return": 0.7591,
+       "std": 0.2402,
+       "success": 0.9062,
+       "surrogate": -0.05916
+      },
+      {
+       "drift": 0.00631,
+       "iteration": 201,
+       "jerk": 0.4571,
+       "return": 0.7534,
+       "std": 0.2373,
+       "success": 0.8906,
+       "surrogate": -0.05489
+      },
+      {
+       "drift": 0.00506,
+       "iteration": 211,
+       "jerk": 0.4514,
+       "return": 0.8077,
+       "std": 0.2345,
+       "success": 0.9512,
+       "surrogate": -0.04764
+      },
+      {
+       "drift": 0.00629,
+       "iteration": 221,
+       "jerk": 0.4497,
+       "return": 0.816,
+       "std": 0.2318,
+       "success": 0.959,
+       "surrogate": -0.07216
+      },
+      {
+       "drift": 0.00433,
+       "iteration": 231,
+       "jerk": 0.4304,
+       "return": 0.7769,
+       "std": 0.229,
+       "success": 0.9082,
+       "surrogate": -0.03543
+      },
+      {
+       "drift": 0.0044,
+       "iteration": 241,
+       "jerk": 0.4252,
+       "return": 0.8043,
+       "std": 0.2264,
+       "success": 0.9355,
+       "surrogate": -0.05861
+      },
+      {
+       "drift": 0.00452,
+       "iteration": 251,
+       "jerk": 0.394,
+       "return": 0.8187,
+       "std": 0.2239,
+       "success": 0.9434,
+       "surrogate": -0.03978
+      },
+      {
+       "drift": 0.0027,
+       "iteration": 261,
+       "jerk": 0.3942,
+       "return": 0.8368,
+       "std": 0.2215,
+       "success": 0.9629,
+       "surrogate": -0.04532
+      },
+      {
+       "drift": 0.00337,
+       "iteration": 271,
+       "jerk": 0.3662,
+       "return": 0.8011,
+       "std": 0.2191,
+       "success": 0.9121,
+       "surrogate": -0.03804
+      },
+      {
+       "drift": 0.00639,
+       "iteration": 281,
+       "jerk": 0.3693,
+       "return": 0.7954,
+       "std": 0.2167,
+       "success": 0.9082,
+       "surrogate": -0.04367
+      },
+      {
+       "drift": 0.00705,
+       "iteration": 291,
+       "jerk": 0.3575,
+       "return": 0.8552,
+       "std": 0.2143,
+       "success": 0.9707,
+       "surrogate": -0.03721
+      }
+     ],
+     "mean_action": {
+      "action_rate": 0.22442,
+      "episodes": 2000,
+      "hazard_contact": 0.0385,
+      "jerk": 0.1273,
+      "jerk_on_successes": 0.12815,
+      "previous_command_gain": 0.66982,
+      "saturated_steps": 0.88259,
+      "steps_on_successes": 39.71526,
+      "success": 0.957,
+      "timeout": 0.0045
+     },
+     "sampled": {
+      "action_rate": 0.2972,
+      "episodes": 2000,
+      "hazard_contact": 0.0385,
+      "jerk": 0.34782,
+      "jerk_on_successes": 0.35141,
+      "previous_command_gain": 0.65181,
+      "saturated_steps": 0.82789,
+      "steps_on_successes": 42.32528,
+      "success": 0.9315,
+      "timeout": 0.03
+     },
+     "std": 0.21216
+    },
+    "sparse": {
+     "history": [
+      {
+       "drift": 0.00614,
+       "iteration": 1,
+       "jerk": 1.1036,
+       "return": 0.8789,
+       "std": 0.2999,
+       "success": 0.8789,
+       "surrogate": -0.01982
+      },
+      {
+       "drift": 0.00498,
+       "iteration": 11,
+       "jerk": 1.0811,
+       "return": 0.8594,
+       "std": 0.2973,
+       "success": 0.8594,
+       "surrogate": -0.00421
+      },
+      {
+       "drift": 0.00485,
+       "iteration": 21,
+       "jerk": 1.0512,
+       "return": 0.9219,
+       "std": 0.2948,
+       "success": 0.9219,
+       "surrogate": -0.01384
+      },
+      {
+       "drift": 0.0063,
+       "iteration": 31,
+       "jerk": 1.0325,
+       "return": 0.8945,
+       "std": 0.2924,
+       "success": 0.8945,
+       "surrogate": 0.0162
+      },
+      {
+       "drift": 0.00437,
+       "iteration": 41,
+       "jerk": 1.0101,
+       "return": 0.8926,
+       "std": 0.2903,
+       "success": 0.8926,
+       "surrogate": -0.00176
+      },
+      {
+       "drift": 0.00441,
+       "iteration": 51,
+       "jerk": 1.0056,
+       "return": 0.9277,
+       "std": 0.2881,
+       "success": 0.9277,
+       "surrogate": -0.00953
+      },
+      {
+       "drift": 0.00268,
+       "iteration": 61,
+       "jerk": 0.9895,
+       "return": 0.9453,
+       "std": 0.2859,
+       "success": 0.9453,
+       "surrogate": -0.01087
+      },
+      {
+       "drift": 0.00331,
+       "iteration": 71,
+       "jerk": 0.9899,
+       "return": 0.9375,
+       "std": 0.2838,
+       "success": 0.9375,
+       "surrogate": 0.00236
+      },
+      {
+       "drift": 0.00502,
+       "iteration": 81,
+       "jerk": 0.9785,
+       "return": 0.9375,
+       "std": 0.2819,
+       "success": 0.9375,
+       "surrogate": -0.02987
+      },
+      {
+       "drift": 0.00375,
+       "iteration": 91,
+       "jerk": 1.0184,
+       "return": 0.9395,
+       "std": 0.2798,
+       "success": 0.9395,
+       "surrogate": -0.00713
+      },
+      {
+       "drift": 0.00377,
+       "iteration": 101,
+       "jerk": 0.9671,
+       "return": 0.9551,
+       "std": 0.2782,
+       "success": 0.9551,
+       "surrogate": 0.01197
+      },
+      {
+       "drift": 0.00445,
+       "iteration": 111,
+       "jerk": 0.9612,
+       "return": 0.9375,
+       "std": 0.2766,
+       "success": 0.9375,
+       "surrogate": 0.00946
+      },
+      {
+       "drift": 0.00395,
+       "iteration": 121,
+       "jerk": 0.9546,
+       "return": 0.9512,
+       "std": 0.2754,
+       "success": 0.9512,
+       "surrogate": -0.01291
+      },
+      {
+       "drift": 0.00243,
+       "iteration": 131,
+       "jerk": 0.9415,
+       "return": 0.9766,
+       "std": 0.2742,
+       "success": 0.9766,
+       "surrogate": 0.00599
+      },
+      {
+       "drift": 0.00428,
+       "iteration": 141,
+       "jerk": 0.954,
+       "return": 0.9551,
+       "std": 0.273,
+       "success": 0.9551,
+       "surrogate": -0.02791
+      },
+      {
+       "drift": 0.00277,
+       "iteration": 151,
+       "jerk": 0.9378,
+       "return": 0.9707,
+       "std": 0.2719,
+       "success": 0.9707,
+       "surrogate": -0.00542
+      },
+      {
+       "drift": 0.00302,
+       "iteration": 161,
+       "jerk": 0.9199,
+       "return": 0.9727,
+       "std": 0.2706,
+       "success": 0.9727,
+       "surrogate": -0.01945
+      },
+      {
+       "drift": 0.00429,
+       "iteration": 171,
+       "jerk": 0.91,
+       "return": 0.9766,
+       "std": 0.2699,
+       "success": 0.9766,
+       "surrogate": -0.02231
+      },
+      {
+       "drift": 0.00552,
+       "iteration": 181,
+       "jerk": 0.9111,
+       "return": 0.9688,
+       "std": 0.2686,
+       "success": 0.9688,
+       "surrogate": -0.0054
+      },
+      {
+       "drift": 0.00385,
+       "iteration": 191,
+       "jerk": 0.9036,
+       "return": 0.959,
+       "std": 0.2677,
+       "success": 0.959,
+       "surrogate": -0.01305
+      },
+      {
+       "drift": 0.00147,
+       "iteration": 201,
+       "jerk": 0.8796,
+       "return": 0.9863,
+       "std": 0.2665,
+       "success": 0.9863,
+       "surrogate": 0.00435
+      },
+      {
+       "drift": 0.00474,
+       "iteration": 211,
+       "jerk": 0.901,
+       "return": 0.959,
+       "std": 0.2663,
+       "success": 0.959,
+       "surrogate": -0.0314
+      },
+      {
+       "drift": 0.00297,
+       "iteration": 221,
+       "jerk": 0.8627,
+       "return": 0.9883,
+       "std": 0.2649,
+       "success": 0.9883,
+       "surrogate": -0.00589
+      },
+      {
+       "drift": 0.00417,
+       "iteration": 231,
+       "jerk": 0.8676,
+       "return": 0.9629,
+       "std": 0.2638,
+       "success": 0.9629,
+       "surrogate": -0.0138
+      },
+      {
+       "drift": 0.0017,
+       "iteration": 241,
+       "jerk": 0.8568,
+       "return": 0.9746,
+       "std": 0.2625,
+       "success": 0.9746,
+       "surrogate": -0.01823
+      },
+      {
+       "drift": 0.00347,
+       "iteration": 251,
+       "jerk": 0.8597,
+       "return": 0.9844,
+       "std": 0.2614,
+       "success": 0.9844,
+       "surrogate": -0.01608
+      },
+      {
+       "drift": 0.0009,
+       "iteration": 261,
+       "jerk": 0.8439,
+       "return": 0.9961,
+       "std": 0.2608,
+       "success": 0.9961,
+       "surrogate": -0.00045
+      },
+      {
+       "drift": 0.00313,
+       "iteration": 271,
+       "jerk": 0.8427,
+       "return": 0.9863,
+       "std": 0.2599,
+       "success": 0.9863,
+       "surrogate": -0.0044
+      },
+      {
+       "drift": 0.00413,
+       "iteration": 281,
+       "jerk": 0.8238,
+       "return": 0.9707,
+       "std": 0.2589,
+       "success": 0.9707,
+       "surrogate": -0.01334
+      },
+      {
+       "drift": 0.00262,
+       "iteration": 291,
+       "jerk": 0.8279,
+       "return": 0.9844,
+       "std": 0.2583,
+       "success": 0.9844,
+       "surrogate": -0.00712
+      }
+     ],
+     "mean_action": {
+      "action_rate": 0.15209,
+      "episodes": 2000,
+      "hazard_contact": 0.0035,
+      "jerk": 0.05703,
+      "jerk_on_successes": 0.05724,
+      "previous_command_gain": 0.23473,
+      "saturated_steps": 0.61901,
+      "steps_on_successes": 29.97173,
+      "success": 0.9905,
+      "timeout": 0.006
+     },
+     "sampled": {
+      "action_rate": 0.50941,
+      "episodes": 2000,
+      "hazard_contact": 0.0045,
+      "jerk": 0.82937,
+      "jerk_on_successes": 0.82888,
+      "previous_command_gain": 0.22483,
+      "saturated_steps": 0.52884,
+      "steps_on_successes": 35.23407,
+      "success": 0.989,
+      "timeout": 0.0065
+     },
+     "std": 0.25772
+    }
+   },
+   "base": {
+    "mean_action": {
+     "action_rate": 0.08902,
+     "episodes": 2000,
+     "hazard_contact": 0.0065,
+     "jerk": 0.02458,
+     "jerk_on_successes": 0.02485,
+     "previous_command_gain": 0.11895,
+     "saturated_steps": 0.07719,
+     "steps_on_successes": 35.28682,
+     "success": 0.971,
+     "timeout": 0.0225
+    },
+    "sampled": {
+     "action_rate": 0.65028,
+     "episodes": 2000,
+     "hazard_contact": 0.0265,
+     "jerk": 1.10634,
+     "jerk_on_successes": 1.10415,
+     "previous_command_gain": 0.11098,
+     "saturated_steps": 0.2212,
+     "steps_on_successes": 43.53009,
+     "success": 0.864,
+     "timeout": 0.1095
+    },
+    "std": 0.3
+   },
+   "clone_error": 0.015808,
+   "seed": 103
+  },
+  {
+   "arms": {
+    "action_rate": {
+     "history": [
+      {
+       "drift": 0.00513,
+       "iteration": 1,
+       "jerk": 1.1175,
+       "return": 0.5857,
+       "std": 0.2996,
+       "success": 0.8711,
+       "surrogate": -0.05681
+      },
+      {
+       "drift": 0.00303,
+       "iteration": 11,
+       "jerk": 0.9646,
+       "return": 0.6203,
+       "std": 0.2962,
+       "success": 0.875,
+       "surrogate": -0.07889
+      },
+      {
+       "drift": 0.00402,
+       "iteration": 21,
+       "jerk": 0.901,
+       "return": 0.6275,
+       "std": 0.2927,
+       "success": 0.8672,
+       "surrogate": -0.07853
+      },
+      {
+       "drift": 0.00509,
+       "iteration": 31,
+       "jerk": 0.8475,
+       "return": 0.6381,
+       "std": 0.2894,
+       "success": 0.8691,
+       "surrogate": -0.0846
+      },
+      {
+       "drift": 0.00354,
+       "iteration": 41,
+       "jerk": 0.8122,
+       "return": 0.6245,
+       "std": 0.2864,
+       "success": 0.8438,
+       "surrogate": -0.03571
+      },
+      {
+       "drift": 0.00415,
+       "iteration": 51,
+       "jerk": 0.7952,
+       "return": 0.6655,
+       "std": 0.2831,
+       "success": 0.8926,
+       "surrogate": -0.05923
+      },
+      {
+       "drift": 0.00547,
+       "iteration": 61,
+       "jerk": 0.7746,
+       "return": 0.6577,
+       "std": 0.2797,
+       "success": 0.875,
+       "surrogate": -0.07883
+      },
+      {
+       "drift": 0.00452,
+       "iteration": 71,
+       "jerk": 0.7479,
+       "return": 0.6948,
+       "std": 0.2762,
+       "success": 0.916,
+       "surrogate": -0.06542
+      },
+      {
+       "drift": 0.00622,
+       "iteration": 81,
+       "jerk": 0.7311,
+       "return": 0.7079,
+       "std": 0.2728,
+       "success": 0.9297,
+       "surrogate": -0.07889
+      },
+      {
+       "drift": 0.00429,
+       "iteration": 91,
+       "jerk": 0.7054,
+       "return": 0.6664,
+       "std": 0.2694,
+       "success": 0.8691,
+       "surrogate": -0.02866
+      },
+      {
+       "drift": 0.00341,
+       "iteration": 101,
+       "jerk": 0.6763,
+       "return": 0.7045,
+       "std": 0.2659,
+       "success": 0.9121,
+       "surrogate": -0.02882
+      },
+      {
+       "drift": 0.00373,
+       "iteration": 111,
+       "jerk": 0.6665,
+       "return": 0.69,
+       "std": 0.2627,
+       "success": 0.8887,
+       "surrogate": -0.07841
+      },
+      {
+       "drift": 0.00531,
+       "iteration": 121,
+       "jerk": 0.6415,
+       "return": 0.7445,
+       "std": 0.2594,
+       "success": 0.9512,
+       "surrogate": -0.08475
+      },
+      {
+       "drift": 0.00533,
+       "iteration": 131,
+       "jerk": 0.6273,
+       "return": 0.7376,
+       "std": 0.2561,
+       "success": 0.9375,
+       "surrogate": -0.08861
+      },
+      {
+       "drift": 0.00276,
+       "iteration": 141,
+       "jerk": 0.6049,
+       "return": 0.7106,
+       "std": 0.2529,
+       "success": 0.8984,
+       "surrogate": -0.05341
+      },
+      {
+       "drift": 0.00323,
+       "iteration": 151,
+       "jerk": 0.5834,
+       "return": 0.7457,
+       "std": 0.2498,
+       "success": 0.9375,
+       "surrogate": -0.0525
+      },
+      {
+       "drift": 0.00505,
+       "iteration": 161,
+       "jerk": 0.567,
+       "return": 0.7559,
+       "std": 0.2469,
+       "success": 0.9434,
+       "surrogate": -0.07028
+      },
+      {
+       "drift": 0.00342,
+       "iteration": 171,
+       "jerk": 0.5489,
+       "return": 0.774,
+       "std": 0.2439,
+       "success": 0.9609,
+       "surrogate": -0.06446
+      },
+      {
+       "drift": 0.00516,
+       "iteration": 181,
+       "jerk": 0.5453,
+       "return": 0.7622,
+       "std": 0.241,
+       "success": 0.9473,
+       "surrogate": -0.07248
+      },
+      {
+       "drift": 0.00531,
+       "iteration": 191,
+       "jerk": 0.5151,
+       "return": 0.784,
+       "std": 0.2383,
+       "success": 0.9629,
+       "surrogate": -0.07149
+      },
+      {
+       "drift": 0.0061,
+       "iteration": 201,
+       "jerk": 0.5091,
+       "return": 0.7722,
+       "std": 0.2355,
+       "success": 0.9453,
+       "surrogate": -0.07488
+      },
+      {
+       "drift": 0.00738,
+       "iteration": 211,
+       "jerk": 0.4783,
+       "return": 0.7518,
+       "std": 0.2326,
+       "success": 0.9141,
+       "surrogate": -0.02957
+      },
+      {
+       "drift": 0.00566,
+       "iteration": 221,
+       "jerk": 0.4796,
+       "return": 0.7813,
+       "std": 0.2299,
+       "success": 0.9492,
+       "surrogate": -0.04769
+      },
+      {
+       "drift": 0.00465,
+       "iteration": 231,
+       "jerk": 0.4604,
+       "return": 0.7865,
+       "std": 0.2272,
+       "success": 0.9512,
+       "surrogate": -0.04515
+      },
+      {
+       "drift": 0.00839,
+       "iteration": 241,
+       "jerk": 0.4556,
+       "return": 0.793,
+       "std": 0.2246,
+       "success": 0.957,
+       "surrogate": -0.04067
+      },
+      {
+       "drift": 0.00537,
+       "iteration": 251,
+       "jerk": 0.4483,
+       "return": 0.7846,
+       "std": 0.2221,
+       "success": 0.9453,
+       "surrogate": -0.03529
+      },
+      {
+       "drift": 0.00699,
+       "iteration": 261,
+       "jerk": 0.4245,
+       "return": 0.801,
+       "std": 0.2197,
+       "success": 0.957,
+       "surrogate": -0.05366
+      },
+      {
+       "drift": 0.00482,
+       "iteration": 271,
+       "jerk": 0.4119,
+       "return": 0.7805,
+       "std": 0.2173,
+       "success": 0.9297,
+       "surrogate": -0.04743
+      },
+      {
+       "drift": 0.00565,
+       "iteration": 281,
+       "jerk": 0.398,
+       "return": 0.8015,
+       "std": 0.2151,
+       "success": 0.9492,
+       "surrogate": -0.04436
+      },
+      {
+       "drift": 0.00517,
+       "iteration": 291,
+       "jerk": 0.391,
+       "return": 0.7985,
+       "std": 0.2129,
+       "success": 0.9434,
+       "surrogate": -0.03179
+      }
+     ],
+     "mean_action": {
+      "action_rate": 0.2073,
+      "episodes": 2000,
+      "hazard_contact": 0.0215,
+      "jerk": 0.10101,
+      "jerk_on_successes": 0.10119,
+      "previous_command_gain": 0.61406,
+      "saturated_steps": 0.8588,
+      "steps_on_successes": 39.75891,
+      "success": 0.9685,
+      "timeout": 0.01
+     },
+     "sampled": {
+      "action_rate": 0.30133,
+      "episodes": 2000,
+      "hazard_contact": 0.0175,
+      "jerk": 0.38022,
+      "jerk_on_successes": 0.38268,
+      "previous_command_gain": 0.59397,
+      "saturated_steps": 0.80047,
+      "steps_on_successes": 42.76647,
+      "success": 0.9485,
+      "timeout": 0.034
+     },
+     "std": 0.21099
+    },
+    "jerk": {
+     "history": [
+      {
+       "drift": 0.00497,
+       "iteration": 1,
+       "jerk": 1.1175,
+       "return": 0.5474,
+       "std": 0.2996,
+       "success": 0.8711,
+       "surrogate": -0.05526
+      },
+      {
+       "drift": 0.00339,
+       "iteration": 11,
+       "jerk": 0.9511,
+       "return": 0.6099,
+       "std": 0.2961,
+       "success": 0.8906,
+       "surrogate": -0.08587
+      },
+      {
+       "drift": 0.00284,
+       "iteration": 21,
+       "jerk": 0.8725,
+       "return": 0.6034,
+       "std": 0.2928,
+       "success": 0.8477,
+       "surrogate": -0.07458
+      },
+      {
+       "drift": 0.00331,
+       "iteration": 31,
+       "jerk": 0.8262,
+       "return": 0.6104,
+       "std": 0.2896,
+       "success": 0.8418,
+       "surrogate": -0.08646
+      },
+      {
+       "drift": 0.00347,
+       "iteration": 41,
+       "jerk": 0.8054,
+       "return": 0.6072,
+       "std": 0.2866,
+       "success": 0.8301,
+       "surrogate": -0.05279
+      },
+      {
+       "drift": 0.00278,
+       "iteration": 51,
+       "jerk": 0.7789,
+       "return": 0.6277,
+       "std": 0.2832,
+       "success": 0.8477,
+       "surrogate": -0.03777
+      },
+      {
+       "drift": 0.00336,
+       "iteration": 61,
+       "jerk": 0.7592,
+       "return": 0.6721,
+       "std": 0.2798,
+       "success": 0.9004,
+       "surrogate": -0.05914
+      },
+      {
+       "drift": 0.00636,
+       "iteration": 71,
+       "jerk": 0.7237,
+       "return": 0.651,
+       "std": 0.2765,
+       "success": 0.8594,
+       "surrogate": -0.03081
+      },
+      {
+       "drift": 0.00514,
+       "iteration": 81,
+       "jerk": 0.7038,
+       "return": 0.6722,
+       "std": 0.2731,
+       "success": 0.8789,
+       "surrogate": -0.08828
+      },
+      {
+       "drift": 0.00539,
+       "iteration": 91,
+       "jerk": 0.6914,
+       "return": 0.6823,
+       "std": 0.27,
+       "success": 0.8867,
+       "surrogate": -0.06433
+      },
+      {
+       "drift": 0.00269,
+       "iteration": 101,
+       "jerk": 0.6521,
+       "return": 0.6546,
+       "std": 0.2667,
+       "success": 0.8398,
+       "surrogate": -0.04314
+      },
+      {
+       "drift": 0.00422,
+       "iteration": 111,
+       "jerk": 0.6536,
+       "return": 0.6634,
+       "std": 0.2637,
+       "success": 0.8477,
+       "surrogate": -0.07236
+      },
+      {
+       "drift": 0.00586,
+       "iteration": 121,
+       "jerk": 0.6297,
+       "return": 0.6817,
+       "std": 0.2605,
+       "success": 0.8633,
+       "surrogate": -0.05407
+      },
+      {
+       "drift": 0.00356,
+       "iteration": 131,
+       "jerk": 0.6243,
+       "return": 0.7106,
+       "std": 0.2572,
+       "success": 0.8945,
+       "surrogate": -0.10441
+      },
+      {
+       "drift": 0.00523,
+       "iteration": 141,
+       "jerk": 0.5871,
+       "return": 0.7097,
+       "std": 0.2541,
+       "success": 0.8828,
+       "surrogate": -0.06032
+      },
+      {
+       "drift": 0.00475,
+       "iteration": 151,
+       "jerk": 0.5656,
+       "return": 0.719,
+       "std": 0.2509,
+       "success": 0.8887,
+       "surrogate": -0.07471
+      },
+      {
+       "drift": 0.00277,
+       "iteration": 161,
+       "jerk": 0.5654,
+       "return": 0.7492,
+       "std": 0.2479,
+       "success": 0.9238,
+       "surrogate": -0.06609
+      },
+      {
+       "drift": 0.00253,
+       "iteration": 171,
+       "jerk": 0.5433,
+       "return": 0.7564,
+       "std": 0.2446,
+       "success": 0.9238,
+       "surrogate": -0.07031
+      },
+      {
+       "drift": 0.00554,
+       "iteration": 181,
+       "jerk": 0.5401,
+       "return": 0.7538,
+       "std": 0.2416,
+       "success": 0.9199,
+       "surrogate": -0.06171
+      },
+      {
+       "drift": 0.00428,
+       "iteration": 191,
+       "jerk": 0.5037,
+       "return": 0.7856,
+       "std": 0.2387,
+       "success": 0.9434,
+       "surrogate": -0.09497
+      },
+      {
+       "drift": 0.0025,
+       "iteration": 201,
+       "jerk": 0.4986,
+       "return": 0.7559,
+       "std": 0.2359,
+       "success": 0.9062,
+       "surrogate": -0.0592
+      },
+      {
+       "drift": 0.00453,
+       "iteration": 211,
+       "jerk": 0.4799,
+       "return": 0.7863,
+       "std": 0.2331,
+       "success": 0.9375,
+       "surrogate": -0.05309
+      },
+      {
+       "drift": 0.00429,
+       "iteration": 221,
+       "jerk": 0.4882,
+       "return": 0.8005,
+       "std": 0.2303,
+       "success": 0.9551,
+       "surrogate": -0.07004
+      },
+      {
+       "drift": 0.00874,
+       "iteration": 231,
+       "jerk": 0.4591,
+       "return": 0.8129,
+       "std": 0.2274,
+       "success": 0.9609,
+       "surrogate": -0.05336
+      },
+      {
+       "drift": 0.00372,
+       "iteration": 241,
+       "jerk": 0.4364,
+       "return": 0.7724,
+       "std": 0.2246,
+       "success": 0.9062,
+       "surrogate": -0.02882
+      },
+      {
+       "drift": 0.00463,
+       "iteration": 251,
+       "jerk": 0.4448,
+       "return": 0.8033,
+       "std": 0.2218,
+       "success": 0.9434,
+       "surrogate": -0.03471
+      },
+      {
+       "drift": 0.00882,
+       "iteration": 261,
+       "jerk": 0.425,
+       "return": 0.7897,
+       "std": 0.219,
+       "success": 0.9199,
+       "surrogate": -0.05471
+      },
+      {
+       "drift": 0.00367,
+       "iteration": 271,
+       "jerk": 0.4175,
+       "return": 0.8047,
+       "std": 0.2165,
+       "success": 0.9336,
+       "surrogate": -0.03862
+      },
+      {
+       "drift": 0.00713,
+       "iteration": 281,
+       "jerk": 0.4049,
+       "return": 0.8107,
+       "std": 0.214,
+       "success": 0.9375,
+       "surrogate": -0.03497
+      },
+      {
+       "drift": 0.00786,
+       "iteration": 291,
+       "jerk": 0.4029,
+       "return": 0.8303,
+       "std": 0.2114,
+       "success": 0.959,
+       "surrogate": -0.04692
+      }
+     ],
+     "mean_action": {
+      "action_rate": 0.23343,
+      "episodes": 2000,
+      "hazard_contact": 0.026,
+      "jerk": 0.12988,
+      "jerk_on_successes": 0.13072,
+      "previous_command_gain": 0.72762,
+      "saturated_steps": 0.84983,
+      "steps_on_successes": 35.59825,
+      "success": 0.972,
+      "timeout": 0.002
+     },
+     "sampled": {
+      "action_rate": 0.32151,
+      "episodes": 2000,
+      "hazard_contact": 0.0275,
+      "jerk": 0.3857,
+      "jerk_on_successes": 0.38855,
+      "previous_command_gain": 0.69994,
+      "saturated_steps": 0.78446,
+      "steps_on_successes": 38.93504,
+      "success": 0.9545,
+      "timeout": 0.018
+     },
+     "std": 0.20923
+    },
+    "sparse": {
+     "history": [
+      {
+       "drift": 0.00502,
+       "iteration": 1,
+       "jerk": 1.1175,
+       "return": 0.8711,
+       "std": 0.2998,
+       "success": 0.8711,
+       "surrogate": -0.03219
+      },
+      {
+       "drift": 0.00259,
+       "iteration": 11,
+       "jerk": 1.0345,
+       "return": 0.8984,
+       "std": 0.2966,
+       "success": 0.8984,
+       "surrogate": -0.02159
+      },
+      {
+       "drift": 0.00396,
+       "iteration": 21,
+       "jerk": 1.0431,
+       "return": 0.9199,
+       "std": 0.2943,
+       "success": 0.9199,
+       "surrogate": -0.03182
+      },
+      {
+       "drift": 0.00302,
+       "iteration": 31,
+       "jerk": 1.0276,
+       "return": 0.8965,
+       "std": 0.2921,
+       "success": 0.8965,
+       "surrogate": -0.04495
+      },
+      {
+       "drift": 0.00542,
+       "iteration": 41,
+       "jerk": 1.0316,
+       "return": 0.8867,
+       "std": 0.2899,
+       "success": 0.8867,
+       "surrogate": -0.0302
+      },
+      {
+       "drift": 0.00348,
+       "iteration": 51,
+       "jerk": 1.0273,
+       "return": 0.9375,
+       "std": 0.2881,
+       "success": 0.9375,
+       "surrogate": -0.01761
+      },
+      {
+       "drift": 0.00276,
+       "iteration": 61,
+       "jerk": 1.0343,
+       "return": 0.9551,
+       "std": 0.2858,
+       "success": 0.9551,
+       "surrogate": 0.00175
+      },
+      {
+       "drift": 0.00352,
+       "iteration": 71,
+       "jerk": 1.0359,
+       "return": 0.9453,
+       "std": 0.2833,
+       "success": 0.9453,
+       "surrogate": -0.00307
+      },
+      {
+       "drift": 0.00342,
+       "iteration": 81,
+       "jerk": 1.0217,
+       "return": 0.9668,
+       "std": 0.2816,
+       "success": 0.9668,
+       "surrogate": 0.00594
+      },
+      {
+       "drift": 0.0017,
+       "iteration": 91,
+       "jerk": 0.9962,
+       "return": 0.9258,
+       "std": 0.2802,
+       "success": 0.9258,
+       "surrogate": -0.00484
+      },
+      {
+       "drift": 0.0069,
+       "iteration": 101,
+       "jerk": 0.9739,
+       "return": 0.9512,
+       "std": 0.278,
+       "success": 0.9512,
+       "surrogate": -0.01779
+      },
+      {
+       "drift": 0.00482,
+       "iteration": 111,
+       "jerk": 0.9544,
+       "return": 0.9434,
+       "std": 0.2764,
+       "success": 0.9434,
+       "surrogate": -0.00857
+      },
+      {
+       "drift": 0.00627,
+       "iteration": 121,
+       "jerk": 0.9621,
+       "return": 0.957,
+       "std": 0.2748,
+       "success": 0.957,
+       "surrogate": -0.0222
+      },
+      {
+       "drift": 0.0026,
+       "iteration": 131,
+       "jerk": 0.9493,
+       "return": 0.9746,
+       "std": 0.273,
+       "success": 0.9746,
+       "surrogate": -0.00192
+      },
+      {
+       "drift": 0.00695,
+       "iteration": 141,
+       "jerk": 0.9305,
+       "return": 0.959,
+       "std": 0.2724,
+       "success": 0.959,
+       "surrogate": -0.02359
+      },
+      {
+       "drift": 0.00606,
+       "iteration": 151,
+       "jerk": 0.891,
+       "return": 0.9648,
+       "std": 0.2704,
+       "success": 0.9648,
+       "surrogate": -0.01308
+      },
+      {
+       "drift": 0.00453,
+       "iteration": 161,
+       "jerk": 0.8948,
+       "return": 0.9746,
+       "std": 0.2691,
+       "success": 0.9746,
+       "surrogate": -0.00779
+      },
+      {
+       "drift": 0.00275,
+       "iteration": 171,
+       "jerk": 0.9039,
+       "return": 0.9805,
+       "std": 0.268,
+       "success": 0.9805,
+       "surrogate": 0.00341
+      },
+      {
+       "drift": 0.00294,
+       "iteration": 181,
+       "jerk": 0.9273,
+       "return": 0.9766,
+       "std": 0.2669,
+       "success": 0.9766,
+       "surrogate": 0.00034
+      },
+      {
+       "drift": 0.00453,
+       "iteration": 191,
+       "jerk": 0.9179,
+       "return": 0.959,
+       "std": 0.2661,
+       "success": 0.959,
+       "surrogate": -0.01142
+      },
+      {
+       "drift": 0.0049,
+       "iteration": 201,
+       "jerk": 0.912,
+       "return": 0.9609,
+       "std": 0.2648,
+       "success": 0.9609,
+       "surrogate": -0.002
+      },
+      {
+       "drift": 0.00466,
+       "iteration": 211,
+       "jerk": 0.905,
+       "return": 0.9824,
+       "std": 0.2636,
+       "success": 0.9824,
+       "surrogate": -0.01441
+      },
+      {
+       "drift": 0.00299,
+       "iteration": 221,
+       "jerk": 0.8944,
+       "return": 0.9746,
+       "std": 0.2628,
+       "success": 0.9746,
+       "surrogate": 0.00797
+      },
+      {
+       "drift": 0.0041,
+       "iteration": 231,
+       "jerk": 0.8894,
+       "return": 0.9863,
+       "std": 0.2619,
+       "success": 0.9863,
+       "surrogate": 0.00323
+      },
+      {
+       "drift": 0.00251,
+       "iteration": 241,
+       "jerk": 0.8805,
+       "return": 0.9863,
+       "std": 0.2611,
+       "success": 0.9863,
+       "surrogate": -0.01538
+      },
+      {
+       "drift": 0.00336,
+       "iteration": 251,
+       "jerk": 0.8799,
+       "return": 0.957,
+       "std": 0.2601,
+       "success": 0.957,
+       "surrogate": -0.00625
+      },
+      {
+       "drift": 0.00247,
+       "iteration": 261,
+       "jerk": 0.8632,
+       "return": 0.9922,
+       "std": 0.259,
+       "success": 0.9922,
+       "surrogate": -0.00949
+      },
+      {
+       "drift": 0.00577,
+       "iteration": 271,
+       "jerk": 0.893,
+       "return": 0.9629,
+       "std": 0.2581,
+       "success": 0.9629,
+       "surrogate": -0.01442
+      },
+      {
+       "drift": 0.00338,
+       "iteration": 281,
+       "jerk": 0.8681,
+       "return": 0.9746,
+       "std": 0.2568,
+       "success": 0.9746,
+       "surrogate": -0.0054
+      },
+      {
+       "drift": 0.00264,
+       "iteration": 291,
+       "jerk": 0.8833,
+       "return": 0.9902,
+       "std": 0.2557,
+       "success": 0.9902,
+       "surrogate": 0.0005
+      }
+     ],
+     "mean_action": {
+      "action_rate": 0.14308,
+      "episodes": 2000,
+      "hazard_contact": 0.003,
+      "jerk": 0.05234,
+      "jerk_on_successes": 0.05242,
+      "previous_command_gain": 0.19994,
+      "saturated_steps": 0.56138,
+      "steps_on_successes": 31.43375,
+      "success": 0.9925,
+      "timeout": 0.0045
+     },
+     "sampled": {
+      "action_rate": 0.51405,
+      "episodes": 2000,
+      "hazard_contact": 0.0065,
+      "jerk": 0.84477,
+      "jerk_on_successes": 0.84474,
+      "previous_command_gain": 0.18888,
+      "saturated_steps": 0.49507,
+      "steps_on_successes": 36.6848,
+      "success": 0.9835,
+      "timeout": 0.01
+     },
+     "std": 0.25507
+    }
+   },
+   "base": {
+    "mean_action": {
+     "action_rate": 0.08862,
+     "episodes": 2000,
+     "hazard_contact": 0.0055,
+     "jerk": 0.0245,
+     "jerk_on_successes": 0.02467,
+     "previous_command_gain": 0.12426,
+     "saturated_steps": 0.08072,
+     "steps_on_successes": 35.77993,
+     "success": 0.9815,
+     "timeout": 0.013
+    },
+    "sampled": {
+     "action_rate": 0.64917,
+     "episodes": 2000,
+     "hazard_contact": 0.0235,
+     "jerk": 1.10382,
+     "jerk_on_successes": 1.10131,
+     "previous_command_gain": 0.1113,
+     "saturated_steps": 0.21934,
+     "steps_on_successes": 43.82407,
+     "success": 0.864,
+     "timeout": 0.1125
+    },
+    "std": 0.3
+   },
+   "clone_error": 0.018229,
+   "seed": 104
+  },
+  {
+   "arms": {
+    "action_rate": {
+     "history": [
+      {
+       "drift": 0.00501,
+       "iteration": 1,
+       "jerk": 1.1157,
+       "return": 0.6037,
+       "std": 0.2996,
+       "success": 0.8965,
+       "surrogate": -0.05432
+      },
+      {
+       "drift": 0.00476,
+       "iteration": 11,
+       "jerk": 0.9499,
+       "return": 0.6282,
+       "std": 0.2962,
+       "success": 0.8848,
+       "surrogate": -0.04735
+      },
+      {
+       "drift": 0.00361,
+       "iteration": 21,
+       "jerk": 0.8816,
+       "return": 0.6463,
+       "std": 0.2928,
+       "success": 0.8926,
+       "surrogate": -0.06097
+      },
+      {
+       "drift": 0.00759,
+       "iteration": 31,
+       "jerk": 0.8323,
+       "return": 0.6458,
+       "std": 0.2897,
+       "success": 0.877,
+       "surrogate": -0.03284
+      },
+      {
+       "drift": 0.00426,
+       "iteration": 41,
+       "jerk": 0.7989,
+       "return": 0.6518,
+       "std": 0.2863,
+       "success": 0.877,
+       "surrogate": -0.07062
+      },
+      {
+       "drift": 0.00378,
+       "iteration": 51,
+       "jerk": 0.7748,
+       "return": 0.6561,
+       "std": 0.283,
+       "success": 0.875,
+       "surrogate": -0.05472
+      },
+      {
+       "drift": 0.00674,
+       "iteration": 61,
+       "jerk": 0.7548,
+       "return": 0.6376,
+       "std": 0.2795,
+       "success": 0.8457,
+       "surrogate": -0.08165
+      },
+      {
+       "drift": 0.00463,
+       "iteration": 71,
+       "jerk": 0.7466,
+       "return": 0.6588,
+       "std": 0.2763,
+       "success": 0.8691,
+       "surrogate": -0.08266
+      },
+      {
+       "drift": 0.00313,
+       "iteration": 81,
+       "jerk": 0.7303,
+       "return": 0.676,
+       "std": 0.2729,
+       "success": 0.8887,
+       "surrogate": -0.06181
+      },
+      {
+       "drift": 0.00209,
+       "iteration": 91,
+       "jerk": 0.6946,
+       "return": 0.6725,
+       "std": 0.2695,
+       "success": 0.875,
+       "surrogate": -0.0351
+      },
+      {
+       "drift": 0.00435,
+       "iteration": 101,
+       "jerk": 0.6913,
+       "return": 0.7071,
+       "std": 0.2661,
+       "success": 0.916,
+       "surrogate": -0.06361
+      },
+      {
+       "drift": 0.00557,
+       "iteration": 111,
+       "jerk": 0.6576,
+       "return": 0.7382,
+       "std": 0.2628,
+       "success": 0.9473,
+       "surrogate": -0.08212
+      },
+      {
+       "drift": 0.00671,
+       "iteration": 121,
+       "jerk": 0.6471,
+       "return": 0.6949,
+       "std": 0.2595,
+       "success": 0.8906,
+       "surrogate": -0.06912
+      },
+      {
+       "drift": 0.00599,
+       "iteration": 131,
+       "jerk": 0.6344,
+       "return": 0.743,
+       "std": 0.2561,
+       "success": 0.9453,
+       "surrogate": -0.0744
+      },
+      {
+       "drift": 0.00237,
+       "iteration": 141,
+       "jerk": 0.6037,
+       "return": 0.746,
+       "std": 0.2528,
+       "success": 0.9414,
+       "surrogate": -0.07497
+      },
+      {
+       "drift": 0.00498,
+       "iteration": 151,
+       "jerk": 0.5782,
+       "return": 0.7339,
+       "std": 0.2499,
+       "success": 0.9199,
+       "surrogate": -0.04055
+      },
+      {
+       "drift": 0.00432,
+       "iteration": 161,
+       "jerk": 0.5614,
+       "return": 0.7245,
+       "std": 0.247,
+       "success": 0.9023,
+       "surrogate": -0.08559
+      },
+      {
+       "drift": 0.00484,
+       "iteration": 171,
+       "jerk": 0.5382,
+       "return": 0.764,
+       "std": 0.2444,
+       "success": 0.9453,
+       "surrogate": -0.07031
+      },
+      {
+       "drift": 0.00504,
+       "iteration": 181,
+       "jerk": 0.5227,
+       "return": 0.7199,
+       "std": 0.2416,
+       "success": 0.8867,
+       "surrogate": -0.05302
+      },
+      {
+       "drift": 0.00495,
+       "iteration": 191,
+       "jerk": 0.504,
+       "return": 0.7123,
+       "std": 0.2391,
+       "success": 0.873,
+       "surrogate": -0.02684
+      },
+      {
+       "drift": 0.0063,
+       "iteration": 201,
+       "jerk": 0.4867,
+       "return": 0.7474,
+       "std": 0.2364,
+       "success": 0.9121,
+       "surrogate": -0.01993
+      },
+      {
+       "drift": 0.00821,
+       "iteration": 211,
+       "jerk": 0.4805,
+       "return": 0.7713,
+       "std": 0.2337,
+       "success": 0.9375,
+       "surrogate": -0.04323
+      },
+      {
+       "drift": 0.0049,
+       "iteration": 221,
+       "jerk": 0.4733,
+       "return": 0.7689,
+       "std": 0.2313,
+       "success": 0.9316,
+       "surrogate": -0.05581
+      },
+      {
+       "drift": 0.00592,
+       "iteration": 231,
+       "jerk": 0.4568,
+       "return": 0.7852,
+       "std": 0.2289,
+       "success": 0.9473,
+       "surrogate": -0.0548
+      },
+      {
+       "drift": 0.00531,
+       "iteration": 241,
+       "jerk": 0.4537,
+       "return": 0.7715,
+       "std": 0.2264,
+       "success": 0.9277,
+       "surrogate": -0.03992
+      },
+      {
+       "drift": 0.00575,
+       "iteration": 251,
+       "jerk": 0.443,
+       "return": 0.7867,
+       "std": 0.2241,
+       "success": 0.9453,
+       "surrogate": -0.04374
+      },
+      {
+       "drift": 0.00723,
+       "iteration": 261,
+       "jerk": 0.4232,
+       "return": 0.77,
+       "std": 0.2218,
+       "success": 0.918,
+       "surrogate": -0.03914
+      },
+      {
+       "drift": 0.00511,
+       "iteration": 271,
+       "jerk": 0.4095,
+       "return": 0.8035,
+       "std": 0.2196,
+       "success": 0.9551,
+       "surrogate": -0.0408
+      },
+      {
+       "drift": 0.00568,
+       "iteration": 281,
+       "jerk": 0.3948,
+       "return": 0.781,
+       "std": 0.2176,
+       "success": 0.9219,
+       "surrogate": -0.03385
+      },
+      {
+       "drift": 0.00314,
+       "iteration": 291,
+       "jerk": 0.3802,
+       "return": 0.7815,
+       "std": 0.2156,
+       "success": 0.9199,
+       "surrogate": -0.03468
+      }
+     ],
+     "mean_action": {
+      "action_rate": 0.20257,
+      "episodes": 2000,
+      "hazard_contact": 0.01,
+      "jerk": 0.09361,
+      "jerk_on_successes": 0.09359,
+      "previous_command_gain": 0.58444,
+      "saturated_steps": 0.87384,
+      "steps_on_successes": 43.30005,
+      "success": 0.9815,
+      "timeout": 0.0085
+     },
+     "sampled": {
+      "action_rate": 0.29485,
+      "episodes": 2000,
+      "hazard_contact": 0.01,
+      "jerk": 0.37359,
+      "jerk_on_successes": 0.37462,
+      "previous_command_gain": 0.56845,
+      "saturated_steps": 0.82014,
+      "steps_on_successes": 45.91946,
+      "success": 0.925,
+      "timeout": 0.065
+     },
+     "std": 0.21373
+    },
+    "jerk": {
+     "history": [
+      {
+       "drift": 0.00533,
+       "iteration": 1,
+       "jerk": 1.1157,
+       "return": 0.5642,
+       "std": 0.2996,
+       "success": 0.8965,
+       "surrogate": -0.0531
+      },
+      {
+       "drift": 0.00639,
+       "iteration": 11,
+       "jerk": 0.9447,
+       "return": 0.606,
+       "std": 0.2962,
+       "success": 0.8848,
+       "surrogate": -0.06002
+      },
+      {
+       "drift": 0.00305,
+       "iteration": 21,
+       "jerk": 0.8608,
+       "return": 0.6183,
+       "std": 0.2927,
+       "success": 0.8652,
+       "surrogate": -0.0853
+      },
+      {
+       "drift": 0.00398,
+       "iteration": 31,
+       "jerk": 0.8098,
+       "return": 0.6292,
+       "std": 0.2895,
+       "success": 0.8613,
+       "surrogate": -0.06208
+      },
+      {
+       "drift": 0.0033,
+       "iteration": 41,
+       "jerk": 0.7733,
+       "return": 0.6209,
+       "std": 0.2865,
+       "success": 0.8379,
+       "surrogate": -0.06032
+      },
+      {
+       "drift": 0.00475,
+       "iteration": 51,
+       "jerk": 0.762,
+       "return": 0.645,
+       "std": 0.2834,
+       "success": 0.8652,
+       "surrogate": -0.05032
+      },
+      {
+       "drift": 0.00284,
+       "iteration": 61,
+       "jerk": 0.7491,
+       "return": 0.6545,
+       "std": 0.28,
+       "success": 0.8711,
+       "surrogate": -0.09194
+      },
+      {
+       "drift": 0.00407,
+       "iteration": 71,
+       "jerk": 0.7082,
+       "return": 0.6767,
+       "std": 0.2766,
+       "success": 0.8828,
+       "surrogate": -0.09831
+      },
+      {
+       "drift": 0.0034,
+       "iteration": 81,
+       "jerk": 0.7068,
+       "return": 0.6365,
+       "std": 0.2732,
+       "success": 0.834,
+       "surrogate": -0.04435
+      },
+      {
+       "drift": 0.00573,
+       "iteration": 91,
+       "jerk": 0.6834,
+       "return": 0.685,
+       "std": 0.2698,
+       "success": 0.8867,
+       "surrogate": -0.07033
+      },
+      {
+       "drift": 0.00261,
+       "iteration": 101,
+       "jerk": 0.6536,
+       "return": 0.6951,
+       "std": 0.2665,
+       "success": 0.8906,
+       "surrogate": -0.03983
+      },
+      {
+       "drift": 0.00392,
+       "iteration": 111,
+       "jerk": 0.6335,
+       "return": 0.7063,
+       "std": 0.2633,
+       "success": 0.8965,
+       "surrogate": -0.03571
+      },
+      {
+       "drift": 0.00413,
+       "iteration": 121,
+       "jerk": 0.621,
+       "return": 0.6761,
+       "std": 0.2603,
+       "success": 0.8535,
+       "surrogate": -0.04834
+      },
+      {
+       "drift": 0.00422,
+       "iteration": 131,
+       "jerk": 0.5973,
+       "return": 0.7109,
+       "std": 0.2572,
+       "success": 0.8906,
+       "surrogate": -0.05506
+      },
+      {
+       "drift": 0.00532,
+       "iteration": 141,
+       "jerk": 0.5756,
+       "return": 0.7502,
+       "std": 0.2542,
+       "success": 0.9297,
+       "surrogate": -0.08179
+      },
+      {
+       "drift": 0.00662,
+       "iteration": 151,
+       "jerk": 0.5404,
+       "return": 0.695,
+       "std": 0.2511,
+       "success": 0.8516,
+       "surrogate": -0.06663
+      },
+      {
+       "drift": 0.00583,
+       "iteration": 161,
+       "jerk": 0.5275,
+       "return": 0.7477,
+       "std": 0.2482,
+       "success": 0.9082,
+       "surrogate": -0.06603
+      },
+      {
+       "drift": 0.00451,
+       "iteration": 171,
+       "jerk": 0.5122,
+       "return": 0.7281,
+       "std": 0.2454,
+       "success": 0.8809,
+       "surrogate": -0.038
+      },
+      {
+       "drift": 0.00787,
+       "iteration": 181,
+       "jerk": 0.4904,
+       "return": 0.7003,
+       "std": 0.2425,
+       "success": 0.8418,
+       "surrogate": -0.00986
+      },
+      {
+       "drift": 0.00465,
+       "iteration": 191,
+       "jerk": 0.4775,
+       "return": 0.7457,
+       "std": 0.2399,
+       "success": 0.8887,
+       "surrogate": -0.04746
+      },
+      {
+       "drift": 0.0062,
+       "iteration": 201,
+       "jerk": 0.4661,
+       "return": 0.7561,
+       "std": 0.237,
+       "success": 0.9004,
+       "surrogate": -0.01329
+      },
+      {
+       "drift": 0.00696,
+       "iteration": 211,
+       "jerk": 0.4726,
+       "return": 0.7808,
+       "std": 0.2342,
+       "success": 0.9297,
+       "surrogate": -0.05428
+      },
+      {
+       "drift": 0.00405,
+       "iteration": 221,
+       "jerk": 0.448,
+       "return": 0.7805,
+       "std": 0.2315,
+       "success": 0.9199,
+       "surrogate": -0.03003
+      },
+      {
+       "drift": 0.00617,
+       "iteration": 231,
+       "jerk": 0.4437,
+       "return": 0.7985,
+       "std": 0.2288,
+       "success": 0.9375,
+       "surrogate": -0.03873
+      },
+      {
+       "drift": 0.00759,
+       "iteration": 241,
+       "jerk": 0.4286,
+       "return": 0.7788,
+       "std": 0.2261,
+       "success": 0.9102,
+       "surrogate": -0.05466
+      },
+      {
+       "drift": 0.00392,
+       "iteration": 251,
+       "jerk": 0.412,
+       "return": 0.7835,
+       "std": 0.2234,
+       "success": 0.9082,
+       "surrogate": -0.05021
+      },
+      {
+       "drift": 0.00609,
+       "iteration": 261,
+       "jerk": 0.3991,
+       "return": 0.8015,
+       "std": 0.2208,
+       "success": 0.9258,
+       "surrogate": -0.0454
+      },
+      {
+       "drift": 0.00489,
+       "iteration": 271,
+       "jerk": 0.3899,
+       "return": 0.7942,
+       "std": 0.2184,
+       "success": 0.9141,
+       "surrogate": -0.0306
+      },
+      {
+       "drift": 0.00694,
+       "iteration": 281,
+       "jerk": 0.3793,
+       "return": 0.8146,
+       "std": 0.216,
+       "success": 0.9316,
+       "surrogate": -0.05405
+      },
+      {
+       "drift": 0.00642,
+       "iteration": 291,
+       "jerk": 0.3658,
+       "return": 0.8171,
+       "std": 0.2136,
+       "success": 0.9316,
+       "surrogate": -0.03973
+      }
+     ],
+     "mean_action": {
+      "action_rate": 0.23074,
+      "episodes": 2000,
+      "hazard_contact": 0.0365,
+      "jerk": 0.12995,
+      "jerk_on_successes": 0.13044,
+      "previous_command_gain": 0.72898,
+      "saturated_steps": 0.86534,
+      "steps_on_successes": 38.12559,
+      "success": 0.9595,
+      "timeout": 0.004
+     },
+     "sampled": {
+      "action_rate": 0.30772,
+      "episodes": 2000,
+      "hazard_contact": 0.0445,
+      "jerk": 0.36146,
+      "jerk_on_successes": 0.36526,
+      "previous_command_gain": 0.70639,
+      "saturated_steps": 0.80322,
+      "steps_on_successes": 41.10666,
+      "success": 0.9235,
+      "timeout": 0.032
+     },
+     "std": 0.21143
+    },
+    "sparse": {
+     "history": [
+      {
+       "drift": 0.00573,
+       "iteration": 1,
+       "jerk": 1.1157,
+       "return": 0.8965,
+       "std": 0.2996,
+       "success": 0.8965,
+       "surrogate": -0.03929
+      },
+      {
+       "drift": 0.00479,
+       "iteration": 11,
+       "jerk": 1.0677,
+       "return": 0.8867,
+       "std": 0.2969,
+       "success": 0.8867,
+       "surrogate": -0.01519
+      },
+      {
+       "drift": 0.00192,
+       "iteration": 21,
+       "jerk": 1.0514,
+       "return": 0.9082,
+       "std": 0.2939,
+       "success": 0.9082,
+       "surrogate": 0.00918
+      },
+      {
+       "drift": 0.00493,
+       "iteration": 31,
+       "jerk": 1.0518,
+       "return": 0.9258,
+       "std": 0.2914,
+       "success": 0.9258,
+       "surrogate": -0.01085
+      },
+      {
+       "drift": 0.00358,
+       "iteration": 41,
+       "jerk": 1.0148,
+       "return": 0.9336,
+       "std": 0.2893,
+       "success": 0.9336,
+       "surrogate": 0.00433
+      },
+      {
+       "drift": 0.00945,
+       "iteration": 51,
+       "jerk": 1.0024,
+       "return": 0.8965,
+       "std": 0.287,
+       "success": 0.8965,
+       "surrogate": -0.03819
+      },
+      {
+       "drift": 0.00479,
+       "iteration": 61,
+       "jerk": 0.9999,
+       "return": 0.9238,
+       "std": 0.2842,
+       "success": 0.9238,
+       "surrogate": -0.02898
+      },
+      {
+       "drift": 0.00348,
+       "iteration": 71,
+       "jerk": 0.9537,
+       "return": 0.9375,
+       "std": 0.2818,
+       "success": 0.9375,
+       "surrogate": -0.02315
+      },
+      {
+       "drift": 0.00522,
+       "iteration": 81,
+       "jerk": 0.9606,
+       "return": 0.9531,
+       "std": 0.2801,
+       "success": 0.9531,
+       "surrogate": -0.00712
+      },
+      {
+       "drift": 0.00306,
+       "iteration": 91,
+       "jerk": 0.9597,
+       "return": 0.9609,
+       "std": 0.2782,
+       "success": 0.9609,
+       "surrogate": -0.00485
+      },
+      {
+       "drift": 0.00455,
+       "iteration": 101,
+       "jerk": 0.9606,
+       "return": 0.9551,
+       "std": 0.277,
+       "success": 0.9551,
+       "surrogate": -0.03225
+      },
+      {
+       "drift": 0.00315,
+       "iteration": 111,
+       "jerk": 0.9363,
+       "return": 0.9688,
+       "std": 0.2757,
+       "success": 0.9688,
+       "surrogate": -0.00598
+      },
+      {
+       "drift": 0.00235,
+       "iteration": 121,
+       "jerk": 0.9307,
+       "return": 0.957,
+       "std": 0.2741,
+       "success": 0.957,
+       "surrogate": 0.00853
+      },
+      {
+       "drift": 0.00361,
+       "iteration": 131,
+       "jerk": 0.9187,
+       "return": 0.9785,
+       "std": 0.2725,
+       "success": 0.9785,
+       "surrogate": -0.00486
+      },
+      {
+       "drift": 0.00136,
+       "iteration": 141,
+       "jerk": 0.9132,
+       "return": 0.9805,
+       "std": 0.2714,
+       "success": 0.9805,
+       "surrogate": -0.01537
+      },
+      {
+       "drift": 0.00271,
+       "iteration": 151,
+       "jerk": 0.9026,
+       "return": 0.9707,
+       "std": 0.2702,
+       "success": 0.9707,
+       "surrogate": -0.0075
+      },
+      {
+       "drift": 0.0039,
+       "iteration": 161,
+       "jerk": 0.9116,
+       "return": 0.9629,
+       "std": 0.2693,
+       "success": 0.9629,
+       "surrogate": -0.01907
+      },
+      {
+       "drift": 0.00336,
+       "iteration": 171,
+       "jerk": 0.8627,
+       "return": 0.9824,
+       "std": 0.2682,
+       "success": 0.9824,
+       "surrogate": 0.00069
+      },
+      {
+       "drift": 0.00462,
+       "iteration": 181,
+       "jerk": 0.8536,
+       "return": 0.9746,
+       "std": 0.2667,
+       "success": 0.9746,
+       "surrogate": 0.00165
+      },
+      {
+       "drift": 0.00424,
+       "iteration": 191,
+       "jerk": 0.8643,
+       "return": 0.9805,
+       "std": 0.2653,
+       "success": 0.9805,
+       "surrogate": -0.00615
+      },
+      {
+       "drift": 0.00539,
+       "iteration": 201,
+       "jerk": 0.8601,
+       "return": 0.9629,
+       "std": 0.2645,
+       "success": 0.9629,
+       "surrogate": -0.0095
+      },
+      {
+       "drift": 0.0027,
+       "iteration": 211,
+       "jerk": 0.8544,
+       "return": 0.9844,
+       "std": 0.2637,
+       "success": 0.9844,
+       "surrogate": 0.00288
+      },
+      {
+       "drift": 0.00191,
+       "iteration": 221,
+       "jerk": 0.8554,
+       "return": 0.9961,
+       "std": 0.2631,
+       "success": 0.9961,
+       "surrogate": 0.00038
+      },
+      {
+       "drift": 0.00457,
+       "iteration": 231,
+       "jerk": 0.8621,
+       "return": 0.9805,
+       "std": 0.262,
+       "success": 0.9805,
+       "surrogate": -0.00403
+      },
+      {
+       "drift": 0.00179,
+       "iteration": 241,
+       "jerk": 0.8563,
+       "return": 0.9941,
+       "std": 0.261,
+       "success": 0.9941,
+       "surrogate": -0.00215
+      },
+      {
+       "drift": 0.00223,
+       "iteration": 251,
+       "jerk": 0.8201,
+       "return": 0.9902,
+       "std": 0.26,
+       "success": 0.9902,
+       "surrogate": 0.0042
+      },
+      {
+       "drift": 0.00459,
+       "iteration": 261,
+       "jerk": 0.8028,
+       "return": 0.9844,
+       "std": 0.2591,
+       "success": 0.9844,
+       "surrogate": -0.00472
+      },
+      {
+       "drift": 0.00334,
+       "iteration": 271,
+       "jerk": 0.8073,
+       "return": 0.9883,
+       "std": 0.2581,
+       "success": 0.9883,
+       "surrogate": -0.00162
+      },
+      {
+       "drift": 0.00335,
+       "iteration": 281,
+       "jerk": 0.8157,
+       "return": 0.9863,
+       "std": 0.2575,
+       "success": 0.9863,
+       "surrogate": -0.00308
+      },
+      {
+       "drift": 0.00745,
+       "iteration": 291,
+       "jerk": 0.8457,
+       "return": 0.9766,
+       "std": 0.2563,
+       "success": 0.9766,
+       "surrogate": -0.01871
+      }
+     ],
+     "mean_action": {
+      "action_rate": 0.15006,
+      "episodes": 2000,
+      "hazard_contact": 0.0015,
+      "jerk": 0.0556,
+      "jerk_on_successes": 0.05579,
+      "previous_command_gain": 0.25243,
+      "saturated_steps": 0.57465,
+      "steps_on_successes": 31.31804,
+      "success": 0.992,
+      "timeout": 0.0065
+     },
+     "sampled": {
+      "action_rate": 0.50429,
+      "episodes": 2000,
+      "hazard_contact": 0.0,
+      "jerk": 0.81786,
+      "jerk_on_successes": 0.81735,
+      "previous_command_gain": 0.24089,
+      "saturated_steps": 0.50642,
+      "steps_on_successes": 36.75591,
+      "success": 0.9935,
+      "timeout": 0.0065
+     },
+     "std": 0.2555
+    }
+   },
+   "base": {
+    "mean_action": {
+     "action_rate": 0.08725,
+     "episodes": 2000,
+     "hazard_contact": 0.0125,
+     "jerk": 0.02363,
+     "jerk_on_successes": 0.02386,
+     "previous_command_gain": 0.11611,
+     "saturated_steps": 0.06575,
+     "steps_on_successes": 35.72779,
+     "success": 0.9735,
+     "timeout": 0.014
+    },
+    "sampled": {
+     "action_rate": 0.65218,
+     "episodes": 2000,
+     "hazard_contact": 0.0195,
+     "jerk": 1.11075,
+     "jerk_on_successes": 1.10811,
+     "previous_command_gain": 0.10407,
+     "saturated_steps": 0.21724,
+     "steps_on_successes": 43.70235,
+     "success": 0.892,
+     "timeout": 0.0885
+    },
+    "std": 0.3
+   },
+   "clone_error": 0.016157,
+   "seed": 105
+  }
+ ],
+ "schema_version": 1,
+ "scripted_demonstrator": {
+  "action_rate": 0.10932,
+  "episodes": 2000,
+  "hazard_contact": 0.0,
+  "jerk": 0.04861,
+  "jerk_on_successes": 0.04861,
+  "previous_command_gain": 0.0,
+  "saturated_steps": 0.0,
+  "steps_on_successes": 33.402,
+  "success": 1.0,
+  "timeout": 0.0
+ },
+ "seeds": [
+  101,
+  102,
+  103,
+  104,
+  105
+ ],
+ "tool": "tools/run_jerk_reward_study.py",
+ "torch": "2.10.0+cu128",
+ "train_config": {
+  "action_rate_reference": 1.0,
+  "clip": 0.2,
+  "clone_learning_rate": 0.001,
+  "clone_noise": 0.3,
+  "clone_scenes": 2048,
+  "clone_steps": 4000,
+  "group": 8,
+  "hidden": 64,
+  "initial_std": 0.3,
+  "iterations": 300,
+  "jerk_reference": 1.5,
+  "kl_weight": 0.05,
+  "learning_rate": 0.0003,
+  "scenes": 64,
+  "smooth_weight": 0.5,
+  "std_range": [
+   0.02,
+   0.6
+  ],
+  "update_epochs": 4
+ }
+}

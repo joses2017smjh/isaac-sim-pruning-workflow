@@ -20,11 +20,9 @@ reserved by these jobs and 23 were used by smoke runs.
   recordings and tested offline on the other's. One GPU job with a 75-minute
   limit (`22430959`, restricted to `dgxh` at about 10:10); CPU scoring job
   `22430960` follows it. No closed-loop run.
-- [Jerk reward](EVAL_PROTOCOL_JERK_REWARD_2026-12-16.md): a SmoothVLA-style
-  comparison on a fast cut-approach task with no renderer. One small policy is
-  fine-tuned three times, on sparse success alone, with a jerk term and with an
-  action-rate term; five seeds. CPU only, no GPU-minutes. Not a
-  vision-language-action model and not the paper's method.
+- [Jerk reward](EVAL_PROTOCOL_JERK_REWARD_2026-12-16.md): run and scored the
+  same morning (CPU job `22431035`); J0–J3, J5, J6 supported, J4 refuted.
+  [Result](EVAL_PROTOCOL_JERK_REWARD_2026-12-16.md#result--december-16-2026).
 
 Finished and published:
 - [control rerun on a reachable spur](EVAL_PROTOCOL_CONTROL_RERUN_2026-11-25.md#result--november-25-2026),
