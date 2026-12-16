@@ -432,9 +432,10 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
 - [x] The ranged jaw reading built into the gate (December 16), as the user
       decided: a cut with other wood between the jaws is refused. Optional
       input in the Python reference and the C++ node, off by default, centre
-      limit a parameter. Held to 363 recorded readings in both languages; the
-      node matched the reference on every replayed cycle, with the reading off
-      and on. Not yet fed by a simulated sensor.
+      limit a parameter. Held to 363 recorded readings in both languages. With
+      the reading on, the node matched the reference on every replayed cycle;
+      with it off, the node and today's reference both reproduced all 48,223
+      stored verdicts. Not yet fed by a simulated sensor.
       [Section](ROS2_SIL.md#december-16-the-ranged-jaw-reading-in-the-gate).
 - [ ] Publish the jaw-range reading from the simulated tool, so a live run can
       use the gate's new input (needs GPU time; not asked for).

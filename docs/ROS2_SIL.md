@@ -448,11 +448,11 @@ beam. A closure that continues on any other reading stops and latches
 
 | Check | Result |
 |---|---|
-| Off: the node against the verdicts exported on November 25 | 48,223 of 48,223 cycles over 237 captures; 23 of 23 faults held |
+| Off: the node against the verdicts stored on November 25 | 48,223 of 48,223 cycles over 237 captures; 23 of 23 faults held. Today's Python reference also reproduces all 48,223 (`tools/replay_reference_against_stored.py`) |
 | The rule against recorded readings, Python and C++ | 363 of 363 fixture readings at 6 mm and at 8 mm; in Python, all 3,224 distinct readings give the exact answer |
 | On: the node against the Python reference, recorded pose at 6 and 8 mm and tool 20 mm short | 53,733 of 53,733 cycles in 261 scenarios (87 closure captures × 3) |
 | Same outcome per capture as the November 25 scorer (6 mm) | 87 of 87 closure captures |
-| Tool 20 mm short: closures refused before the jaw moved | 87 of 87 |
+| Tool 20 mm short: closures refused before the jaw moved | 48 of 48 held-out (as registered on November 25) and 39 of 39 on the design half |
 | A dropped or malformed reading holds | 3 of 3 |
 
 These are checks that the gate implements the rule, not new evidence that the
