@@ -13,6 +13,10 @@ all, approved by the user that day.
   run on 530 to test the frame-0 stop the replay predicted. The same runs give
   the wider 8 mm centre limit closures it has not seen. Eleven runs, 495
   GPU-minutes at most.
+- [Branch finder](EVAL_PROTOCOL_BRANCH_FINDER_2026-12-16.md): a small network
+  that finds the cut point in the first wrist image, trained on one tree's
+  recordings and tested offline on the other's. One GPU job, 120 GPU-minutes at
+  most. No closed-loop run.
 
 Finished and published:
 - [control rerun on a reachable spur](EVAL_PROTOCOL_CONTROL_RERUN_2026-11-25.md#result--november-25-2026),

@@ -429,6 +429,12 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       wider 8 mm centre limit of the ranged jaw reading on closures it has not
       seen. Same spurs, new runs; not new geometry.
       [Protocol](EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md).
+- [ ] A learned seed (registered December 16): a small network finds the cut
+      point in the first wrist image, replacing the one projection of the known
+      target point. Trained on one tree's recordings, tested offline on the
+      other's, against three baselines that learn nothing. A closed-loop run is
+      proposed only if it hits 80% of held-out targets in each fold.
+      [Protocol](EVAL_PROTOCOL_BRANCH_FINDER_2026-12-16.md).
 - [x] Amended mask-fidelity check for future runs: pixels within 0.01 px of
       the jaw's outline are not judged. The user approved it on October 2,
       and it is registered in the

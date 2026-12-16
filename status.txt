@@ -13,7 +13,7 @@ DEC 16 2026 — USER SAID "lets do all 3" + learned work + Practice_Website + qu
       "same spurs, new runs" (no unseen spur can run: 22182, 22242, 34185 need a shortened-plan mode the runner lacks).
     GPU cap = 700 GPU-minutes total: smoke tests 70 (targets never scored), one run on 530 with ToF ground on 45,
       10 fresh runs 450, branch-finder training + held-out scoring 120. One GPU per task, 45-min sim tasks.
-  PROGRESS (Dec 16, 09:30 am):
+  PROGRESS (Dec 16, 09:45 am; fresh-closures registration pushed at bab4fa3):
     DONE decision 1: ToF ground is the recorder's default (5e99dc0); runner states it for every run; 20 earlier arms
       frozen trees-only; launcher refuses a beneath-ground target unless --allow-beneath-ground.
     DONE registration of the fresh-closures experiment: docs/EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md (G0-G3, C1-C2,
@@ -26,10 +26,14 @@ DEC 16 2026 — USER SAID "lets do all 3" + learned work + Practice_Website + qu
       fresh-straight-20261216, ground-stop-530-20261216 (the last with --allow-beneath-ground), all
       --partition gpu,ampere --constraint 'a40|rtx8000' --minutes-per-task 45, from the pushed registration commit.
       A placeholder job with --begin=16:00 plus the launcher's --after defers the start without a live session.
-    IN PROGRESS branch finder (learned seed, offline): perception/branch_finder.py, tools/build_branch_finder_index.py,
-      tools/train_branch_finder.py, tools/score_branch_finder.py, docs/EVAL_PROTOCOL_BRANCH_FINDER_2026-12-16.md
-      (L0-L3). Not registered until its GPU smoke run passes. First smoke attempt aborted in cuDNN because the login
-      shell's CUDA 12.4 / cuDNN-for-CUDA-13 modules were on LD_LIBRARY_PATH; train.sbatch now unsets it.
+    DONE registration of the branch finder (learned seed, offline only): perception/branch_finder.py,
+      tools/build_branch_finder_index.py, tools/train_branch_finder.py, tools/score_branch_finder.py,
+      docs/EVAL_PROTOCOL_BRANCH_FINDER_2026-12-16.md (L0-L3; folds tree0->tree1 and tree1->tree0; hit = within 8 mm
+      of the oracle seed's surface point; baselines: fixed pixel, nearest surface in a narrow and a wide box).
+      GPU smoke passed (job 22430891, H100, 24 s). The first attempt (22430852) aborted in cuDNN because the login
+      shell's CUDA 12.4 / cuDNN-for-CUDA-13 modules were on LD_LIBRARY_PATH; pruning_work/branch_finder_20261216/
+      train.sbatch now unsets it. The registered index and both trainings run from a clean clone at this commit;
+      the scorer refuses anything else (L0).
     NOT STARTED: centred-spur rule inside the gate (Python reference, C++ node, message); RL comparison in a fast
       non-rendered environment; Practice_Website learning section; study guide update.
     Tooling: pruning_work/worker/worker.sbatch runs shell scripts dropped in worker/queue on a compute node (commits
