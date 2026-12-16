@@ -66,7 +66,17 @@ DEC 16 2026 — USER SAID "lets do all 3" + learned work + Practice_Website + qu
       87/87 closure captures; one tie pose WITH the target accepted (613 -> 614), K4 unchanged. CI green on e54447a.
       AFTER 16:00 (advisor): W1-W3 are scored by the registered float code; count fresh readings where it and the
       gate's exact rule disagree and report that beside the verdicts, labelled unregistered. Do not touch the scorer.
-    NOT STARTED: RL inside Isaac; study guide update.
+    STUDY GUIDE (private artifact) updated to version 16 at ~12:40, pinned to c837531: line refs remapped
+      (pruning_work/study_guide/remap_refs.py), the jaw reading in the gate, storage back under the soft limit,
+      the ground switch as default, the jerk study under P6.2. Branch-finder and fresh-closure results NOT yet in.
+    CI: ROS 2 SIL failed on 73c59ae and c837531 in "Initialize containers": Docker Hub refused the pull of
+      ros:humble-ros-base (oauth token). Nothing under ros2/, hpc/ or .github/ changed since ad89b04 (green). Re-ran
+      once (failed the same way); the next push re-runs it.
+    16:00 BATCH runs from frozen code snapshots (artifacts/vision_robustness/<batch>/code, all 334 tracked files equal
+      9067dd4) and clean clones at 9067dd4, so later commits cannot touch it. After scoring, run the unregistered
+      side note: tools/compare_jaw_rule_arithmetic.py on scored_9067dd4_22430958/cycles.jsonl.gz + beams/ (output
+      outside the repo), and report its counts BESIDE the W verdicts, labelled.
+    NOT STARTED: RL inside Isaac.
     Tooling: pruning_work/worker/worker.sbatch runs shell scripts dropped in worker/queue on a compute node (commits
       need it: the pre-commit hook's ruff cannot start on the login node).
   FACTS: at ~08:55 on Dec 16 the share was at 1,562,292,012 kB, UNDER the 1.5 TiB soft limit (it was 1,917,252,956 kB
