@@ -13,8 +13,31 @@ DEC 16 2026 — USER SAID "lets do all 3" + learned work + Practice_Website + qu
       "same spurs, new runs" (no unseen spur can run: 22182, 22242, 34185 need a shortened-plan mode the runner lacks).
     GPU cap = 700 GPU-minutes total: smoke tests 70 (targets never scored), one run on 530 with ToF ground on 45,
       10 fresh runs 450, branch-finder training + held-out scoring 120. One GPU per task, 45-min sim tasks.
-  FACTS: share is ~293 GiB over the 1.5 TiB soft limit; grace ends ~Dec 20 13:00 (writes fail after). This project
-    is ~150 GiB of 1,828 GiB; Computer_Vision alone is 715 GiB (NOT this project: report, never touch).
+  PROGRESS (Dec 16, 09:30 am):
+    DONE decision 1: ToF ground is the recorder's default (5e99dc0); runner states it for every run; 20 earlier arms
+      frozen trees-only; launcher refuses a beneath-ground target unless --allow-beneath-ground.
+    DONE registration of the fresh-closures experiment: docs/EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md (G0-G3, C1-C2,
+      W1-W4), tools/score_fresh_closures.py + tools/score_centre_limit.py, four target registers. Seen-data numbers for
+      6 mm vs 8 mm from a clean clone: docs/evidence/centre_limit_seen_2026-12-16.json.
+    DONE simulator smoke (never scored): batch smoke-ground-default-20261216, job 22430810, 18143 with
+      planned_pose_jaw_hold_ground: ground mesh in the ToF list, no ToF stop, vision_invalid at frame 21 as in October,
+      configuration matched, 21 min 52 s.
+    TO SUBMIT at 4-5 pm (user's window): fresh-hold-tree0-20261216, fresh-hold-tree1-20261216,
+      fresh-straight-20261216, ground-stop-530-20261216 (the last with --allow-beneath-ground), all
+      --partition gpu,ampere --constraint 'a40|rtx8000' --minutes-per-task 45, from the pushed registration commit.
+      A placeholder job with --begin=16:00 plus the launcher's --after defers the start without a live session.
+    IN PROGRESS branch finder (learned seed, offline): perception/branch_finder.py, tools/build_branch_finder_index.py,
+      tools/train_branch_finder.py, tools/score_branch_finder.py, docs/EVAL_PROTOCOL_BRANCH_FINDER_2026-12-16.md
+      (L0-L3). Not registered until its GPU smoke run passes. First smoke attempt aborted in cuDNN because the login
+      shell's CUDA 12.4 / cuDNN-for-CUDA-13 modules were on LD_LIBRARY_PATH; train.sbatch now unsets it.
+    NOT STARTED: centred-spur rule inside the gate (Python reference, C++ node, message); RL comparison in a fast
+      non-rendered environment; Practice_Website learning section; study guide update.
+    Tooling: pruning_work/worker/worker.sbatch runs shell scripts dropped in worker/queue on a compute node (commits
+      need it: the pre-commit hook's ruff cannot start on the login node).
+  FACTS: at ~08:55 on Dec 16 the share was at 1,562,292,012 kB, UNDER the 1.5 TiB soft limit (it was 1,917,252,956 kB
+    earlier that morning). 4.9 GiB of the drop is this project's regenerable files (scoring clones, CI checkouts, tmp
+    folders); the rest was freed outside this project. No recording was deleted. This project is ~150 GiB;
+    Computer_Vision alone is ~715 GiB (NOT this project: report, never touch).
     Login node submit-a: 400-thread cap shared by 5 Claude sessions; Bash fails intermittently. One process per call,
     export OPENBLAS/OMP/MKL_NUM_THREADS=1, heavy work via sbatch -p share,preempt,dgxh (share is at its CPU cap).
     gh needs -R joses2017smjh/<repo>. Other queued jobs (bash, pf-build, vega_*) are the user's: never touch.

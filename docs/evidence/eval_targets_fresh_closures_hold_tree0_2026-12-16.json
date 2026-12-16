@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "scope": "Fresh closures (docs/EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md): one new run on a spur that already has a recorded closure, with the ground relief in the ToF sensors' mesh list. Same spurs, new runs: not new geometry and not a success rate. Arm planned_pose_jaw_hold_ground: the jaw self-mask and closure-hold arm plus the ground. Label: known-map plan; jaw self-mask; closure hold with freshness and frame-reuse checks waived on held frames. Never pooled with unchanged-gate runs.",
+  "selection_rule": "The ten spurs with a recorded closure in the centred-spur jaw reading's evidence (docs/evidence/jaw_reading_design_2026-11-25.json and jaw_reading_verdicts_2026-11-25.json), each under an arm it has reached closure with. None is beneath the ground in docs/evidence/ground_screen_2026-11-25.json. This register: the five tree0 spurs whose closure was recorded in the October 6 sweep. Entries copied unchanged from the sweep register, including planned_final_tool_quat_wxyz.",
+  "seed": null,
+  "derived_from": [
+    {
+      "path": "docs/evidence/eval_targets_hold_sweep_2026-10-06.json",
+      "sha256": "06a0a404c0501318a88129fde1dfb315c6b66e42b9adf58524ba17a0762f71d0"
+    }
+  ],
+  "targets": [
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 8175,
+      "max_radius_m": 0.006840363952209443,
+      "length_m": 0.04993037910643837,
+      "axis": [
+        0.006100784724047473,
+        0.24478316029784994,
+        0.9695586546776572
+      ],
+      "source_center_m": [
+        -0.17173166697223982,
+        0.4166697097117338,
+        0.8524734790209231
+      ],
+      "planned_final_tool_quat_wxyz": [
+        -0.4820997058990949,
+        0.05816757737420268,
+        0.6579259327176701,
+        0.5756126072038436
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 12261,
+      "max_radius_m": 0.006671451232722041,
+      "length_m": 0.05003225014038707,
+      "axis": [
+        0.2977697408944321,
+        0.7858232488641873,
+        0.5420470486518643
+      ],
+      "source_center_m": [
+        -0.6530116697152456,
+        0.5610147037346563,
+        1.5317662053369907
+      ],
+      "planned_final_tool_quat_wxyz": [
+        -0.4820997058990949,
+        0.05816757737420268,
+        0.6579259327176701,
+        0.5756126072038436
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 12321,
+      "max_radius_m": 0.006688203127229594,
+      "length_m": 0.04994458658055825,
+      "axis": [
+        0.440879668965377,
+        0.7952411315538767,
+        0.41619305637875503
+      ],
+      "source_center_m": [
+        -0.6345999995867412,
+        0.6004356852209434,
+        1.5556516670530203
+      ],
+      "planned_final_tool_quat_wxyz": [
+        -0.4820997058990949,
+        0.05816757737420268,
+        0.6579259327176701,
+        0.5756126072038436
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 21386,
+      "max_radius_m": 0.006622648922021299,
+      "length_m": 0.04951437074465925,
+      "axis": [
+        -0.03381041526207652,
+        0.1830847935452112,
+        0.9825155541732218
+      ],
+      "source_center_m": [
+        0.9802016665538152,
+        0.764726015118514,
+        2.1335847330899242
+      ],
+      "planned_final_tool_quat_wxyz": [
+        -0.4820997058990949,
+        0.05816757737420268,
+        0.6579259327176701,
+        0.5756126072038436
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 28610,
+      "max_radius_m": 0.004496192900095077,
+      "length_m": 0.04889568703356921,
+      "axis": [
+        0.07821736044150714,
+        0.5089965461096199,
+        0.8572074198080891
+      ],
+      "source_center_m": [
+        -0.3087864401987043,
+        1.1998165517571633,
+        2.5562041208644906
+      ],
+      "planned_final_tool_quat_wxyz": [
+        -0.4820997058990949,
+        0.05816757737420268,
+        0.6579259327176701,
+        0.5756126072038436
+      ]
+    }
+  ],
+  "target_count": 5
+}

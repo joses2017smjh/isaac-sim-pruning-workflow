@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "scope": "Fresh closures (docs/EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md): one new run on a spur that already has a recorded closure, with the ground relief in the ToF sensors' mesh list. Same spurs, new runs: not new geometry and not a success rate. Arm planned_pose_jaw_hold_ground: the jaw self-mask and closure-hold arm plus the ground. Label: known-map plan; jaw self-mask; closure hold with freshness and frame-reuse checks waived on held frames. Never pooled with unchanged-gate runs.",
+  "selection_rule": "The ten spurs with a recorded closure in the centred-spur jaw reading's evidence (docs/evidence/jaw_reading_design_2026-11-25.json and jaw_reading_verdicts_2026-11-25.json), each under an arm it has reached closure with. None is beneath the ground in docs/evidence/ground_screen_2026-11-25.json. This register: the three tree1 spurs that reached closure under the jaw-hold arm. 14944 and 15004 are copied unchanged from the September 30 jaw-hold registers (planned orientation null: the home orientation); 36786 from the October 6 sweep register.",
+  "seed": null,
+  "derived_from": [
+    {
+      "path": "docs/evidence/eval_targets_jaw_hold_b_2026-09-30.json",
+      "sha256": "c0f53023a2aa3faa7e4edb12debbe60735f4d0a418659dba07a0fbc0bbc6674b"
+    },
+    {
+      "path": "docs/evidence/eval_targets_jaw_hold_c_2026-09-30.json",
+      "sha256": "f2689da48287e423c8342c952f5cb375d52b459609e34650267b5b8908a74c69"
+    },
+    {
+      "path": "docs/evidence/eval_targets_hold_sweep_2026-10-06.json",
+      "sha256": "06a0a404c0501318a88129fde1dfb315c6b66e42b9adf58524ba17a0762f71d0"
+    }
+  ],
+  "targets": [
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 14944,
+      "max_radius_m": 0.006743434528356521,
+      "length_m": 0.0499773861245249,
+      "axis": [
+        0.5616836785147071,
+        0.6359413333272389,
+        -0.5292353596049308
+      ],
+      "source_center_m": [
+        -2.121083335081736,
+        -0.4009110900757491,
+        1.1044705358404185
+      ],
+      "planned_final_tool_quat_wxyz": null
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 15004,
+      "max_radius_m": 0.006705059199213658,
+      "length_m": 0.04906715878566724,
+      "axis": [
+        -0.6428618632212191,
+        -0.24785591628383538,
+        0.7247731159327327
+      ],
+      "source_center_m": [
+        -2.1508416732152305,
+        -0.4228489409416873,
+        1.1354093040215787
+      ],
+      "planned_final_tool_quat_wxyz": null
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 36786,
+      "max_radius_m": 0.007867785502709179,
+      "length_m": 0.15003741690316674,
+      "axis": [
+        -0.18865347658733492,
+        -0.34608486924484033,
+        0.9190403304813634
+      ],
+      "source_center_m": [
+        0.7866949156179266,
+        -1.0026142256108481,
+        3.259938024436789
+      ],
+      "planned_final_tool_quat_wxyz": [
+        -0.4820997058990949,
+        0.05816757737420268,
+        0.6579259327176701,
+        0.5756126072038436
+      ]
+    }
+  ],
+  "target_count": 3
+}

@@ -1,11 +1,18 @@
 # Pending work and stretch goals
 
-Updated November 25, 2026. Job details are in [SLURM_JOBS.md](../SLURM_JOBS.md)
+Updated December 16, 2026. Job details are in [SLURM_JOBS.md](../SLURM_JOBS.md)
 and results in the [roadmap](ROADMAP.md).
 
 ## Queued
 
-Nothing is queued.
+Registered December 16, 2026 and not yet submitted. Cap: 700 GPU-minutes in
+all, approved by the user that day.
+
+- [Fresh closures](EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md): one new run on
+  each of the ten spurs with a recorded closure, with the ToF ground on, and one
+  run on 530 to test the frame-0 stop the replay predicted. The same runs give
+  the wider 8 mm centre limit closures it has not seen. Eleven runs, 495
+  GPU-minutes at most.
 
 Finished and published:
 - [control rerun on a reachable spur](EVAL_PROTOCOL_CONTROL_RERUN_2026-11-25.md#result--november-25-2026),
@@ -50,6 +57,10 @@ Finished and published:
 - **Storage.** On November 22 the share held 1.71 TiB against the 1.5 TiB soft
   quota, with 3 weeks 6 days of grace left (to about December 19). This
   repository's directory is about 139 GiB of that.
+  **December 16:** the share is at 1.46 TiB, under the soft quota. 4.9 GiB of
+  that drop is this project's regenerable files (scoring clones, CI checkouts,
+  temporary folders); the rest was freed outside this project. No recording
+  was deleted.
 - **A reading that tells the target from other wood (tested November 25).**
   The one-beam jaw-presence rule accepted 5 of 87 closures with the jaw 20 mm
   short. A ranged rule (one centred spur and nothing else in the gap) was then
@@ -64,6 +75,13 @@ Finished and published:
   any revision needs recordings on targets neither half used, which means GPU
   time. Publishing a reading from the simulated tool also needs GPU time. None
   has been asked for.
+  **Decided December 16:** the user chose to refuse a cut with other wood
+  between the jaws, and to test the 8 mm limit on fresh runs of the ten spurs
+  with a recorded closure
+  ([protocol](EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md)). They are the same
+  spurs, not unseen ones: the three unseen spurs with a plan need a
+  shortened-plan mode the runner does not have. Building the rule into the gate
+  is not done yet.
 - **The cut closes near the jaw tips (found November 25).** In the nine usable
   runs of the mouth study the spur's centre was 9.4 to 12.8 mm ahead of the mouth
   centre when the cut became ready. Whether to change the approach so it closes
@@ -82,6 +100,10 @@ Finished and published:
   on and the robot beneath the ground (the frame-0 stop on 530 is a replay
   only; it needs GPU time that has not been approved), and a ground check for
   planned paths.
+  **Decided December 16:** the switch is the default
+  ([what changed](GROUND_AUDIT_2026-11-25.md#december-16-the-switch-becomes-the-default)),
+  and one run on 530 with the robot beneath the ground is registered. Still
+  open: a ground check for planned paths.
 - **Blind ToF cycles per sensor.** One dead sensor is invisible to the gate
   today (the documented non-stopping fault). Listed with the jaw-presence
   milestone and deferred to its own change.

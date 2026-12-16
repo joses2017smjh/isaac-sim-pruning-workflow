@@ -224,3 +224,13 @@ One GPU per task (`sacct`, `gres/gpu=1`).
 
 The unused part of each cap is not carried over to anything else. Storage is
 about 0.34 GB per run, 1.4 GB in all, against the 0.7 GB per run estimated.
+
+## Addendum — December 16, 2026
+
+Nothing above is edited. The protocol says the switch "stays off by default
+afterwards; making it the default is a separate decision". On December 16,
+2026 the user made that decision: the ToF sensors cast against the ground by
+default ([what changed](GROUND_AUDIT_2026-11-25.md#december-16-the-switch-becomes-the-default)).
+Both arms of this protocol are unchanged. `planned_pose_jaw_hold_ctl` is frozen
+as trees-only and `planned_pose_jaw_hold_ctl_tof_ground` still names the
+ground, so a rerun of either records against the same meshes as here.

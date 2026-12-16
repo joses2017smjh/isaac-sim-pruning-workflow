@@ -168,6 +168,28 @@ predictions were supported.
   frame 0. In the one simulator run the ground was in view and far away, so the
   switch had nothing to stop. It stays off by default.
 
+## December 16: the switch becomes the default
+
+On December 16, 2026 the user decided that the ToF sensors cast against the
+ground by default. The sections above describe the switch as it was on
+November 25 and are unchanged.
+
+- **The recorder's default is on.** `PRUNING_TOF_GROUND` unset now means the
+  ground is in the ToF mesh list. The runner sets the variable for every run,
+  so no run depends on the default.
+- **Earlier arms are frozen as trees-only.** The twenty arms registered before
+  December 16 that do not name the ground run with it off, so a rerun of one
+  still lists the meshes its protocol describes. The November 25 switch arm
+  names the ground and keeps it. Two new arms add the ground to an earlier arm
+  and change nothing else.
+- **The launcher refuses a target the screen puts beneath the ground.** It
+  reads the [screen](evidence/ground_screen_2026-11-25.json) and stops unless
+  `--allow-beneath-ground` is given.
+
+The first registered runs with the ground on by default, and one simulator run
+on 530 that tests the replay's frame-0 stop, are in the
+[fresh-closures protocol](EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md).
+
 ## What this audit does not say
 
 - **It does not explain any recorded stop.** No hazard contact, ToF stop or

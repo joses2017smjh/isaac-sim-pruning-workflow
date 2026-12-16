@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "scope": "Fresh closures (docs/EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md): one new run on a spur that already has a recorded closure, with the ground relief in the ToF sensors' mesh list. Same spurs, new runs: not new geometry and not a success rate. Arm baseline_ground: the unchanged straight approach plus the ground. These two spurs' recorded closures all came from the straight approach, so they are repeated under it.",
+  "selection_rule": "The ten spurs with a recorded closure in the centred-spur jaw reading's evidence (docs/evidence/jaw_reading_design_2026-11-25.json and jaw_reading_verdicts_2026-11-25.json), each under an arm it has reached closure with. None is beneath the ground in docs/evidence/ground_screen_2026-11-25.json. This register: tree0 8235 (the recorder's default target; entry copied unchanged from the screened tree0 pool, as no earlier register lists it) and tree1 14884 (copied unchanged from the September 23 listed register).",
+  "seed": null,
+  "derived_from": [
+    {
+      "path": "docs/evidence/screened_pool_tree0_2026-10-04.json",
+      "sha256": "3e4b6f3e7e99c7599819e68877b75c03228ff0049874e0b2e7561ee49282fc4d"
+    },
+    {
+      "path": "docs/evidence/eval_targets_tree1_listed_2026-09-23.json",
+      "sha256": "e428ed18c3d16153388c5b97f01ee4d37bc4b3c5d6a591bfa06dbeadd44b7b11"
+    }
+  ],
+  "targets": [
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 8235,
+      "max_radius_m": 0.0067835999828273555,
+      "length_m": 0.04992177715716928,
+      "axis": [
+        -0.07250704382470434,
+        0.4663907755357364,
+        0.8816021625943171
+      ],
+      "source_center_m": [
+        -0.17339166725675265,
+        0.4343857376949797,
+        0.8986173171303136
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 14884,
+      "max_radius_m": 0.006720446984705388,
+      "length_m": 0.05007074893956549,
+      "axis": [
+        0.4194054901510908,
+        0.6742459192825327,
+        -0.6078581044635134
+      ],
+      "source_center_m": [
+        -2.096596678098043,
+        -0.3682015012146123,
+        1.076078801714511
+      ]
+    }
+  ],
+  "target_count": 2
+}

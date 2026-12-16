@@ -423,6 +423,12 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       supported; 102 of 180 reserved GPU-minutes used. One spur, not a success
       rate, not pooled.
       [Protocol and result](EVAL_PROTOCOL_CONTROL_RERUN_2026-11-25.md#result--november-25-2026).
+- [ ] Fresh closures with the ToF ground on (registered December 16): one new
+      run on each of the ten spurs with a recorded closure, and one run on 530
+      to test the frame-0 stop the replay predicted. The same runs test the
+      wider 8 mm centre limit of the ranged jaw reading on closures it has not
+      seen. Same spurs, new runs; not new geometry.
+      [Protocol](EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md).
 - [x] Amended mask-fidelity check for future runs: pixels within 0.01 px of
       the jaw's outline are not judged. The user approved it on October 2,
       and it is registered in the

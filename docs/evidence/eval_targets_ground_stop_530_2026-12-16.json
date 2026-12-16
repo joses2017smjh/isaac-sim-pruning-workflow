@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "scope": "Ground stop (docs/EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md): one run of the jaw self-mask and closure-hold arm on control 530 with the ground relief in the ToF sensors' mesh list. The robot is beneath the orchard's ground for this spur (docs/GROUND_AUDIT_2026-11-25.md), so this is not a physical scene and not a task result: it tests whether the existing ToF clearance check stops the arm at frame 0 once the sensors can see the ground.",
+  "selection_rule": "Control 530, the one spur every recording of which has the robot beneath the ground and four of which cut and detached. Entry copied unchanged from the September 30 jaw-hold register, including planned_final_tool_quat_wxyz. Launched with --allow-beneath-ground.",
+  "seed": null,
+  "derived_from": [
+    {
+      "path": "docs/evidence/eval_targets_jaw_hold_b_2026-09-30.json",
+      "sha256": "c0f53023a2aa3faa7e4edb12debbe60735f4d0a418659dba07a0fbc0bbc6674b"
+    }
+  ],
+  "targets": [
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 530,
+      "max_radius_m": 0.0049202724425022526,
+      "length_m": 0.04787710930189219,
+      "axis": [
+        0.8678482780408019,
+        -0.08091452009686302,
+        -0.49019609008957793
+      ],
+      "source_center_m": [
+        -0.3856199989716212,
+        0.12683776568005367,
+        0.5184510511230163
+      ],
+      "planned_final_tool_quat_wxyz": [
+        -0.0036999055611158134,
+        -0.3523910053343818,
+        0.34939108190645,
+        0.8681778400434457
+      ]
+    }
+  ],
+  "target_count": 1
+}
