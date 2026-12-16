@@ -82,6 +82,11 @@ FAULT_CYCLES = 10
 FAULT_TAIL = 6
 PROPOSAL_SHIFT_M = 0.001
 SETTLE_S = 1.5
+# The node publishes a cycle's command, jaw and decision on three topics, and rclpy does not order callbacks across
+# topics, so a command can land after the jaw and decision the loop waits for. After the last cycle the harness
+# waits this long and fills in commands that arrived late, counting them (December 16, 2026: before this, 2 of 261
+# jaw-presence scenarios reported one missing command each, with every decision and jaw present).
+LATE_OUTPUT_S = 0.25
 # Jaw presence (off in everything above; see docs/EVAL_PROTOCOL_JAW_PRESENCE_2026-11-25.md).
 JAW_FRAME = "mock_pruner__tool0"
 JAW_MIN_BEAMS = 1
@@ -339,9 +344,16 @@ def run_cycles(
                     "round_trip_s": time.monotonic() - started,
                 }
             )
+        harness.spin_until(lambda: False, LATE_OUTPUT_S)
+        late = 0
+        for row in rows:
+            stamp = row["record"]["stamp_ns"]
+            if row["command"] is None and stamp in harness.commands:
+                row["command"] = harness.commands[stamp]
+                late += 1
     finally:
         code, log = stop_gate(process)
-    return rows, {"returncode": code, "log_tail": log}
+    return rows, {"returncode": code, "log_tail": log, "late_commands": late}
 
 
 # ----------------------------------------------------------------------------- comparison
@@ -630,6 +642,7 @@ def run_fault(harness, executable, records, name, spec):
         "forwarding_problems": dict(forwarding),
         "held_cycles_commanding_motion": moved_while_held,
         "gate_returncode": log["returncode"],
+        "late_commands": log["late_commands"],
     }
     if reason is None:
         outcome["ok"] = not held and not outcome["forwarding_problems"]
@@ -701,6 +714,7 @@ def run_jaw_scenario(harness, executable, records):
         "forwarding_problems": dict(forwarding),
         "held_cycles_commanding_motion": moved_while_held,
         "gate_returncode": log["returncode"],
+        "late_commands": log["late_commands"],
     }
 
 
@@ -744,6 +758,7 @@ def run_jaw_input_fault(harness, executable, records, action, reason):
         "forwarding_problems": dict(forwarding),
         "held_cycles_commanding_motion": moved_while_held,
         "gate_returncode": log["returncode"],
+        "late_commands": log["late_commands"],
     }
     outcome["ok"] = (
         outcome["first_hold_index"] == expected_index
@@ -856,6 +871,7 @@ def run_ranges_scenario(harness, executable, records, config):
         "forwarding_problems": dict(forwarding),
         "held_cycles_commanding_motion": moved_while_held,
         "gate_returncode": log["returncode"],
+        "late_commands": log["late_commands"],
     }
 
 
@@ -899,6 +915,7 @@ def run_ranges_input_fault(harness, executable, records, action, reason, config)
         "forwarding_problems": dict(forwarding),
         "held_cycles_commanding_motion": moved_while_held,
         "gate_returncode": log["returncode"],
+        "late_commands": log["late_commands"],
     }
     outcome["ok"] = (
         outcome["first_hold_index"] == expected_index
@@ -1058,6 +1075,7 @@ def main(argv=None):
                 forwarding, _ = check_outputs(rows)
                 counts.update({f"forwarding_{k}": v for k, v in forwarding.items()})
                 counts["gate_returncode_nonzero"] = int(log["returncode"] not in (0, -2, None))
+                counts["late_commands"] = log["late_commands"]
                 per_capture[label] = dict(counts)
                 for key, value in counts.items():
                     if key == "round_trip_ms_max":

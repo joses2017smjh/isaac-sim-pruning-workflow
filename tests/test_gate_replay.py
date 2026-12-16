@@ -140,3 +140,61 @@ def test_a_beam_reading_is_attached_only_to_its_own_cycles(replay):
         replay.attach_beams(rows, moved)
     with pytest.raises(ValueError, match="different lengths"):
         replay.attach_beams(rows[:3], reading)
+
+
+# ---- the ranged jaw reading (December 16, 2026) -----------------------------------------------------------------
+
+SPUR_MM = [[11.0, 11.0], [11.0, 11.0], [-1.0, -1.0]]
+OTHER_WOOD_MM = [[11.0, 11.0], [11.0, 11.0], [2.0, 26.0]]
+
+
+def ranged(replay, rows, ranges, back=None):
+    reading = {
+        "index": [row["index"] for row in rows],
+        "stamp_ns": [row["stamp_ns"] for row in rows],
+        "pose_digest": [replay.pose_digest(row["tool_pose_wxyz"]) for row in rows],
+        "gap_mm": [32.0] * len(rows),
+        "ranges": [ranges] * len(rows),
+        "back_ranges": [back or ranges] * len(rows),
+    }
+    return reading
+
+
+def test_ranges_are_joined_per_cycle_and_converted_once(replay):
+    rows = closure(None)
+    reading = ranged(replay, rows, SPUR_MM, back=OTHER_WOOD_MM)
+    joined = replay.attach_ranges(rows, reading)
+    assert joined[0]["jaw_ranges"] == {"gap_mm": 32.0, "ranges": SPUR_MM}
+    assert "jaw_ranges" not in rows[0] and "_gap_mm" not in joined[0]
+    assert replay.attach_ranges(rows, reading, "back_ranges")[3]["jaw_ranges"]["ranges"] == OTHER_WOOD_MM
+    metres = replay.ranges_m(joined[0]["jaw_ranges"])
+    assert metres.gap_m == pytest.approx(0.032)
+    assert metres.near_m == pytest.approx((0.011, 0.011, -1.0)) and metres.far_m[2] == -1.0
+    assert replay.ranges_m(None) is None
+    moved = {**reading, "stamp_ns": [0] + reading["stamp_ns"][1:]}
+    with pytest.raises(ValueError, match="different cycle"):
+        replay.attach_ranges(rows, moved)
+
+
+def test_with_the_reading_on_a_centred_spur_keeps_the_closure(replay):
+    from isaaclab_pruning.task.jaw_reading import JawReadingConfig
+
+    rows = replay.attach_ranges(closure(None), ranged(replay, closure(None), SPUR_MM))
+    on = replay.replay(rows, node_rules=True, jaw_reading=JawReadingConfig(), ranges_key="jaw_ranges")
+    off = replay.replay(rows, node_rules=True)
+    assert [(r["passed"], r["reason"], r["gated_jaw"]) for r in on] == [
+        (r["passed"], r["reason"], r["gated_jaw"]) for r in off
+    ]
+    assert all(r["jaw_reading_ok"] for r in on) and all(r["jaw_reading_ok"] is None for r in off)
+
+
+def test_with_the_reading_on_other_wood_stops_the_closure_before_the_jaw_moves(replay):
+    from isaaclab_pruning.task.jaw_reading import JawReadingConfig
+
+    rows = replay.attach_ranges(closure(None), ranged(replay, closure(None), OTHER_WOOD_MM))
+    verdicts = replay.replay(rows, node_rules=True, jaw_reading=JawReadingConfig(), ranges_key="jaw_ranges")
+    assert replay.first_hold(verdicts, rows) == (3, "jaw_reading_refused_during_closure")
+    assert max(r["gated_jaw"] for r in verdicts) == 0.0
+    assert verdicts[2]["passed"] and not verdicts[2]["closure_authorized"] and verdicts[2]["jaw_reading_ok"] is False
+    missing = replay.replay(closure(None), jaw_reading=JawReadingConfig(), ranges_key="jaw_ranges")
+    assert replay.first_hold(missing, closure(None)) == (0, "jaw_reading_missing")

@@ -29,7 +29,7 @@ NO_RETURN_M = -1.0
 #: Limits are inclusive, with this allowance for floating-point rounding. Casts quantise ranges to 0.1 mm, so many
 #: recorded beams sit exactly on the 6 mm limit, and in metres the arithmetic can land a few attometres either
 #: side of it. With the allowance the rule gives the exact decimal answer on every recorded reading; without it,
-#: 131 recorded closure readings flip (tools/build_jaw_reading_fixture.py checks this). A nanometre is far below
+#: 131 readings at recorded poses flip (tools/build_jaw_reading_fixture.py checks this). A nanometre is far below
 #: anything a sensor resolves. Near + far can also exceed the gap by a little on a beam that grazes the spur; like
 #: the registered rule, this rule does not treat that as an error.
 LIMIT_ROUNDING_ALLOWANCE_M = 1.0e-9
