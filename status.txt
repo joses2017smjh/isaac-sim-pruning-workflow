@@ -94,13 +94,15 @@ DEC 16 2026 — USER SAID "lets do all 3" + learned work + Practice_Website + qu
       Jerk before the limit (registered 5fdda9b, run 22433840, recorded dbcd356): K0, K2-K6 supported, K1 refuted
         (at the limit LESS than sparse: 39% vs 50%; after-limit arm 81%; starting policy 21%, so it still saturates
         more than it started). Mean-action jerk 0.063 vs 0.126 (after) and 0.055 (sparse); both arms cost ~5 points.
-      Practice_Website e87aac3 (after dcb8460): lesson 4 follow-up, lesson 5 per-target correction, lesson 1 and
-        index status, ten-not-eleven fix. The user's own site-wide password gate now covers it.
-      Study guide v17 (1797476976-f077) pinned to 020ee08: fresh closures, 8 mm default, per-target side check,
-        jerk follow-up under P6.2, G1 under P0.6. Later commits only touch docs.
+      Practice_Website c094fb4: lesson 4 follow-up (with the starting-policy row), lesson 5 per-target
+        correction, lesson 1 gains the ToF ground result, index status, ten-not-eleven fix. The user's own
+        site-wide password gate now covers it.
+      Study guide v18 (1797477432-87e0) pinned to fb8de64: fresh closures, 8 mm default, per-target side check,
+        jerk follow-up under P6.2, the 530 ground stop under P0.6.
       CORRECTION 020ee08: the fresh-closure protocol has TEN predictions (G0-G3, C1, C2, W1-W4), not eleven.
-      Pages deploy failed on 020ee08 ("No artifacts named github-pages"; re-run once, failed again): docs site
-        behind until a push deploys cleanly. Foundation and ROS 2 SIL green on every commit tonight.
+      Pages deploy failed on 020ee08 (the known flake; one re-run failed too); fb8de64 deployed cleanly, so the
+        docs site is current. Foundation and ROS 2 SIL green on every commit tonight.
+      SHUT DOWN ~19:30: STOP files in worker/queue and queue2; pending successor worker 22433780 cancelled.
       GPU used today: 321 of the 700 approved. The rest is NOT pre-approved for anything else.
       CI green on 9fc56de, 5fdda9b, e1c2f58, 1d69031 (Docker Hub outage over).
     Tooling: pruning_work/worker/worker.sbatch runs shell scripts dropped in worker/queue on a compute node (commits
