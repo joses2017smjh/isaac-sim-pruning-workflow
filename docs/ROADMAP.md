@@ -462,8 +462,9 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       SmoothVLA experiment only.
       [Protocol and result](EVAL_PROTOCOL_JERK_REWARD_2026-12-16.md#result--december-16-2026).
 - [ ] Jerk measured before the command limit, on the same toy, with the
-      policy evaluated without noise: the follow-up the result points to. Not
-      registered.
+      policy evaluated without noise: the follow-up the result points to.
+      Registered December 16 (K0–K6, seeds 201–205, CPU only).
+      [Protocol](EVAL_PROTOCOL_JERK_BEFORE_LIMIT_2026-12-16.md).
 - [x] Amended mask-fidelity check for future runs: pixels within 0.01 px of
       the jaw's outline are not judged. The user approved it on October 2,
       and it is registered in the

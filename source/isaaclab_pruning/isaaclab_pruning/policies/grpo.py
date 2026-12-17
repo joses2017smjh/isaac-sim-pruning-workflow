@@ -16,7 +16,10 @@ Rewards (``episode_return``), for one finished episode:
   sparse        1 on success, else 0
   jerk          success x (1 - weight x jerk term)         the smoothness-scaled success
   action_rate   success x (1 - weight x action-rate term)  the usual smoothness penalty, for comparison
-Both terms are the episode's mean measure over a fixed reference, capped at 1.
+  jerk_requested  success x (1 - weight x jerk term), the jerk measured on the command as requested, before the
+                  limit (the December 16 follow-up; a policy cannot satisfy it by asking for more than the limit)
+Every term is the episode's mean measure over a fixed reference, capped at 1. ``jerk`` and ``action_rate`` are
+measured on the command as executed, after the limit.
 """
 
 from __future__ import annotations
@@ -29,6 +32,8 @@ import torch
 from . import cut_approach_env as task
 
 ARMS = ("sparse", "jerk", "action_rate")
+#: Arms of the follow-up study (docs/EVAL_PROTOCOL_JERK_BEFORE_LIMIT_2026-12-16.md).
+BEFORE_LIMIT_ARMS = ("sparse", "jerk", "jerk_requested")
 
 
 @dataclass(frozen=True)
@@ -103,6 +108,10 @@ def rollout(policy, scenes: dict, generator: torch.Generator, env_config=None, *
     actions = torch.stack(actions)
     valid = torch.stack(valid)
     measures = task.trajectory_measures(actions.clamp(-1.0, 1.0), valid)
+    # The same measures on the command as requested, before the limit cuts it (and its noise) off.
+    requested = task.trajectory_measures(actions, valid)
+    live = valid.to(actions.dtype)
+    excess = (actions.abs() - 1.0).clamp_min(0.0).amax(dim=-1)
     return {
         "observations": torch.stack(observations),
         "actions": actions,
@@ -112,11 +121,14 @@ def rollout(policy, scenes: dict, generator: torch.Generator, env_config=None, *
         "steps": env.steps.clone(),
         "success": env.outcome == task.OUTCOMES.index("success"),
         **measures,
+        "jerk_requested": requested["jerk"],
+        "action_rate_requested": requested["action_rate"],
+        "overshoot": (excess * live).sum(dim=0) / live.sum(dim=0).clamp_min(1.0),
     }
 
 
 def episode_return(arm: str, batch: dict, config: TrainConfig) -> torch.Tensor:
-    """The return of each finished episode under one of the three rewards."""
+    """The return of each finished episode under one of the rewards (ARMS and BEFORE_LIMIT_ARMS)."""
     success = batch["success"].to(torch.float64)
     if arm == "sparse":
         return success
@@ -124,6 +136,8 @@ def episode_return(arm: str, batch: dict, config: TrainConfig) -> torch.Tensor:
         term = (batch["jerk"] / config.jerk_reference).clamp(max=1.0)
     elif arm == "action_rate":
         term = (batch["action_rate"] / config.action_rate_reference).clamp(max=1.0)
+    elif arm == "jerk_requested":
+        term = (batch["jerk_requested"] / config.jerk_reference).clamp(max=1.0)
     else:
         raise ValueError(f"unknown reward arm {arm!r}")
     return success * (1.0 - config.smooth_weight * term)
@@ -200,6 +214,7 @@ def fine_tune(policy, arm: str, generator: torch.Generator, config: TrainConfig,
             "return": round(float(returns.mean()), 4),
             "success": round(float(batch["success"].double().mean()), 4),
             "jerk": round(float(batch["jerk"].mean()), 4),
+            "jerk_requested": round(float(batch["jerk_requested"].mean()), 4),
             "std": round(float(policy.std().mean().detach()), 4),
             **{key: round(value, 5) for key, value in stats.items()},
         }
@@ -251,6 +266,9 @@ def evaluate(policy, scenes: dict, generator: torch.Generator, env_config=None, 
         "jerk_on_successes": mean(batch["jerk"], success),
         "action_rate": mean(batch["action_rate"]),
         "saturated_steps": mean(batch["saturated"]),
+        "jerk_requested": mean(batch["jerk_requested"]),
+        "action_rate_requested": mean(batch["action_rate_requested"]),
+        "overshoot": mean(batch["overshoot"]),
         "previous_command_gain": round(previous_command_gain(policy, batch), 5),
         "steps_on_successes": mean(batch["steps"], success),
     }

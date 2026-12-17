@@ -160,6 +160,67 @@ def test_the_three_rewards_differ_only_in_what_scales_success():
         grpo.episode_return("dense", batch, config)
 
 
+def test_the_before_limit_arm_scales_success_by_the_requested_jerk():
+    config = grpo.TrainConfig()
+    batch = {
+        "success": torch.tensor([True, True, False]),
+        "jerk": torch.tensor([0.0, 0.0, 0.0], dtype=torch.float64),
+        "jerk_requested": torch.tensor([0.0, 0.75, 9.0], dtype=torch.float64),
+        "action_rate": torch.zeros(3, dtype=torch.float64),
+    }
+    assert grpo.episode_return("jerk_requested", batch, config).tolist() == [1.0, 0.75, 0.0]
+    # The executed jerk is zero here, so the after-limit arm pays nothing.
+    assert grpo.episode_return("jerk", batch, config).tolist() == [1.0, 1.0, 0.0]
+    assert grpo.ARMS == ("sparse", "jerk", "action_rate")
+    assert grpo.BEFORE_LIMIT_ARMS == ("sparse", "jerk", "jerk_requested")
+
+
+def test_the_limit_hides_noise_from_the_executed_jerk_but_not_from_the_requested():
+    """A policy that asks far beyond the limit executes a steady command whatever its noise."""
+
+    class Beyond:
+        def mean(self, observation):
+            return torch.full((observation.shape[0], task.ACTION_SIZE), 3.0, dtype=torch.float64)
+
+        def std(self):
+            return torch.full((task.ACTION_SIZE,), 0.5, dtype=torch.float64)
+
+        def log_prob(self, observation, action):
+            return torch.zeros(observation.shape[0], dtype=torch.float64)
+
+    scenes = task.sample_scenes(8, torch.Generator().manual_seed(5))
+    batch = grpo.rollout(Beyond(), scenes, torch.Generator().manual_seed(6))
+    assert float(batch["jerk"].max()) == 0.0
+    long = batch["valid"].sum(dim=0) >= 3  # an episode needs three live steps to have a second difference
+    assert bool(long.any()) and float(batch["jerk_requested"][long].min()) > 0.5
+    assert float(batch["overshoot"].min()) > 1.0
+    # Within the limit the two measures agree.
+    quiet = grpo.rollout(Beyond(), scenes, torch.Generator().manual_seed(6), deterministic=True)
+    assert float(quiet["jerk_requested"].max()) == 0.0 and float(quiet["overshoot"].min()) == pytest.approx(2.0)
+
+
+def test_the_before_limit_tool_runs_its_arms_and_keeps_both_studies_seeds_out_of_pilots(tmp_path, monkeypatch):
+    study = _tool("run_jerk_before_limit_study")
+    monkeypatch.setattr(study.earlier, "EVAL_SCENES", 40)
+    small = grpo.TrainConfig(clone_scenes=64, clone_steps=50, scenes=4, group=4, iterations=2)
+    monkeypatch.setattr(grpo, "TrainConfig", lambda: small)
+    out = tmp_path / "pilot.json"
+    assert study.main(["--pilot", "--seeds", "3", "--iterations", "2", "--output", str(out)]) == 0
+    document = json.loads(out.read_text())
+    assert document["pilot"] is True and document["arms"] == list(grpo.BEFORE_LIMIT_ARMS)
+    assert document["protocol"] == "docs/EVAL_PROTOCOL_JERK_BEFORE_LIMIT_2026-12-16.md"
+    run = document["runs"][0]
+    assert set(run["arms"]) == set(grpo.BEFORE_LIMIT_ARMS)
+    assert run["arms"]["jerk_requested"]["sampled"]["jerk_requested"] is not None
+    for seed in ("201", "101"):
+        with pytest.raises(SystemExit):
+            study.main(["--pilot", "--seeds", seed, "--output", str(tmp_path / f"x{seed}.json")])
+    with pytest.raises(SystemExit):
+        study.main(["--seeds", "3", "--output", str(tmp_path / "y.json")])
+    with pytest.raises(SystemExit):
+        study.main(["--pilot", "--seeds", "3", "--output", str(out)])  # never overwrites
+
+
 def test_the_advantage_is_relative_to_the_rollouts_of_the_same_scene():
     returns = torch.tensor([1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.2, 0.4, 0.6, 0.8], dtype=torch.float64)
     advantage = grpo.group_advantage(returns, 4).reshape(3, 4)
@@ -332,3 +393,84 @@ def test_the_scorer_refuses_pilots_other_settings_and_a_starting_policy_with_no_
             "problems"
         ]
     )
+
+
+def _before_limit_document(scorer, at_limit=None, quiet=None, successes=None):
+    """A registered-looking file with the pilot's pattern; arguments override one measure per policy."""
+    registered = scorer.registered_settings()
+    at_limit = at_limit or {"base": 0.21, "sparse": 0.44, "jerk": 0.77, "jerk_requested": 0.42}
+    quiet = quiet or {"base": 0.022, "sparse": 0.049, "jerk": 0.124, "jerk_requested": 0.065}
+    successes = successes or {"base": 0.85, "sparse": 0.98, "jerk": 0.94, "jerk_requested": 0.925}
+    executed = {"base": 1.11, "sparse": 0.84, "jerk": 0.39, "jerk_requested": 0.545}
+    requested = {"base": 1.17, "sparse": 0.96, "jerk": 0.76, "jerk_requested": 0.64}
+    gains = {"base": 0.11, "sparse": 0.22, "jerk": 0.66, "jerk_requested": 0.6}
+
+    def measured(policy):
+        sampled = {
+            "success": successes[policy],
+            "hazard_contact": 0.01,
+            "timeout": 0.01,
+            "jerk": executed[policy],
+            "jerk_requested": requested[policy],
+            "action_rate": 0.4,
+            "saturated_steps": at_limit[policy],
+            "overshoot": 0.1,
+            "previous_command_gain": gains[policy],
+            "steps_on_successes": 40.0,
+        }
+        quiet_row = {"success": 0.98, "jerk": quiet[policy], "jerk_requested": quiet[policy], "saturated_steps": 0.5}
+        return {"sampled": sampled, "mean_action": {**quiet_row, "overshoot": 0.1, "hazard_contact": 0.0}, "std": 0.2}
+
+    runs = [
+        {"seed": seed, "base": measured("base"), "arms": {arm: measured(arm) for arm in registered["arms"]}}
+        for seed in registered["seeds"]
+    ]
+    return {
+        "tool": "tools/run_jerk_before_limit_study.py",
+        "pilot": False,
+        **registered,
+        "runs": runs,
+        "scripted_demonstrator": {"success": 1.0},
+        "provenance": {"code_revision": "e" * 40, "tracked_tree_clean": True},
+    }
+
+
+def test_the_before_limit_scorer_judges_k0_to_k6():
+    scorer = _tool("score_jerk_before_limit_study")
+    result = scorer.score(_before_limit_document(scorer), "e" * 40)
+    assert {name[:2]: item["verdict"] for name, item in result["verdicts"].items()} == {
+        f"K{k}": "supported" for k in range(7)
+    }
+    assert result["mean_over_seeds"]["jerk_requested"]["mean_action_jerk"] == 0.065
+    # Saturating like the after-limit arm refutes K1; a noise-free policy as rough as that arm's refutes K4.
+    saturating = {"base": 0.21, "sparse": 0.44, "jerk": 0.77, "jerk_requested": 0.7}
+    result = scorer.score(_before_limit_document(scorer, at_limit=saturating), "e" * 40)
+    assert result["verdicts"]["K1_measured_before_the_limit_the_command_stops_saturating"]["verdict"] == "refuted"
+    rough = {"base": 0.022, "sparse": 0.049, "jerk": 0.124, "jerk_requested": 0.13}
+    result = scorer.score(_before_limit_document(scorer, quiet=rough), "e" * 40)
+    assert result["verdicts"]["K4_without_noise_it_lies_between_the_sparse_and_the_after_limit_arm"]["verdict"] == (
+        "refuted"
+    )
+    # Smoothness at no cost refutes K5.
+    free = {"base": 0.85, "sparse": 0.98, "jerk": 0.94, "jerk_requested": 0.975}
+    result = scorer.score(_before_limit_document(scorer, successes=free), "e" * 40)
+    assert result["verdicts"]["K5_it_costs_success"]["verdict"] == "refuted"
+
+
+def test_the_before_limit_scorer_refuses_pilots_and_a_starting_policy_with_no_room():
+    scorer = _tool("score_jerk_before_limit_study")
+    pilot = {**_before_limit_document(scorer), "pilot": True}
+    result = scorer.score(pilot, "e" * 40)
+    assert result["verdicts"]["K0_the_registered_run_with_a_usable_starting_policy"]["verdict"] == "refuted"
+    assert result["verdicts"]["K1_measured_before_the_limit_the_command_stops_saturating"]["verdict"].startswith(
+        "not supported"
+    )
+    assert scorer.score(_before_limit_document(scorer), "d" * 40)["verdicts"]["K2_the_requested_command_gets_smoother"][
+        "verdict"
+    ].startswith("not supported")
+    no_room = _before_limit_document(
+        scorer, successes={"base": 0.97, "sparse": 0.99, "jerk": 0.95, "jerk_requested": 0.94}
+    )
+    result = scorer.score(no_room, "e" * 40)
+    assert result["verdicts"]["K0_the_registered_run_with_a_usable_starting_policy"]["verdict"] == "refuted"
+    assert result["verdicts"]["K3_it_still_repeats_its_previous_command"]["verdict"].startswith("not supported")
