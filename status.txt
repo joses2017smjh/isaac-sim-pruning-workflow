@@ -77,6 +77,26 @@ DEC 16 2026 — USER SAID "lets do all 3" + learned work + Practice_Website + qu
       side note: tools/compare_jaw_rule_arithmetic.py on scored_9067dd4_22430958/cycles.jsonl.gz + beams/ (output
       outside the repo), and report its counts BESIDE the W verdicts, labelled.
     NOT STARTED: RL inside Isaac.
+    EVENING (Dec 16, ~19:00) — everything from the 16:00 batch is scored and recorded:
+      Fresh closures (e1c2f58): 11 of 11 predictions supported. 530 stopped at frame 0 on tof_minimum_clearance
+        (0.45 mm of travel); 10/10 fresh runs reached closing, 7/10 passed 17/17 (12261, 12321, 14884 failed only
+        piece_dropped_after_release, as every earlier run of those spurs did); the ground moved no first hold.
+        8 mm: 9/9 cuts kept, 10/10 short jaws and the other wood refused, 8 of 147 false poses (6 mm 7, one beam 19).
+        Side note (22433779, clean 9dfa4a7): 0 captures differ between the float scorer and the gate's rule.
+      8 mm DEFAULT (38af092): Python JawReadingConfig, C++ config and node parameter together; reading still off.
+        Addenda in the fresh-closure and Nov 25 jaw-reading protocols and ROS2_SIL.md state the costs. Container
+        build + 35 C++ tests + harness rerun at 38af092, same counts as at ad89b04: 22434017 (off: 48,223/48,223,
+        23/23 faults), 22434018 (on: 53,733/53,733, 87/87 short refused, 3/3 input faults) ->
+        docs/evidence/jaw_reading_gate_{off,harness}_8mm_default_2026-12-16.json.
+      Branch finder (9fc56de, corrected f3f46a9): L0, L1 supported, L2 refuted, L3 not met (1/25, 1/23). Side check
+        restated per target from a clean clone of 1d69031: fitted spurs 18/18 and 12/19 within 6.5 px, held-back
+        spurs 1/5 and 1/6 (median 33, 29 px). The pooled 186/115 px figures were set by 22988 and 14944.
+      Jerk before the limit (registered 5fdda9b, run 22433840, recorded dbcd356): K0, K2-K6 supported, K1 refuted
+        (it saturated LESS than sparse: 39% vs 50%; after-limit arm 81%). Mean-action jerk 0.063 vs 0.126 (after)
+        and 0.055 (sparse); both smoothness arms cost ~5 points.
+      Practice_Website dcb8460: lesson 4 follow-up, lesson 5 per-target correction, lesson 1 and index status.
+      GPU used today: 321 of the 700 approved. The rest is NOT pre-approved for anything else.
+      CI green on 9fc56de, 5fdda9b, e1c2f58, 1d69031 (Docker Hub outage over).
     Tooling: pruning_work/worker/worker.sbatch runs shell scripts dropped in worker/queue on a compute node (commits
       need it: the pre-commit hook's ruff cannot start on the login node).
   FACTS: at ~08:55 on Dec 16 the share was at 1,562,292,012 kB, UNDER the 1.5 TiB soft limit (it was 1,917,252,956 kB

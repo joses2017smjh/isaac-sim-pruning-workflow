@@ -494,6 +494,14 @@ explicitly, so its checks do not depend on the default. The tests that check
 C++ defaults agree. The costs (a limit chosen after seeing the data, one more
 false acceptance on the fresh casts, 0.9 mm of margin on 8175) are in the
 [addendum](EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md#addendum--december-16-2026-evening-8-mm-is-now-the-default).
+The container build, all 35 C++ tests and both harness runs were repeated at
+`38af092`, and every count above came out the same. With the reading off,
+48,223 of 48,223 cycles matched and 23 of 23 faults held (`22434017`). With it
+on, 53,733 of 53,733 cycles matched, 87 of 87 short jaws were refused and 3 of
+3 input faults held (`22434018`). Evidence:
+[reading off](evidence/jaw_reading_gate_off_8mm_default_2026-12-16.json),
+[readings on](evidence/jaw_reading_gate_harness_8mm_default_2026-12-16.json).
+The earlier files are unchanged.
 
 ## Running it
 
