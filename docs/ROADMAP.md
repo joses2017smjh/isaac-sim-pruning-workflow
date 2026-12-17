@@ -466,10 +466,17 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       and action rate tied on success (J4 refuted). Borrows the shape of the
       SmoothVLA experiment only.
       [Protocol and result](EVAL_PROTOCOL_JERK_REWARD_2026-12-16.md#result--december-16-2026).
-- [ ] Jerk measured before the command limit, on the same toy, with the
-      policy evaluated without noise: the follow-up the result points to.
-      Registered December 16 (K0–K6, seeds 201–205, CPU only).
-      [Protocol](EVAL_PROTOCOL_JERK_BEFORE_LIMIT_2026-12-16.md).
+- [x] Jerk measured before the command limit, on the same toy (registered and
+      run December 16, CPU only, seeds 201–205). The policy stopped pinning
+      its command at the limit (39% of cycles, against 81% with the term after
+      the limit and 50% for sparse), and without its noise it was nearly as
+      smooth as sparse fine-tuning (mean-action jerk 0.063 against 0.055 and
+      0.126), for the same five points of success. K1 refuted on its band
+      (it saturated less than sparse, not about as often); K0, K2–K6
+      supported. It still repeats its previous command.
+      [Protocol and result](EVAL_PROTOCOL_JERK_BEFORE_LIMIT_2026-12-16.md#result--december-16-2026).
+- [ ] The smoothness term measured on the mean action, the next lever on the
+      same toy. Not registered.
 - [x] Amended mask-fidelity check for future runs: pixels within 0.01 px of
       the jaw's outline are not judged. The user approved it on October 2,
       and it is registered in the

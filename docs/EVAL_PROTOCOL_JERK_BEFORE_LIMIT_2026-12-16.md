@@ -163,3 +163,69 @@ The pilot chose the predictions. It did not change a setting.
 
 No GPU. One CPU job, about three minutes a seed: the pilot took 5.7 minutes
 for two seeds.
+
+## Result — December 16, 2026
+
+Registered at `5fdda9b`. The run started at 18:20, while CI on that commit
+was still running; CI then passed on all three workflows. CPU job `22433840` (dgxh-1, 4 CPUs, 16 min 51 s) ran seeds 201 to 205
+and the registered scorer from a clean clone of `5fdda9b`, and the verdict
+file confirms the revision and a clean tree. Both files are copied unchanged:
+[study](evidence/jerk_before_limit_study_2026-12-16.json) (sha256
+`e1784777…`) and [verdicts](evidence/jerk_before_limit_verdicts_2026-12-16.json)
+(`65ccc0b0…`).
+
+| Prediction | Verdict | By seed (201 to 205) |
+|---|---|---|
+| K0 — the registered run, starting policy in 60% to 95% | **supported** | 83.8%, 85.5%, 85.3%, 85.2%, 88.3% |
+| K1 — at the limit within 0.10 of sparse, and at least 0.25 below the after-limit arm | **refuted** | below the after-limit arm by 0.41, 0.40, 0.41, 0.43, 0.44; but **below** sparse by 0.16, 0.08, 0.12, 0.05, 0.14 |
+| K2 — requested jerk at most 0.75 of sparse's, and below the after-limit arm's | **supported** | 0.68, 0.66, 0.67, 0.66, 0.64 of sparse's; below the after-limit arm in all five |
+| K3 — still repeats at least 0.4 of its previous command | **supported** | 0.58, 0.58, 0.57, 0.58, 0.59 |
+| K4 — mean-action jerk above sparse's and below the after-limit arm's | **supported** | 0.062, 0.061, 0.066, 0.064, 0.061, against sparse 0.051 to 0.060 and after-limit 0.121 to 0.130 |
+| K5 — mean sampled success 2 to 9 points below sparse | **supported** | 4.9, 5.6, 3.0, 5.5, 7.2 points; mean **5.2** |
+| K6 — executed jerk above the after-limit arm's | **supported** | 0.55 to 0.56, against 0.34 to 0.37 |
+
+Means over the five seeds, sampled evaluation unless marked:
+
+| Policy | Success | Jerk, executed | Jerk, requested | At the limit | Overshoot | Repeats last command | Std | Jerk, mean action | Success, mean action |
+|---|---|---|---|---|---|---|---|---|---|
+| Starting policy | 85.6% | 1.11 | 1.18 | 21% | 0.04 | 0.11 | 0.30 | 0.023 | 96.8% |
+| `sparse` | 98.7% | 0.83 | 0.97 | 50% | 0.15 | 0.21 | 0.25 | 0.055 | 99.2% |
+| `jerk` (after the limit) | 93.8% | 0.36 | 0.78 | 81% | 0.76 | 0.67 | 0.21 | 0.126 | 97.1% |
+| `jerk_requested` | 93.4% | 0.56 | 0.64 | 39% | 0.09 | 0.58 | 0.21 | 0.063 | 98.4% |
+
+**What it says.**
+
+- **K1 is refuted in the direction of the hypothesis, not against it.**
+  Measured before the limit, the arm stopped saturating, as K1 was meant to
+  show. It went further than predicted: it was at the limit less often than
+  the sparse arm (39% against 50%) and asked for little beyond it. The band
+  "within 0.10 of sparse" was too narrow on these seeds; the sparse arm moved
+  between 45% and 57%. The verdict stands as registered.
+- **Without its noise, the policy is nearly as smooth as the sparse arm.** Its
+  mean-action jerk was 0.063, against 0.055 for sparse and 0.126 for the
+  after-limit arm: about half the damage and close to none. Its mean-action
+  success was higher than the after-limit arm's in all five seeds (98.4%
+  against 97.1% on average). This is reported without a prediction.
+- **It costs the same success as the after-limit arm.** 93.4% against 93.8%,
+  sampled, both about five points below sparse.
+- **The repeating route stays.** Its mean still follows 0.58 of its previous
+  command, almost as much as the after-limit arm's 0.67. The executed command
+  is rougher than the after-limit arm's, because the limit no longer hides its
+  noise.
+
+**What follows.** The registered consequences were written for K1 and K4
+holding. K1 is refuted, so they do not apply as written. What the numbers
+show, outside the predictions:
+
+- measuring before the limit removed the saturation route;
+- it removed most of the damage to the noise-free policy;
+- K3 held, so the policy still filters its own noise, and a term computed on
+  sampled actions still rewards that.
+
+The next lever, not run here, is to measure the term on the mean action, or to
+give the policy less noise to filter. Any smoothness term carried into the
+Isaac scene should be measured before the limit.
+
+**What it does not show.** Everything under "What this cannot show" stands:
+a toy with exact positions, five seeds, one weight and one measure. It says
+nothing about SmoothVLA's method or about a vision-language-action model.

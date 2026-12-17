@@ -1028,6 +1028,15 @@ six minutes for two seeds.
 |---|---|---|
 | `22431035` | Registered run of seeds 101–105 and the scorer, from a clean clone of `ce33ac0` (CPU, dgxh-1, 4 CPUs) | COMPLETED in 16:35. J0–J3, J5, J6 supported; J4 refuted. [Result](docs/EVAL_PROTOCOL_JERK_REWARD_2026-12-16.md#result--december-16-2026) |
 
+The follow-up, jerk measured before the limit
+([protocol](docs/EVAL_PROTOCOL_JERK_BEFORE_LIMIT_2026-12-16.md)), also used no
+GPU. Its pilot on development seeds 3 and 4 ran inside the CPU worker job
+`22430808` (5.7 minutes, not scored).
+
+| Job | What | Outcome |
+|---|---|---|
+| `22433840` | Registered run of seeds 201–205 and the scorer, from a clean clone of `5fdda9b` (CPU, dgxh-1, 4 CPUs) | COMPLETED in 16:51. K0, K2–K6 supported; K1 refuted. [Result](docs/EVAL_PROTOCOL_JERK_BEFORE_LIMIT_2026-12-16.md#result--december-16-2026) |
+
 The ranged jaw reading in the gate
 ([section](docs/ROS2_SIL.md#december-16-the-ranged-jaw-reading-in-the-gate))
 used CPU jobs only, each building the ROS 2 packages in the SIL container from

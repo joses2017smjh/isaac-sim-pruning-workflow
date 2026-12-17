@@ -20,6 +20,10 @@ simulator runs, 11 by the branch finder, 23 by smoke runs, 321 in all.
 - [Jerk reward](EVAL_PROTOCOL_JERK_REWARD_2026-12-16.md): run and scored the
   same morning (CPU job `22431035`); J0–J3, J5, J6 supported, J4 refuted.
   [Result](EVAL_PROTOCOL_JERK_REWARD_2026-12-16.md#result--december-16-2026).
+- [Jerk before the limit](EVAL_PROTOCOL_JERK_BEFORE_LIMIT_2026-12-16.md): the
+  follow-up, registered at `5fdda9b` after a pilot on seeds 3 and 4, run by CPU
+  job `22433840`. K0, K2–K6 supported; K1 refuted.
+  [Result](EVAL_PROTOCOL_JERK_BEFORE_LIMIT_2026-12-16.md#result--december-16-2026).
 
 Finished and published:
 - [control rerun on a reachable spur](EVAL_PROTOCOL_CONTROL_RERUN_2026-11-25.md#result--november-25-2026),
