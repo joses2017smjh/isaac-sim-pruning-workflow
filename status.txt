@@ -99,10 +99,10 @@ DEC 16 2026 — USER SAID "lets do all 3" + learned work + Practice_Website + qu
         site-wide password gate now covers it.
       Study guide v18 (1797477432-87e0) pinned to fb8de64: fresh closures, 8 mm default, per-target side check,
         jerk follow-up under P6.2, the 530 ground stop under P0.6.
-      LATER (~20:45, user: "add these to a artifact and the website"): guide v19 (1797482776-c7e3), still pinned
+      LATER (~20:45, user: "add these to a artifact and the website"): guide v20 (1797483112-9d91), still pinned
         to fb8de64: new ch00 sections "December 16: four results and three corrections" and "The next GPU
-        decision"; four rows in the ch10 claims ledger; ch02 and ch10 no longer say the ranged rule is unbuilt.
-        Practice_Website 71959dc: new public/learn/pruning/december-16.html (results, corrections, not done,
+        decision" (all four registered studies, 8 mm cost on fresh AND seen data); four rows in the ch10 claims ledger; ch02 and ch10 no longer say the ranged rule is unbuilt.
+        Practice_Website 71959dc + cd171e9: new public/learn/pruning/december-16.html (results, corrections, not done,
         next options without GPU figures), linked from every page header. Nothing submitted.
       CORRECTION 020ee08: the fresh-closure protocol has TEN predictions (G0-G3, C1, C2, W1-W4), not eleven.
       Pages deploy failed on 020ee08 (the known flake; one re-run failed too); fb8de64 deployed cleanly, so the
