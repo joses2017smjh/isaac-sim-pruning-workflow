@@ -10,7 +10,7 @@ Registered and submitted that morning, held until 16:00 as the user asked. Cap:
 simulator runs, 11 by the branch finder, 23 by smoke runs, 321 in all.
 
 - [Fresh closures](EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md): run from 16:07
-  and scored at 18:25, 287 GPU-minutes. All eleven predictions supported (G0–G3,
+  and scored at 18:25, 287 GPU-minutes. All ten predictions supported (G0–G3,
   C1, C2, W1–W4). [Result](EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md#result--december-16-2026).
 - [Branch finder](EVAL_PROTOCOL_BRANCH_FINDER_2026-12-16.md): trained and
   scored at 16:10 to 16:22 (jobs `22430959`, `22430960`, 11 GPU-minutes). L0

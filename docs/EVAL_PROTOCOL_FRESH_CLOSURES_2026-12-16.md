@@ -403,6 +403,12 @@ varies from run to run, as 8175 itself shows.
 
 ## Addendum — December 16, 2026, evening: 8 mm is now the default
 
+*A correction first.* This protocol registers ten predictions (G0 to G3, C1,
+C2, W1 to W4), and all ten were supported, as the table above shows. The
+README, RESULTS, ROADMAP and PENDING, and the message of the commit that
+recorded the result (`e1c2f58`), said "eleven". That was a slip, counting the
+eleven runs as predictions. Those summaries now say ten.
+
 Added after the result; nothing above was changed. As registered under "What
 follows", W1 to W3 held, so the gate's ranged reading now defaults to an 8 mm
 centre limit. This covers the Python `JawReadingConfig`, the C++ config, and

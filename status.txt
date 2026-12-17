@@ -78,7 +78,7 @@ DEC 16 2026 — USER SAID "lets do all 3" + learned work + Practice_Website + qu
       outside the repo), and report its counts BESIDE the W verdicts, labelled.
     NOT STARTED: RL inside Isaac.
     EVENING (Dec 16, ~19:00) — everything from the 16:00 batch is scored and recorded:
-      Fresh closures (e1c2f58): 11 of 11 predictions supported. 530 stopped at frame 0 on tof_minimum_clearance
+      Fresh closures (e1c2f58): 10 of 10 predictions supported (the e1c2f58 message says eleven: wrong). 530 stopped at frame 0 on tof_minimum_clearance
         (0.45 mm of travel); 10/10 fresh runs reached closing, 7/10 passed 17/17 (12261, 12321, 14884 failed only
         piece_dropped_after_release, as every earlier run of those spurs did); the ground moved no first hold.
         8 mm: 9/9 cuts kept, 10/10 short jaws and the other wood refused, 8 of 147 false poses (6 mm 7, one beam 19).

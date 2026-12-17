@@ -424,7 +424,7 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       rate, not pooled.
       [Protocol and result](EVAL_PROTOCOL_CONTROL_RERUN_2026-11-25.md#result--november-25-2026).
 - [x] Fresh closures with the ToF ground on (registered and run December 16):
-      all eleven predictions supported. 530 stopped at frame 0 on the
+      all ten predictions supported. 530 stopped at frame 0 on the
       clearance check, as the replay said; all ten fresh runs reached closing
       and seven passed 17/17 (the other three failed only the check that
       every earlier run of those spurs failed); the ground moved no gate
