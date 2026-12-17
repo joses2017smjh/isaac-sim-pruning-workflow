@@ -15,11 +15,11 @@ reserved by these jobs and 23 were used by smoke runs.
   the wider 8 mm centre limit closures it has not seen. Eleven runs, 495
   GPU-minutes at most. Array jobs `22430953`, `22430954`, `22430955` and
   `22430957`; CPU scoring job `22430958` follows them.
-- [Branch finder](EVAL_PROTOCOL_BRANCH_FINDER_2026-12-16.md): a small network
-  that finds the cut point in the first wrist image, trained on one tree's
-  recordings and tested offline on the other's. One GPU job with a 75-minute
-  limit (`22430959`, restricted to `dgxh` at about 10:10); CPU scoring job
-  `22430960` follows it. No closed-loop run.
+- [Branch finder](EVAL_PROTOCOL_BRANCH_FINDER_2026-12-16.md): trained and
+  scored at 16:10 to 16:22 (jobs `22430959`, `22430960`, 11 GPU-minutes). L0
+  and L1 supported, L2 refuted, L3 not met: 1 of 25 and 1 of 23 held-out
+  targets. No closed-loop run.
+  [Result](EVAL_PROTOCOL_BRANCH_FINDER_2026-12-16.md#result--december-16-2026).
 - [Jerk reward](EVAL_PROTOCOL_JERK_REWARD_2026-12-16.md): run and scored the
   same morning (CPU job `22431035`); J0–J3, J5, J6 supported, J4 refuted.
   [Result](EVAL_PROTOCOL_JERK_REWARD_2026-12-16.md#result--december-16-2026).

@@ -439,12 +439,18 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       [Section](ROS2_SIL.md#december-16-the-ranged-jaw-reading-in-the-gate).
 - [ ] Publish the jaw-range reading from the simulated tool, so a live run can
       use the gate's new input (needs GPU time; not asked for).
-- [ ] A learned seed (registered December 16): a small network finds the cut
-      point in the first wrist image, replacing the one projection of the known
-      target point. Trained on one tree's recordings, tested offline on the
-      other's, against three baselines that learn nothing. A closed-loop run is
-      proposed only if it hits 80% of held-out targets in each fold.
-      [Protocol](EVAL_PROTOCOL_BRANCH_FINDER_2026-12-16.md).
+- [x] A learned seed (registered and scored December 16): a small network
+      finds the cut point in the first wrist image, trained on one tree's
+      recordings and tested offline on the other's. It hit 1 of 25 and 1 of
+      23 held-out targets, short of the 80% bar, so no closed-loop run. It
+      beat the fixed pixel by one target per fold (L1) and lost to the wide
+      nearest-surface box in one fold (L2 refuted). An unregistered side check
+      found it within about a pixel on the spurs it trained on and 115 to
+      186 px off on held-back spurs of its own tree: it memorised them.
+      [Protocol and result](EVAL_PROTOCOL_BRANCH_FINDER_2026-12-16.md#result--december-16-2026).
+- [ ] A learned seed that generalises: needs more spurs than the two trees
+      hold, since both have now been test folds. Not registered; new scenes
+      need GPU time.
 - [x] A jerk term in the reward, on a toy (registered and run December 16):
       a small policy on a fast cut-approach task with exact positions, cloned
       from a scripted demonstrator and fine-tuned with a group-relative update

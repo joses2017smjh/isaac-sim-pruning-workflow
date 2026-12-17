@@ -991,7 +991,16 @@ time each. Reserved: 570 GPU-minutes; with the smoke runs, 593 of the 700.
 
 Changed before the start: at about 10:10 the training job `22430959` was
 restricted to `dgxh`, the only GPU type the trainer was smoke-tested and timed
-on. A CPU dry run of the fresh-closures scorer on two October captures that
+on.
+
+Outcomes of the branch finder (the fresh-closure batches are recorded when
+scored):
+
+| Job | Outcome |
+|---|---|
+| `22430959` | COMPLETED in 11:13 on dgxh-1 (H100, MIG 3g.40gb), from 16:10. Both folds ran 30 of 30 epochs (4.2 and 6.7 min) |
+| `22430960` | COMPLETED in 2 s. L0, L1 supported; L2 refuted; L3 not met (1 of 25, 1 of 23). [Result](docs/EVAL_PROTOCOL_BRANCH_FINDER_2026-12-16.md#result--december-16-2026) |
+| `22433785` | Side check on the training trees, submitted on CPU and cancelled while pending; it ran instead in the CPU worker job `22430808`. Not registered | A CPU dry run of the fresh-closures scorer on two October captures that
 stopped at frame 0 (4438 and 3721) ran inside the CPU worker job `22430808`
 and finished on both; neither is evidence.
 

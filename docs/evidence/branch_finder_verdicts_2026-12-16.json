@@ -1,0 +1,5970 @@
+{
+ "folds": [
+  {
+   "deviations": [],
+   "fixed_pixel_xy": [
+    221.74,
+    103.86
+   ],
+   "fold": "tree0_to_tree1",
+   "nearest_depth_half_window_px": [
+    51.27,
+    41.68
+   ],
+   "nearest_depth_wide_half_window_px": [
+    83.27,
+    65.68
+   ],
+   "previews_left_out_oracle_not_visible": 8,
+   "problems": [],
+   "rows": [
+    {
+     "capture": "artifacts/vision_robustness/agree-ctl-19444-20261003/run_00_source_tree1_v19444_planned_pose_depth_agreement",
+     "fixed_pixel": {
+      "error_m": 0.09350349267460162,
+      "error_px": 64.74888525382867,
+      "hit": false,
+      "reason": null
+     },
+     "model": {
+      "error_m": 0.34202879352889065,
+      "error_px": 355.17611252286264,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15464732054861643,
+      "error_px": 115.72633603568711,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.18787865771532272,
+      "error_px": 150.03730366921576,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_19444"
+    },
+    {
+     "capture": "artifacts/vision_robustness/agree-eve-r1-20261003/run_00_evening_tree1_v14944_baseline_depth_agreement",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.07194876287133506,
+      "error_px": 63.827791003967036,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/agree-eve-r2-20261003/run_00_evening_tree1_v14944_baseline_depth_agreement",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.07194620287550485,
+      "error_px": 63.82519298598191,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/agree-eve-r3-20261003/run_00_evening_tree1_v14944_baseline_depth_agreement",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.0719573544475422,
+      "error_px": 63.83659007196653,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/agree-eve-r4-20261003/run_00_evening_tree1_v14944_baseline_depth_agreement",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.07194777212765673,
+      "error_px": 63.82679222378409,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/delay-episode-20261125/run_00_source_tree1_v14944_baseline_ros2_delay4",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.0033621474044030824,
+      "error_px": 2.765067093325481,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/delay-episode-20261125/run_01_source_tree1_v14944_baseline_ros2_delay6",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.003356776754376625,
+      "error_px": 2.7603009775183,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/delay-episode-20261125/run_02_source_tree1_v14944_baseline_ros2_delay4",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.003357252724724368,
+      "error_px": 2.760653243331496,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/delay-episode-20261125/run_03_source_tree1_v14944_baseline_ros2_delay6",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.003359205102004294,
+      "error_px": 2.7623624175260475,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/delay-episode-20261125/run_04_source_tree1_v14944_baseline_ros2_delay4",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.003355284497384889,
+      "error_px": 2.7587747789180628,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/delay-episode-20261125/run_05_source_tree1_v14944_baseline_ros2_delay6",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.0033670495584980113,
+      "error_px": 2.769537834313184,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/depth-loop-ctl-19444-20261001/run_00_source_tree1_v19444_planned_pose_depth_appearance",
+     "fixed_pixel": {
+      "error_m": 0.09350349267460162,
+      "error_px": 64.74888525382867,
+      "hit": false,
+      "reason": null
+     },
+     "model": {
+      "error_m": 0.34202879352889065,
+      "error_px": 355.1761125228626,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15464732054861643,
+      "error_px": 115.72633603568711,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.18787865771532272,
+      "error_px": 150.03730366921573,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_19444"
+    },
+    {
+     "capture": "artifacts/vision_robustness/depth-loop-eve-r1-20261001/run_00_evening_tree1_v14944_baseline_depth_appearance",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.07194504575259886,
+      "error_px": 63.82399197537924,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/depth-loop-eve-r1-20261001/run_01_evening_tree1_v15004_baseline_depth_appearance",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 50.932203860854834,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.11954024765261038,
+      "error_px": 111.03817733939103,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.008832956272327356,
+      "error_px": 7.428564883517911,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.05918500542780198,
+      "error_px": 51.687550574344534,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_15004"
+    },
+    {
+     "capture": "artifacts/vision_robustness/depth-loop-eve-r2-20261001/run_00_evening_tree1_v14944_baseline_depth_appearance",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.07194739968141003,
+      "error_px": 63.826390885696156,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/depth-loop-eve-r2-20261001/run_01_evening_tree1_v15004_baseline_depth_appearance",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 50.932203860854834,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.11953600471452606,
+      "error_px": 111.03393826908918,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.008832956272327356,
+      "error_px": 7.428564883517911,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.05918500542780198,
+      "error_px": 51.687550574344534,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_15004"
+    },
+    {
+     "capture": "artifacts/vision_robustness/depth-loop-mor-r1-20261001/run_00_morning_tree1_v15004_baseline_depth_appearance",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 50.932203860854834,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.06647922304976443,
+      "error_px": 58.28851179250338,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.008832956272327356,
+      "error_px": 7.428564883517911,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.05918500542780198,
+      "error_px": 51.687550574344534,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_15004"
+    },
+    {
+     "capture": "artifacts/vision_robustness/depth-loop-mor-r2-20261001/run_00_morning_tree1_v15004_baseline_depth_appearance",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 50.932203860854834,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.06647765347254779,
+      "error_px": 58.28709759356206,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.008832956272327356,
+      "error_px": 7.428564883517911,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.05918500542780198,
+      "error_px": 51.687550574344534,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_15004"
+    },
+    {
+     "capture": "artifacts/vision_robustness/depth-loop-src-20261001/run_00_source_tree1_v14944_baseline_depth_appearance",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.0033601890821728527,
+      "error_px": 2.7633013137045843,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/depth-loop-src-20261001/run_01_source_tree1_v15004_baseline_depth_appearance",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 50.932203860854834,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.04905053552755337,
+      "error_px": 42.44303202685391,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.008832956272327356,
+      "error_px": 7.428564883517911,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.05918500542780198,
+      "error_px": 51.687550574344534,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_15004"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-gen-18143-r1-20261004/run_00_source_tree1_v18143_planned_pose_jaw_hold_gen_s100",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 40.42413651948396,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.06942033492643224,
+      "error_px": 60.4642360081604,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.30359292130269167,
+      "error_px": 96.0723008293569,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.3208568165352925,
+      "error_px": 130.17423935014423,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_18143"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-gen-18143-r2-20261004/run_00_source_tree1_v18143_planned_pose_jaw_hold_gen_s100",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 40.42413651948396,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.06936852198919745,
+      "error_px": 60.40844334993308,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.30359292130269167,
+      "error_px": 96.0723008293569,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.3208568165352925,
+      "error_px": 130.17423935014423,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_18143"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-gen-18143-r3-20261004/run_00_source_tree1_v18143_planned_pose_jaw_hold_gen_s100",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 40.42413651948396,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.06937357291180947,
+      "error_px": 60.41360211375784,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.30359292130269167,
+      "error_px": 96.0723008293569,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.3208568165352925,
+      "error_px": 130.17423935014423,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_18143"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-gen-a-r1-20261004/run_01_source_tree1_v36196_planned_pose_jaw_hold_gen",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 14.51468979193254,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.23961184521332957,
+      "error_px": 227.316604405866,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.04992623306721004,
+      "error_px": 29.684903917054843,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.12837633327810313,
+      "error_px": 72.38915121520415,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_36196"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-gen-a-r2-20261004/run_01_source_tree1_v36196_planned_pose_jaw_hold_gen",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 14.51468979193254,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.2396128970693024,
+      "error_px": 227.31963387410423,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.04992623306721004,
+      "error_px": 29.684903917054843,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.12837633327810313,
+      "error_px": 72.38915121520415,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_36196"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-gen-a-r3-20261004/run_01_source_tree1_v36196_planned_pose_jaw_hold_gen",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 14.51468979193254,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.23961131896611104,
+      "error_px": 227.31437967195643,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.04992623306721004,
+      "error_px": 29.684903917054843,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.12837633327810313,
+      "error_px": 72.38915121520415,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_36196"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-gen-ctl-20261004/run_01_source_tree1_v14944_planned_pose_jaw_hold_gen",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.003352832659232405,
+      "error_px": 2.7564853171779418,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-sweep-20261006/run_20_source_tree1_v20698_planned_pose_jaw_hold_sweep",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 41.110594139668095,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.018470710750581803,
+      "error_px": 11.603533112507268,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.022612097638643615,
+      "error_px": 17.832604554326295,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.07147195913033479,
+      "error_px": 53.61391530797849,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_20698"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-sweep-20261006/run_21_source_tree1_v20995_planned_pose_jaw_hold_sweep",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 40.34510578329292,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.26411284274906294,
+      "error_px": 171.48653894175257,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.0302090642186847,
+      "error_px": 18.26725770526659,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.0658968579795068,
+      "error_px": 51.69448882172299,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_20995"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-sweep-20261006/run_22_source_tree1_v21648_planned_pose_jaw_hold_sweep",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 35.98451061874894,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.31701225617296086,
+      "error_px": 341.62560141234684,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.03720372921495277,
+      "error_px": 30.93517093830152,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.06319114573748406,
+      "error_px": 55.23124912345721,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_21648"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-sweep-20261006/run_23_source_tree1_v26425_planned_pose_jaw_hold_sweep",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 57.04871835050216,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.06034449560202375,
+      "error_px": 53.839667529621956,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.013132592770046284,
+      "error_px": 11.106976433937483,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.0486167277147072,
+      "error_px": 43.13110571663056,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_26425"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-sweep-20261006/run_24_source_tree1_v27362_planned_pose_jaw_hold_sweep",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 26.597047675116585,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.03894096702192281,
+      "error_px": 31.603717425673935,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.04270512129301468,
+      "error_px": 28.73610747211418,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.04525522441983719,
+      "error_px": 30.727211135825417,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_27362"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-sweep-20261006/run_25_source_tree1_v33128_planned_pose_jaw_hold_sweep",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 83.73025235951094,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.01932032912591658,
+      "error_px": 16.546905762265123,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.04435567209994061,
+      "error_px": 28.799147366627412,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.26891318946011944,
+      "error_px": 163.71061644998858,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_33128"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-sweep-20261006/run_26_source_tree1_v34125_planned_pose_jaw_hold_sweep",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 15.669459609360032,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.06080991083443435,
+      "error_px": 44.01951355810709,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.049700847009731604,
+      "error_px": 29.422462939643168,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.06683459174213971,
+      "error_px": 41.385187617669686,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_34125"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-sweep-20261006/run_27_source_tree1_v36786_planned_pose_jaw_hold_sweep",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 43.59530174750105,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.21858729785294476,
+      "error_px": 149.55704636878878,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.19423759856410575,
+      "error_px": 96.5741159020321,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.21944527061745303,
+      "error_px": 126.34813393359869,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_36786"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-sweep-ctl-20261006/run_01_source_tree1_v14944_planned_pose_jaw_hold_sweep",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.0033665625538092975,
+      "error_px": 2.7691245706609,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/jaw-hold-a-20261001/run_01_source_tree1_v19444_planned_pose_jaw_hold",
+     "fixed_pixel": {
+      "error_m": 0.09350349267460162,
+      "error_px": 64.74888525382867,
+      "hit": false,
+      "reason": null
+     },
+     "model": {
+      "error_m": 0.34202879352889065,
+      "error_px": 355.1761125228626,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15464732054861643,
+      "error_px": 115.72633603568711,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.18787865771532272,
+      "error_px": 150.03730366921573,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_19444"
+    },
+    {
+     "capture": "artifacts/vision_robustness/jaw-hold-b-20261001/run_01_source_tree1_v14944_planned_pose_jaw_hold",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.0033636188950608107,
+      "error_px": 2.7664195240430978,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/jaw-hold-c-20261001/run_01_source_tree1_v15004_planned_pose_jaw_hold",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 50.932203860854834,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.04904258618273137,
+      "error_px": 42.43603749702727,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.008832956272327356,
+      "error_px": 7.428564883517911,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.05918500542780198,
+      "error_px": 51.687550574344534,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_15004"
+    },
+    {
+     "capture": "artifacts/vision_robustness/jaw-shadow-eve-a-r1-20260930/run_00_evening_tree1_v14944_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.07195793298902878,
+      "error_px": 63.83719053207602,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/jaw-shadow-eve-a-r1-20260930/run_01_evening_tree1_v15004_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 50.932203860854834,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.11953610471861421,
+      "error_px": 111.03399628586939,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.008832956272327356,
+      "error_px": 7.428564883517911,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.05918500542780198,
+      "error_px": 51.687550574344534,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_15004"
+    },
+    {
+     "capture": "artifacts/vision_robustness/jaw-shadow-eve-a-r2-20260930/run_00_evening_tree1_v14944_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.07196008093554591,
+      "error_px": 63.839390300355525,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/jaw-shadow-eve-a-r2-20260930/run_01_evening_tree1_v15004_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 50.932203860854834,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.11953600471452606,
+      "error_px": 111.03393826908918,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.008832956272327356,
+      "error_px": 7.428564883517911,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.05918500542780198,
+      "error_px": 51.687550574344534,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_15004"
+    },
+    {
+     "capture": "artifacts/vision_robustness/jaw-shadow-eve-b-r1-20260930/run_00_evening_tree1_v14944_jaw_no_shadow",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.07196342605585473,
+      "error_px": 63.84278822709361,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/jaw-shadow-eve-b-r1-20260930/run_01_evening_tree1_v15004_jaw_no_shadow",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 50.932203860854834,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.11954186198908946,
+      "error_px": 111.03970640852091,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.008832956272327356,
+      "error_px": 7.428564883517911,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.05918500542780198,
+      "error_px": 51.687550574344534,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_15004"
+    },
+    {
+     "capture": "artifacts/vision_robustness/jaw-shadow-eve-b-r2-20260930/run_00_evening_tree1_v14944_jaw_no_shadow",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.07195929623498343,
+      "error_px": 63.83859064845487,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/jaw-shadow-eve-b-r2-20260930/run_01_evening_tree1_v15004_jaw_no_shadow",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 50.932203860854834,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.11954100480895613,
+      "error_px": 111.0389128559849,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.008832956272327356,
+      "error_px": 7.428564883517911,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.05918500542780198,
+      "error_px": 51.687550574344534,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_15004"
+    },
+    {
+     "capture": "artifacts/vision_robustness/jaw-shadow-mor-a-r1-20260930/run_00_morning_tree1_v15004_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 50.932203860854834,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.06648435301207642,
+      "error_px": 58.29340195094511,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.008832956272327356,
+      "error_px": 7.428564883517911,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.05918500542780198,
+      "error_px": 51.687550574344534,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_15004"
+    },
+    {
+     "capture": "artifacts/vision_robustness/jaw-shadow-mor-a-r2-20260930/run_00_morning_tree1_v15004_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 50.932203860854834,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.06649997311710074,
+      "error_px": 58.30753181806921,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.008832956272327356,
+      "error_px": 7.428564883517911,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.05918500542780198,
+      "error_px": 51.687550574344534,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_15004"
+    },
+    {
+     "capture": "artifacts/vision_robustness/jaw-shadow-mor-b-r1-20260930/run_00_morning_tree1_v15004_jaw_no_shadow",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 50.932203860854834,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.06648741614255672,
+      "error_px": 58.29621821257463,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.008832956272327356,
+      "error_px": 7.428564883517911,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.05918500542780198,
+      "error_px": 51.687550574344534,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_15004"
+    },
+    {
+     "capture": "artifacts/vision_robustness/jaw-shadow-mor-b-r2-20260930/run_00_morning_tree1_v15004_jaw_no_shadow",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 50.932203860854834,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.066478342217429,
+      "error_px": 58.28778872342605,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.008832956272327356,
+      "error_px": 7.428564883517911,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.05918500542780198,
+      "error_px": 51.687550574344534,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_15004"
+    },
+    {
+     "capture": "artifacts/vision_robustness/perc-both-tree1-20260926/run_00_source_tree1_v14884_similarity_mount",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 68.41947604752458,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.17976029109522956,
+      "error_px": 122.91758149398558,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.023628469068022025,
+      "error_px": 18.113465011882226,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2644644841006965,
+      "error_px": 162.41644545033333,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14884"
+    },
+    {
+     "capture": "artifacts/vision_robustness/perc-both-tree1-20260926/run_01_source_tree1_v14944_similarity_mount",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.0033645982873783567,
+      "error_px": 2.7673024632558603,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/perc-both-tree1-20260926/run_02_source_tree1_v15004_similarity_mount",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 50.932203860854834,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.049049553361523675,
+      "error_px": 42.4420871177864,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.008832956272327356,
+      "error_px": 7.428564883517911,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.05918500542780198,
+      "error_px": 51.687550574344534,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_15004"
+    },
+    {
+     "capture": "artifacts/vision_robustness/perc-both-tree1-20260926/run_04_source_tree1_v19264_similarity_mount",
+     "fixed_pixel": {
+      "error_m": 2.787050192232619,
+      "error_px": 111.0566684827798,
+      "hit": false,
+      "reason": null
+     },
+     "model": {
+      "error_m": 0.05317388190979469,
+      "error_px": 28.451218671893805,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.16500998620878005,
+      "error_px": 113.87313892396202,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2643584181652713,
+      "error_px": 212.66950976654098,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_19264"
+    },
+    {
+     "capture": "artifacts/vision_robustness/perc-both-tree1-20260926/run_05_source_tree1_v19384_similarity_mount",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 62.414862073292774,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.07288835335468599,
+      "error_px": 56.16331447808706,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15475243561113208,
+      "error_px": 118.14265663804116,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.18815592996519193,
+      "error_px": 152.76707766353258,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_19384"
+    },
+    {
+     "capture": "artifacts/vision_robustness/perc-both-tree1-20260926/run_06_source_tree1_v19444_similarity_mount",
+     "fixed_pixel": {
+      "error_m": 0.09350349267460162,
+      "error_px": 64.74888525382867,
+      "hit": false,
+      "reason": null
+     },
+     "model": {
+      "error_m": 0.34202927356567725,
+      "error_px": 355.1799279438619,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15464732054861643,
+      "error_px": 115.72633603568711,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.26084772778961873,
+      "error_px": 155.07653665186018,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_19444"
+    },
+    {
+     "capture": "artifacts/vision_robustness/perc-mount-flip-20260926/run_01_source_tree1_v19264_mount_side",
+     "fixed_pixel": {
+      "error_m": 2.787050192232619,
+      "error_px": 111.0566684827798,
+      "hit": false,
+      "reason": null
+     },
+     "model": {
+      "error_m": 0.053175538818039346,
+      "error_px": 28.453661857043024,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.16500998620878005,
+      "error_px": 113.87313892396202,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2643584181652713,
+      "error_px": 212.66950976654098,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_19264"
+    },
+    {
+     "capture": "artifacts/vision_robustness/perc-similarity-tree1-20260926/run_00_source_tree1_v14884_similarity_tracker",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 68.41947604752458,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.17976006576179482,
+      "error_px": 122.91620094255298,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.023628469068022025,
+      "error_px": 18.113465011882226,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2644644841006965,
+      "error_px": 162.41644545033333,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14884"
+    },
+    {
+     "capture": "artifacts/vision_robustness/perc-similarity-tree1-20260926/run_01_source_tree1_v14944_similarity_tracker",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.0033606761399517897,
+      "error_px": 2.763714724456149,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/perc-similarity-tree1-20260926/run_02_source_tree1_v15004_similarity_tracker",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 50.932203860854834,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.04904712695286607,
+      "error_px": 42.43993421403916,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.008832956272327356,
+      "error_px": 7.428564883517911,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.05918500542780198,
+      "error_px": 51.687550574344534,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_15004"
+    },
+    {
+     "capture": "artifacts/vision_robustness/perc-similarity-tree1-20260926/run_05_source_tree1_v19384_similarity_tracker",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 62.414862073292774,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.0728276968094839,
+      "error_px": 56.107213321552834,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15475243561113208,
+      "error_px": 118.14265663804116,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.18815592996519193,
+      "error_px": 152.76707766353258,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_19384"
+    },
+    {
+     "capture": "artifacts/vision_robustness/perc-similarity-tree1-20260926/run_06_source_tree1_v19444_similarity_tracker",
+     "fixed_pixel": {
+      "error_m": 0.09350349267460162,
+      "error_px": 64.74888525382867,
+      "hit": false,
+      "reason": null
+     },
+     "model": {
+      "error_m": 0.34202927356567725,
+      "error_px": 355.1799279438619,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15464732054861643,
+      "error_px": 115.72633603568711,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.26084772778961873,
+      "error_px": 155.07653665186018,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_19444"
+    },
+    {
+     "capture": "artifacts/vision_robustness/planned-pose-gpu-r1-20260929/run_01_source_tree1_v19444_planned_pose",
+     "fixed_pixel": {
+      "error_m": 0.09350349267460162,
+      "error_px": 64.74888525382867,
+      "hit": false,
+      "reason": null
+     },
+     "model": {
+      "error_m": 0.34202879352889065,
+      "error_px": 355.17611252286264,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15464732054861643,
+      "error_px": 115.72633603568711,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.18787865771532272,
+      "error_px": 150.03730366921576,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_19444"
+    },
+    {
+     "capture": "artifacts/vision_robustness/planned-pose-gpu-r1-20260929/run_02_source_tree1_v14944_planned_pose",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.0033621474044030824,
+      "error_px": 2.765067093325481,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/planned-pose-gpu-r1-20260929/run_03_source_tree1_v15004_planned_pose",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 50.932203860854834,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.0490567807622815,
+      "error_px": 42.44847774709599,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.008832956272327356,
+      "error_px": 7.428564883517911,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.05918500542780198,
+      "error_px": 51.687550574344534,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_15004"
+    },
+    {
+     "capture": "artifacts/vision_robustness/planned-pose-gpu-r2-20260929/run_01_source_tree1_v19444_planned_pose",
+     "fixed_pixel": {
+      "error_m": 0.09350349267460162,
+      "error_px": 64.74888525382867,
+      "hit": false,
+      "reason": null
+     },
+     "model": {
+      "error_m": 0.34202879352889065,
+      "error_px": 355.1761125228626,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15464732054861643,
+      "error_px": 115.72633603568711,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.18787865771532272,
+      "error_px": 150.03730366921573,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_19444"
+    },
+    {
+     "capture": "artifacts/vision_robustness/planned-pose-gpu-r2-20260929/run_02_source_tree1_v14944_planned_pose",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.003366070010290879,
+      "error_px": 2.768654885600105,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/planned-pose-gpu-r2-20260929/run_03_source_tree1_v15004_planned_pose",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 50.932203860854834,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.04905032757284785,
+      "error_px": 42.442759362448754,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.008832956272327356,
+      "error_px": 7.428564883517911,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.05918500542780198,
+      "error_px": 51.687550574344534,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_15004"
+    },
+    {
+     "capture": "artifacts/vision_robustness/planned-pose-gpu-r3-20260929/run_01_source_tree1_v19444_planned_pose",
+     "fixed_pixel": {
+      "error_m": 0.09350349267460162,
+      "error_px": 64.74888525382867,
+      "hit": false,
+      "reason": null
+     },
+     "model": {
+      "error_m": 0.34202879352889065,
+      "error_px": 355.1761125228626,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15464732054861643,
+      "error_px": 115.72633603568711,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.18787865771532272,
+      "error_px": 150.03730366921573,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_19444"
+    },
+    {
+     "capture": "artifacts/vision_robustness/planned-pose-gpu-r3-20260929/run_02_source_tree1_v14944_planned_pose",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.003361168168315596,
+      "error_px": 2.7641841636288116,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/planned-pose-gpu-r3-20260929/run_03_source_tree1_v15004_planned_pose",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 50.932203860854834,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.049088581121704014,
+      "error_px": 42.476457335557996,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.008832956272327356,
+      "error_px": 7.428564883517911,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.05918500542780198,
+      "error_px": 51.687550574344534,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_15004"
+    },
+    {
+     "capture": "artifacts/vision_robustness/ros2-loop-delay-20261105/run_00_source_tree1_v14944_baseline_ros2_delay0",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.0033645982873783567,
+      "error_px": 2.7673024632558603,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/ros2-loop-delay-20261105/run_01_source_tree1_v14944_baseline_ros2_delay2",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.003367541958745725,
+      "error_px": 2.7700073696603673,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/ros2-loop-delay-20261105/run_02_source_tree1_v14944_baseline_ros2_delay4",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.0033621533142148777,
+      "error_px": 2.765123887824458,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/ros2-loop-delay-20261105/run_03_source_tree1_v14944_baseline_ros2_delay6",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.003353812148375937,
+      "error_px": 2.7573688987788136,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/ros2-loop-delay-20261105/run_04_source_tree1_v14944_baseline_ros2_delay0",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.003369014132447336,
+      "error_px": 2.7713599153463346,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/ros2-loop-delay-20261105/run_05_source_tree1_v14944_baseline_ros2_delay2",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.00335724150486468,
+      "error_px": 2.7604880142174224,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/ros2-loop-delay-20261105/run_06_source_tree1_v14944_baseline_ros2_delay4",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.0033650906116283333,
+      "error_px": 2.7677720165184305,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/ros2-loop-delay-20261105/run_07_source_tree1_v14944_baseline_ros2_delay6",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.0033567522056792212,
+      "error_px": 2.7600726709244086,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/ros2-loop-delay-20261105/run_08_source_tree1_v14944_baseline_ros2_delay0",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.0033621474044030824,
+      "error_px": 2.765067093325481,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/ros2-loop-delay-20261105/run_09_source_tree1_v14944_baseline_ros2_delay2",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.003362635048530402,
+      "error_px": 2.7654809633128323,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/ros2-loop-delay-20261105/run_10_source_tree1_v14944_baseline_ros2_delay4",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.003369014132447336,
+      "error_px": 2.7713599153463346,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/ros2-loop-delay-20261105/run_11_source_tree1_v14944_baseline_ros2_delay6",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.003357731858350987,
+      "error_px": 2.7609561910538587,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/ros2-loop-delay-20261105/run_12_source_tree1_v14944_baseline_ros2_delay0_panel_hold",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.0033645982873783567,
+      "error_px": 2.7673024632558603,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/ros2-loop-smoke-20261105/run_00_source_tree1_v14944_baseline_ros2_delay0",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.0033543025671071503,
+      "error_px": 2.757837242520536,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-baseline-20260923/run_00_source_tree1_v14884_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 68.41947604752458,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.17976029109522956,
+      "error_px": 122.91758149398558,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.023628469068022025,
+      "error_px": 18.113465011882226,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2644644841006965,
+      "error_px": 162.41644545033333,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14884"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-baseline-20260923/run_01_source_tree1_v14944_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.0033621474044030824,
+      "error_px": 2.765067093325481,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-baseline-20260923/run_02_source_tree1_v15004_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 50.932203860854834,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.049020444293857886,
+      "error_px": 42.416603973786735,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.008832956272327356,
+      "error_px": 7.428564883517911,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.05918500542780198,
+      "error_px": 51.687550574344534,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_15004"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-baseline-20260923/run_05_source_tree1_v19384_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 62.414862073292774,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.07283010417427488,
+      "error_px": 56.10943324559325,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15475243561113208,
+      "error_px": 118.14265663804116,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.18815592996519193,
+      "error_px": 152.76707766353258,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_19384"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-baseline-20260923/run_06_source_tree1_v19444_baseline",
+     "fixed_pixel": {
+      "error_m": 0.09350349267460162,
+      "error_px": 64.74888525382867,
+      "hit": false,
+      "reason": null
+     },
+     "model": {
+      "error_m": 0.34202927356567725,
+      "error_px": 355.1799279438619,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15464732054861643,
+      "error_px": 115.72633603568711,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.26084772778961873,
+      "error_px": 155.07653665186018,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_19444"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-evening-20260926/run_00_evening_tree1_v14884_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 68.41947604752458,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.02178398171341907,
+      "error_px": 17.93589723805375,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.023628469068022025,
+      "error_px": 18.113465011882226,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2644644841006965,
+      "error_px": 162.41644545033333,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14884"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-evening-20260926/run_01_evening_tree1_v14944_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.07194698749733867,
+      "error_px": 63.82599260205804,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-evening-20260926/run_02_evening_tree1_v15004_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 50.932203860854834,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.11954034765314894,
+      "error_px": 111.03823535395631,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.008832956272327356,
+      "error_px": 7.428564883517911,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.05918500542780198,
+      "error_px": 51.687550574344534,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_15004"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-evening-20260926/run_05_evening_tree1_v19384_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 62.414862073292774,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.2672130861071013,
+      "error_px": 164.74450357628075,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15475243561113208,
+      "error_px": 118.14265663804116,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.18815592996519193,
+      "error_px": 152.76707766353258,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_19384"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-evening-20260926/run_06_evening_tree1_v19444_baseline",
+     "fixed_pixel": {
+      "error_m": 0.09350349267460162,
+      "error_px": 64.74888525382867,
+      "hit": false,
+      "reason": null
+     },
+     "model": {
+      "error_m": 0.26833126258986184,
+      "error_px": 165.4205564465479,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15464732054861643,
+      "error_px": 115.72633603568711,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.26084772778961873,
+      "error_px": 155.07653665186018,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_19444"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-morning-20260926/run_00_morning_tree1_v14884_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 68.41947604752458,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.2677919217741868,
+      "error_px": 167.23798826401767,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.023628469068022025,
+      "error_px": 18.113465011882226,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2644644841006965,
+      "error_px": 162.41644545033333,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14884"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-morning-20260926/run_01_morning_tree1_v14944_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.26874473468407506,
+      "error_px": 168.82926548876196,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-morning-20260926/run_02_morning_tree1_v15004_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 50.932203860854834,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.06649522625348024,
+      "error_px": 58.30328319861989,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.008832956272327356,
+      "error_px": 7.428564883517911,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.05918500542780198,
+      "error_px": 51.687550574344534,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_15004"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-morning-20260926/run_05_morning_tree1_v19384_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 62.414862073292774,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.07212756833081295,
+      "error_px": 37.88268200727743,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15475243561113208,
+      "error_px": 118.14265663804116,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.18815592996519193,
+      "error_px": 152.76707766353258,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_19384"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-morning-20260926/run_06_morning_tree1_v19444_baseline",
+     "fixed_pixel": {
+      "error_m": 0.09350349267460162,
+      "error_px": 64.74888525382867,
+      "hit": false,
+      "reason": null
+     },
+     "model": {
+      "error_m": 0.25862043064663237,
+      "error_px": 149.73219087855716,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15464732054861643,
+      "error_px": 115.72633603568711,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.26084772778961873,
+      "error_px": 155.07653665186018,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_19444"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-repeat-r1-20260926/run_00_source_tree1_v14884_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 68.41947604752458,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.17976022377376447,
+      "error_px": 122.91704458058734,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.023628469068022025,
+      "error_px": 18.113465011882226,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2644644841006965,
+      "error_px": 162.41644545033333,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14884"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-repeat-r1-20260926/run_01_source_tree1_v14944_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.003357731858350987,
+      "error_px": 2.7609561910538587,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-repeat-r1-20260926/run_02_source_tree1_v15004_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 50.932203860854834,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.04908316152133875,
+      "error_px": 42.47069086912457,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.008832956272327356,
+      "error_px": 7.428564883517911,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.05918500542780198,
+      "error_px": 51.687550574344534,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_15004"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-repeat-r1-20260926/run_05_source_tree1_v19384_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 62.414862073292774,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.07283163079653478,
+      "error_px": 56.11084585382731,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15475243561113208,
+      "error_px": 118.14265663804116,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.18815592996519193,
+      "error_px": 152.76707766353258,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_19384"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-repeat-r1-20260926/run_06_source_tree1_v19444_baseline",
+     "fixed_pixel": {
+      "error_m": 0.09350349267460162,
+      "error_px": 64.74888525382867,
+      "hit": false,
+      "reason": null
+     },
+     "model": {
+      "error_m": 0.34202927356567725,
+      "error_px": 355.1799279438619,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15464732054861643,
+      "error_px": 115.72633603568711,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.26084772778961873,
+      "error_px": 155.07653665186018,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_19444"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-repeat-r2-20260926/run_00_source_tree1_v14884_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 68.41947604752458,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.17976038178808768,
+      "error_px": 122.91788822096704,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.023628469068022025,
+      "error_px": 18.113465011882226,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2644644841006965,
+      "error_px": 162.41644545033333,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14884"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-repeat-r2-20260926/run_01_source_tree1_v14944_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.0033587178309057194,
+      "error_px": 2.761948804360078,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-repeat-r2-20260926/run_02_source_tree1_v15004_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 50.932203860854834,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.04904315215112606,
+      "error_px": 42.43643682615508,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.008832956272327356,
+      "error_px": 7.428564883517911,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.05918500542780198,
+      "error_px": 51.687550574344534,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_15004"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-repeat-r2-20260926/run_05_source_tree1_v19384_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 62.414862073292774,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.0728253677582029,
+      "error_px": 56.1050607516185,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15475243561113208,
+      "error_px": 118.14265663804116,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.18815592996519193,
+      "error_px": 152.76707766353258,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_19384"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-repeat-r2-20260926/run_06_source_tree1_v19444_baseline",
+     "fixed_pixel": {
+      "error_m": 0.09350349267460162,
+      "error_px": 64.74888525382867,
+      "hit": false,
+      "reason": null
+     },
+     "model": {
+      "error_m": 0.34202927356567725,
+      "error_px": 355.1799279438619,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15464732054861643,
+      "error_px": 115.72633603568711,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.26084772778961873,
+      "error_px": 155.07653665186018,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_19444"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-repeat-r3-20260926/run_00_source_tree1_v14884_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 68.41947604752458,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.17976006576179482,
+      "error_px": 122.91620094255298,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.023628469068022025,
+      "error_px": 18.113465011882226,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2644644841006965,
+      "error_px": 162.41644545033333,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14884"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-repeat-r3-20260926/run_01_source_tree1_v14944_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.004128632552149045,
+      "error_px": 3.442681303307285,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-repeat-r3-20260926/run_02_source_tree1_v15004_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 50.932203860854834,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.049055128535537215,
+      "error_px": 42.44699708588193,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.008832956272327356,
+      "error_px": 7.428564883517911,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.05918500542780198,
+      "error_px": 51.687550574344534,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_15004"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-repeat-r3-20260926/run_05_source_tree1_v19384_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 62.414862073292774,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.07283395989755416,
+      "error_px": 56.11299845133393,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15475243561113208,
+      "error_px": 118.14265663804116,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.18815592996519193,
+      "error_px": 152.76707766353258,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_19384"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-listed-repeat-r3-20260926/run_06_source_tree1_v19444_baseline",
+     "fixed_pixel": {
+      "error_m": 0.09350349267460162,
+      "error_px": 64.74888525382867,
+      "hit": false,
+      "reason": null
+     },
+     "model": {
+      "error_m": 0.34202937214510787,
+      "error_px": 355.18073375824713,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15464732054861643,
+      "error_px": 115.72633603568711,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.26084772778961873,
+      "error_px": 155.07653665186018,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_19444"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-seeded-ten-20260926/run_05_source_tree1_v15599_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 71.06419664904215,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.33041918867397363,
+      "error_px": 129.827711018344,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.030667534198593423,
+      "error_px": 18.27716278668475,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2671182104827237,
+      "error_px": 162.61738376775347,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_15599"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-seeded-ten-20260926/run_08_source_tree1_v37023_baseline",
+     "fixed_pixel": {
+      "error_m": 0.1382580336137092,
+      "error_px": 65.88185310393635,
+      "hit": false,
+      "reason": null
+     },
+     "model": {
+      "error_m": 0.27546958089722035,
+      "error_px": 261.2703641328571,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.1844239436651407,
+      "error_px": 122.0785035664961,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2629604249116299,
+      "error_px": 160.25423602601566,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_37023"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-seeded-ten-20260926/run_09_source_tree1_v37796_baseline",
+     "fixed_pixel": {
+      "error_m": 0.1668889098023005,
+      "error_px": 58.965537952462945,
+      "hit": false,
+      "reason": null
+     },
+     "model": {
+      "error_m": 0.11068665102043744,
+      "error_px": 102.88576488767985,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.19983766998698993,
+      "error_px": 110.73348493985009,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.22449630296578382,
+      "error_px": 144.01911375372978,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_37796"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-seeded30-20260926/run_13_source_tree1_v11094_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 35.9435873049723,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.31196305471259567,
+      "error_px": 189.15309458832874,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.02200352748328408,
+      "error_px": 18.361181000076026,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.18521139101653783,
+      "error_px": 121.98417508894033,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_11094"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-seeded30-20260926/run_15_source_tree1_v14944_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.92571867835566,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.0033587178309057194,
+      "error_px": 2.761948804360078,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.024935359612792522,
+      "error_px": 20.20702848610252,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2655088087885952,
+      "error_px": 162.87996685148266,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_14944"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-seeded30-20260926/run_16_source_tree1_v17723_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 29.42386503809842,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.2658507835683761,
+      "error_px": 251.8815640874161,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.0852371564676459,
+      "error_px": 56.92123248718519,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.12201011549008658,
+      "error_px": 84.33169150233286,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_17723"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-seeded30-20260926/run_17_source_tree1_v19504_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 59.61547092430753,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": null,
+      "error_px": 70.40525447147239,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "nearest_depth": {
+      "error_m": 0.16254930730727513,
+      "error_px": 111.81548164751291,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.19289568977572188,
+      "error_px": 143.52311748412504,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_19504"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-seeded30-20260926/run_23_source_tree1_v30283_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 93.01819149806344,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": null,
+      "error_px": 11.856802336449999,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "nearest_depth": {
+      "error_m": 0.06339279822663141,
+      "error_px": 31.512764888980275,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2584985656327719,
+      "error_px": 179.55022732564686,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_30283"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-seeded30-20260926/run_24_source_tree1_v31828_baseline",
+     "fixed_pixel": {
+      "error_m": 0.3521001721696882,
+      "error_px": 44.083648051468934,
+      "hit": false,
+      "reason": null
+     },
+     "model": {
+      "error_m": 0.2052350035261054,
+      "error_px": 182.72778429980755,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.3645199824258712,
+      "error_px": 94.89568020779961,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.371721350820037,
+      "error_px": 139.03685249708698,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_31828"
+    },
+    {
+     "capture": "artifacts/vision_robustness/tree1-seeded30-20260926/run_25_source_tree1_v32536_baseline",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 78.40855469890838,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.1630393532742577,
+      "error_px": 44.38368536242177,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.07458734788488275,
+      "error_px": 23.790842301060998,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.24822937085956226,
+      "error_px": 160.85742644430954,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree1_SPUR_component_32536"
+    }
+   ],
+   "scored": true,
+   "selected_epoch": 28,
+   "summary": {
+    "fixed_pixel": {
+     "captures": 126,
+     "captures_hit": 0,
+     "median_error_px": 64.75,
+     "no_seed": 0,
+     "targets": 25,
+     "targets_hit": 0,
+     "targets_missed": [
+      "tree1_SPUR_component_11094",
+      "tree1_SPUR_component_14884",
+      "tree1_SPUR_component_14944",
+      "tree1_SPUR_component_15004",
+      "tree1_SPUR_component_15599",
+      "tree1_SPUR_component_17723",
+      "tree1_SPUR_component_18143",
+      "tree1_SPUR_component_19264",
+      "tree1_SPUR_component_19384",
+      "tree1_SPUR_component_19444",
+      "tree1_SPUR_component_19504",
+      "tree1_SPUR_component_20698",
+      "tree1_SPUR_component_20995",
+      "tree1_SPUR_component_21648",
+      "tree1_SPUR_component_26425",
+      "tree1_SPUR_component_27362",
+      "tree1_SPUR_component_30283",
+      "tree1_SPUR_component_31828",
+      "tree1_SPUR_component_32536",
+      "tree1_SPUR_component_33128",
+      "tree1_SPUR_component_34125",
+      "tree1_SPUR_component_36196",
+      "tree1_SPUR_component_36786",
+      "tree1_SPUR_component_37023",
+      "tree1_SPUR_component_37796"
+     ]
+    },
+    "model": {
+     "captures": 126,
+     "captures_hit": 34,
+     "median_error_px": 58.29,
+     "no_seed": 0,
+     "targets": 25,
+     "targets_hit": 1,
+     "targets_missed": [
+      "tree1_SPUR_component_11094",
+      "tree1_SPUR_component_14884",
+      "tree1_SPUR_component_15004",
+      "tree1_SPUR_component_15599",
+      "tree1_SPUR_component_17723",
+      "tree1_SPUR_component_18143",
+      "tree1_SPUR_component_19264",
+      "tree1_SPUR_component_19384",
+      "tree1_SPUR_component_19444",
+      "tree1_SPUR_component_19504",
+      "tree1_SPUR_component_20698",
+      "tree1_SPUR_component_20995",
+      "tree1_SPUR_component_21648",
+      "tree1_SPUR_component_26425",
+      "tree1_SPUR_component_27362",
+      "tree1_SPUR_component_30283",
+      "tree1_SPUR_component_31828",
+      "tree1_SPUR_component_32536",
+      "tree1_SPUR_component_33128",
+      "tree1_SPUR_component_34125",
+      "tree1_SPUR_component_36196",
+      "tree1_SPUR_component_36786",
+      "tree1_SPUR_component_37023",
+      "tree1_SPUR_component_37796"
+     ]
+    },
+    "nearest_depth": {
+     "captures": 126,
+     "captures_hit": 0,
+     "median_error_px": 20.21,
+     "no_seed": 0,
+     "targets": 25,
+     "targets_hit": 0,
+     "targets_missed": [
+      "tree1_SPUR_component_11094",
+      "tree1_SPUR_component_14884",
+      "tree1_SPUR_component_14944",
+      "tree1_SPUR_component_15004",
+      "tree1_SPUR_component_15599",
+      "tree1_SPUR_component_17723",
+      "tree1_SPUR_component_18143",
+      "tree1_SPUR_component_19264",
+      "tree1_SPUR_component_19384",
+      "tree1_SPUR_component_19444",
+      "tree1_SPUR_component_19504",
+      "tree1_SPUR_component_20698",
+      "tree1_SPUR_component_20995",
+      "tree1_SPUR_component_21648",
+      "tree1_SPUR_component_26425",
+      "tree1_SPUR_component_27362",
+      "tree1_SPUR_component_30283",
+      "tree1_SPUR_component_31828",
+      "tree1_SPUR_component_32536",
+      "tree1_SPUR_component_33128",
+      "tree1_SPUR_component_34125",
+      "tree1_SPUR_component_36196",
+      "tree1_SPUR_component_36786",
+      "tree1_SPUR_component_37023",
+      "tree1_SPUR_component_37796"
+     ]
+    },
+    "nearest_depth_wide": {
+     "captures": 126,
+     "captures_hit": 0,
+     "median_error_px": 155.08,
+     "no_seed": 0,
+     "targets": 25,
+     "targets_hit": 0,
+     "targets_missed": [
+      "tree1_SPUR_component_11094",
+      "tree1_SPUR_component_14884",
+      "tree1_SPUR_component_14944",
+      "tree1_SPUR_component_15004",
+      "tree1_SPUR_component_15599",
+      "tree1_SPUR_component_17723",
+      "tree1_SPUR_component_18143",
+      "tree1_SPUR_component_19264",
+      "tree1_SPUR_component_19384",
+      "tree1_SPUR_component_19444",
+      "tree1_SPUR_component_19504",
+      "tree1_SPUR_component_20698",
+      "tree1_SPUR_component_20995",
+      "tree1_SPUR_component_21648",
+      "tree1_SPUR_component_26425",
+      "tree1_SPUR_component_27362",
+      "tree1_SPUR_component_30283",
+      "tree1_SPUR_component_31828",
+      "tree1_SPUR_component_32536",
+      "tree1_SPUR_component_33128",
+      "tree1_SPUR_component_34125",
+      "tree1_SPUR_component_36196",
+      "tree1_SPUR_component_36786",
+      "tree1_SPUR_component_37023",
+      "tree1_SPUR_component_37796"
+     ]
+    }
+   },
+   "test_tree": 1,
+   "train_tree": 0,
+   "training_previews": 70
+  },
+  {
+   "deviations": [],
+   "fixed_pixel_xy": [
+    279.64,
+    109.59
+   ],
+   "fold": "tree1_to_tree0",
+   "nearest_depth_half_window_px": [
+    41.12,
+    29.32
+   ],
+   "nearest_depth_wide_half_window_px": [
+    73.12,
+    53.32
+   ],
+   "previews_left_out_oracle_not_visible": 0,
+   "problems": [],
+   "rows": [
+    {
+     "capture": "artifacts/generalization/phase-20260920/shadow_job_21370047",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 71.40878291560239,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.06499421429280705,
+      "error_px": 56.46465176082158,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.035126765022076296,
+      "error_px": 29.06018830244968,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.027205453424900113,
+      "error_px": 22.698817676079937,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_8235"
+    },
+    {
+     "capture": "artifacts/isaac_render/job_21316823",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 39.72266627056364,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.15641198995929068,
+      "error_px": 141.30502790914872,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.017861983146256855,
+      "error_px": 12.839026812990207,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.04710135450425569,
+      "error_px": 39.35188450873641,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_8235"
+    },
+    {
+     "capture": "artifacts/isaac_render/job_21317169",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 71.40878291560242,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.06499452018364171,
+      "error_px": 56.46499638424046,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.03512676502207633,
+      "error_px": 29.06018830244971,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.02720545342490011,
+      "error_px": 22.698817676079937,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_8235"
+    },
+    {
+     "capture": "artifacts/isaac_render/job_21317409",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 71.40878291560242,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.0649954796309701,
+      "error_px": 56.46602334715325,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.03512676502207633,
+      "error_px": 29.06018830244971,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.02720545342490011,
+      "error_px": 22.698817676079937,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_8235"
+    },
+    {
+     "capture": "artifacts/isaac_render/job_21328323",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 71.40878291560242,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.0649954796309701,
+      "error_px": 56.46602334715325,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.03512676502207633,
+      "error_px": 29.06018830244971,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.02720545342490011,
+      "error_px": 22.698817676079937,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_8235"
+    },
+    {
+     "capture": "artifacts/isaac_render/job_21329420",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 71.40878291560242,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.048130486702627845,
+      "error_px": 40.91751590248504,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.03512676502207633,
+      "error_px": 29.06018830244971,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.02720545342490011,
+      "error_px": 22.698817676079937,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_8235"
+    },
+    {
+     "capture": "artifacts/isaac_render/job_21329421",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 71.40878291560242,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.4361088870532377,
+      "error_px": 194.69607105567016,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.03512676502207633,
+      "error_px": 29.06018830244971,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.02720545342490011,
+      "error_px": 22.698817676079937,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_8235"
+    },
+    {
+     "capture": "artifacts/isaac_render/job_21358986",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 71.40878291560242,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.04813128695665518,
+      "error_px": 40.918359141295475,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.03512676502207633,
+      "error_px": 29.06018830244971,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.02720545342490011,
+      "error_px": 22.698817676079937,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_8235"
+    },
+    {
+     "capture": "artifacts/isaac_render/job_21358987",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 71.40878291560242,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.43610514103529935,
+      "error_px": 194.6932352431889,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.03512676502207633,
+      "error_px": 29.06018830244971,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.02720545342490011,
+      "error_px": 22.698817676079937,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_8235"
+    },
+    {
+     "capture": "artifacts/vision_robustness/agree-ctl-12142-20261003/run_00_source_tree0_v12142_tool_axis_standoff_depth_agreement",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 83.51839529576857,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.01225024492538938,
+      "error_px": 7.708712324484094,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15411840165351548,
+      "error_px": 124.34116652590843,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2566798617127918,
+      "error_px": 165.63311120097922,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_12142"
+    },
+    {
+     "capture": "artifacts/vision_robustness/depth-loop-ctl-12142-20261001/run_00_source_tree0_v12142_tool_axis_standoff_depth_appearance",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 83.51839529576857,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.012249499777007964,
+      "error_px": 7.707952141263488,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15411840165351548,
+      "error_px": 124.34116652590843,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2566798617127918,
+      "error_px": 165.63311120097922,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_12142"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-sweep-20261006/run_01_source_tree0_v7049_planned_pose_jaw_hold_sweep",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 66.54848766127571,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.06430602032600916,
+      "error_px": 27.553467146932384,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.21475784300319195,
+      "error_px": 106.92711253307046,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.019212431917053623,
+      "error_px": 10.999325237528685,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_7049"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-sweep-20261006/run_02_source_tree0_v7644_planned_pose_jaw_hold_sweep",
+     "fixed_pixel": {
+      "error_m": 0.11442376925566959,
+      "error_px": 64.25687886080297,
+      "hit": false,
+      "reason": null
+     },
+     "model": {
+      "error_m": 0.21382706288519307,
+      "error_px": 167.0920469451187,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.05494439105783218,
+      "error_px": 37.098942821850386,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.03895470685948647,
+      "error_px": 32.35805918730618,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_7644"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-sweep-20261006/run_03_source_tree0_v7760_planned_pose_jaw_hold_sweep",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 70.33333375807801,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.21685703196618195,
+      "error_px": 192.75729914233898,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.07283531870199401,
+      "error_px": 47.27665832167034,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.013900933201368185,
+      "error_px": 10.643945370630968,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_7760"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-sweep-20261006/run_04_source_tree0_v8175_planned_pose_jaw_hold_sweep",
+     "fixed_pixel": {
+      "error_m": 0.08193664842605097,
+      "error_px": 60.91324199235947,
+      "hit": false,
+      "reason": null
+     },
+     "model": {
+      "error_m": 0.01797649685154776,
+      "error_px": 14.259852837090992,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.02797602799874693,
+      "error_px": 21.59742912878174,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.050082839536600865,
+      "error_px": 39.8326539843931,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_8175"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-sweep-20261006/run_05_source_tree0_v8532_planned_pose_jaw_hold_sweep",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 45.85312467761124,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.04562255422038183,
+      "error_px": 34.78733192417601,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.014663726797428778,
+      "error_px": 10.63060968966401,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.045842284170008775,
+      "error_px": 34.973461377186545,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_8532"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-sweep-20261006/run_06_source_tree0_v11607_planned_pose_jaw_hold_sweep",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 25.416950417937905,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.07814640448346248,
+      "error_px": 26.199140953271474,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.07437462866996195,
+      "error_px": 24.67202851936255,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.09253279088011204,
+      "error_px": 37.94765645683146,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_11607"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-sweep-20261006/run_07_source_tree0_v11727_planned_pose_jaw_hold_sweep",
+     "fixed_pixel": {
+      "error_m": 0.09018814837682283,
+      "error_px": 28.380967201965355,
+      "hit": false,
+      "reason": null
+     },
+     "model": {
+      "error_m": 0.2738810811354231,
+      "error_px": 100.3775810934105,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.03186851806545115,
+      "error_px": 23.498158751879608,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.07665031871696384,
+      "error_px": 60.20994101468429,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_11727"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-sweep-20261006/run_08_source_tree0_v12261_planned_pose_jaw_hold_sweep",
+     "fixed_pixel": {
+      "error_m": 0.5787919475442996,
+      "error_px": 94.29283841479305,
+      "hit": false,
+      "reason": null
+     },
+     "model": {
+      "error_m": 0.01092431043680606,
+      "error_px": 8.185635997402546,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.07995717809572915,
+      "error_px": 52.72856148827854,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2659558128393659,
+      "error_px": 167.53270203789324,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_12261"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-sweep-20261006/run_09_source_tree0_v12321_planned_pose_jaw_hold_sweep",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 98.6517497702444,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.005489371843854366,
+      "error_px": 4.489975360541368,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.4883267488311788,
+      "error_px": 70.96086611356102,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2632228073396131,
+      "error_px": 169.61868385336584,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_12321"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-sweep-20261006/run_10_source_tree0_v12381_planned_pose_jaw_hold_sweep",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 105.04853103991618,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.07684158641054602,
+      "error_px": 65.87832712309387,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.5535929989135443,
+      "error_px": 71.43199231401084,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.26299694261858636,
+      "error_px": 177.5178351690211,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_12381"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-sweep-20261006/run_11_source_tree0_v13213_planned_pose_jaw_hold_sweep",
+     "fixed_pixel": {
+      "error_m": 0.23116975201194345,
+      "error_px": 11.685939037599077,
+      "hit": false,
+      "reason": null
+     },
+     "model": {
+      "error_m": 0.021722018740554204,
+      "error_px": 14.61619042535412,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.020507647300360133,
+      "error_px": 15.171935983396976,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.020507647300360133,
+      "error_px": 15.171935983396976,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_13213"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-sweep-20261006/run_12_source_tree0_v16660_planned_pose_jaw_hold_sweep",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 34.63592511507685,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.14636591637375027,
+      "error_px": 75.99288915429152,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.021739232365885073,
+      "error_px": 18.430447265583116,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.13962747011845772,
+      "error_px": 113.41100240904103,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_16660"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-sweep-20261006/run_13_source_tree0_v21268_planned_pose_jaw_hold_sweep",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 44.73093424216167,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.2557001516273623,
+      "error_px": 237.59433572690304,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.01581254058615383,
+      "error_px": 10.632057591807298,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.047831009810944146,
+      "error_px": 34.95131949267095,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_21268"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-sweep-20261006/run_14_source_tree0_v21386_planned_pose_jaw_hold_sweep",
+     "fixed_pixel": {
+      "error_m": 0.26423771138453817,
+      "error_px": 56.67847700306962,
+      "hit": false,
+      "reason": null
+     },
+     "model": {
+      "error_m": 0.175422538340521,
+      "error_px": 115.47897258105698,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.06244960786468664,
+      "error_px": 37.56308090047466,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.0229495061594135,
+      "error_px": 17.80982978361509,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_21386"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-sweep-20261006/run_15_source_tree0_v28493_planned_pose_jaw_hold_sweep",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 73.23522686483322,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.027451637550606037,
+      "error_px": 18.254490373082362,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.07432593637755136,
+      "error_px": 44.763178020967004,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.00613501315008537,
+      "error_px": 4.861810120589315,
+      "hit": true,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_28493"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-sweep-20261006/run_16_source_tree0_v28610_planned_pose_jaw_hold_sweep",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 76.19366721836467,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.27778422397990055,
+      "error_px": 97.92037339142763,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.2789415622260754,
+      "error_px": 110.69605113459922,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.002849426180116865,
+      "error_px": 2.273935664647826,
+      "hit": true,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_28610"
+    },
+    {
+     "capture": "artifacts/vision_robustness/hold-sweep-20261006/run_17_source_tree0_v29554_planned_pose_jaw_hold_sweep",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 66.22926820719464,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.19502991046480478,
+      "error_px": 133.41498704951198,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.055287449745091026,
+      "error_px": 37.62808315298461,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.020826109112634227,
+      "error_px": 14.637794647514426,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_29554"
+    },
+    {
+     "capture": "artifacts/vision_robustness/lighting-20260919/run_00_source_raw",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 71.40878291560242,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.06499421429280704,
+      "error_px": 56.46465176082157,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.03512676502207633,
+      "error_px": 29.06018830244971,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.02720545342490011,
+      "error_px": 22.698817676079937,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_8235"
+    },
+    {
+     "capture": "artifacts/vision_robustness/lighting-20260919/run_01_source_clahe",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 71.40878291560242,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.06499373457084848,
+      "error_px": 56.464138278082004,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.03512676502207633,
+      "error_px": 29.06018830244971,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.02720545342490011,
+      "error_px": 22.698817676079937,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_8235"
+    },
+    {
+     "capture": "artifacts/vision_robustness/lighting-20260919/run_02_morning_raw",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 71.40878291560242,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.048130486702627845,
+      "error_px": 40.91751590248504,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.03512676502207633,
+      "error_px": 29.06018830244971,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.02720545342490011,
+      "error_px": 22.698817676079937,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_8235"
+    },
+    {
+     "capture": "artifacts/vision_robustness/lighting-20260919/run_03_morning_clahe",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 71.40878291560242,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.04812916226327427,
+      "error_px": 40.91613512368575,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.03512676502207633,
+      "error_px": 29.06018830244971,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.02720545342490011,
+      "error_px": 22.698817676079937,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_8235"
+    },
+    {
+     "capture": "artifacts/vision_robustness/lighting-20260919/run_04_evening_raw",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 71.40878291560242,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.4361068746891581,
+      "error_px": 194.6947646772147,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.03512676502207633,
+      "error_px": 29.06018830244971,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.02720545342490011,
+      "error_px": 22.698817676079937,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_8235"
+    },
+    {
+     "capture": "artifacts/vision_robustness/lighting-20260919/run_05_evening_clahe",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 71.40878291560242,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.4361068746891581,
+      "error_px": 194.6947646772147,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.03512676502207633,
+      "error_px": 29.06018830244971,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.02720545342490011,
+      "error_px": 22.698817676079937,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_8235"
+    },
+    {
+     "capture": "artifacts/vision_robustness/perc-both-tree0-20260926/run_02_source_tree0_v7524_similarity_mount",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 63.69759778628472,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.11063635255048018,
+      "error_px": 78.69485639909095,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.09656174747815235,
+      "error_px": 62.04298296859584,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2660995313197498,
+      "error_px": 101.50193292653995,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_7524"
+    },
+    {
+     "capture": "artifacts/vision_robustness/perc-both-tree0-20260926/run_03_source_tree0_v8353_similarity_mount",
+     "fixed_pixel": {
+      "error_m": 0.23530965316040586,
+      "error_px": 96.55752742559095,
+      "hit": false,
+      "reason": null
+     },
+     "model": {
+      "error_m": 0.14779108741159283,
+      "error_px": 128.85526759804395,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.18957689133588504,
+      "error_px": 129.48485632164633,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.19915733993929158,
+      "error_px": 162.5036557302959,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_8353"
+    },
+    {
+     "capture": "artifacts/vision_robustness/perc-both-tree0-20260926/run_06_source_tree0_v12142_similarity_mount",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 83.51839529576857,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.012249583590693737,
+      "error_px": 7.708062685249842,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15411840165351548,
+      "error_px": 124.34116652590843,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2566798617127918,
+      "error_px": 165.63311120097922,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_12142"
+    },
+    {
+     "capture": "artifacts/vision_robustness/perc-both-tree0-20260926/run_07_source_tree0_v18669_similarity_mount",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 58.745029419210866,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.28784781822979877,
+      "error_px": 255.1369325018332,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.035209614917605235,
+      "error_px": 29.122589639719575,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.11031842551155281,
+      "error_px": 17.720319419216718,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_18669"
+    },
+    {
+     "capture": "artifacts/vision_robustness/perc-both-tree0-20260926/run_08_source_tree0_v22988_similarity_mount",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 40.576561431131985,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.4084984806247655,
+      "error_px": 224.59004227523292,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.017583278870663403,
+      "error_px": 10.92440890673015,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.050495615995676355,
+      "error_px": 34.559426343618014,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_22988"
+    },
+    {
+     "capture": "artifacts/vision_robustness/perc-mount-flip-20260926/run_00_source_tree0_v8353_mount_side",
+     "fixed_pixel": {
+      "error_m": 0.23530965316040586,
+      "error_px": 96.55752742559095,
+      "hit": false,
+      "reason": null
+     },
+     "model": {
+      "error_m": 0.1477844442824395,
+      "error_px": 128.84950203397955,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.18957689133588504,
+      "error_px": 129.48485632164633,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.19915733993929158,
+      "error_px": 162.5036557302959,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_8353"
+    },
+    {
+     "capture": "artifacts/vision_robustness/perc-similarity-tree0-20260926/run_02_source_tree0_v7524_similarity_tracker",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 63.69759778628472,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.1106292166897961,
+      "error_px": 78.68559546644985,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.09656174747815235,
+      "error_px": 62.04298296859584,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2660995313197498,
+      "error_px": 101.50193292653995,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_7524"
+    },
+    {
+     "capture": "artifacts/vision_robustness/perc-similarity-tree0-20260926/run_03_source_tree0_v8353_similarity_tracker",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 60.990049277721255,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.59256188110782,
+      "error_px": 186.12192632654794,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.08942846773967916,
+      "error_px": 23.569244559098685,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.008270821396615901,
+      "error_px": 2.6663109273581713,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_8353"
+    },
+    {
+     "capture": "artifacts/vision_robustness/perc-similarity-tree0-20260926/run_06_source_tree0_v12142_similarity_tracker",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 83.51839529576857,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.012250328846582921,
+      "error_px": 7.708822987290943,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15411840165351548,
+      "error_px": 124.34116652590843,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2566798617127918,
+      "error_px": 165.63311120097922,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_12142"
+    },
+    {
+     "capture": "artifacts/vision_robustness/perc-similarity-tree0-20260926/run_07_source_tree0_v18669_similarity_tracker",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 58.745029419210866,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.28784781822979877,
+      "error_px": 255.1369325018332,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.035209614917605235,
+      "error_px": 29.122589639719575,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.11031842551155281,
+      "error_px": 17.720319419216718,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_18669"
+    },
+    {
+     "capture": "artifacts/vision_robustness/perc-similarity-tree0-20260926/run_08_source_tree0_v22988_similarity_tracker",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 40.576561431131985,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.40849344802049364,
+      "error_px": 224.58786391583686,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.017583278870663403,
+      "error_px": 10.92440890673015,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.050495615995676355,
+      "error_px": 34.559426343618014,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_22988"
+    },
+    {
+     "capture": "artifacts/vision_robustness/strategy-fine-step-20260923/run_02_source_tree0_v7524_fine_step",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 63.69759778628472,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.11062813062867788,
+      "error_px": 78.68423988918823,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.09656174747815235,
+      "error_px": 62.04298296859584,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2660995313197498,
+      "error_px": 101.50193292653995,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_7524"
+    },
+    {
+     "capture": "artifacts/vision_robustness/strategy-fine-step-20260923/run_03_source_tree0_v8353_fine_step",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 60.990049277721255,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.592560505613114,
+      "error_px": 186.12099284296585,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.08942846773967916,
+      "error_px": 23.569244559098685,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.008270821396615901,
+      "error_px": 2.6663109273581713,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_8353"
+    },
+    {
+     "capture": "artifacts/vision_robustness/strategy-fine-step-20260923/run_06_source_tree0_v12142_fine_step",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 83.51839529576857,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.012249583590693737,
+      "error_px": 7.708062685249842,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15411840165351548,
+      "error_px": 124.34116652590843,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2566798617127918,
+      "error_px": 165.63311120097922,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_12142"
+    },
+    {
+     "capture": "artifacts/vision_robustness/strategy-fine-step-20260923/run_07_source_tree0_v18669_fine_step",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 58.745029419210866,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.28784750677750903,
+      "error_px": 255.13557266985146,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.035209614917605235,
+      "error_px": 29.122589639719575,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.11031842551155281,
+      "error_px": 17.720319419216718,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_18669"
+    },
+    {
+     "capture": "artifacts/vision_robustness/strategy-fine-step-20260923/run_08_source_tree0_v22988_fine_step",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 40.576561431131985,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.4084920344090815,
+      "error_px": 224.5870086669685,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.017583278870663403,
+      "error_px": 10.92440890673015,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.050495615995676355,
+      "error_px": 34.559426343618014,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_22988"
+    },
+    {
+     "capture": "artifacts/vision_robustness/strategy-horizontal-20260923/run_02_source_tree0_v7524_horizontal_standoff",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 63.69759778628472,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.1106269275545574,
+      "error_px": 78.68282684430872,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.09656174747815235,
+      "error_px": 62.04298296859584,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2660995313197498,
+      "error_px": 101.50193292653995,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_7524"
+    },
+    {
+     "capture": "artifacts/vision_robustness/strategy-horizontal-20260923/run_03_source_tree0_v8353_horizontal_standoff",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 60.990049277721255,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.5925587242405903,
+      "error_px": 186.11999492145642,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.08942846773967916,
+      "error_px": 23.569244559098685,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.008270821396615901,
+      "error_px": 2.6663109273581713,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_8353"
+    },
+    {
+     "capture": "artifacts/vision_robustness/strategy-horizontal-20260923/run_06_source_tree0_v12142_horizontal_standoff",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 83.51839529576857,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.01225024492538938,
+      "error_px": 7.708712324484094,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15411840165351548,
+      "error_px": 124.34116652590843,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2566798617127918,
+      "error_px": 165.63311120097922,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_12142"
+    },
+    {
+     "capture": "artifacts/vision_robustness/strategy-horizontal-20260923/run_07_source_tree0_v18669_horizontal_standoff",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 58.745029419210866,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.28784781822979877,
+      "error_px": 255.1369325018332,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.035209614917605235,
+      "error_px": 29.122589639719575,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.11031842551155281,
+      "error_px": 17.720319419216718,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_18669"
+    },
+    {
+     "capture": "artifacts/vision_robustness/strategy-horizontal-20260923/run_08_source_tree0_v22988_horizontal_standoff",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 40.576561431131985,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.4084920344090815,
+      "error_px": 224.5870086669685,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.017583278870663403,
+      "error_px": 10.92440890673015,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.050495615995676355,
+      "error_px": 34.559426343618014,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_22988"
+    },
+    {
+     "capture": "artifacts/vision_robustness/strategy-tool-axis-20260923/run_02_source_tree0_v7524_tool_axis_standoff",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 63.69759778628472,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.11062747057818584,
+      "error_px": 78.6835046289672,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.09656174747815235,
+      "error_px": 62.04298296859584,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2660995313197498,
+      "error_px": 101.50193292653995,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_7524"
+    },
+    {
+     "capture": "artifacts/vision_robustness/strategy-tool-axis-20260923/run_03_source_tree0_v8353_tool_axis_standoff",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 60.990049277721255,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.592560099730308,
+      "error_px": 186.12092840467065,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.08942846773967916,
+      "error_px": 23.569244559098685,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.008270821396615901,
+      "error_px": 2.6663109273581713,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_8353"
+    },
+    {
+     "capture": "artifacts/vision_robustness/strategy-tool-axis-20260923/run_06_source_tree0_v12142_tool_axis_standoff",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 83.51839529576857,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.012250990141048055,
+      "error_px": 7.709472562458291,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15411840165351548,
+      "error_px": 124.34116652590843,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2566798617127918,
+      "error_px": 165.63311120097922,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_12142"
+    },
+    {
+     "capture": "artifacts/vision_robustness/strategy-tool-axis-20260923/run_07_source_tree0_v18669_tool_axis_standoff",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 58.745029419210866,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.28784781822979877,
+      "error_px": 255.1369325018332,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.035209614917605235,
+      "error_px": 29.122589639719575,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.11031842551155281,
+      "error_px": 17.720319419216718,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_18669"
+    },
+    {
+     "capture": "artifacts/vision_robustness/strategy-tool-axis-20260923/run_08_source_tree0_v22988_tool_axis_standoff",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 40.576561431131985,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.4084920344090815,
+      "error_px": 224.5870086669685,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.017583278870663403,
+      "error_px": 10.92440890673015,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.050495615995676355,
+      "error_px": 34.559426343618014,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_22988"
+    },
+    {
+     "capture": "artifacts/vision_robustness/targets-morning-20260923/run_02_morning_tree0_v7524",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 63.69759778628472,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.08850659705821612,
+      "error_px": 61.34029403665943,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.09656174747815235,
+      "error_px": 62.04298296859584,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2660995313197498,
+      "error_px": 101.50193292653995,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_7524"
+    },
+    {
+     "capture": "artifacts/vision_robustness/targets-morning-20260923/run_03_morning_tree0_v8353",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 60.990049277721255,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.4094435314419531,
+      "error_px": 179.63480160669616,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.08942846773967916,
+      "error_px": 23.569244559098685,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.008270821396615901,
+      "error_px": 2.6663109273581713,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_8353"
+    },
+    {
+     "capture": "artifacts/vision_robustness/targets-morning-20260923/run_06_morning_tree0_v12142",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 83.51839529576857,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.00024116872599780034,
+      "error_px": 0.20185301038931952,
+      "hit": true,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15411840165351548,
+      "error_px": 124.34116652590843,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2566798617127918,
+      "error_px": 165.63311120097922,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_12142"
+    },
+    {
+     "capture": "artifacts/vision_robustness/targets-morning-20260923/run_07_morning_tree0_v18669",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 58.745029419210866,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.14260952579523758,
+      "error_px": 112.99764456054217,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.035209614917605235,
+      "error_px": 29.122589639719575,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.11031842551155281,
+      "error_px": 17.720319419216718,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_18669"
+    },
+    {
+     "capture": "artifacts/vision_robustness/targets-morning-20260923/run_08_morning_tree0_v22988",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 40.576561431131985,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.40303512680300696,
+      "error_px": 225.31024667436097,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.017583278870663403,
+      "error_px": 10.92440890673015,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.050495615995676355,
+      "error_px": 34.559426343618014,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_22988"
+    },
+    {
+     "capture": "artifacts/vision_robustness/targets-source-20260923/run_02_source_tree0_v7524",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 63.69759778628472,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.11062867365584685,
+      "error_px": 78.68491767438383,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.09656174747815235,
+      "error_px": 62.04298296859584,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2660995313197498,
+      "error_px": 101.50193292653995,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_7524"
+    },
+    {
+     "capture": "artifacts/vision_robustness/targets-source-20260923/run_03_source_tree0_v8353",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 60.990049277721255,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.5925660979039707,
+      "error_px": 186.12331095432992,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.08942846773967916,
+      "error_px": 23.569244559098685,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.008270821396615901,
+      "error_px": 2.6663109273581713,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_8353"
+    },
+    {
+     "capture": "artifacts/vision_robustness/targets-source-20260923/run_06_source_tree0_v12142",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 83.51839529576857,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.012250990141048055,
+      "error_px": 7.709472562458291,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.15411840165351548,
+      "error_px": 124.34116652590843,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.2566798617127918,
+      "error_px": 165.63311120097922,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_12142"
+    },
+    {
+     "capture": "artifacts/vision_robustness/targets-source-20260923/run_07_source_tree0_v18669",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 58.745029419210866,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.2878477482571632,
+      "error_px": 255.13644678823292,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.035209614917605235,
+      "error_px": 29.122589639719575,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.11031842551155281,
+      "error_px": 17.720319419216718,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_18669"
+    },
+    {
+     "capture": "artifacts/vision_robustness/targets-source-20260923/run_08_source_tree0_v22988",
+     "fixed_pixel": {
+      "error_m": null,
+      "error_px": 40.576561431131985,
+      "hit": false,
+      "reason": "no_depth_under_the_predicted_seed"
+     },
+     "model": {
+      "error_m": 0.4084920344090815,
+      "error_px": 224.5870086669685,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth": {
+      "error_m": 0.017583278870663403,
+      "error_px": 10.92440890673015,
+      "hit": false,
+      "reason": null
+     },
+     "nearest_depth_wide": {
+      "error_m": 0.050495615995676355,
+      "error_px": 34.559426343618014,
+      "hit": false,
+      "reason": null
+     },
+     "target": "tree0_SPUR_component_22988"
+    }
+   ],
+   "scored": true,
+   "selected_epoch": 2,
+   "summary": {
+    "fixed_pixel": {
+     "captures": 70,
+     "captures_hit": 0,
+     "median_error_px": 63.7,
+     "no_seed": 0,
+     "targets": 23,
+     "targets_hit": 0,
+     "targets_missed": [
+      "tree0_SPUR_component_11607",
+      "tree0_SPUR_component_11727",
+      "tree0_SPUR_component_12142",
+      "tree0_SPUR_component_12261",
+      "tree0_SPUR_component_12321",
+      "tree0_SPUR_component_12381",
+      "tree0_SPUR_component_13213",
+      "tree0_SPUR_component_16660",
+      "tree0_SPUR_component_18669",
+      "tree0_SPUR_component_21268",
+      "tree0_SPUR_component_21386",
+      "tree0_SPUR_component_22988",
+      "tree0_SPUR_component_28493",
+      "tree0_SPUR_component_28610",
+      "tree0_SPUR_component_29554",
+      "tree0_SPUR_component_7049",
+      "tree0_SPUR_component_7524",
+      "tree0_SPUR_component_7644",
+      "tree0_SPUR_component_7760",
+      "tree0_SPUR_component_8175",
+      "tree0_SPUR_component_8235",
+      "tree0_SPUR_component_8353",
+      "tree0_SPUR_component_8532"
+     ]
+    },
+    "model": {
+     "captures": 70,
+     "captures_hit": 2,
+     "median_error_px": 78.69,
+     "no_seed": 0,
+     "targets": 23,
+     "targets_hit": 1,
+     "targets_missed": [
+      "tree0_SPUR_component_11607",
+      "tree0_SPUR_component_11727",
+      "tree0_SPUR_component_12142",
+      "tree0_SPUR_component_12261",
+      "tree0_SPUR_component_12381",
+      "tree0_SPUR_component_13213",
+      "tree0_SPUR_component_16660",
+      "tree0_SPUR_component_18669",
+      "tree0_SPUR_component_21268",
+      "tree0_SPUR_component_21386",
+      "tree0_SPUR_component_22988",
+      "tree0_SPUR_component_28493",
+      "tree0_SPUR_component_28610",
+      "tree0_SPUR_component_29554",
+      "tree0_SPUR_component_7049",
+      "tree0_SPUR_component_7524",
+      "tree0_SPUR_component_7644",
+      "tree0_SPUR_component_7760",
+      "tree0_SPUR_component_8175",
+      "tree0_SPUR_component_8235",
+      "tree0_SPUR_component_8353",
+      "tree0_SPUR_component_8532"
+     ]
+    },
+    "nearest_depth": {
+     "captures": 70,
+     "captures_hit": 0,
+     "median_error_px": 29.09,
+     "no_seed": 0,
+     "targets": 23,
+     "targets_hit": 0,
+     "targets_missed": [
+      "tree0_SPUR_component_11607",
+      "tree0_SPUR_component_11727",
+      "tree0_SPUR_component_12142",
+      "tree0_SPUR_component_12261",
+      "tree0_SPUR_component_12321",
+      "tree0_SPUR_component_12381",
+      "tree0_SPUR_component_13213",
+      "tree0_SPUR_component_16660",
+      "tree0_SPUR_component_18669",
+      "tree0_SPUR_component_21268",
+      "tree0_SPUR_component_21386",
+      "tree0_SPUR_component_22988",
+      "tree0_SPUR_component_28493",
+      "tree0_SPUR_component_28610",
+      "tree0_SPUR_component_29554",
+      "tree0_SPUR_component_7049",
+      "tree0_SPUR_component_7524",
+      "tree0_SPUR_component_7644",
+      "tree0_SPUR_component_7760",
+      "tree0_SPUR_component_8175",
+      "tree0_SPUR_component_8235",
+      "tree0_SPUR_component_8353",
+      "tree0_SPUR_component_8532"
+     ]
+    },
+    "nearest_depth_wide": {
+     "captures": 70,
+     "captures_hit": 2,
+     "median_error_px": 33.46,
+     "no_seed": 0,
+     "targets": 23,
+     "targets_hit": 2,
+     "targets_missed": [
+      "tree0_SPUR_component_11607",
+      "tree0_SPUR_component_11727",
+      "tree0_SPUR_component_12142",
+      "tree0_SPUR_component_12261",
+      "tree0_SPUR_component_12321",
+      "tree0_SPUR_component_12381",
+      "tree0_SPUR_component_13213",
+      "tree0_SPUR_component_16660",
+      "tree0_SPUR_component_18669",
+      "tree0_SPUR_component_21268",
+      "tree0_SPUR_component_21386",
+      "tree0_SPUR_component_22988",
+      "tree0_SPUR_component_29554",
+      "tree0_SPUR_component_7049",
+      "tree0_SPUR_component_7524",
+      "tree0_SPUR_component_7644",
+      "tree0_SPUR_component_7760",
+      "tree0_SPUR_component_8175",
+      "tree0_SPUR_component_8235",
+      "tree0_SPUR_component_8353",
+      "tree0_SPUR_component_8532"
+     ]
+    }
+   },
+   "test_tree": 0,
+   "train_tree": 1,
+   "training_previews": 126
+  }
+ ],
+ "inputs_sha256": {
+  "index": "1bbae03cd9a72b407eccbbb656b2dfa308e306cbdeab56c6b37b54101e4d5f6f",
+  "predictions:predictions_tree0_to_tree1.json": "3b0750f9d88d8e7dee38812f02ea7415ab24a23de69f8f2c5b4a2f56b2f629f7",
+  "predictions:predictions_tree1_to_tree0.json": "772b15f291f789f142ed40ccdc6bd1009bdcdb100c71f6e2463611839414b99e"
+ },
+ "protocol": "docs/EVAL_PROTOCOL_BRANCH_FINDER_2026-12-16.md",
+ "provenance": {
+  "code_revision": "9067dd466797409a4d03456737fd92be87320043",
+  "tracked_tree_clean": true
+ },
+ "registered": {
+  "closed_loop_bar": 0.8,
+  "config": {
+   "base_channels": 24,
+   "batch_size": 16,
+   "brightness": 0.3,
+   "channel_gain": 0.1,
+   "epochs": 30,
+   "label_sigma_px": 2.5,
+   "learning_rate": 0.002,
+   "noise": 0.02,
+   "seed": 20261216,
+   "shift_px": [
+    32,
+    24
+   ],
+   "steps_per_epoch": 80,
+   "weight_decay": 0.0001
+  },
+  "folds": {
+   "tree0_to_tree1": {
+    "test_tree": 1,
+    "train_tree": 0
+   },
+   "tree1_to_tree0": {
+    "test_tree": 0,
+    "train_tree": 1
+   }
+  },
+  "hit_tolerance_m": 0.008,
+  "index_step": 2,
+  "nearest_depth_wide_adds_px": [
+   32,
+   24
+  ],
+  "nearest_depth_window_sigmas": 2.0
+ },
+ "schema_version": 1,
+ "tool": "tools/score_branch_finder.py",
+ "training": {
+  "tree0_to_tree1": {
+   "config": {
+    "base_channels": 24,
+    "batch_size": 16,
+    "brightness": 0.3,
+    "channel_gain": 0.1,
+    "epochs": 30,
+    "label_sigma_px": 2.5,
+    "learning_rate": 0.002,
+    "noise": 0.02,
+    "seed": 20261216,
+    "shift_px": [
+     32,
+     24
+    ],
+    "steps_per_epoch": 80,
+    "weight_decay": 0.0001
+   },
+   "device": "NVIDIA H100 80GB HBM3 MIG 3g.40gb",
+   "epochs_run": 30,
+   "minutes": 4.16,
+   "provenance": {
+    "code_revision": "9067dd466797409a4d03456737fd92be87320043",
+    "tracked_tree_clean": true
+   },
+   "selected_epoch": 28,
+   "weights": {
+    "file": "model_tree0_to_tree1.pt",
+    "sha256": "64e588b85b875c1a27380e0776961291d50a19848eb1b8a5486b8ec79b7944bd"
+   }
+  },
+  "tree1_to_tree0": {
+   "config": {
+    "base_channels": 24,
+    "batch_size": 16,
+    "brightness": 0.3,
+    "channel_gain": 0.1,
+    "epochs": 30,
+    "label_sigma_px": 2.5,
+    "learning_rate": 0.002,
+    "noise": 0.02,
+    "seed": 20261216,
+    "shift_px": [
+     32,
+     24
+    ],
+    "steps_per_epoch": 80,
+    "weight_decay": 0.0001
+   },
+   "device": "NVIDIA H100 80GB HBM3 MIG 3g.40gb",
+   "epochs_run": 30,
+   "minutes": 6.74,
+   "provenance": {
+    "code_revision": "9067dd466797409a4d03456737fd92be87320043",
+    "tracked_tree_clean": true
+   },
+   "selected_epoch": 2,
+   "weights": {
+    "file": "model_tree1_to_tree0.pt",
+    "sha256": "d66cb296a3d4aa93d76ada49018ba1a495a537749d790ecb666c08df6d1a12a7"
+   }
+  }
+ },
+ "verdicts": {
+  "L0_both_folds_scored": {
+   "deviations": {},
+   "problems": {},
+   "verdict": "supported"
+  },
+  "L1_beats_the_fixed_pixel": {
+   "fixed_pixel_targets_hit": {
+    "tree0_to_tree1": "0 of 25",
+    "tree1_to_tree0": "0 of 23"
+   },
+   "model_targets_hit": {
+    "tree0_to_tree1": "1 of 25",
+    "tree1_to_tree0": "1 of 23"
+   },
+   "prediction": "in each fold the network's seed hits more held-out targets than the fixed pixel",
+   "verdict": "supported"
+  },
+  "L2_beats_the_nearest_surface": {
+   "model_targets_hit": {
+    "tree0_to_tree1": "1 of 25",
+    "tree1_to_tree0": "1 of 23"
+   },
+   "nearest_depth_targets_hit": {
+    "tree0_to_tree1": "0 of 25",
+    "tree1_to_tree0": "0 of 23"
+   },
+   "nearest_depth_wide_targets_hit": {
+    "tree0_to_tree1": "0 of 25",
+    "tree1_to_tree0": "2 of 23"
+   },
+   "prediction": "in each fold the network's seed hits more held-out targets than the nearest surface in a box around the fixed pixel, for the narrow box and for the wide one",
+   "verdict": "refuted"
+  },
+  "L3_bar_for_a_closed_loop_run": {
+   "bar": "at least 80% of held-out targets hit in each fold",
+   "share_of_targets_hit": {
+    "tree0_to_tree1": 0.04,
+    "tree1_to_tree0": 0.043
+   },
+   "verdict": "not met"
+  }
+ }
+}

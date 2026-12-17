@@ -214,3 +214,102 @@ this trainer and timed it. A fold cut short by its 25-minute limit cannot be
 trained again under this protocol, so the job now waits for the GPU type it was
 timed on. Nothing else about the job changed, and the sentence above about
 "any of" four partitions no longer applies.
+
+## Result — December 16, 2026
+
+Training job `22430959` ran both folds on dgxh-1 (an H100 slice, MIG 3g.40gb)
+from a clean clone of `9067dd4`, starting at 16:10: 30 of 30 epochs in each
+fold, 4.2 and 6.7 minutes, 11 min 13 s for the job. Scoring job `22430960`
+ran the registered scorer from the same clone, and the verdict file confirms
+the revision and a clean tree. The files are copied unchanged:
+[verdicts](evidence/branch_finder_verdicts_2026-12-16.json) (sha256
+`3b1c495a…`), predictions for
+[tree0 → tree1](evidence/branch_finder_predictions_tree0_to_tree1_2026-12-16.json)
+(`3b0750f9…`) and
+[tree1 → tree0](evidence/branch_finder_predictions_tree1_to_tree0_2026-12-16.json)
+(`772b15f2…`).
+
+| Prediction | Verdict | tree0 → tree1 | tree1 → tree0 |
+|---|---|---|---|
+| L0 — both folds scored | **supported** | no problem, no deviation | no problem, no deviation |
+| L1 — beats the fixed pixel | **supported** | 1 of 25 targets against 0 | 1 of 23 against 0 |
+| L2 — beats the nearest surface, both boxes | **refuted** | 1 against 0 (narrow) and 0 (wide) | 1 against 0 (narrow) and **2** (wide) |
+| L3 — at least 80% of held-out targets in each fold | **not met** | 4.0% | 4.3% |
+
+L1 is supported by one target in each fold. Every method, per fold:
+
+| Method | Targets hit | Previews hit | Median error |
+|---|---|---|---|
+| tree0 → tree1, network | 1 of 25 | 34 of 126 | 58.3 px |
+| tree0 → tree1, fixed pixel | 0 | 0 | 64.8 px |
+| tree0 → tree1, nearest surface, narrow | 0 | 0 | 20.2 px |
+| tree0 → tree1, nearest surface, wide | 0 | 0 | 155.1 px |
+| tree1 → tree0, network | 1 of 23 | 2 of 70 | 78.7 px |
+| tree1 → tree0, fixed pixel | 0 | 0 | 63.7 px |
+| tree1 → tree0, nearest surface, narrow | 0 | 0 | 29.1 px |
+| tree1 → tree0, nearest surface, wide | 2 of 23 | 2 of 70 | 33.5 px |
+
+**Where the hits are.**
+
+- **tree0 → tree1:** all 34 of the network's preview hits are on 14944, 34 of
+  its 46 previews. That is the one target hit. 14944 has the most recordings
+  of any spur; it counts once.
+- **tree1 → tree0:** 12321, whose one preview was hit, and one of 12142's nine
+  previews, which does not make the target a hit.
+- **The wide box** hit 28493 and 28610, one preview each. The network missed
+  both.
+- **Every other target** was missed by every method. The lists are in the
+  verdict file.
+
+**What follows, as registered.** L3 is not met, so no closed-loop run is
+proposed under this protocol.
+
+**Details not stated above, frozen at `9067dd4`.**
+
+- **The validation error is capped.** The per-image error that picks the epoch
+  is capped at 50 px in `tools/train_branch_finder.py`. The validation median
+  sat at that cap in 29 of 30 epochs in the tree0 fold and 25 of 30 in the
+  tree1 fold: in those epochs at least half of the validation images were
+  50 px or more off. Its lowest value was 24.5 px (tree0 fold, epoch 3).
+- **The epochs picked.** The tree0 fold picked epoch 28 (balanced validation
+  error 31.3 px) and the tree1 fold picked epoch 2 (30.1 px).
+- **The tree1 fold trained on 19 targets, not 20.** 10737's one recording has
+  no visible preview and no approach frame.
+
+**A side check, not registered and not evidence for L0 to L3.** It separates
+memorisation from a broken input or decoding path. The saved weights were run
+on the previews of each fold's own training tree, and on every fourth approach
+frame of the targets it was fitted on. It read no test-tree image. It ran on
+the CPU worker, with `tools/check_branch_finder_training_tree.py` and the
+trainer's own loader; a first run of the same logic from a script outside the
+repository gave the same numbers
+([side check](evidence/branch_finder_training_tree_side_check_2026-12-16.json)):
+
+| Fold | Fitted targets' previews | Fitted targets' frames (a quarter) | Validation targets' previews |
+|---|---|---|---|
+| tree0 → tree1 | median **0.5 px**, 59 of 59 within 6.5 px | median 0.3 px, 313 of 313 | median **186 px**, 1 of 11 |
+| tree1 → tree0 | median **1.4 px**, 52 of 73 within 6.5 px | median 2.9 px, 370 of 528 | median **115 px**, 2 of 53 |
+
+**What it says.**
+
+- **The network memorised.** It finds the cut point on the spurs it was trained
+  on, to within a pixel or two. It does not find it on spurs it was not shown,
+  on its own tree (115 to 186 px median) or on the other tree.
+- **The pipeline works.** The loader, input and heatmap decoding give the right
+  pixel on training images, so the result is not a defect there.
+- **A baseline that learns nothing came closer.** The narrow box (the
+  nearest surface near the training tree's mean seed pixel) had the lowest
+  median error in both folds, though it hit no target. With about twenty spurs
+  per tree to learn from, the network learned those spurs and not what a cut
+  point looks like.
+
+**What a second attempt would need.** This is not registered.
+
+- **Both trees have now been test folds.** A second network trained and tested
+  on these two trees would be scored on images already seen, so its result
+  could not stand as a held-out test.
+- **More spurs than two trees hold.** For example, the spurs of more trees, or
+  the same trees rendered under changed placement and light. Each new tree
+  needs scenes and recordings, which is GPU time.
+
+Changing a setting and training again on these folds is not done.

@@ -1,0 +1,69 @@
+{
+ "clone_head": "9dfa4a7f917fd2679f956452273fe9fed8c6761a",
+ "folds": {
+  "tree0_to_tree1": {
+   "fit_frames_quarter": {
+    "images": 313,
+    "mean_px": 0.31,
+    "median_px": 0.26,
+    "within_13_px": 313,
+    "within_6_5_px": 313
+   },
+   "fit_previews": {
+    "images": 59,
+    "mean_px": 0.44,
+    "median_px": 0.48,
+    "within_13_px": 59,
+    "within_6_5_px": 59
+   },
+   "train_tree": 0,
+   "validation_previews": {
+    "images": 11,
+    "mean_px": 145.09,
+    "median_px": 186.33,
+    "within_13_px": 1,
+    "within_6_5_px": 1
+   },
+   "validation_targets": [
+    "tree0_SPUR_component_12261",
+    "tree0_SPUR_component_16660",
+    "tree0_SPUR_component_22988",
+    "tree0_SPUR_component_7760",
+    "tree0_SPUR_component_8532"
+   ]
+  },
+  "tree1_to_tree0": {
+   "fit_frames_quarter": {
+    "images": 528,
+    "mean_px": 20.66,
+    "median_px": 2.91,
+    "within_13_px": 396,
+    "within_6_5_px": 370
+   },
+   "fit_previews": {
+    "images": 73,
+    "mean_px": 15.56,
+    "median_px": 1.44,
+    "within_13_px": 53,
+    "within_6_5_px": 52
+   },
+   "train_tree": 1,
+   "validation_previews": {
+    "images": 53,
+    "mean_px": 88.97,
+    "median_px": 114.81,
+    "within_13_px": 4,
+    "within_6_5_px": 2
+   },
+   "validation_targets": [
+    "tree1_SPUR_component_14944",
+    "tree1_SPUR_component_18143",
+    "tree1_SPUR_component_19504",
+    "tree1_SPUR_component_26425",
+    "tree1_SPUR_component_32536",
+    "tree1_SPUR_component_36786"
+   ]
+  }
+ },
+ "label": "unregistered diagnostic; not evidence"
+}
