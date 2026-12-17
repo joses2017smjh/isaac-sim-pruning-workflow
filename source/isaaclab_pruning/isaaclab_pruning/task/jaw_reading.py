@@ -37,9 +37,9 @@ LIMIT_ROUNDING_ALLOWANCE_M = 1.0e-9
 
 @dataclass(frozen=True)
 class JawReadingConfig:
-    #: An obstruction's centre may be this far from the middle of the gap. 6 mm is the registered limit; 8 mm,
-    #: the gate's mouth tolerance, is under test from December 16, 2026.
-    centre_max_m: float = 0.006
+    #: An obstruction's centre may be this far from the middle of the gap. 8 mm, the gate's mouth tolerance, since
+    #: December 16, 2026, as the fresh-closure protocol registered once W1 to W3 held; 6 mm was the November limit.
+    centre_max_m: float = 0.008
     #: An obstruction may be this much thicker than the claimed spur's diameter.
     thickness_slack_m: float = 0.002
     #: Spur-like beams needed to accept.

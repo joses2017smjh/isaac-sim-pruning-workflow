@@ -44,11 +44,11 @@ inline const char * const kJawReadingMissing = "jaw_reading_missing";
 inline const char * const kJawReadingRefusedDuringClosure = "jaw_reading_refused_during_closure";
 
 /// Limits of the ranged jaw reading (isaaclab_pruning.task.jaw_reading.JawReadingConfig).
-/// Demo limits, not hardware ratings. 6 mm is the registered centre limit.
+/// Demo limits, not hardware ratings. 8 mm is the centre limit since December 16, 2026.
 struct JawReadingConfig
 {
   /// An obstruction's centre may be this far from the middle of the gap.
-  double centre_max_m{0.006};
+  double centre_max_m{0.008};
   /// An obstruction may be this much thicker than the claimed spur's diameter.
   double thickness_slack_m{0.002};
   /// Spur-like beams needed to accept.

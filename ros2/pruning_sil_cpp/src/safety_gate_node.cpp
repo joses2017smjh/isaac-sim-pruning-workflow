@@ -190,13 +190,13 @@ public:
       throw std::invalid_argument("jaw_presence_min_beams must be non-negative");
     }
     // Jaw reading: off by default; the topic is then not subscribed. The limits are the
-    // registered ones (6 mm centre); a wider centre limit is a parameter, not a code change.
+    // registered ones (8 mm centre since December 16); the limit is a parameter.
     jaw_reading_enabled_ = declare_parameter<bool>("jaw_reading_enabled", false);
     jaw_ranges_frame_ = declare_parameter<std::string>("jaw_reading_frame", "mock_pruner__tool0");
     std::optional<JawReadingConfig> jaw_reading;
     if (jaw_reading_enabled_) {
       JawReadingConfig reading_config;
-      reading_config.centre_max_m = declare_parameter<double>("jaw_reading_centre_max_m", 0.006);
+      reading_config.centre_max_m = declare_parameter<double>("jaw_reading_centre_max_m", 0.008);
       reading_config.thickness_slack_m =
         declare_parameter<double>("jaw_reading_thickness_slack_m", 0.002);
       reading_config.min_spur_beams =

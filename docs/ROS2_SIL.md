@@ -443,8 +443,10 @@ foreign. Closure is authorized only with at least two spur beams and no foreign
 beam. A closure that continues on any other reading stops and latches
 (`jaw_reading_refused_during_closure`); a missing or non-finite reading holds
 (`jaw_reading_missing`); a malformed message is an input fault
-(`invalid_jaw_ranges`). The centre limit is a parameter: 6 mm as registered,
-8 mm under test on [fresh closures](EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md).
+(`invalid_jaw_ranges`). The centre limit is a parameter. It was built with 6 mm,
+the registered limit, as its default. Since the
+[fresh-closure result](EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md#addendum--december-16-2026-evening-8-mm-is-now-the-default)
+the default is 8 mm (see below).
 
 | Check | Result |
 |---|---|
@@ -481,6 +483,17 @@ one command arrived late in the parity sweep and none with the jaw readings on; 
 check passed. Evidence: [reading off](evidence/jaw_reading_gate_off_2026-12-16.json),
 [readings on](evidence/jaw_reading_gate_harness_2026-12-16.json),
 [reconciliation](evidence/jaw_reading_gate_reconcile_2026-12-16.json).
+
+**8 mm default, December 16, evening.** The fresh-closure protocol registered
+that 8 mm would be the limit if its W1 to W3 held. They held, so all three
+defaults moved from 6 mm to 8 mm together: `JawReadingConfig`, the C++
+`JawReadingConfig`, and the node parameter `jaw_reading_centre_max_m`. The
+reading stays off by default. The harness always passes both limits
+explicitly, so its checks do not depend on the default. The tests that check
+6 mm behaviour now set it themselves, and a test checks that the Python and
+C++ defaults agree. The costs (a limit chosen after seeing the data, one more
+false acceptance on the fresh casts, 0.9 mm of margin on 8175) are in the
+[addendum](EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md#addendum--december-16-2026-evening-8-mm-is-now-the-default).
 
 ## Running it
 

@@ -400,3 +400,24 @@ too.
 
 The 0.9 mm margin on 8175 is one closure; how far a spur sits off centre
 varies from run to run, as 8175 itself shows.
+
+## Addendum — December 16, 2026, evening: 8 mm is now the default
+
+Added after the result; nothing above was changed. As registered under "What
+follows", W1 to W3 held, so the gate's ranged reading now defaults to an 8 mm
+centre limit. This covers the Python `JawReadingConfig`, the C++ config, and
+the node's `jaw_reading_centre_max_m` parameter. The reading itself is still
+off by default, and the limit is still a parameter. Tools that replay
+registered results pass their limits explicitly and are unchanged. The tests
+that check 6 mm behaviour now set 6 mm themselves.
+
+What the change costs, from the numbers above:
+
+- **8 mm was proposed after the seen data was known, and tested on the same
+  ten spurs.** The fresh runs were new closures of known spurs, not new
+  geometry.
+- **It accepts more displaced poses without the target between the jaws.**
+  On the fresh casts, 8 of 147 against 7 at 6 mm. On the seen data, 48
+  against 35 (of 1,340).
+- **The real cut it keeps had little margin.** 8175's spur sat 7.10 mm off
+  the middle of the gap, 0.9 mm inside the new limit.

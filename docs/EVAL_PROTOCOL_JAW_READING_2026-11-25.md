@@ -213,3 +213,12 @@ joined to the same casts:
 
 So K1–K4 read the same with the gate's rule. The limits were still chosen on
 these recordings; matching them again is not new evidence that they are right.
+
+## Addendum — December 16, 2026, evening: the default limit is now 8 mm
+
+Added after the result; nothing above was changed. The fresh-closure protocol
+registered that 8 mm would become the centre limit if its W1 to W3 held. They
+held, so the gate's default is now 8 mm
+([result and costs](EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md#addendum--december-16-2026-evening-8-mm-is-now-the-default)).
+The result above was scored at 6 mm and stands at 6 mm. The reading is still
+off by default.

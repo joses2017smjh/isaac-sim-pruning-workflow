@@ -93,7 +93,9 @@ def test_the_registered_code_differs_from_the_fixture_only_where_the_header_says
 
 
 def test_beam_kinds():
-    cfg = JawReadingConfig()
+    # The default is 8 mm since December 16, 2026; the 6 mm cases below are pinned.
+    assert JawReadingConfig().centre_max_m == 0.008
+    cfg = JawReadingConfig(centre_max_m=0.006)
     gap = GAP_M
     assert jaw_reading.beam_kind(-1.0, -1.0, gap, RADIUS_M, cfg) == jaw_reading.CLEAR
     # Seen from one side only: not explained by a spur.
@@ -102,7 +104,7 @@ def test_beam_kinds():
     assert jaw_reading.beam_kind(0.011, 0.011, gap, RADIUS_M, cfg) == jaw_reading.SPUR
     # The same spur 7 mm off centre: foreign at 6 mm, a spur at 8 mm.
     assert jaw_reading.beam_kind(0.018, 0.004, gap, RADIUS_M, cfg) == jaw_reading.FOREIGN
-    assert jaw_reading.beam_kind(0.018, 0.004, gap, RADIUS_M, JawReadingConfig(centre_max_m=0.008)) == "spur"
+    assert jaw_reading.beam_kind(0.018, 0.004, gap, RADIUS_M, JawReadingConfig()) == "spur"
     # Thicker than the claimed diameter plus the slack: something else.
     assert jaw_reading.beam_kind(0.009, 0.009, gap, RADIUS_M, cfg) == jaw_reading.FOREIGN
     # Exactly on the limit counts as within it, whichever way the arithmetic rounds.
@@ -247,8 +249,8 @@ def test_with_both_jaw_channels_on_both_must_agree():
 
 def test_the_wider_limit_keeps_a_spur_seven_millimetres_off_centre():
     off_centre = JawRanges(GAP_M, (0.018, 0.018), (0.004, 0.004))
-    assert not gate(jaw_reading=JawReadingConfig()).step(cycle(off_centre)).closure_authorized
-    assert gate(jaw_reading=JawReadingConfig(centre_max_m=0.008)).step(cycle(off_centre)).closure_authorized
+    assert not gate(jaw_reading=JawReadingConfig(centre_max_m=0.006)).step(cycle(off_centre)).closure_authorized
+    assert gate(jaw_reading=JawReadingConfig()).step(cycle(off_centre)).closure_authorized
 
 
 def test_the_cpp_gate_uses_the_same_reasons_limits_and_allowance():

@@ -2,7 +2,7 @@
 //
 // The fixture (test/jaw_reading_fixture.txt) holds recorded jaw-range readings with the
 // exact answer of the ranged rule registered on November 25, 2026, at the registered 6 mm
-// centre limit and at the 8 mm limit under test. tools/build_jaw_reading_fixture.py builds
+// centre limit and at 8 mm (the default since December 16). tools/build_jaw_reading_fixture.py builds
 // it, and tests/test_jaw_reading_gate.py holds the Python gate to the same file, so both
 // gates are checked against the rule rather than against each other.
 
@@ -135,7 +135,9 @@ TEST(JawReadingParity, MatchesTheRuleOnRecordedReadings)
 
 TEST(JawReading, BeamKinds)
 {
-  const JawReadingConfig narrow;
+  // The default is 8 mm since December 16, 2026; the 6 mm cases below are pinned.
+  EXPECT_DOUBLE_EQ(JawReadingConfig{}.centre_max_m, 0.008);
+  const JawReadingConfig narrow = limit(0.006);
   EXPECT_EQ(jaw_beam_kind(-1.0, -1.0, kGap, kRadius, narrow), JawBeamKind::kClear);
   EXPECT_EQ(jaw_beam_kind(0.010, -1.0, kGap, kRadius, narrow), JawBeamKind::kForeign);
   EXPECT_EQ(jaw_beam_kind(0.011, 0.011, kGap, kRadius, narrow), JawBeamKind::kSpur);
@@ -295,8 +297,8 @@ TEST(SafetyGateJawReading, WithBothJawChannelsOnBothMustAgree)
 TEST(SafetyGateJawReading, TheWiderLimitKeepsASpurSevenMillimetresOffCentre)
 {
   const auto off_centre = ranges({0.018, 0.018}, {0.004, 0.004});
-  auto narrow = ranged_gate();
+  auto narrow = ranged_gate(limit(0.006));
   EXPECT_FALSE(narrow.step(clear_inputs(off_centre)).closure_authorized);
-  auto wide = ranged_gate(limit(0.008));
+  auto wide = ranged_gate();
   EXPECT_TRUE(wide.step(clear_inputs(off_centre)).closure_authorized);
 }

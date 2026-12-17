@@ -432,8 +432,10 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       short jaw and other wood. 6 mm would have stopped 8175's real cut again
       (spur 7.1 mm off centre). Same spurs, new runs; not new geometry.
       [Protocol and result](EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md#result--december-16-2026).
-- [ ] Make 8 mm the gate's default centre limit, as the fresh-closure protocol
-      registered once W1 to W3 held. The reading itself stays off by default.
+- [x] 8 mm is the gate's default centre limit (December 16, evening), as the
+      fresh-closure protocol registered once W1 to W3 held: Python, C++ and
+      the node parameter together. The reading itself stays off by default.
+      [Addendum](EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md#addendum--december-16-2026-evening-8-mm-is-now-the-default).
 - [x] The ranged jaw reading built into the gate (December 16), as the user
       decided: a cut with other wood between the jaws is refused. Optional
       input in the Python reference and the C++ node, off by default, centre
