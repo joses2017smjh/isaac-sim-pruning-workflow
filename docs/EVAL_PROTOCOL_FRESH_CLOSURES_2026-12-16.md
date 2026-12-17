@@ -354,8 +354,9 @@ Each run has 9,984 ToF zones up to the cut.
 **Reported without a prediction.**
 
 - **6 mm would have stopped a real cut again.** On the fresh 8175 closure the
-  spur sat up to 7.10 mm off the middle of the gap, beyond the 6.45 mm seen on
-  it in November. At 6 mm the reading refuses the closure, and the gate's
+  spur sat up to 7.10 mm off the middle of the gap, beyond the 6.45 mm of its
+  one earlier closure (the October 6 hold sweep, scored with both limits on
+  December 16). At 6 mm the reading refuses the closure, and the gate's
   first hold would be at frame 72, `jaw_empty_during_closure`. At 8 mm it is
   kept, with 0.9 mm to spare. (The first hold and its reason are from the
   registered replay, `tools/score_centre_limit.py`.)

@@ -450,12 +450,12 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       23 held-out targets, short of the 80% bar, so no closed-loop run. It
       beat the fixed pixel by one target per fold (L1) and lost to the wide
       nearest-surface box in one fold (L2 refuted). An unregistered side check
-      found it within about a pixel on the spurs it trained on and 115 to
-      186 px off on held-back spurs of its own tree: it memorised them.
+      found it within 6.5 px on 18 of 18 and 12 of 19 of the spurs it trained
+      on, and on 1 of 5 and 1 of 6 held-back spurs of its own tree.
       [Protocol and result](EVAL_PROTOCOL_BRANCH_FINDER_2026-12-16.md#result--december-16-2026).
-- [ ] A learned seed that generalises: needs more spurs than the two trees
-      hold, since both have now been test folds. Not registered; new scenes
-      need GPU time.
+- [ ] A learned seed that generalises: a clean test needs spurs that have not
+      been seen, since both trees have now been test folds. Not registered;
+      new scenes need GPU time.
 - [x] A jerk term in the reward, on a toy (registered and run December 16):
       a small policy on a fast cut-approach task with exact positions, cloned
       from a scripted demonstrator and fine-tuned with a group-relative update

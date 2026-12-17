@@ -279,37 +279,51 @@ proposed under this protocol.
 **A side check, not registered and not evidence for L0 to L3.** It separates
 memorisation from a broken input or decoding path. The saved weights were run
 on the previews of each fold's own training tree, and on every fourth approach
-frame of the targets it was fitted on. It read no test-tree image. It ran on
-the CPU worker, with `tools/check_branch_finder_training_tree.py` and the
-trainer's own loader; a first run of the same logic from a script outside the
-repository gave the same numbers
-([side check](evidence/branch_finder_training_tree_side_check_2026-12-16.json)):
+frame of the targets it was fitted on. It read no test-tree image. The tool is
+`tools/check_branch_finder_training_tree.py`, which uses the trainer's own
+loader. The file is from a clean clone of `1d69031`
+([side check](evidence/branch_finder_training_tree_side_check_per_target_2026-12-16.json),
+sha256 `f2a2fc66…`).
 
-| Fold | Fitted targets' previews | Fitted targets' frames (a quarter) | Validation targets' previews |
-|---|---|---|---|
-| tree0 → tree1 | median **0.5 px**, 59 of 59 within 6.5 px | median 0.3 px, 313 of 313 | median **186 px**, 1 of 11 |
-| tree1 → tree0 | median **1.4 px**, 52 of 73 within 6.5 px | median 2.9 px, 370 of 528 | median **115 px**, 2 of 53 |
+Each target counts once, as in the hit rule. A target's error is the median
+over its previews.
+
+| Fold | Spurs it was fitted on | Held-back spurs of the same tree |
+|---|---|---|
+| tree0 → tree1 (epoch 28) | 18 of 18 within 6.5 px; median over targets 0.5 px | 1 of 5 within 6.5 px; median over targets 33 px (1.4 to 186) |
+| tree1 → tree0 (epoch 2) | 12 of 19 within 6.5 px; median over targets 2.1 px | 1 of 6 within 6.5 px; median over targets 29 px (0.8 to 115) |
+
+**A correction, December 16, evening.** An earlier version of this section
+pooled the previews. It reported 186 px and 115 px for the held-back spurs.
+Those figures were set by 22988 (7 previews) and 14944 (46 of the tree1
+fold's 53). The pooled numbers are unchanged in the first
+[file](evidence/branch_finder_training_tree_side_check_2026-12-16.json). That
+file ran from the working tree at `9dfa4a7`, before the tool was committed.
+Both earlier runs and the clean one give the same pooled numbers.
 
 **What it says.**
 
-- **The network memorised.** It finds the cut point on the spurs it was trained
-  on, to within a pixel or two. It does not find it on spurs it was not shown,
-  on its own tree (115 to 186 px median) or on the other tree.
-- **The pipeline works.** The loader, input and heatmap decoding give the right
-  pixel on training images, so the result is not a defect there.
-- **A baseline that learns nothing came closer.** The narrow box (the
-  nearest surface near the training tree's mean seed pixel) had the lowest
-  median error in both folds, though it hit no target. With about twenty spurs
-  per tree to learn from, the network learned those spurs and not what a cut
-  point looks like.
+- **It fits the spurs it trained on far better than held-back ones, even on
+  its own tree.** In the tree0 fold every fitted spur lands within 6.5 px,
+  against one of five held-back spurs. The tree1 fold picked its second epoch.
+  There 12 of 19 fitted spurs land within 6.5 px, against one of six held-back
+  spurs.
+- **The input and decoding path work.** On fitted spurs the network lands
+  within a pixel or two, so the result is not a defect there.
+- **A baseline that learns nothing came closer.** The narrow box (the nearest
+  surface near the training tree's mean seed pixel) had the lowest median
+  error in both folds, though it hit no target.
+- **One spur behaves differently in the two networks.** The tree0-trained
+  network hit 14944 on 34 of its 46 previews. The tree1-trained network, with
+  14944 held back for validation, was a median 115 px off on it. This
+  records the difference; it does not explain it.
 
 **What a second attempt would need.** This is not registered.
 
 - **Both trees have now been test folds.** A second network trained and tested
   on these two trees would be scored on images already seen, so its result
   could not stand as a held-out test.
-- **More spurs than two trees hold.** For example, the spurs of more trees, or
-  the same trees rendered under changed placement and light. Each new tree
-  needs scenes and recordings, which is GPU time.
+- **A clean test needs spurs that have not been seen.** Whether more spurs
+  would make the network generalise is not shown here.
 
 Changing a setting and training again on these folds is not done.
