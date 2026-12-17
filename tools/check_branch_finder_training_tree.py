@@ -61,7 +61,15 @@ def main(argv=None):
     device = torch.device("cpu")
     index = json.loads(args.index.read_text())
     head = subprocess.run(["git", "-C", str(tb.ROOT), "rev-parse", "HEAD"], capture_output=True, text=True)
-    result = {"label": "unregistered diagnostic; not evidence", "clone_head": head.stdout.strip(), "folds": {}}
+    dirty = subprocess.run(
+        ["git", "-C", str(tb.ROOT), "status", "--porcelain", "--untracked-files=no"], capture_output=True, text=True
+    )
+    result = {
+        "label": "unregistered diagnostic; not evidence",
+        "clone_head": head.stdout.strip(),
+        "tracked_tree_clean": dirty.stdout.strip() == "",
+        "folds": {},
+    }
     for fold, (train_tree, test_tree) in tb.FOLDS.items():
         model = tb.bf.build_model(tb.CONFIG["base_channels"])
         model.load_state_dict(torch.load(args.run_dir / f"model_{fold}.pt", map_location="cpu"))
@@ -74,6 +82,15 @@ def main(argv=None):
         errors = uncapped(tb.predict(torch, model, rgb, depth, device), pixels)
         out["fit_previews"] = stats([e for e, m in zip(errors, meta) if m["target"] not in held])
         out["validation_previews"] = stats([e for e, m in zip(errors, meta) if m["target"] in held])
+        # Per target, so that a target with many recordings does not stand for the rest.
+        for name, chosen in (("fit", lambda t: t not in held), ("validation", lambda t: t in held)):
+            per_target = {}
+            for error, row in zip(errors, meta):
+                if chosen(row["target"]):
+                    per_target.setdefault(row["target"], []).append(error)
+            out[f"{name}_previews_by_target"] = {target: stats(values) for target, values in sorted(per_target.items())}
+            medians = [float(np.median(values)) for values in per_target.values()]
+            out[f"{name}_target_medians"] = stats(medians)
         frames_only = []
         for capture in captures:
             if capture["target"] in held:
