@@ -423,12 +423,17 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       supported; 102 of 180 reserved GPU-minutes used. One spur, not a success
       rate, not pooled.
       [Protocol and result](EVAL_PROTOCOL_CONTROL_RERUN_2026-11-25.md#result--november-25-2026).
-- [ ] Fresh closures with the ToF ground on (registered December 16): one new
-      run on each of the ten spurs with a recorded closure, and one run on 530
-      to test the frame-0 stop the replay predicted. The same runs test the
-      wider 8 mm centre limit of the ranged jaw reading on closures it has not
-      seen. Same spurs, new runs; not new geometry.
-      [Protocol](EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md).
+- [x] Fresh closures with the ToF ground on (registered and run December 16):
+      all eleven predictions supported. 530 stopped at frame 0 on the
+      clearance check, as the replay said; all ten fresh runs reached closing
+      and seven passed 17/17 (the other three failed only the check that
+      every earlier run of those spurs failed); the ground moved no gate
+      decision. The 8 mm centre limit kept 9 of 9 real cuts and refused the
+      short jaw and other wood. 6 mm would have stopped 8175's real cut again
+      (spur 7.1 mm off centre). Same spurs, new runs; not new geometry.
+      [Protocol and result](EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md#result--december-16-2026).
+- [ ] Make 8 mm the gate's default centre limit, as the fresh-closure protocol
+      registered once W1 to W3 held. The reading itself stays off by default.
 - [x] The ranged jaw reading built into the gate (December 16), as the user
       decided: a cut with other wood between the jaws is refused. Optional
       input in the Python reference and the C++ node, off by default, centre

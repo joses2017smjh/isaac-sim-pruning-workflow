@@ -3,18 +3,15 @@
 Updated December 16, 2026. Job details are in [SLURM_JOBS.md](../SLURM_JOBS.md)
 and results in the [roadmap](ROADMAP.md).
 
-## Queued
+## December 16, 2026: run and scored
 
-Registered and submitted December 16, 2026, held until 16:00 that day as the
-user asked. Cap: 700 GPU-minutes in all, approved by the user that day; 570 are
-reserved by these jobs and 23 were used by smoke runs.
+Registered and submitted that morning, held until 16:00 as the user asked. Cap:
+700 GPU-minutes, approved by the user that day. Used: 287 by the eleven
+simulator runs, 11 by the branch finder, 23 by smoke runs, 321 in all.
 
-- [Fresh closures](EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md): one new run on
-  each of the ten spurs with a recorded closure, with the ToF ground on, and one
-  run on 530 to test the frame-0 stop the replay predicted. The same runs give
-  the wider 8 mm centre limit closures it has not seen. Eleven runs, 495
-  GPU-minutes at most. Array jobs `22430953`, `22430954`, `22430955` and
-  `22430957`; CPU scoring job `22430958` follows them.
+- [Fresh closures](EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md): run from 16:07
+  and scored at 18:25, 287 GPU-minutes. All eleven predictions supported (G0–G3,
+  C1, C2, W1–W4). [Result](EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md#result--december-16-2026).
 - [Branch finder](EVAL_PROTOCOL_BRANCH_FINDER_2026-12-16.md): trained and
   scored at 16:10 to 16:22 (jobs `22430959`, `22430960`, 11 GPU-minutes). L0
   and L1 supported, L2 refuted, L3 not met: 1 of 25 and 1 of 23 held-out

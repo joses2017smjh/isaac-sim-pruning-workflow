@@ -1,0 +1,144 @@
+{
+  "captures": {
+    "artifacts/vision_robustness/fresh-hold-tree0-20261216/run_00_source_tree0_v8175_planned_pose_jaw_hold_ground": {
+      "certificate_compared": 200,
+      "certificate_match": 200,
+      "cycles": 200,
+      "first_recorded_stop": null,
+      "first_reference_latch": null,
+      "first_stop_agrees": true,
+      "recorded_stop_class": "no_stop",
+      "seeded_tof_missing_frames": 0,
+      "tof_counter_compared": 200,
+      "tof_counter_match": 200
+    },
+    "artifacts/vision_robustness/fresh-hold-tree0-20261216/run_01_source_tree0_v12261_planned_pose_jaw_hold_ground": {
+      "certificate_compared": 200,
+      "certificate_match": 200,
+      "cycles": 200,
+      "first_recorded_stop": null,
+      "first_reference_latch": null,
+      "first_stop_agrees": true,
+      "recorded_stop_class": "no_stop",
+      "seeded_tof_missing_frames": 0,
+      "tof_counter_compared": 200,
+      "tof_counter_match": 200
+    },
+    "artifacts/vision_robustness/fresh-hold-tree0-20261216/run_02_source_tree0_v12321_planned_pose_jaw_hold_ground": {
+      "certificate_compared": 200,
+      "certificate_match": 200,
+      "cycles": 200,
+      "first_recorded_stop": null,
+      "first_reference_latch": null,
+      "first_stop_agrees": true,
+      "recorded_stop_class": "no_stop",
+      "seeded_tof_missing_frames": 0,
+      "tof_counter_compared": 200,
+      "tof_counter_match": 200
+    },
+    "artifacts/vision_robustness/fresh-hold-tree0-20261216/run_03_source_tree0_v21386_planned_pose_jaw_hold_ground": {
+      "certificate_compared": 200,
+      "certificate_match": 200,
+      "cycles": 200,
+      "first_recorded_stop": null,
+      "first_reference_latch": null,
+      "first_stop_agrees": true,
+      "recorded_stop_class": "no_stop",
+      "seeded_tof_missing_frames": 0,
+      "tof_counter_compared": 200,
+      "tof_counter_match": 200
+    },
+    "artifacts/vision_robustness/fresh-hold-tree0-20261216/run_04_source_tree0_v28610_planned_pose_jaw_hold_ground": {
+      "certificate_compared": 200,
+      "certificate_match": 200,
+      "cycles": 200,
+      "first_recorded_stop": null,
+      "first_reference_latch": null,
+      "first_stop_agrees": true,
+      "recorded_stop_class": "no_stop",
+      "seeded_tof_missing_frames": 0,
+      "tof_counter_compared": 200,
+      "tof_counter_match": 200
+    },
+    "artifacts/vision_robustness/fresh-hold-tree1-20261216/run_00_source_tree1_v14944_planned_pose_jaw_hold_ground": {
+      "certificate_compared": 200,
+      "certificate_match": 200,
+      "cycles": 200,
+      "first_recorded_stop": null,
+      "first_reference_latch": null,
+      "first_stop_agrees": true,
+      "recorded_stop_class": "no_stop",
+      "seeded_tof_missing_frames": 0,
+      "tof_counter_compared": 200,
+      "tof_counter_match": 200
+    },
+    "artifacts/vision_robustness/fresh-hold-tree1-20261216/run_01_source_tree1_v15004_planned_pose_jaw_hold_ground": {
+      "certificate_compared": 200,
+      "certificate_match": 200,
+      "cycles": 200,
+      "first_recorded_stop": null,
+      "first_reference_latch": null,
+      "first_stop_agrees": true,
+      "recorded_stop_class": "no_stop",
+      "seeded_tof_missing_frames": 0,
+      "tof_counter_compared": 200,
+      "tof_counter_match": 200
+    },
+    "artifacts/vision_robustness/fresh-hold-tree1-20261216/run_02_source_tree1_v36786_planned_pose_jaw_hold_ground": {
+      "certificate_compared": 200,
+      "certificate_match": 200,
+      "cycles": 200,
+      "first_recorded_stop": null,
+      "first_reference_latch": null,
+      "first_stop_agrees": true,
+      "recorded_stop_class": "no_stop",
+      "seeded_tof_missing_frames": 0,
+      "tof_counter_compared": 200,
+      "tof_counter_match": 200
+    },
+    "artifacts/vision_robustness/fresh-straight-20261216/run_00_source_tree0_v8235_baseline_ground": {
+      "certificate_compared": 200,
+      "certificate_match": 200,
+      "cycles": 200,
+      "first_recorded_stop": null,
+      "first_reference_latch": null,
+      "first_stop_agrees": true,
+      "recorded_stop_class": "no_stop",
+      "seeded_tof_missing_frames": 0,
+      "tof_counter_compared": 200,
+      "tof_counter_match": 200
+    },
+    "artifacts/vision_robustness/fresh-straight-20261216/run_01_source_tree1_v14884_baseline_ground": {
+      "certificate_compared": 200,
+      "certificate_match": 200,
+      "cycles": 200,
+      "first_recorded_stop": null,
+      "first_reference_latch": null,
+      "first_stop_agrees": true,
+      "recorded_stop_class": "no_stop",
+      "seeded_tof_missing_frames": 0,
+      "tof_counter_compared": 200,
+      "tof_counter_match": 200
+    }
+  },
+  "cycles_path": "/nfs/hpc/share/sanchej7/pruning_work/fresh_closures_20261216/scored_9067dd4_22430958/cycles.jsonl.gz",
+  "cycles_sha256": "fbf83f2f454432226d2709a10c46cc867b2659e290d08307d9ae2e2a4796b229",
+  "notes": [
+    "Python = isaaclab_pruning.task.safety_gate.SafetyGateReference on inputs rebuilt from frames.json.",
+    "Recorded = what the Isaac recorder logged at run time, possibly under an older frozen code copy.",
+    "The pre-loop ToF guard state is not recorded; frame 0's counter seeds it (see capture_cycles)."
+  ],
+  "schema_version": 1,
+  "skipped": {},
+  "tool": "tools/export_gate_parity.py",
+  "totals": {
+    "certificate_compared": 2000,
+    "certificate_match": 2000,
+    "cycles": 2000,
+    "first_stop_agrees_True": 10,
+    "python_hold_cycles": 0,
+    "stop_class_no_stop": 10,
+    "tof_counter_compared": 2000,
+    "tof_counter_match": 2000
+  }
+}

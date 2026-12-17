@@ -284,3 +284,118 @@ robot as beneath the ground. Both came out unscored, as they must: they are
 not registered, and their ToF sensors did not have the ground. Nothing from
 this is evidence. A frame-0 stop **by the ToF check** still has no recording;
 the fields G1 reads for it are covered by unit tests.
+
+## Result — December 16, 2026
+
+All eleven runs ran from the frozen `9067dd4` snapshots, starting at 16:07:
+ten on Quadro RTX 8000s and the run on 530 on an A40, one GPU each, 15 to 33
+minutes a run, **287 GPU-minutes** in all. CPU job `22430958` (dgxh-1, 52 s)
+scored them from a clean clone of `9067dd4`, and the verdict file confirms the
+revision and a clean tree. The files are copied unchanged:
+
+- [verdicts](evidence/fresh_closures_verdicts_2026-12-16.json) (sha256
+  `ad7d426f…`);
+- [both centre limits on the fresh closures](evidence/centre_limit_fresh_2026-12-16.json)
+  (`98168896…`);
+- the summaries of the [gate cycles](evidence/fresh_closures_cycles_summary_2026-12-16.json)
+  and [jaw beams](evidence/fresh_closures_jaw_beams_summary_2026-12-16.json).
+
+The cycles and beams themselves stay in
+`pruning_work/fresh_closures_20261216/scored_9067dd4_22430958/` (sha256
+`ebecf435…` and `8cad71c9…`).
+
+Slurm lists four tasks as failed: 12261, 12321, 14884 and 530. The runner
+exits non-zero for any run that does not pass all 17 checks. The scorer read
+all eleven, and every one was scored.
+
+| Prediction | Verdict | Count |
+|---|---|---|
+| G0 — the scenes are what they are meant to be | **supported** | 11 of 11 scored; nothing beneath the ground in the ten fresh runs; the robot beneath it in all 200 frames of the run on 530 |
+| G1 — the ground stops 530 at frame 0 | **supported** | `tof_minimum_clearance` at frame 0; no closing; 0.45 mm of tool travel |
+| G2 — above the ground no first hold moves | **supported** | 10 of 10 |
+| G3 — the sensors read the ground | **supported** | 10 of 10 reproduced with the ground in the cast |
+| C1 — every fresh run reaches closing | **supported** | 10 of 10 |
+| C2 — earlier passes pass again | **supported** | 6 of 6 passed 17/17 |
+| W1 — 8 mm keeps recorded cuts | **supported** | 9 of 9 unchanged |
+| W2 — 8 mm refuses the short jaw | **supported** | 10 of 10 refused |
+| W3 — 8 mm refuses other wood | **supported** | 8235 refused |
+| W4 — fewer false acceptances than one beam | **supported** | 8 of 147 displaced poses without the target accepted, against 19 |
+
+**The ten fresh runs.**
+
+| Spur | Arm | 17/17 | Closing at | Held frames | Spur off centre while closing, max | ToF zones the ground changed |
+|---|---|---|---|---|---|---|
+| tree0 8175 | jaw-hold | yes | 71 | 5 | 7.10 mm | 3,633 |
+| tree0 12261 | jaw-hold | no: `piece_dropped_after_release` | 71 | 5 | 4.70 mm | 393 |
+| tree0 12321 | jaw-hold | no: `piece_dropped_after_release` | 71 | 5 | 3.45 mm | 298 |
+| tree0 21386 | jaw-hold | yes | 71 | 5 | 5.85 mm | 0 |
+| tree0 28610 | jaw-hold | yes | 72 | 5 | 4.65 mm | 0 |
+| tree1 14944 | jaw-hold | yes | 71 | 0 | 2.65 mm | 4,703 |
+| tree1 15004 | jaw-hold | yes | 71 | 0 | 2.70 mm | 4,591 |
+| tree1 36786 | jaw-hold | yes | 71 | 4 | 3.30 mm | 0 |
+| tree0 8235 | straight | yes | 71 | — | 7.60 mm, other wood in the gap | 4,136 |
+| tree1 14884 | straight | no: `piece_dropped_after_release` | 71 | — | 1.90 mm | 4,782 |
+
+Each run has 9,984 ToF zones up to the cut.
+
+- **Seven of ten passed all 17 checks.** The three that did not each failed
+  only `piece_dropped_after_release`. That is the same check, and the only
+  one, that every earlier run of those spurs failed: 12261 and 12321 once
+  each, under the hold sweep, and 14884 in all six of its straight runs. This
+  says the outcome repeated. It does not say why the piece does not fall.
+- **8235 passed 17/17 under the straight approach.** It had passed 7 of 15
+  before.
+- **The ground in the sensors' view moved no gate decision.** It changed up to
+  4,782 zones in a run, and the nearest ground return in any fresh run was
+  708 mm away. Without the ground, the offline cast missed the recorded grids
+  in six of the ten runs (as low as 83% of zones agreeing on validity). With
+  it, every run matched on every zone.
+
+**Reported without a prediction.**
+
+- **6 mm would have stopped a real cut again.** On the fresh 8175 closure the
+  spur sat up to 7.10 mm off the middle of the gap, beyond the 6.45 mm seen on
+  it in November. At 6 mm the reading refuses the closure, and the gate's
+  first hold would be at frame 72, `jaw_empty_during_closure`. At 8 mm it is
+  kept, with 0.9 mm to spare. (The first hold and its reason are from the
+  registered replay, `tools/score_centre_limit.py`.)
+- **Totals by limit.** 6 mm keeps 8 of the 10 recorded closures (it refuses
+  8175 and 8235); 8 mm keeps 9 (it refuses 8235); one beam keeps all 10.
+- **Displaced poses without the target between the jaws.** Of 147, one beam
+  accepts 19, 8 mm accepts 8 and 6 mm accepts 7.
+- **The run on 530 moved the tool 0.45 mm.** All 200 frames carried the stop.
+  It failed nine checks: the seven that need a cut, a release or a return
+  home, `vision_commands_applied_and_counted`, and `no_recorded_stops`.
+
+**A side note, not registered.** The gate's rounding allowance was added
+after this protocol (December 16; see the jaw-reading
+[addendum](EVAL_PROTOCOL_JAW_READING_2026-11-25.md#addendum--december-16-2026-built-into-the-gate)). So
+`tools/compare_jaw_rule_arithmetic.py`, from a clean clone of `9dfa4a7` (CPU
+job `22433779`), compared the registered float arithmetic with the gate's on
+the fresh casts. Of 356 candidate readings, neither differs from the exact
+answer, and no fresh capture changes at 6 or 8 mm
+(`pruning_work/jaw_reading_gate_20261216/compare_fresh.json`, sha256
+`1b1e5b0b…`). The verdicts above therefore hold for the gate's arithmetic
+too.
+
+**What follows, as registered.**
+
+- **G1 held.** The claim that the clearance check refuses the 530 runs is now
+  tested once in the simulator as well as in replay. The ground stays the
+  default.
+- **W1, W2 and W3 held.** So 8 mm is the centre limit the gate's ranged
+  reading is to be built with.
+- **The reading stays off by default.** Parity between the Python reference
+  and the C++ node was replayed on December 16, before this result
+  ([ROS 2 SIL](ROS2_SIL.md#december-16-the-ranged-jaw-reading-in-the-gate)).
+  Turning the reading on is not decided here.
+
+**What it does not show.** Everything under "What this cannot show" stands:
+
+- ten known spurs, one run each;
+- not new geometry and not a success rate;
+- G1 is one run in a scene that is not physical;
+- the jaw reading is still a calculation on recorded geometry, not a sensor.
+
+The 0.9 mm margin on 8175 is one closure; how far a spur sits off centre
+varies from run to run, as 8175 itself shows.

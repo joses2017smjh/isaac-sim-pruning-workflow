@@ -1,0 +1,680 @@
+{
+ "schema_version": 2,
+ "tool": "tools/cast_jaw_beams.py",
+ "scope": "Offline readings of a sensor the simulated tool does not have: a nine-beam grid across the jaw gap, cast at recorded tool poses against the exported orchard (trees and ground relief). Simulator geometry.",
+ "definitions": {
+  "beams_along_jaw_m": [
+   -0.008,
+   0.0,
+   0.008
+  ],
+  "beams_along_tool_m": [
+   -0.01,
+   0.0,
+   0.01
+  ],
+  "codes": {
+   ".": "clear",
+   "T": "the target",
+   "W": "other wood",
+   "G": "the ground relief"
+  },
+  "tool_short_m": 0.02,
+  "displacements_m": [
+   0.005,
+   0.01,
+   0.015,
+   0.02,
+   0.03,
+   0.05
+  ],
+  "jaw_gap": "the drawn jaw's closure in that frame (visual_jaw_closure_progress)",
+  "ground_triangles": 29282
+ },
+ "split": "all",
+ "captures_cast": 10,
+ "skipped": {},
+ "scenes_built": 10,
+ "tool_above_the_ground": {
+  "captures": 10,
+  "cycles": 2000,
+  "reach_closing": 10,
+  "ready": {
+   "cycles": 111,
+   "any_beam_blocked": 111,
+   "target_between_jaws": 111,
+   "blocked_by": {
+    "W": 76,
+    "T": 288
+   },
+   "captures_with_a_cycle_without_a_blocked_beam": 0,
+   "captures_with_a_blocked_beam": 10
+  },
+  "closing": {
+   "cycles": 60,
+   "any_beam_blocked": 60,
+   "target_between_jaws": 60,
+   "blocked_by": {
+    "W": 42,
+    "T": 156
+   },
+   "captures_with_a_cycle_without_a_blocked_beam": 0,
+   "captures_with_a_blocked_beam": 10
+  },
+  "jaw_advancing": {
+   "cycles": 60,
+   "any_beam_blocked": 60,
+   "target_between_jaws": 60,
+   "blocked_by": {
+    "W": 42,
+    "T": 156
+   },
+   "captures_with_a_cycle_without_a_blocked_beam": 0,
+   "captures_with_a_blocked_beam": 10
+  },
+  "tool_short_ready_or_closing": {
+   "cycles": 111,
+   "any_beam_blocked": 0,
+   "target_between_jaws": 0,
+   "blocked_by": {},
+   "captures_with_a_cycle_without_a_blocked_beam": 10,
+   "captures_with_a_blocked_beam": 0
+  },
+  "displaced_at_first_ready": {
+   "poses": 360,
+   "target_between_jaws": 213,
+   "any_beam_blocked": 232,
+   "blocked_without_the_target": 19,
+   "target_without_a_blocked_beam": 0
+  }
+ },
+ "tool_beneath_the_ground": {
+  "captures": 0,
+  "cycles": 0,
+  "reach_closing": 0,
+  "ready": {
+   "cycles": 0,
+   "any_beam_blocked": 0,
+   "target_between_jaws": 0,
+   "blocked_by": {},
+   "captures_with_a_cycle_without_a_blocked_beam": 0,
+   "captures_with_a_blocked_beam": 0
+  },
+  "closing": {
+   "cycles": 0,
+   "any_beam_blocked": 0,
+   "target_between_jaws": 0,
+   "blocked_by": {},
+   "captures_with_a_cycle_without_a_blocked_beam": 0,
+   "captures_with_a_blocked_beam": 0
+  },
+  "jaw_advancing": {
+   "cycles": 0,
+   "any_beam_blocked": 0,
+   "target_between_jaws": 0,
+   "blocked_by": {},
+   "captures_with_a_cycle_without_a_blocked_beam": 0,
+   "captures_with_a_blocked_beam": 0
+  },
+  "tool_short_ready_or_closing": {
+   "cycles": 0,
+   "any_beam_blocked": 0,
+   "target_between_jaws": 0,
+   "blocked_by": {},
+   "captures_with_a_cycle_without_a_blocked_beam": 0,
+   "captures_with_a_blocked_beam": 0
+  },
+  "displaced_at_first_ready": {
+   "poses": 0,
+   "target_between_jaws": 0,
+   "any_beam_blocked": 0,
+   "blocked_without_the_target": 0,
+   "target_without_a_blocked_beam": 0
+  },
+  "captures_by_target": {},
+  "list": []
+ },
+ "targets_above_the_ground": {
+  "tree0_SPUR_component_8175": 1,
+  "tree0_SPUR_component_12261": 1,
+  "tree0_SPUR_component_12321": 1,
+  "tree0_SPUR_component_21386": 1,
+  "tree0_SPUR_component_28610": 1,
+  "tree1_SPUR_component_14944": 1,
+  "tree1_SPUR_component_15004": 1,
+  "tree1_SPUR_component_36786": 1,
+  "tree0_SPUR_component_8235": 1,
+  "tree1_SPUR_component_14884": 1
+ },
+ "captures": [
+  {
+   "capture": "artifacts/vision_robustness/fresh-hold-tree0-20261216/run_00_source_tree0_v8175_planned_pose_jaw_hold_ground",
+   "target": "tree0_SPUR_component_8175",
+   "cycles": 200,
+   "first_ready_index": 67,
+   "first_closing_index": 71,
+   "detached": true,
+   "beneath_the_ground": {
+    "tool_point_cycles": 0,
+    "mouth_cycles": 0,
+    "camera_cycles": 0
+   },
+   "tool_beneath_the_ground": false,
+   "ready": {
+    "cycles": 11,
+    "any_beam_blocked": 11,
+    "target_between_jaws": 11,
+    "blocked_by": {
+     "W": 11,
+     "T": 22
+    }
+   },
+   "closing": {
+    "cycles": 6,
+    "any_beam_blocked": 6,
+    "target_between_jaws": 6,
+    "blocked_by": {
+     "W": 6,
+     "T": 12
+    }
+   },
+   "jaw_advancing": {
+    "cycles": 6,
+    "any_beam_blocked": 6,
+    "target_between_jaws": 6,
+    "blocked_by": {
+     "W": 6,
+     "T": 12
+    }
+   },
+   "tool_short_ready_or_closing": {
+    "cycles": 11,
+    "any_beam_blocked": 0,
+    "target_between_jaws": 0,
+    "blocked_by": {}
+   },
+   "displaced_at_first_ready": {
+    "poses": 36,
+    "target_between_jaws": 21,
+    "any_beam_blocked": 24,
+    "blocked_without_the_target": 3,
+    "target_without_a_blocked_beam": 0
+   }
+  },
+  {
+   "capture": "artifacts/vision_robustness/fresh-hold-tree0-20261216/run_01_source_tree0_v12261_planned_pose_jaw_hold_ground",
+   "target": "tree0_SPUR_component_12261",
+   "cycles": 200,
+   "first_ready_index": 67,
+   "first_closing_index": 71,
+   "detached": true,
+   "beneath_the_ground": {
+    "tool_point_cycles": 0,
+    "mouth_cycles": 0,
+    "camera_cycles": 0
+   },
+   "tool_beneath_the_ground": false,
+   "ready": {
+    "cycles": 11,
+    "any_beam_blocked": 11,
+    "target_between_jaws": 11,
+    "blocked_by": {
+     "T": 33
+    }
+   },
+   "closing": {
+    "cycles": 6,
+    "any_beam_blocked": 6,
+    "target_between_jaws": 6,
+    "blocked_by": {
+     "T": 18
+    }
+   },
+   "jaw_advancing": {
+    "cycles": 6,
+    "any_beam_blocked": 6,
+    "target_between_jaws": 6,
+    "blocked_by": {
+     "T": 18
+    }
+   },
+   "tool_short_ready_or_closing": {
+    "cycles": 11,
+    "any_beam_blocked": 0,
+    "target_between_jaws": 0,
+    "blocked_by": {}
+   },
+   "displaced_at_first_ready": {
+    "poses": 36,
+    "target_between_jaws": 20,
+    "any_beam_blocked": 23,
+    "blocked_without_the_target": 3,
+    "target_without_a_blocked_beam": 0
+   }
+  },
+  {
+   "capture": "artifacts/vision_robustness/fresh-hold-tree0-20261216/run_02_source_tree0_v12321_planned_pose_jaw_hold_ground",
+   "target": "tree0_SPUR_component_12321",
+   "cycles": 200,
+   "first_ready_index": 67,
+   "first_closing_index": 71,
+   "detached": true,
+   "beneath_the_ground": {
+    "tool_point_cycles": 0,
+    "mouth_cycles": 0,
+    "camera_cycles": 0
+   },
+   "tool_beneath_the_ground": false,
+   "ready": {
+    "cycles": 11,
+    "any_beam_blocked": 11,
+    "target_between_jaws": 11,
+    "blocked_by": {
+     "T": 33
+    }
+   },
+   "closing": {
+    "cycles": 6,
+    "any_beam_blocked": 6,
+    "target_between_jaws": 6,
+    "blocked_by": {
+     "T": 18
+    }
+   },
+   "jaw_advancing": {
+    "cycles": 6,
+    "any_beam_blocked": 6,
+    "target_between_jaws": 6,
+    "blocked_by": {
+     "T": 18
+    }
+   },
+   "tool_short_ready_or_closing": {
+    "cycles": 11,
+    "any_beam_blocked": 0,
+    "target_between_jaws": 0,
+    "blocked_by": {}
+   },
+   "displaced_at_first_ready": {
+    "poses": 36,
+    "target_between_jaws": 21,
+    "any_beam_blocked": 23,
+    "blocked_without_the_target": 2,
+    "target_without_a_blocked_beam": 0
+   }
+  },
+  {
+   "capture": "artifacts/vision_robustness/fresh-hold-tree0-20261216/run_03_source_tree0_v21386_planned_pose_jaw_hold_ground",
+   "target": "tree0_SPUR_component_21386",
+   "cycles": 200,
+   "first_ready_index": 67,
+   "first_closing_index": 71,
+   "detached": true,
+   "beneath_the_ground": {
+    "tool_point_cycles": 0,
+    "mouth_cycles": 0,
+    "camera_cycles": 0
+   },
+   "tool_beneath_the_ground": false,
+   "ready": {
+    "cycles": 11,
+    "any_beam_blocked": 11,
+    "target_between_jaws": 11,
+    "blocked_by": {
+     "T": 33
+    }
+   },
+   "closing": {
+    "cycles": 6,
+    "any_beam_blocked": 6,
+    "target_between_jaws": 6,
+    "blocked_by": {
+     "T": 18
+    }
+   },
+   "jaw_advancing": {
+    "cycles": 6,
+    "any_beam_blocked": 6,
+    "target_between_jaws": 6,
+    "blocked_by": {
+     "T": 18
+    }
+   },
+   "tool_short_ready_or_closing": {
+    "cycles": 11,
+    "any_beam_blocked": 0,
+    "target_between_jaws": 0,
+    "blocked_by": {}
+   },
+   "displaced_at_first_ready": {
+    "poses": 36,
+    "target_between_jaws": 20,
+    "any_beam_blocked": 21,
+    "blocked_without_the_target": 1,
+    "target_without_a_blocked_beam": 0
+   }
+  },
+  {
+   "capture": "artifacts/vision_robustness/fresh-hold-tree0-20261216/run_04_source_tree0_v28610_planned_pose_jaw_hold_ground",
+   "target": "tree0_SPUR_component_28610",
+   "cycles": 200,
+   "first_ready_index": 68,
+   "first_closing_index": 72,
+   "detached": true,
+   "beneath_the_ground": {
+    "tool_point_cycles": 0,
+    "mouth_cycles": 0,
+    "camera_cycles": 0
+   },
+   "tool_beneath_the_ground": false,
+   "ready": {
+    "cycles": 11,
+    "any_beam_blocked": 11,
+    "target_between_jaws": 11,
+    "blocked_by": {
+     "T": 33
+    }
+   },
+   "closing": {
+    "cycles": 6,
+    "any_beam_blocked": 6,
+    "target_between_jaws": 6,
+    "blocked_by": {
+     "T": 18
+    }
+   },
+   "jaw_advancing": {
+    "cycles": 6,
+    "any_beam_blocked": 6,
+    "target_between_jaws": 6,
+    "blocked_by": {
+     "T": 18
+    }
+   },
+   "tool_short_ready_or_closing": {
+    "cycles": 11,
+    "any_beam_blocked": 0,
+    "target_between_jaws": 0,
+    "blocked_by": {}
+   },
+   "displaced_at_first_ready": {
+    "poses": 36,
+    "target_between_jaws": 19,
+    "any_beam_blocked": 19,
+    "blocked_without_the_target": 0,
+    "target_without_a_blocked_beam": 0
+   }
+  },
+  {
+   "capture": "artifacts/vision_robustness/fresh-hold-tree1-20261216/run_00_source_tree1_v14944_planned_pose_jaw_hold_ground",
+   "target": "tree1_SPUR_component_14944",
+   "cycles": 200,
+   "first_ready_index": 67,
+   "first_closing_index": 71,
+   "detached": true,
+   "beneath_the_ground": {
+    "tool_point_cycles": 0,
+    "mouth_cycles": 0,
+    "camera_cycles": 0
+   },
+   "tool_beneath_the_ground": false,
+   "ready": {
+    "cycles": 11,
+    "any_beam_blocked": 11,
+    "target_between_jaws": 11,
+    "blocked_by": {
+     "T": 33
+    }
+   },
+   "closing": {
+    "cycles": 6,
+    "any_beam_blocked": 6,
+    "target_between_jaws": 6,
+    "blocked_by": {
+     "T": 18
+    }
+   },
+   "jaw_advancing": {
+    "cycles": 6,
+    "any_beam_blocked": 6,
+    "target_between_jaws": 6,
+    "blocked_by": {
+     "T": 18
+    }
+   },
+   "tool_short_ready_or_closing": {
+    "cycles": 11,
+    "any_beam_blocked": 0,
+    "target_between_jaws": 0,
+    "blocked_by": {}
+   },
+   "displaced_at_first_ready": {
+    "poses": 36,
+    "target_between_jaws": 23,
+    "any_beam_blocked": 24,
+    "blocked_without_the_target": 1,
+    "target_without_a_blocked_beam": 0
+   }
+  },
+  {
+   "capture": "artifacts/vision_robustness/fresh-hold-tree1-20261216/run_01_source_tree1_v15004_planned_pose_jaw_hold_ground",
+   "target": "tree1_SPUR_component_15004",
+   "cycles": 200,
+   "first_ready_index": 67,
+   "first_closing_index": 71,
+   "detached": true,
+   "beneath_the_ground": {
+    "tool_point_cycles": 0,
+    "mouth_cycles": 0,
+    "camera_cycles": 0
+   },
+   "tool_beneath_the_ground": false,
+   "ready": {
+    "cycles": 11,
+    "any_beam_blocked": 11,
+    "target_between_jaws": 11,
+    "blocked_by": {
+     "T": 32
+    }
+   },
+   "closing": {
+    "cycles": 6,
+    "any_beam_blocked": 6,
+    "target_between_jaws": 6,
+    "blocked_by": {
+     "T": 18
+    }
+   },
+   "jaw_advancing": {
+    "cycles": 6,
+    "any_beam_blocked": 6,
+    "target_between_jaws": 6,
+    "blocked_by": {
+     "T": 18
+    }
+   },
+   "tool_short_ready_or_closing": {
+    "cycles": 11,
+    "any_beam_blocked": 0,
+    "target_between_jaws": 0,
+    "blocked_by": {}
+   },
+   "displaced_at_first_ready": {
+    "poses": 36,
+    "target_between_jaws": 21,
+    "any_beam_blocked": 21,
+    "blocked_without_the_target": 0,
+    "target_without_a_blocked_beam": 0
+   }
+  },
+  {
+   "capture": "artifacts/vision_robustness/fresh-hold-tree1-20261216/run_02_source_tree1_v36786_planned_pose_jaw_hold_ground",
+   "target": "tree1_SPUR_component_36786",
+   "cycles": 200,
+   "first_ready_index": 67,
+   "first_closing_index": 71,
+   "detached": true,
+   "beneath_the_ground": {
+    "tool_point_cycles": 0,
+    "mouth_cycles": 0,
+    "camera_cycles": 0
+   },
+   "tool_beneath_the_ground": false,
+   "ready": {
+    "cycles": 11,
+    "any_beam_blocked": 11,
+    "target_between_jaws": 11,
+    "blocked_by": {
+     "T": 33
+    }
+   },
+   "closing": {
+    "cycles": 6,
+    "any_beam_blocked": 6,
+    "target_between_jaws": 6,
+    "blocked_by": {
+     "T": 18
+    }
+   },
+   "jaw_advancing": {
+    "cycles": 6,
+    "any_beam_blocked": 6,
+    "target_between_jaws": 6,
+    "blocked_by": {
+     "T": 18
+    }
+   },
+   "tool_short_ready_or_closing": {
+    "cycles": 11,
+    "any_beam_blocked": 0,
+    "target_between_jaws": 0,
+    "blocked_by": {}
+   },
+   "displaced_at_first_ready": {
+    "poses": 36,
+    "target_between_jaws": 25,
+    "any_beam_blocked": 25,
+    "blocked_without_the_target": 0,
+    "target_without_a_blocked_beam": 0
+   }
+  },
+  {
+   "capture": "artifacts/vision_robustness/fresh-straight-20261216/run_00_source_tree0_v8235_baseline_ground",
+   "target": "tree0_SPUR_component_8235",
+   "cycles": 200,
+   "first_ready_index": 67,
+   "first_closing_index": 71,
+   "detached": true,
+   "beneath_the_ground": {
+    "tool_point_cycles": 0,
+    "mouth_cycles": 0,
+    "camera_cycles": 0
+   },
+   "tool_beneath_the_ground": false,
+   "ready": {
+    "cycles": 11,
+    "any_beam_blocked": 11,
+    "target_between_jaws": 11,
+    "blocked_by": {
+     "W": 65
+    }
+   },
+   "closing": {
+    "cycles": 6,
+    "any_beam_blocked": 6,
+    "target_between_jaws": 6,
+    "blocked_by": {
+     "W": 36
+    }
+   },
+   "jaw_advancing": {
+    "cycles": 6,
+    "any_beam_blocked": 6,
+    "target_between_jaws": 6,
+    "blocked_by": {
+     "W": 36
+    }
+   },
+   "tool_short_ready_or_closing": {
+    "cycles": 11,
+    "any_beam_blocked": 0,
+    "target_between_jaws": 0,
+    "blocked_by": {}
+   },
+   "displaced_at_first_ready": {
+    "poses": 36,
+    "target_between_jaws": 21,
+    "any_beam_blocked": 27,
+    "blocked_without_the_target": 6,
+    "target_without_a_blocked_beam": 0
+   }
+  },
+  {
+   "capture": "artifacts/vision_robustness/fresh-straight-20261216/run_01_source_tree1_v14884_baseline_ground",
+   "target": "tree1_SPUR_component_14884",
+   "cycles": 200,
+   "first_ready_index": 67,
+   "first_closing_index": 71,
+   "detached": true,
+   "beneath_the_ground": {
+    "tool_point_cycles": 0,
+    "mouth_cycles": 0,
+    "camera_cycles": 0
+   },
+   "tool_beneath_the_ground": false,
+   "ready": {
+    "cycles": 12,
+    "any_beam_blocked": 12,
+    "target_between_jaws": 12,
+    "blocked_by": {
+     "T": 36
+    }
+   },
+   "closing": {
+    "cycles": 6,
+    "any_beam_blocked": 6,
+    "target_between_jaws": 6,
+    "blocked_by": {
+     "T": 18
+    }
+   },
+   "jaw_advancing": {
+    "cycles": 6,
+    "any_beam_blocked": 6,
+    "target_between_jaws": 6,
+    "blocked_by": {
+     "T": 18
+    }
+   },
+   "tool_short_ready_or_closing": {
+    "cycles": 12,
+    "any_beam_blocked": 0,
+    "target_between_jaws": 0,
+    "blocked_by": {}
+   },
+   "displaced_at_first_ready": {
+    "poses": 36,
+    "target_between_jaws": 22,
+    "any_beam_blocked": 25,
+    "blocked_without_the_target": 3,
+    "target_without_a_blocked_beam": 0
+   }
+  }
+ ],
+ "sidecar": {
+  "file": "jaw_beams.jsonl.gz",
+  "sha256": "8cad71c93228328db21f6c2435331f071e6665ed8275641e7a2d274d7c073958"
+ },
+ "inputs_sha256": {
+  "/nfs/hpc/share/sanchej7/isaac-sim-pruning-workflow/artifacts/blender_scene/orchard_two_trees_v1/manifest.json": "b81dac17066f1c99acee64c34ff7a5f765dd6c6da024d73f79933f406464e678",
+  "/nfs/hpc/share/sanchej7/isaac-sim-pruning-workflow/artifacts/blender_scene/orchard_two_trees_v1/tree0.usdc": "0009894fd16426c548571ef1fc94f3920b2984e5e4f040782515b63be7ec0df0",
+  "/nfs/hpc/share/sanchej7/isaac-sim-pruning-workflow/artifacts/blender_scene/orchard_two_trees_v1/tree1.usdc": "d1d6e7dcd82f076d8a3f2c0621bef3f889960ee1433f9106c0e7187ee2dcac5b",
+  "/nfs/hpc/share/sanchej7/isaac-sim-pruning-workflow/artifacts/blender_scene/orchard_two_trees_v1/environment.usdc": "f8007fe5670f64c60fe1e2e904e3dda8217a4eca69407ddd959893083b2801cd"
+ },
+ "provenance": {
+  "code_revision": "9067dd466797409a4d03456737fd92be87320043",
+  "tracked_tree_clean": true,
+  "host": "dgxh-1.hpc.engr.oregonstate.edu",
+  "elapsed_s": 17.5
+ }
+}

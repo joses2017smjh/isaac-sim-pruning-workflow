@@ -993,8 +993,23 @@ Changed before the start: at about 10:10 the training job `22430959` was
 restricted to `dgxh`, the only GPU type the trainer was smoke-tested and timed
 on.
 
-Outcomes of the branch finder (the fresh-closure batches are recorded when
-scored):
+Outcomes of the fresh-closure batches. Slurm marks a run FAILED when it does
+not pass all 17 checks; every run below was scored.
+
+| Job | Outcome |
+|---|---|
+| `22430950` | COMPLETED at 16:00:16; released the four batches |
+| `22430953` | 5 runs on RTX 8000s, 24–30 min each: 8175, 21386, 28610 passed 17/17; 12261, 12321 failed `piece_dropped_after_release` (FAILED in Slurm) |
+| `22430954` | 3 runs on RTX 8000s, 21–30 min: 14944, 15004, 36786 passed 17/17 |
+| `22430955` | 2 runs on RTX 8000s, 28–33 min: 8235 passed 17/17; 14884 failed `piece_dropped_after_release` (FAILED in Slurm) |
+| `22430957` | 1 run on an A40, 15 min: 530 stopped at frame 0 with `tof_minimum_clearance`, as G1 predicted (FAILED in Slurm) |
+| `22430958` | COMPLETED in 52 s from a clean clone of `9067dd4`: all eleven predictions supported. [Result](docs/EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md#result--december-16-2026) |
+| `22433779` | Side note, not registered: the jaw rule's arithmetic on the fresh casts, from `9dfa4a7`. COMPLETED in 16 s; no difference |
+
+The eleven runs used 287 GPU-minutes. With 11 for the branch finder and 23
+for smoke runs, the day used 321 of the 700 approved.
+
+Outcomes of the branch finder:
 
 | Job | Outcome |
 |---|---|

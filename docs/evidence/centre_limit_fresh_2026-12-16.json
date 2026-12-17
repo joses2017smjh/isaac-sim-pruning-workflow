@@ -1,0 +1,714 @@
+{
+ "captures": 10,
+ "closure_captures": 10,
+ "data": "new",
+ "inputs_sha256": {
+  "beams:beams": "8cad71c93228328db21f6c2435331f071e6665ed8275641e7a2d274d7c073958",
+  "cycles": "ebecf4351ecdbc83f1b4661b227eef1350af5ab64d278eb0fef62b1e3771fc9a"
+ },
+ "protocol": "docs/EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md",
+ "provenance": {
+  "code_revision": "9067dd466797409a4d03456737fd92be87320043",
+  "tracked_tree_clean": true
+ },
+ "rows": [
+  {
+   "capture": "artifacts/vision_robustness/fresh-hold-tree0-20261216/run_00_source_tree0_v8175_planned_pose_jaw_hold_ground",
+   "divided": false,
+   "off_centre_during_closing_mm": {
+    "beam_readings": 18,
+    "max": 7.1,
+    "min": 2.15
+   },
+   "radius_mm": 6.84,
+   "reaches_closing": true,
+   "rules": {
+    "centred_6mm": {
+     "displaced": {
+      "with_target_accepted": 11,
+      "with_target_refused": 10,
+      "without_target_refused": 15
+     },
+     "recorded_first_hold": [
+      72,
+      "jaw_empty_during_closure"
+     ],
+     "recorded_kept": false,
+     "short_refused": true
+    },
+    "centred_8mm": {
+     "displaced": {
+      "with_target_accepted": 13,
+      "with_target_refused": 8,
+      "without_target_accepted": 1,
+      "without_target_refused": 14
+     },
+     "recorded_first_hold": [
+      null,
+      null
+     ],
+     "recorded_kept": true,
+     "short_refused": true
+    },
+    "one_beam": {
+     "displaced": {
+      "with_target_accepted": 21,
+      "without_target_accepted": 3,
+      "without_target_refused": 12
+     },
+     "recorded_first_hold": [
+      null,
+      null
+     ],
+     "recorded_kept": true,
+     "short_refused": true
+    }
+   },
+   "target": "tree0_SPUR_component_8175"
+  },
+  {
+   "capture": "artifacts/vision_robustness/fresh-hold-tree0-20261216/run_01_source_tree0_v12261_planned_pose_jaw_hold_ground",
+   "divided": false,
+   "off_centre_during_closing_mm": {
+    "beam_readings": 18,
+    "max": 4.7,
+    "min": 1.3
+   },
+   "radius_mm": 6.671,
+   "reaches_closing": true,
+   "rules": {
+    "centred_6mm": {
+     "displaced": {
+      "with_target_accepted": 13,
+      "with_target_refused": 7,
+      "without_target_accepted": 2,
+      "without_target_refused": 14
+     },
+     "recorded_first_hold": [
+      null,
+      null
+     ],
+     "recorded_kept": true,
+     "short_refused": true
+    },
+    "centred_8mm": {
+     "displaced": {
+      "with_target_accepted": 16,
+      "with_target_refused": 4,
+      "without_target_accepted": 2,
+      "without_target_refused": 14
+     },
+     "recorded_first_hold": [
+      null,
+      null
+     ],
+     "recorded_kept": true,
+     "short_refused": true
+    },
+    "one_beam": {
+     "displaced": {
+      "with_target_accepted": 20,
+      "without_target_accepted": 3,
+      "without_target_refused": 13
+     },
+     "recorded_first_hold": [
+      null,
+      null
+     ],
+     "recorded_kept": true,
+     "short_refused": true
+    }
+   },
+   "target": "tree0_SPUR_component_12261"
+  },
+  {
+   "capture": "artifacts/vision_robustness/fresh-hold-tree0-20261216/run_02_source_tree0_v12321_planned_pose_jaw_hold_ground",
+   "divided": false,
+   "off_centre_during_closing_mm": {
+    "beam_readings": 18,
+    "max": 3.45,
+    "min": 3.0
+   },
+   "radius_mm": 6.688,
+   "reaches_closing": true,
+   "rules": {
+    "centred_6mm": {
+     "displaced": {
+      "with_target_accepted": 14,
+      "with_target_refused": 7,
+      "without_target_accepted": 2,
+      "without_target_refused": 13
+     },
+     "recorded_first_hold": [
+      null,
+      null
+     ],
+     "recorded_kept": true,
+     "short_refused": true
+    },
+    "centred_8mm": {
+     "displaced": {
+      "with_target_accepted": 17,
+      "with_target_refused": 4,
+      "without_target_accepted": 2,
+      "without_target_refused": 13
+     },
+     "recorded_first_hold": [
+      null,
+      null
+     ],
+     "recorded_kept": true,
+     "short_refused": true
+    },
+    "one_beam": {
+     "displaced": {
+      "with_target_accepted": 21,
+      "without_target_accepted": 2,
+      "without_target_refused": 13
+     },
+     "recorded_first_hold": [
+      null,
+      null
+     ],
+     "recorded_kept": true,
+     "short_refused": true
+    }
+   },
+   "target": "tree0_SPUR_component_12321"
+  },
+  {
+   "capture": "artifacts/vision_robustness/fresh-hold-tree0-20261216/run_03_source_tree0_v21386_planned_pose_jaw_hold_ground",
+   "divided": false,
+   "off_centre_during_closing_mm": {
+    "beam_readings": 18,
+    "max": 5.85,
+    "min": 0.05
+   },
+   "radius_mm": 6.623,
+   "reaches_closing": true,
+   "rules": {
+    "centred_6mm": {
+     "displaced": {
+      "with_target_accepted": 13,
+      "with_target_refused": 7,
+      "without_target_accepted": 1,
+      "without_target_refused": 15
+     },
+     "recorded_first_hold": [
+      null,
+      null
+     ],
+     "recorded_kept": true,
+     "short_refused": true
+    },
+    "centred_8mm": {
+     "displaced": {
+      "with_target_accepted": 13,
+      "with_target_refused": 7,
+      "without_target_accepted": 1,
+      "without_target_refused": 15
+     },
+     "recorded_first_hold": [
+      null,
+      null
+     ],
+     "recorded_kept": true,
+     "short_refused": true
+    },
+    "one_beam": {
+     "displaced": {
+      "with_target_accepted": 20,
+      "without_target_accepted": 1,
+      "without_target_refused": 15
+     },
+     "recorded_first_hold": [
+      null,
+      null
+     ],
+     "recorded_kept": true,
+     "short_refused": true
+    }
+   },
+   "target": "tree0_SPUR_component_21386"
+  },
+  {
+   "capture": "artifacts/vision_robustness/fresh-hold-tree0-20261216/run_04_source_tree0_v28610_planned_pose_jaw_hold_ground",
+   "divided": false,
+   "off_centre_during_closing_mm": {
+    "beam_readings": 18,
+    "max": 4.65,
+    "min": 4.45
+   },
+   "radius_mm": 4.496,
+   "reaches_closing": true,
+   "rules": {
+    "centred_6mm": {
+     "displaced": {
+      "with_target_accepted": 12,
+      "with_target_refused": 7,
+      "without_target_refused": 17
+     },
+     "recorded_first_hold": [
+      null,
+      null
+     ],
+     "recorded_kept": true,
+     "short_refused": true
+    },
+    "centred_8mm": {
+     "displaced": {
+      "with_target_accepted": 13,
+      "with_target_refused": 6,
+      "without_target_refused": 17
+     },
+     "recorded_first_hold": [
+      null,
+      null
+     ],
+     "recorded_kept": true,
+     "short_refused": true
+    },
+    "one_beam": {
+     "displaced": {
+      "with_target_accepted": 19,
+      "without_target_refused": 17
+     },
+     "recorded_first_hold": [
+      null,
+      null
+     ],
+     "recorded_kept": true,
+     "short_refused": true
+    }
+   },
+   "target": "tree0_SPUR_component_28610"
+  },
+  {
+   "capture": "artifacts/vision_robustness/fresh-hold-tree1-20261216/run_00_source_tree1_v14944_planned_pose_jaw_hold_ground",
+   "divided": false,
+   "off_centre_during_closing_mm": {
+    "beam_readings": 18,
+    "max": 2.65,
+    "min": 2.3
+   },
+   "radius_mm": 6.743,
+   "reaches_closing": true,
+   "rules": {
+    "centred_6mm": {
+     "displaced": {
+      "with_target_accepted": 13,
+      "with_target_refused": 10,
+      "without_target_refused": 13
+     },
+     "recorded_first_hold": [
+      null,
+      null
+     ],
+     "recorded_kept": true,
+     "short_refused": true
+    },
+    "centred_8mm": {
+     "displaced": {
+      "with_target_accepted": 14,
+      "with_target_refused": 9,
+      "without_target_refused": 13
+     },
+     "recorded_first_hold": [
+      null,
+      null
+     ],
+     "recorded_kept": true,
+     "short_refused": true
+    },
+    "one_beam": {
+     "displaced": {
+      "with_target_accepted": 23,
+      "without_target_accepted": 1,
+      "without_target_refused": 12
+     },
+     "recorded_first_hold": [
+      null,
+      null
+     ],
+     "recorded_kept": true,
+     "short_refused": true
+    }
+   },
+   "target": "tree1_SPUR_component_14944"
+  },
+  {
+   "capture": "artifacts/vision_robustness/fresh-hold-tree1-20261216/run_01_source_tree1_v15004_planned_pose_jaw_hold_ground",
+   "divided": false,
+   "off_centre_during_closing_mm": {
+    "beam_readings": 18,
+    "max": 2.7,
+    "min": 2.2
+   },
+   "radius_mm": 6.705,
+   "reaches_closing": true,
+   "rules": {
+    "centred_6mm": {
+     "displaced": {
+      "with_target_accepted": 12,
+      "with_target_refused": 9,
+      "without_target_refused": 15
+     },
+     "recorded_first_hold": [
+      null,
+      null
+     ],
+     "recorded_kept": true,
+     "short_refused": true
+    },
+    "centred_8mm": {
+     "displaced": {
+      "with_target_accepted": 14,
+      "with_target_refused": 7,
+      "without_target_refused": 15
+     },
+     "recorded_first_hold": [
+      null,
+      null
+     ],
+     "recorded_kept": true,
+     "short_refused": true
+    },
+    "one_beam": {
+     "displaced": {
+      "with_target_accepted": 21,
+      "without_target_refused": 15
+     },
+     "recorded_first_hold": [
+      null,
+      null
+     ],
+     "recorded_kept": true,
+     "short_refused": true
+    }
+   },
+   "target": "tree1_SPUR_component_15004"
+  },
+  {
+   "capture": "artifacts/vision_robustness/fresh-hold-tree1-20261216/run_02_source_tree1_v36786_planned_pose_jaw_hold_ground",
+   "divided": false,
+   "off_centre_during_closing_mm": {
+    "beam_readings": 18,
+    "max": 3.3,
+    "min": 2.9
+   },
+   "radius_mm": 7.868,
+   "reaches_closing": true,
+   "rules": {
+    "centred_6mm": {
+     "displaced": {
+      "with_target_accepted": 16,
+      "with_target_refused": 9,
+      "without_target_refused": 11
+     },
+     "recorded_first_hold": [
+      null,
+      null
+     ],
+     "recorded_kept": true,
+     "short_refused": true
+    },
+    "centred_8mm": {
+     "displaced": {
+      "with_target_accepted": 20,
+      "with_target_refused": 5,
+      "without_target_refused": 11
+     },
+     "recorded_first_hold": [
+      null,
+      null
+     ],
+     "recorded_kept": true,
+     "short_refused": true
+    },
+    "one_beam": {
+     "displaced": {
+      "with_target_accepted": 25,
+      "without_target_refused": 11
+     },
+     "recorded_first_hold": [
+      null,
+      null
+     ],
+     "recorded_kept": true,
+     "short_refused": true
+    }
+   },
+   "target": "tree1_SPUR_component_36786"
+  },
+  {
+   "capture": "artifacts/vision_robustness/fresh-straight-20261216/run_00_source_tree0_v8235_baseline_ground",
+   "divided": true,
+   "off_centre_during_closing_mm": {
+    "beam_readings": 24,
+    "max": 7.6,
+    "min": 0.8
+   },
+   "radius_mm": 6.784,
+   "reaches_closing": true,
+   "rules": {
+    "centred_6mm": {
+     "displaced": {
+      "with_target_accepted": 1,
+      "with_target_refused": 20,
+      "without_target_accepted": 1,
+      "without_target_refused": 14
+     },
+     "recorded_first_hold": [
+      72,
+      "jaw_empty_during_closure"
+     ],
+     "recorded_kept": false,
+     "short_refused": true
+    },
+    "centred_8mm": {
+     "displaced": {
+      "with_target_accepted": 1,
+      "with_target_refused": 20,
+      "without_target_accepted": 1,
+      "without_target_refused": 14
+     },
+     "recorded_first_hold": [
+      72,
+      "jaw_empty_during_closure"
+     ],
+     "recorded_kept": false,
+     "short_refused": true
+    },
+    "one_beam": {
+     "displaced": {
+      "with_target_accepted": 21,
+      "without_target_accepted": 6,
+      "without_target_refused": 9
+     },
+     "recorded_first_hold": [
+      null,
+      null
+     ],
+     "recorded_kept": true,
+     "short_refused": true
+    }
+   },
+   "target": "tree0_SPUR_component_8235"
+  },
+  {
+   "capture": "artifacts/vision_robustness/fresh-straight-20261216/run_01_source_tree1_v14884_baseline_ground",
+   "divided": false,
+   "off_centre_during_closing_mm": {
+    "beam_readings": 18,
+    "max": 1.9,
+    "min": 1.75
+   },
+   "radius_mm": 6.72,
+   "reaches_closing": true,
+   "rules": {
+    "centred_6mm": {
+     "displaced": {
+      "with_target_accepted": 16,
+      "with_target_refused": 6,
+      "without_target_accepted": 1,
+      "without_target_refused": 13
+     },
+     "recorded_first_hold": [
+      null,
+      null
+     ],
+     "recorded_kept": true,
+     "short_refused": true
+    },
+    "centred_8mm": {
+     "displaced": {
+      "with_target_accepted": 17,
+      "with_target_refused": 5,
+      "without_target_accepted": 1,
+      "without_target_refused": 13
+     },
+     "recorded_first_hold": [
+      null,
+      null
+     ],
+     "recorded_kept": true,
+     "short_refused": true
+    },
+    "one_beam": {
+     "displaced": {
+      "with_target_accepted": 22,
+      "without_target_accepted": 3,
+      "without_target_refused": 11
+     },
+     "recorded_first_hold": [
+      null,
+      null
+     ],
+     "recorded_kept": true,
+     "short_refused": true
+    }
+   },
+   "target": "tree1_SPUR_component_14884"
+  }
+ ],
+ "rules": {
+  "centred_6mm": {
+   "centre_max_mm": 6.0,
+   "min_spur_beams": 2,
+   "thickness_slack_mm": 2.0
+  },
+  "centred_8mm": {
+   "centre_max_mm": 8.0,
+   "min_spur_beams": 2,
+   "thickness_slack_mm": 2.0
+  }
+ },
+ "schema_version": 1,
+ "skipped": {},
+ "summary": {
+  "centred_6mm": {
+   "all": {
+    "closure_captures": 10,
+    "displaced": {
+     "with_target_accepted": 121,
+     "with_target_refused": 92,
+     "without_target_accepted": 7,
+     "without_target_refused": 140
+    },
+    "recorded_kept": 8,
+    "recorded_refused": [
+     "artifacts/vision_robustness/fresh-hold-tree0-20261216/run_00_source_tree0_v8175_planned_pose_jaw_hold_ground",
+     "artifacts/vision_robustness/fresh-straight-20261216/run_00_source_tree0_v8235_baseline_ground"
+    ],
+    "short_accepted": [],
+    "short_refused": 10
+   },
+   "other_targets": {
+    "closure_captures": 9,
+    "displaced": {
+     "with_target_accepted": 120,
+     "with_target_refused": 72,
+     "without_target_accepted": 6,
+     "without_target_refused": 126
+    },
+    "recorded_kept": 8,
+    "recorded_refused": [
+     "artifacts/vision_robustness/fresh-hold-tree0-20261216/run_00_source_tree0_v8175_planned_pose_jaw_hold_ground"
+    ],
+    "short_accepted": [],
+    "short_refused": 9
+   },
+   "target_8235": {
+    "closure_captures": 1,
+    "displaced": {
+     "with_target_accepted": 1,
+     "with_target_refused": 20,
+     "without_target_accepted": 1,
+     "without_target_refused": 14
+    },
+    "recorded_kept": 0,
+    "recorded_refused": [
+     "artifacts/vision_robustness/fresh-straight-20261216/run_00_source_tree0_v8235_baseline_ground"
+    ],
+    "short_accepted": [],
+    "short_refused": 1
+   }
+  },
+  "centred_8mm": {
+   "all": {
+    "closure_captures": 10,
+    "displaced": {
+     "with_target_accepted": 138,
+     "with_target_refused": 75,
+     "without_target_accepted": 8,
+     "without_target_refused": 139
+    },
+    "recorded_kept": 9,
+    "recorded_refused": [
+     "artifacts/vision_robustness/fresh-straight-20261216/run_00_source_tree0_v8235_baseline_ground"
+    ],
+    "short_accepted": [],
+    "short_refused": 10
+   },
+   "other_targets": {
+    "closure_captures": 9,
+    "displaced": {
+     "with_target_accepted": 137,
+     "with_target_refused": 55,
+     "without_target_accepted": 7,
+     "without_target_refused": 125
+    },
+    "recorded_kept": 9,
+    "recorded_refused": [],
+    "short_accepted": [],
+    "short_refused": 9
+   },
+   "target_8235": {
+    "closure_captures": 1,
+    "displaced": {
+     "with_target_accepted": 1,
+     "with_target_refused": 20,
+     "without_target_accepted": 1,
+     "without_target_refused": 14
+    },
+    "recorded_kept": 0,
+    "recorded_refused": [
+     "artifacts/vision_robustness/fresh-straight-20261216/run_00_source_tree0_v8235_baseline_ground"
+    ],
+    "short_accepted": [],
+    "short_refused": 1
+   }
+  },
+  "one_beam": {
+   "all": {
+    "closure_captures": 10,
+    "displaced": {
+     "with_target_accepted": 213,
+     "without_target_accepted": 19,
+     "without_target_refused": 128
+    },
+    "recorded_kept": 10,
+    "recorded_refused": [],
+    "short_accepted": [],
+    "short_refused": 10
+   },
+   "other_targets": {
+    "closure_captures": 9,
+    "displaced": {
+     "with_target_accepted": 192,
+     "without_target_accepted": 13,
+     "without_target_refused": 119
+    },
+    "recorded_kept": 9,
+    "recorded_refused": [],
+    "short_accepted": [],
+    "short_refused": 9
+   },
+   "target_8235": {
+    "closure_captures": 1,
+    "displaced": {
+     "with_target_accepted": 21,
+     "without_target_accepted": 6,
+     "without_target_refused": 9
+    },
+    "recorded_kept": 1,
+    "recorded_refused": [],
+    "short_accepted": [],
+    "short_refused": 1
+   }
+  }
+ },
+ "targets": {
+  "tree0_SPUR_component_12261": 1,
+  "tree0_SPUR_component_12321": 1,
+  "tree0_SPUR_component_21386": 1,
+  "tree0_SPUR_component_28610": 1,
+  "tree0_SPUR_component_8175": 1,
+  "tree0_SPUR_component_8235": 1,
+  "tree1_SPUR_component_14884": 1,
+  "tree1_SPUR_component_14944": 1,
+  "tree1_SPUR_component_15004": 1,
+  "tree1_SPUR_component_36786": 1
+ },
+ "tool": "tools/score_centre_limit.py"
+}
