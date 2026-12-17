@@ -469,9 +469,9 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       SmoothVLA experiment only.
       [Protocol and result](EVAL_PROTOCOL_JERK_REWARD_2026-12-16.md#result--december-16-2026).
 - [x] Jerk measured before the command limit, on the same toy (registered and
-      run December 16, CPU only, seeds 201–205). The policy stopped pinning
-      its command at the limit (39% of cycles, against 81% with the term after
-      the limit and 50% for sparse), and without its noise it was nearly as
+      run December 16, CPU only, seeds 201–205). Its command sat at the limit
+      on 39% of cycles: below sparse fine-tuning (50%), far below the term
+      after the limit (81%), above the starting policy (21%). Without its noise it was nearly as
       smooth as sparse fine-tuning (mean-action jerk 0.063 against 0.055 and
       0.126), for the same five points of success. K1 refuted on its band
       (it saturated less than sparse, not about as often); K0, K2–K6

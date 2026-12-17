@@ -196,14 +196,17 @@ Means over the five seeds, sampled evaluation unless marked:
 **What it says.**
 
 - **K1 is refuted in the direction of the hypothesis, not against it.**
-  Measured before the limit, the arm stopped saturating, as K1 was meant to
-  show. It went further than predicted: it was at the limit less often than
-  the sparse arm (39% against 50%) and asked for little beyond it. The band
-  "within 0.10 of sparse" was too narrow on these seeds; the sparse arm moved
-  between 45% and 57%. The verdict stands as registered.
+  Measured before the limit, the arm was at the limit on 39% of cycles. That
+  is below the sparse arm (50%) and far below the after-limit arm (81%), and
+  it asked for little beyond the limit (overshoot 0.09, against 0.76). It
+  still saturated more than the starting policy (21%), as sparse fine-tuning
+  did. K1 wanted it within 0.10 of sparse; it was below that band. The band
+  was too narrow on these seeds, where the sparse arm moved between 45% and
+  57%. The verdict stands as registered.
 - **Without its noise, the policy is nearly as smooth as the sparse arm.** Its
   mean-action jerk was 0.063, against 0.055 for sparse and 0.126 for the
-  after-limit arm: about half the damage and close to none. Its mean-action
+  after-limit arm. Of the after-limit arm's rise over sparse (0.071), about
+  0.008 remains. Its mean-action
   success was higher than the after-limit arm's in all five seeds (98.4%
   against 97.1% on average). This is reported without a prediction.
 - **It costs the same success as the after-limit arm.** 93.4% against 93.8%,
@@ -217,7 +220,9 @@ Means over the five seeds, sampled evaluation unless marked:
 holding. K1 is refuted, so they do not apply as written. What the numbers
 show, outside the predictions:
 
-- measuring before the limit removed the saturation route;
+- measuring before the limit took away the extra saturation: the arm sat at
+  the limit less often than sparse fine-tuning, though more often than the
+  starting policy;
 - it removed most of the damage to the noise-free policy;
 - K3 held, so the policy still filters its own noise, and a term computed on
   sampled actions still rewards that.
@@ -229,3 +234,9 @@ Isaac scene should be measured before the limit.
 **What it does not show.** Everything under "What this cannot show" stands:
 a toy with exact positions, five seeds, one weight and one measure. It says
 nothing about SmoothVLA's method or about a vision-language-action model.
+
+*Correction, December 16, 19:30.* The first version of this section said the
+arm "stopped saturating" and that the saturation route "closed". It still sat
+at the limit on 39% of cycles, nearly twice the starting policy's 21%. The
+section now gives both comparators. A garbled phrase about the noise-free
+jerk was replaced with the arithmetic. No number or verdict changed.
