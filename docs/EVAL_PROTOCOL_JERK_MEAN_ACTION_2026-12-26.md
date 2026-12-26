@@ -286,3 +286,38 @@ way of reading the mean. All seven predictions were set from a pilot that had
 already shown this pattern on two seeds, so this is a pattern confirmed on
 five new seeds, not a surprise survived. It says nothing about SmoothVLA's
 method or about a vision-language-action model.
+
+### Note added December 26, after the result was committed
+
+Three things in the text above need scoping, and one fact is added. No number
+or verdict changes.
+
+- **The result is about a reward term under this update rule.** The update
+  moves the mean toward the commands that were sampled in the rollouts that
+  scored above the others of the same scene. The mean at a state does not
+  depend on the command sampled there. So among the rollouts of one scene, the
+  mean-command jerk differs only through which states the noise led to. The
+  update can favour noise that leads to states where the mean varies less. It
+  never differentiates the term with respect to the mean. A smoothness term in
+  the loss on the mean itself is a different design, and this study says
+  nothing about it.
+- **One of the two levers named above cannot work as a reward here.** A jerk
+  term read on a rollout with no noise is one number for all eight rollouts of
+  a scene. The return is success times one minus half the term, so inside a
+  scene the term only rescales success, and the group-relative advantage
+  divides the rescaling out. That arm would be the sparse arm.
+  `test_a_term_shared_by_a_scenes_rollouts_cancels_in_the_advantage` checks
+  this. The levers left are less noise for the policy to filter, and a
+  smoothness term in the loss on the mean.
+- **The reading is still untested.** The second bullet under "What follows"
+  states it flatly ("it was lowered by keeping the noise out of the states the
+  mean sees"). It is the hypothesis from "What has already been seen" and no
+  more. The ratio quoted for it is weak support: it fell mostly because the
+  noise-free jerk rose fivefold. The gap between the two numbers is 0.14 for
+  this arm, against 0.15 for sparse, 0.17 for the starting policy and 0.24 for
+  the before-limit arm.
+- **With its noise, this arm has the lowest executed jerk of the three:**
+  0.38, against 0.55 for the before-limit arm and 0.82 for sparse. Judged on
+  that number alone it would look like the smoothest policy. It is the
+  December 16 trap again: the executed command is smooth because it sits at
+  the limit.

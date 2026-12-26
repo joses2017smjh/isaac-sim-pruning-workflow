@@ -240,3 +240,9 @@ arm "stopped saturating" and that the saturation route "closed". It still sat
 at the limit on 39% of cycles, nearly twice the starting policy's 21%. The
 section now gives both comparators. A garbled phrase about the noise-free
 jerk was replaced with the arithmetic. No number or verdict changed.
+
+*Added December 26.* The lever named above, the term measured on the mean
+action, has been run on five new seeds. It is not the fix: the command went
+back to the limit (78% of cycles) and the noise-free policy came out rougher
+than with no smoothness term.
+[Result](EVAL_PROTOCOL_JERK_MEAN_ACTION_2026-12-26.md#result--december-26-2026).

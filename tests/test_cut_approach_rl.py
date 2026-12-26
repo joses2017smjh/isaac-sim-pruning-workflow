@@ -304,6 +304,23 @@ def test_the_advantage_is_relative_to_the_rollouts_of_the_same_scene():
     assert torch.all(advantage[2, 1:] > advantage[2, :-1])
 
 
+def test_a_term_shared_by_a_scenes_rollouts_cancels_in_the_advantage():
+    """A jerk term read without noise is one number per scene; as a reward it leaves the sparse advantage."""
+    config = grpo.TrainConfig()
+    success = torch.tensor([1.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0], dtype=torch.float64)
+    # Two scenes of four rollouts; the term differs between the scenes and not inside one.
+    shared = torch.tensor([0.3] * 4 + [1.2] * 4, dtype=torch.float64)
+    sparse = grpo.group_advantage(grpo.episode_return("sparse", {"success": success}, config), 4)
+    with_term = grpo.episode_return("jerk_mean", {"success": success, "jerk_mean": shared}, config)
+    assert not torch.allclose(with_term, success)
+    assert torch.allclose(grpo.group_advantage(with_term, 4), sparse)
+    # Read along the sampled rollout the term differs inside a scene, and then the advantage follows it.
+    varied = torch.tensor([0.3, 0.3, 0.9, 0.3, 1.2, 1.2, 1.2, 1.2], dtype=torch.float64)
+    moved = grpo.group_advantage(grpo.episode_return("jerk_mean", {"success": success, "jerk_mean": varied}, config), 4)
+    assert moved[2] < moved[0] and not torch.allclose(moved[:4], sparse[:4])
+    assert torch.allclose(moved[4:], sparse[4:])
+
+
 def test_cloning_and_one_update_run_and_the_update_follows_the_advantage():
     config = dataclasses.replace(grpo.TrainConfig(), clone_scenes=64, clone_steps=150, scenes=8, group=4, iterations=2)
     generator = torch.Generator().manual_seed(5)
