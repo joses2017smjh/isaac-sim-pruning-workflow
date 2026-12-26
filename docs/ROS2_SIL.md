@@ -148,7 +148,9 @@ The 23 faults run on the replayed capture `21328323`, starting at cycle 60:
 After the first hold, no fault run commanded motion. One case is reported
 because it does **not** stop: with only one dead sensor the arm carries on,
 because the Python rule pools both sensors. That is a limitation of the rule as
-recorded, kept unchanged.
+recorded, kept unchanged. (Since December 26 an
+[optional per-sensor rule](#december-26-an-optional-per-sensor-tof-rule) stops
+it; the default is unchanged.)
 
 Evidence: [C++ vs Python and faults](evidence/cpp_safety_gate_parity_2026-11-05.json)
 · [rebuilt inputs vs recordings](evidence/safety_gate_input_rebuild_2026-11-05.json),
@@ -564,6 +566,71 @@ test.
 Two live runs, one cut the rule keeps and one it refuses, are registered in the
 [protocol](EVAL_PROTOCOL_JAW_READING_LIVE_2026-12-26.md).
 
+### December 26: an optional per-sensor ToF rule
+
+Since November 5 the fault table has carried one fault that does not stop the
+arm: a single dead ToF sensor. The clearance check pools both sensors, so a
+cycle only counts as blind when neither has a usable zone. With one sensor
+gone, half the field of view is unguarded and no reason says so.
+
+At `156a0e7` the gate has a second, optional counter. With
+`tof_sensor_missing_frames` above 0 it counts each sensor on its own and holds
+with `tof_left_missing` or `tof_right_missing` once one of them has had no
+usable zone for that many cycles in a row. The reason sits directly after the
+pooled ToF reason in the precedence, and it latches like any other hold.
+**It is off by default.** At 0 no counter runs and the decision is the one the
+gate made before. The Python reference, the C++ gate and the node parameter
+changed together; the decision's JSON mirror carries the limit and both
+counters.
+
+From a clean clone of `156a0e7` (CPU job `22519129`), the node was rebuilt and
+driven over ROS 2 as on November 5:
+
+| Measure | Result |
+|---|---|
+| Rule off (the default): cycles where the node made the reference's call for the same reason | **51,623 / 51,623** (254 captures); 25,197 held cycles in both |
+| Rule off: stopping faults held from the expected cycle to the end | **23 / 23**; one dead sensor still does not stop the arm |
+| Rule on at 4 cycles: one sensor dead, or reporting garbage, from cycle 60 | held at cycle 63 with that sensor's reason, **3 of 3**, to the end of the run |
+| Rule on: one sensor silent for 3 cycles | not held, as specified |
+| Rule on: the six recordings with a cycle where one sensor alone was blind | node and reference agree on every compared field in **6 of 6**; no first hold moves |
+| C++ tests in the container | 40, none failing (35 before; the five new ones are for this rule) |
+
+**What the rule would cost on recordings.** The Python reference was replayed
+with the rule off and on over 254 stored captures, 51,623 cycles
+([file](evidence/tof_per_sensor_replay_2026-12-26.json)). One sensor alone was
+blind in 51 cycles (36 left, 15 right) spread over six captures; both were
+blind together in 15.
+
+| Limit (cycles in a row) | Captures whose first hold changes | Of those, runs the gate otherwise never stops |
+|---|---|---|
+| 1 | 6 | 2 |
+| 2 | 4 | 1 |
+| 3 | 1 | 1 |
+| 4 | 0 | 0 |
+| 5, 6, 8 | 0 | 0 |
+
+**The margin at 4 is one cycle.** The longest silence of one sensor in a run
+the gate lets finish is three cycles (the right sensor in the October 6 sweep
+run on tree1 36786, a run that passed). The harness uses 4 because it is the
+pooled rule's limit, and that number was kept after these counts had been
+seen, so the table measures a cost on known data. It predicts nothing.
+
+What this does not show:
+
+- **Recordings are of working, ideal sensors.** How often a real 8×8 sensor
+  returns nothing on thin wood is not known here, and 4 may be too tight on
+  hardware.
+- **No simulator run has had the rule on.** Every number above is a replay or
+  an injected fault on CPU.
+- **The two live runs of December 26 are not in the 254.** They were still
+  recording when this ran.
+- **The harness compares the node's decision, not the mirrored counters.**
+- **Whether it becomes the default is not decided.** That is a change to what
+  stops the arm, and it is the user's call.
+
+Evidence: [replay](evidence/tof_per_sensor_replay_2026-12-26.json) ·
+[node harness](evidence/tof_per_sensor_harness_2026-12-26.json).
+
 ## Running it
 
 Everything runs in an Apptainer image built from the official ROS 2 Humble
@@ -621,6 +688,16 @@ python3 tools/export_jaw_readings.py --capture <capture> --output readings.json
 REHEARSE_CAPTURE=<capture> REHEARSE_OUT=rehearsal.json \
   REHEARSE_ARGS="--jaw-readings readings.json --jaw-centre-max-mm 8" \
   sbatch hpc/slurm/ros2_gate_check.sbatch - unused.json
+```
+
+The per-sensor ToF rule has its own harness section and a replay that needs no
+ROS:
+
+```bash
+python3 tools/replay_tof_per_sensor.py --cycles /scratch/$USER/cycles.jsonl.gz \
+  --output replay.json --seen "<what had been looked at before this run>"
+GATE_HARNESS_ARGS="--tof-per-sensor" \
+  sbatch hpc/slurm/ros2_gate_check.sbatch /scratch/$USER/cycles.jsonl.gz harness.json
 ```
 
 An RViz2 layout is at [`ros2/pruning_sil/config/pruning_sil.rviz`](../ros2/pruning_sil/config/pruning_sil.rviz):

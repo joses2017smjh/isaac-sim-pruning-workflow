@@ -121,8 +121,14 @@ Finished and published:
   and one run on 530 with the robot beneath the ground is registered. Still
   open: a ground check for planned paths.
 - **Blind ToF cycles per sensor.** One dead sensor is invisible to the gate
-  today (the documented non-stopping fault). Listed with the jaw-presence
-  milestone and deferred to its own change.
+  by default (the documented non-stopping fault). **Built December 26 as an
+  option, off by default**
+  ([what it does and what it costs](ROS2_SIL.md#december-26-an-optional-per-sensor-tof-rule)):
+  with `tof_sensor_missing_frames` at 4 the node stops on one dead sensor at
+  its fourth cycle, and on 254 recordings no first hold moves. The margin is
+  one cycle, the limit was kept after seeing those recordings, and no simulator
+  run has had the rule on. Open: whether it becomes the default (the user's
+  decision) and how often a real sensor drops out.
 - **Pixel-centre convention (measured November 22).** The jaw self-mask and
   the depth-aware check treat pixel index u as continuous u + 0.5, which the
   renderer's camera and every mask-fidelity check support. The point tracker
