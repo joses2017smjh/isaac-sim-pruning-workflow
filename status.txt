@@ -21,13 +21,16 @@ DEC 26 2026 — USER SAID "Continue through tasks and make sure to front load GP
       Oct 6 sweep run on 36786). 22519065 and 22519108 are VOID (they read a registered run while it recorded).
   7d29fdb: the result (protocol Submission + Result sections, verdict file, README/RESULTS/ROADMAP/PENDING rows).
     CI green at 7d29fdb (Foundation, ROS 2 SIL, Pages).
-  STUDY GUIDE (private artifact) updated to version 22 (1798281866-74f2), pinned to 7d29fdb: new ch00 section
+  STUDY GUIDE (private artifact) updated to version 23 (1798282274-9959), pinned to 7d29fdb: new ch00 section
     "December 26: the jaw reading runs live, and a per-sensor option"; "The next GPU decision" rewritten
     (option (a) done; (b), (c) and a possible run with the per-sensor rule on all need a new budget); new ch03
     section on the jaw reading in the live loop; ch02, ch09, ch10 and roadmap P2.1 no longer say the reading has
     not run live. Sources in pruning_work/study_guide (pre-edit copy in backup_fb8de64/).
-  Practice_Website e2d2ebd + 43d648c: new public/learn/pruning/december-26.html, lessons 1 and 2 and the section
-    index updated, every pruning page links to it. The user's own push (teleop section) was fast-forwarded first.
+  Practice_Website e2d2ebd + 43d648c + 813dbed: new public/learn/pruning/december-26.html, lessons 1 and 2 and the
+    section index updated, every pruning page links to it, the December 16 page dates the lines this overtook.
+    The user's own push (teleop section) was fast-forwarded first. Vercel reported the deploy of 43d648c as done.
+    CORRECTED on the way: guide v21 and website e2d2ebd carried a "how it was caught" column written from memory
+    and a read time of "8 to 10 ms"; v22/43d648c state only what the records show (7 to 10 ms).
   OPEN, the user's decisions: whether the per-sensor ToF rule becomes the default; the next GPU budget ((b) or (c)).
   OPEN, CPU, not started: a ground check for planned paths; smoothness on the mean action; P3.3 heartbeat/watchdog.
   TRAPS FOUND TODAY: /apps/slurm/bin/sbatch is a wrapper that word-splits quoted script arguments (pass text as a
