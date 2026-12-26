@@ -674,7 +674,14 @@ for the rest of the run:
 A graph that never connects fails earlier. The recorder waits for the
 controller and the gate before it builds the arm side
 (`PRUNING_ROS2_GRAPH_WAIT_S`, 900 s). A failure there ends the run as a
-runtime failure before its frame loop, the only place a command is applied.
+runtime failure before its frame loop, the only place a controller or gate
+command is applied. The simulation has stepped before that point only to
+settle: 120 steps that hold the arm at its default joint positions.
+
+In the recorder the hold is applied on every remaining frame, and it follows
+the measurement: each frame it commands the pose measured at that frame, not
+one latched pose. This is read from the recorder's code; the rehearsal below
+drives the arm side's classes and does not run the recorder.
 
 **Tests.** `tests/test_ros2_loop_gate_loss.py` pins this with a fake bridge
 and no ROS 2:
@@ -713,6 +720,9 @@ What this does not show:
 - **Not an arm standing still.** The rehearsal replays recorded poses, which
   do not respond to commands, and no physics runs. It shows what the arm side
   is told to do.
+- **The hold follows the measurement.** It commands the pose measured at each
+  frame. If the arm drifted, the hold would drift with it. A live test would
+  have to measure how far the tool travels after the hold.
 - **Not a real-time bound.** The loop is lockstep: no simulated time passes
   while the arm side waits. So "it stops on the first unanswered bundle" is
   true by construction. The wait itself is wall-clock time, 120 s in a live

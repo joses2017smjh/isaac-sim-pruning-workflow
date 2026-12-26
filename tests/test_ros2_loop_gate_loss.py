@@ -150,7 +150,9 @@ def test_a_graph_that_never_connects_ends_the_run_before_its_frame_loop():
     frames = source.index("for index in range(frame_count):")
     assert wait < proxy < frames
     # Nothing between the wait and the arm side catches its failure. The recorder's outer handler does, and it
-    # ends the run as a runtime failure: the frame loop, the only place a command is applied, is never entered.
+    # ends the run as a runtime failure: the frame loop, the only place a controller or gate command is applied,
+    # is never entered. Before the wait the simulation steps only to settle, at the arm's default joints.
+    assert source[:wait].count("env.step(") == 1 and "env.settling = True" in source[:wait]
     assert "except" not in source[wait:proxy]
     handler = source.index("except Exception as error:  # noqa: BLE001 - preserve the actual failure")
     assert frames < handler and 'report["task_outcome"] = "runtime_failure"' in source[handler : handler + 400]

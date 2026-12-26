@@ -55,6 +55,10 @@ DEC 26 2026 — USER SAID "Continue through tasks and make sure to front load GP
     more published, jaw frozen at 0.667; no gate -> graph never connects, 0 bundles. 9/9 checks hold.
     LIMITS: open loop + lockstep (not an arm standing still, not a real-time bound); the wait is 120 s wall clock
     (slowest of 5,222 recorded answers: 1.63 s). No gate/controller/recorder code changed.
+    The 1.63 s figure: pruning_work/gate_loss_20261226/live_round_trips.py and .txt (23 live runs, 0 timeouts).
+    CORRECTED after a review: the first write-up called the frame loop "the only place a command is applied";
+    the recorder also steps 120 settling steps (default joints) before the graph wait. Also stated now: the
+    timeout hold commands the pose measured at each frame, not one latched pose (read from the recorder).
   OPEN (P3.3 stays open): the live gate kill in the simulator (needs GPU approval + a protocol + one design row);
     actuator-side deadline, lifecycle gate, ros2_control: not started.
   TRAPS FOUND TODAY: /apps/slurm/bin/sbatch is a wrapper that word-splits quoted script arguments (pass text as a
