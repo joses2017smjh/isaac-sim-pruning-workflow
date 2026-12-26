@@ -1107,3 +1107,12 @@ No GPU. [Section](docs/GROUND_AUDIT_2026-11-25.md#december-26-a-ground-check-for
 |---|---|---|
 | `22519873` | `tools/check_path_ground.py` from the working tree, before the tool was committed | COMPLETED in 2:53. A dry run, not evidence |
 | `22519959` | The same from a clean clone of `ab9eaaa` | COMPLETED in 2:25. Straight path: 381 of 444 clear, 63 beneath from home, 0 beneath only along the path. Planned path: 30 of 34 clear, 4 beneath from home, 0 along the path. Home frame equal to the committed screen on 444 of 444 spurs |
+
+### Jerk on the mean action, toy task (CPU, December 26)
+
+No GPU. [Protocol and result](docs/EVAL_PROTOCOL_JERK_MEAN_ACTION_2026-12-26.md#result--december-26-2026).
+
+| Job | What | Outcome |
+|---|---|---|
+| CPU worker `145` | Pilot on development seeds 3 and 4, from the working tree | 5.7 minutes. Not registered, never scored; it set the predictions |
+| `22520271` | Seeds 301 to 305 and the registered scorer, from a clean clone of `42e373a` | COMPLETED in 14:06. M0 to M6 supported |

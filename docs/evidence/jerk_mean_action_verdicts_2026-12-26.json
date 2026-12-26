@@ -1,0 +1,783 @@
+{
+ "by_seed": [
+  {
+   "base": {
+    "action_rate": 0.65127,
+    "hazard_contact": 0.018,
+    "jerk": 1.10844,
+    "jerk_mean": 0.18729,
+    "jerk_requested": 1.17583,
+    "mean_action_hazard_contact": 0.0075,
+    "mean_action_jerk": 0.02355,
+    "mean_action_overshoot": 0.00485,
+    "mean_action_saturated_steps": 0.07341,
+    "mean_action_success": 0.956,
+    "overshoot": 0.04191,
+    "previous_command_gain": 0.10825,
+    "saturated_steps": 0.21158,
+    "std": 0.3,
+    "steps_on_successes": 44.45422,
+    "success": 0.8355,
+    "timeout": 0.1465
+   },
+   "jerk_mean": {
+    "action_rate": 0.30821,
+    "hazard_contact": 0.015,
+    "jerk": 0.37963,
+    "jerk_mean": 0.24946,
+    "jerk_requested": 0.78839,
+    "mean_action_hazard_contact": 0.0185,
+    "mean_action_jerk": 0.11674,
+    "mean_action_overshoot": 0.7323,
+    "mean_action_saturated_steps": 0.83467,
+    "mean_action_success": 0.955,
+    "overshoot": 0.69884,
+    "previous_command_gain": 0.69454,
+    "saturated_steps": 0.7732,
+    "std": 0.2132,
+    "steps_on_successes": 46.36671,
+    "success": 0.859,
+    "timeout": 0.126
+   },
+   "jerk_requested": {
+    "action_rate": 0.3834,
+    "hazard_contact": 0.0005,
+    "jerk": 0.55356,
+    "jerk_mean": 0.29686,
+    "jerk_requested": 0.64442,
+    "mean_action_hazard_contact": 0.0015,
+    "mean_action_jerk": 0.06263,
+    "mean_action_overshoot": 0.07414,
+    "mean_action_saturated_steps": 0.47113,
+    "mean_action_success": 0.98,
+    "overshoot": 0.08881,
+    "previous_command_gain": 0.58099,
+    "saturated_steps": 0.39691,
+    "std": 0.20556,
+    "steps_on_successes": 41.23636,
+    "success": 0.935,
+    "timeout": 0.0645
+   },
+   "seed": 301,
+   "sparse": {
+    "action_rate": 0.49778,
+    "hazard_contact": 0.007,
+    "jerk": 0.80695,
+    "jerk_mean": 0.20547,
+    "jerk_requested": 0.95094,
+    "mean_action_hazard_contact": 0.002,
+    "mean_action_jerk": 0.05613,
+    "mean_action_overshoot": 0.13069,
+    "mean_action_saturated_steps": 0.57995,
+    "mean_action_success": 0.9945,
+    "overshoot": 0.15007,
+    "previous_command_gain": 0.23951,
+    "saturated_steps": 0.50165,
+    "std": 0.25293,
+    "steps_on_successes": 35.75699,
+    "success": 0.9835,
+    "timeout": 0.0095
+   }
+  },
+  {
+   "base": {
+    "action_rate": 0.65389,
+    "hazard_contact": 0.0165,
+    "jerk": 1.11483,
+    "jerk_mean": 0.186,
+    "jerk_requested": 1.18208,
+    "mean_action_hazard_contact": 0.001,
+    "mean_action_jerk": 0.02341,
+    "mean_action_overshoot": 0.00595,
+    "mean_action_saturated_steps": 0.07555,
+    "mean_action_success": 0.971,
+    "overshoot": 0.04263,
+    "previous_command_gain": 0.10058,
+    "saturated_steps": 0.21285,
+    "std": 0.3,
+    "steps_on_successes": 44.40806,
+    "success": 0.8565,
+    "timeout": 0.127
+   },
+   "jerk_mean": {
+    "action_rate": 0.31465,
+    "hazard_contact": 0.016,
+    "jerk": 0.39078,
+    "jerk_mean": 0.26061,
+    "jerk_requested": 0.77307,
+    "mean_action_hazard_contact": 0.009,
+    "mean_action_jerk": 0.11421,
+    "mean_action_overshoot": 0.69223,
+    "mean_action_saturated_steps": 0.82884,
+    "mean_action_success": 0.9585,
+    "overshoot": 0.6556,
+    "previous_command_gain": 0.70977,
+    "saturated_steps": 0.76257,
+    "std": 0.21219,
+    "steps_on_successes": 45.46732,
+    "success": 0.872,
+    "timeout": 0.112
+   },
+   "jerk_requested": {
+    "action_rate": 0.38469,
+    "hazard_contact": 0.0025,
+    "jerk": 0.55638,
+    "jerk_mean": 0.29316,
+    "jerk_requested": 0.64845,
+    "mean_action_hazard_contact": 0.0,
+    "mean_action_jerk": 0.0627,
+    "mean_action_overshoot": 0.07723,
+    "mean_action_saturated_steps": 0.48708,
+    "mean_action_success": 0.9825,
+    "overshoot": 0.09055,
+    "previous_command_gain": 0.57385,
+    "saturated_steps": 0.40401,
+    "std": 0.20643,
+    "steps_on_successes": 40.58564,
+    "success": 0.94,
+    "timeout": 0.0575
+   },
+   "seed": 302,
+   "sparse": {
+    "action_rate": 0.50818,
+    "hazard_contact": 0.003,
+    "jerk": 0.83286,
+    "jerk_mean": 0.20455,
+    "jerk_requested": 0.97873,
+    "mean_action_hazard_contact": 0.001,
+    "mean_action_jerk": 0.05306,
+    "mean_action_overshoot": 0.13635,
+    "mean_action_saturated_steps": 0.59239,
+    "mean_action_success": 0.995,
+    "overshoot": 0.15543,
+    "previous_command_gain": 0.20532,
+    "saturated_steps": 0.50934,
+    "std": 0.2545,
+    "steps_on_successes": 37.03247,
+    "success": 0.9855,
+    "timeout": 0.0115
+   }
+  },
+  {
+   "base": {
+    "action_rate": 0.65201,
+    "hazard_contact": 0.0205,
+    "jerk": 1.11025,
+    "jerk_mean": 0.19019,
+    "jerk_requested": 1.17845,
+    "mean_action_hazard_contact": 0.006,
+    "mean_action_jerk": 0.02331,
+    "mean_action_overshoot": 0.00495,
+    "mean_action_saturated_steps": 0.07091,
+    "mean_action_success": 0.9805,
+    "overshoot": 0.04244,
+    "previous_command_gain": 0.10445,
+    "saturated_steps": 0.21482,
+    "std": 0.3,
+    "steps_on_successes": 44.22254,
+    "success": 0.874,
+    "timeout": 0.1055
+   },
+   "jerk_mean": {
+    "action_rate": 0.29891,
+    "hazard_contact": 0.029,
+    "jerk": 0.36112,
+    "jerk_mean": 0.2532,
+    "jerk_requested": 0.7892,
+    "mean_action_hazard_contact": 0.0275,
+    "mean_action_jerk": 0.11831,
+    "mean_action_overshoot": 0.72257,
+    "mean_action_saturated_steps": 0.8424,
+    "mean_action_success": 0.9355,
+    "overshoot": 0.70268,
+    "previous_command_gain": 0.71771,
+    "saturated_steps": 0.788,
+    "std": 0.21292,
+    "steps_on_successes": 46.82475,
+    "success": 0.8445,
+    "timeout": 0.1265
+   },
+   "jerk_requested": {
+    "action_rate": 0.38281,
+    "hazard_contact": 0.0025,
+    "jerk": 0.54726,
+    "jerk_mean": 0.30624,
+    "jerk_requested": 0.63853,
+    "mean_action_hazard_contact": 0.0035,
+    "mean_action_jerk": 0.06475,
+    "mean_action_overshoot": 0.07441,
+    "mean_action_saturated_steps": 0.47135,
+    "mean_action_success": 0.9785,
+    "overshoot": 0.0891,
+    "previous_command_gain": 0.60711,
+    "saturated_steps": 0.39731,
+    "std": 0.206,
+    "steps_on_successes": 41.65459,
+    "success": 0.9105,
+    "timeout": 0.087
+   },
+   "seed": 303,
+   "sparse": {
+    "action_rate": 0.50099,
+    "hazard_contact": 0.007,
+    "jerk": 0.81714,
+    "jerk_mean": 0.20498,
+    "jerk_requested": 0.95116,
+    "mean_action_hazard_contact": 0.001,
+    "mean_action_jerk": 0.05269,
+    "mean_action_overshoot": 0.12108,
+    "mean_action_saturated_steps": 0.55006,
+    "mean_action_success": 0.994,
+    "overshoot": 0.14268,
+    "previous_command_gain": 0.2289,
+    "saturated_steps": 0.48665,
+    "std": 0.25146,
+    "steps_on_successes": 36.22538,
+    "success": 0.985,
+    "timeout": 0.008
+   }
+  },
+  {
+   "base": {
+    "action_rate": 0.65309,
+    "hazard_contact": 0.0125,
+    "jerk": 1.11311,
+    "jerk_mean": 0.18791,
+    "jerk_requested": 1.18239,
+    "mean_action_hazard_contact": 0.0035,
+    "mean_action_jerk": 0.02402,
+    "mean_action_overshoot": 0.00517,
+    "mean_action_saturated_steps": 0.07701,
+    "mean_action_success": 0.9775,
+    "overshoot": 0.04348,
+    "previous_command_gain": 0.10229,
+    "saturated_steps": 0.21962,
+    "std": 0.3,
+    "steps_on_successes": 43.89124,
+    "success": 0.8735,
+    "timeout": 0.114
+   },
+   "jerk_mean": {
+    "action_rate": 0.30738,
+    "hazard_contact": 0.013,
+    "jerk": 0.38039,
+    "jerk_mean": 0.25208,
+    "jerk_requested": 0.79044,
+    "mean_action_hazard_contact": 0.01,
+    "mean_action_jerk": 0.11377,
+    "mean_action_overshoot": 0.72591,
+    "mean_action_saturated_steps": 0.83396,
+    "mean_action_success": 0.9415,
+    "overshoot": 0.69511,
+    "previous_command_gain": 0.72486,
+    "saturated_steps": 0.77604,
+    "std": 0.21411,
+    "steps_on_successes": 46.70171,
+    "success": 0.8465,
+    "timeout": 0.1405
+   },
+   "jerk_requested": {
+    "action_rate": 0.38491,
+    "hazard_contact": 0.0035,
+    "jerk": 0.55417,
+    "jerk_mean": 0.30041,
+    "jerk_requested": 0.64648,
+    "mean_action_hazard_contact": 0.0025,
+    "mean_action_jerk": 0.06526,
+    "mean_action_overshoot": 0.07394,
+    "mean_action_saturated_steps": 0.46854,
+    "mean_action_success": 0.985,
+    "overshoot": 0.09011,
+    "previous_command_gain": 0.59189,
+    "saturated_steps": 0.40541,
+    "std": 0.20711,
+    "steps_on_successes": 40.34992,
+    "success": 0.9345,
+    "timeout": 0.062
+   },
+   "seed": 304,
+   "sparse": {
+    "action_rate": 0.50713,
+    "hazard_contact": 0.005,
+    "jerk": 0.82628,
+    "jerk_mean": 0.21101,
+    "jerk_requested": 0.9695,
+    "mean_action_hazard_contact": 0.0035,
+    "mean_action_jerk": 0.05674,
+    "mean_action_overshoot": 0.1248,
+    "mean_action_saturated_steps": 0.56394,
+    "mean_action_success": 0.991,
+    "overshoot": 0.14767,
+    "previous_command_gain": 0.22356,
+    "saturated_steps": 0.49769,
+    "std": 0.25504,
+    "steps_on_successes": 35.90693,
+    "success": 0.9885,
+    "timeout": 0.0065
+   }
+  },
+  {
+   "base": {
+    "action_rate": 0.64874,
+    "hazard_contact": 0.021,
+    "jerk": 1.10341,
+    "jerk_mean": 0.1928,
+    "jerk_requested": 1.17358,
+    "mean_action_hazard_contact": 0.0085,
+    "mean_action_jerk": 0.02439,
+    "mean_action_overshoot": 0.00539,
+    "mean_action_saturated_steps": 0.07686,
+    "mean_action_success": 0.9755,
+    "overshoot": 0.0445,
+    "previous_command_gain": 0.11729,
+    "saturated_steps": 0.22399,
+    "std": 0.3,
+    "steps_on_successes": 43.31033,
+    "success": 0.891,
+    "timeout": 0.088
+   },
+   "jerk_mean": {
+    "action_rate": 0.30562,
+    "hazard_contact": 0.014,
+    "jerk": 0.3669,
+    "jerk_mean": 0.26512,
+    "jerk_requested": 0.79597,
+    "mean_action_hazard_contact": 0.016,
+    "mean_action_jerk": 0.12582,
+    "mean_action_overshoot": 0.74598,
+    "mean_action_saturated_steps": 0.85056,
+    "mean_action_success": 0.94,
+    "overshoot": 0.71256,
+    "previous_command_gain": 0.79067,
+    "saturated_steps": 0.78776,
+    "std": 0.21459,
+    "steps_on_successes": 45.28064,
+    "success": 0.873,
+    "timeout": 0.113
+   },
+   "jerk_requested": {
+    "action_rate": 0.38368,
+    "hazard_contact": 0.0045,
+    "jerk": 0.5536,
+    "jerk_mean": 0.30135,
+    "jerk_requested": 0.64317,
+    "mean_action_hazard_contact": 0.0015,
+    "mean_action_jerk": 0.06284,
+    "mean_action_overshoot": 0.06913,
+    "mean_action_saturated_steps": 0.45638,
+    "mean_action_success": 0.978,
+    "overshoot": 0.08628,
+    "previous_command_gain": 0.59511,
+    "saturated_steps": 0.39497,
+    "std": 0.20673,
+    "steps_on_successes": 40.53184,
+    "success": 0.9345,
+    "timeout": 0.061
+   },
+   "seed": 305,
+   "sparse": {
+    "action_rate": 0.49073,
+    "hazard_contact": 0.001,
+    "jerk": 0.79237,
+    "jerk_mean": 0.19989,
+    "jerk_requested": 0.96432,
+    "mean_action_hazard_contact": 0.0,
+    "mean_action_jerk": 0.05824,
+    "mean_action_overshoot": 0.19081,
+    "mean_action_saturated_steps": 0.68245,
+    "mean_action_success": 0.996,
+    "overshoot": 0.20201,
+    "previous_command_gain": 0.24313,
+    "saturated_steps": 0.58195,
+    "std": 0.25505,
+    "steps_on_successes": 37.76845,
+    "success": 0.989,
+    "timeout": 0.01
+   }
+  }
+ ],
+ "inputs_sha256": {
+  "study": "72e862f6f652c51f68937266a96e5ff2b383960ecd449ff5e2b7053c4f0b6ae8"
+ },
+ "mean_over_seeds": {
+  "base": {
+   "action_rate": 0.6518,
+   "hazard_contact": 0.0177,
+   "jerk": 1.11001,
+   "jerk_mean": 0.18884,
+   "jerk_requested": 1.17847,
+   "mean_action_hazard_contact": 0.0053,
+   "mean_action_jerk": 0.02374,
+   "mean_action_overshoot": 0.00526,
+   "mean_action_saturated_steps": 0.07475,
+   "mean_action_success": 0.9721,
+   "overshoot": 0.04299,
+   "previous_command_gain": 0.10657,
+   "saturated_steps": 0.21657,
+   "std": 0.3,
+   "steps_on_successes": 44.05728,
+   "success": 0.8661,
+   "timeout": 0.1162
+  },
+  "jerk_mean": {
+   "action_rate": 0.30695,
+   "hazard_contact": 0.0174,
+   "jerk": 0.37576,
+   "jerk_mean": 0.25609,
+   "jerk_requested": 0.78741,
+   "mean_action_hazard_contact": 0.0162,
+   "mean_action_jerk": 0.11777,
+   "mean_action_overshoot": 0.7238,
+   "mean_action_saturated_steps": 0.83809,
+   "mean_action_success": 0.9461,
+   "overshoot": 0.69296,
+   "previous_command_gain": 0.72751,
+   "saturated_steps": 0.77751,
+   "std": 0.2134,
+   "steps_on_successes": 46.12823,
+   "success": 0.859,
+   "timeout": 0.1236
+  },
+  "jerk_requested": {
+   "action_rate": 0.3839,
+   "hazard_contact": 0.0027,
+   "jerk": 0.55299,
+   "jerk_mean": 0.2996,
+   "jerk_requested": 0.64421,
+   "mean_action_hazard_contact": 0.0018,
+   "mean_action_jerk": 0.06364,
+   "mean_action_overshoot": 0.07377,
+   "mean_action_saturated_steps": 0.4709,
+   "mean_action_success": 0.9808,
+   "overshoot": 0.08897,
+   "previous_command_gain": 0.58979,
+   "saturated_steps": 0.39972,
+   "std": 0.20637,
+   "steps_on_successes": 40.87167,
+   "success": 0.9309,
+   "timeout": 0.0664
+  },
+  "sparse": {
+   "action_rate": 0.50096,
+   "hazard_contact": 0.0046,
+   "jerk": 0.81512,
+   "jerk_mean": 0.20518,
+   "jerk_requested": 0.96293,
+   "mean_action_hazard_contact": 0.0015,
+   "mean_action_jerk": 0.05537,
+   "mean_action_overshoot": 0.14075,
+   "mean_action_saturated_steps": 0.59376,
+   "mean_action_success": 0.9941,
+   "overshoot": 0.15957,
+   "previous_command_gain": 0.22808,
+   "saturated_steps": 0.51546,
+   "std": 0.2538,
+   "steps_on_successes": 36.53804,
+   "success": 0.9863,
+   "timeout": 0.0091
+  }
+ },
+ "protocol": "docs/EVAL_PROTOCOL_JERK_MEAN_ACTION_2026-12-26.md",
+ "provenance": {
+  "code_revision": "42e373a6ce60bb4321cc6c66339c114a74738209",
+  "tracked_tree_clean": true
+ },
+ "registered": {
+  "arms": [
+   "sparse",
+   "jerk_requested",
+   "jerk_mean"
+  ],
+  "at_limit_above_both": 0.15,
+  "base_success_range": [
+   0.6,
+   0.95
+  ],
+  "env_config": {
+   "avoid_from": 3.0,
+   "avoid_fully_at": 1.6,
+   "branch_along": [
+    0.35,
+    0.65
+   ],
+   "branch_half_length_m": 0.12,
+   "branch_offset_m": 0.03,
+   "branch_radius_m": 0.015,
+   "branch_scale_m": 0.1,
+   "horizon": 60,
+   "max_step_m": 0.01,
+   "mouth_tolerance_m": 0.008,
+   "observation_scale_m": 0.3,
+   "settle_step_m": 0.004,
+   "start_distance_m": [
+    0.22,
+    0.3
+   ],
+   "tool_radius_m": 0.02
+  },
+  "eval": {
+   "scenes": 2000,
+   "seed": 990001
+  },
+  "previous_command_gain": 0.4,
+  "seeds": [
+   301,
+   302,
+   303,
+   304,
+   305
+  ],
+  "success_cost_range": [
+   0.05,
+   0.16
+  ],
+  "train_config": {
+   "action_rate_reference": 1.0,
+   "clip": 0.2,
+   "clone_learning_rate": 0.001,
+   "clone_noise": 0.3,
+   "clone_scenes": 2048,
+   "clone_steps": 4000,
+   "group": 8,
+   "hidden": 64,
+   "initial_std": 0.3,
+   "iterations": 300,
+   "jerk_reference": 1.5,
+   "kl_weight": 0.05,
+   "learning_rate": 0.0003,
+   "scenes": 64,
+   "smooth_weight": 0.5,
+   "std_range": [
+    0.02,
+    0.6
+   ],
+   "update_epochs": 4
+  }
+ },
+ "schema_version": 1,
+ "scripted_demonstrator": {
+  "action_rate": 0.10932,
+  "action_rate_requested": 0.10932,
+  "episodes": 2000,
+  "hazard_contact": 0.0,
+  "jerk": 0.04861,
+  "jerk_mean": 0.04861,
+  "jerk_on_successes": 0.04861,
+  "jerk_requested": 0.04861,
+  "overshoot": 0.0,
+  "previous_command_gain": 0.0,
+  "saturated_steps": 0.0,
+  "steps_on_successes": 33.402,
+  "success": 1.0,
+  "timeout": 0.0
+ },
+ "study": {
+  "minutes": 13.66,
+  "provenance": {
+   "code_revision": "42e373a6ce60bb4321cc6c66339c114a74738209",
+   "tracked_tree_clean": true
+  },
+  "torch": "2.10.0+cu128"
+ },
+ "tool": "tools/score_jerk_mean_action_study.py",
+ "verdicts": {
+  "M0_the_registered_run_with_a_usable_starting_policy": {
+   "base_success_by_seed": [
+    0.8355,
+    0.8565,
+    0.874,
+    0.8735,
+    0.891
+   ],
+   "base_success_range": [
+    0.6,
+    0.95
+   ],
+   "problems": [],
+   "verdict": "supported"
+  },
+  "M1_measured_on_the_mean_the_command_saturates_again": {
+   "above_sparse_by_seed": [
+    0.27155,
+    0.25323,
+    0.30135,
+    0.27835,
+    0.20581
+   ],
+   "above_the_before_limit_arm_by_seed": [
+    0.37629,
+    0.35856,
+    0.39069,
+    0.37063,
+    0.39279
+   ],
+   "at_limit_by_seed": [
+    {
+     "base": 0.21158,
+     "jerk_mean": 0.7732,
+     "jerk_requested": 0.39691,
+     "sparse": 0.50165
+    },
+    {
+     "base": 0.21285,
+     "jerk_mean": 0.76257,
+     "jerk_requested": 0.40401,
+     "sparse": 0.50934
+    },
+    {
+     "base": 0.21482,
+     "jerk_mean": 0.788,
+     "jerk_requested": 0.39731,
+     "sparse": 0.48665
+    },
+    {
+     "base": 0.21962,
+     "jerk_mean": 0.77604,
+     "jerk_requested": 0.40541,
+     "sparse": 0.49769
+    },
+    {
+     "base": 0.22399,
+     "jerk_mean": 0.78776,
+     "jerk_requested": 0.39497,
+     "sparse": 0.58195
+    }
+   ],
+   "prediction": "in every seed the mean-action arm's command is at the limit on a share at least 0.15 above the sparse arm's and at least 0.15 above the before-limit arm's",
+   "verdict": "supported"
+  },
+  "M2_it_still_repeats_its_previous_command": {
+   "prediction": "in every seed the mean-action arm's mean repeats at least 0.4 of its previous command",
+   "previous_command_gain_by_seed": [
+    {
+     "base": 0.10825,
+     "jerk_mean": 0.69454,
+     "jerk_requested": 0.58099,
+     "sparse": 0.23951
+    },
+    {
+     "base": 0.10058,
+     "jerk_mean": 0.70977,
+     "jerk_requested": 0.57385,
+     "sparse": 0.20532
+    },
+    {
+     "base": 0.10445,
+     "jerk_mean": 0.71771,
+     "jerk_requested": 0.60711,
+     "sparse": 0.2289
+    },
+    {
+     "base": 0.10229,
+     "jerk_mean": 0.72486,
+     "jerk_requested": 0.59189,
+     "sparse": 0.22356
+    },
+    {
+     "base": 0.11729,
+     "jerk_mean": 0.79067,
+     "jerk_requested": 0.59511,
+     "sparse": 0.24313
+    }
+   ],
+   "verdict": "supported"
+  },
+  "M3_without_noise_it_is_rougher_than_both": {
+   "mean_action_jerk_by_seed": [
+    {
+     "base": 0.02355,
+     "jerk_mean": 0.11674,
+     "jerk_requested": 0.06263,
+     "sparse": 0.05613
+    },
+    {
+     "base": 0.02341,
+     "jerk_mean": 0.11421,
+     "jerk_requested": 0.0627,
+     "sparse": 0.05306
+    },
+    {
+     "base": 0.02331,
+     "jerk_mean": 0.11831,
+     "jerk_requested": 0.06475,
+     "sparse": 0.05269
+    },
+    {
+     "base": 0.02402,
+     "jerk_mean": 0.11377,
+     "jerk_requested": 0.06526,
+     "sparse": 0.05674
+    },
+    {
+     "base": 0.02439,
+     "jerk_mean": 0.12582,
+     "jerk_requested": 0.06284,
+     "sparse": 0.05824
+    }
+   ],
+   "prediction": "in every seed the mean-action arm's mean-action jerk is above the sparse arm's and above the before-limit arm's",
+   "verdict": "supported"
+  },
+  "M4_it_costs_success": {
+   "cost_by_seed": [
+    0.1245,
+    0.1135,
+    0.1405,
+    0.142,
+    0.116
+   ],
+   "mean_cost": 0.1273,
+   "prediction": "the mean-action arm's mean sampled success is below the sparse arm's by 0.05 to 0.16",
+   "verdict": "supported"
+  },
+  "M5_it_costs_more_success_than_measuring_before_the_limit": {
+   "before_limit_arm_cost_by_seed": [
+    0.0485,
+    0.0455,
+    0.0745,
+    0.054,
+    0.0545
+   ],
+   "before_limit_arm_mean_cost": 0.0554,
+   "mean_cost": 0.1273,
+   "prediction": "the mean-action arm's mean sampled success is below the before-limit arm's",
+   "verdict": "supported"
+  },
+  "M6_the_term_it_was_trained_on_does_not_fall_below_the_starting_policys": {
+   "mean_command_jerk_by_seed": [
+    {
+     "base": 0.18729,
+     "jerk_mean": 0.24946,
+     "jerk_requested": 0.29686,
+     "sparse": 0.20547
+    },
+    {
+     "base": 0.186,
+     "jerk_mean": 0.26061,
+     "jerk_requested": 0.29316,
+     "sparse": 0.20455
+    },
+    {
+     "base": 0.19019,
+     "jerk_mean": 0.2532,
+     "jerk_requested": 0.30624,
+     "sparse": 0.20498
+    },
+    {
+     "base": 0.18791,
+     "jerk_mean": 0.25208,
+     "jerk_requested": 0.30041,
+     "sparse": 0.21101
+    },
+    {
+     "base": 0.1928,
+     "jerk_mean": 0.26512,
+     "jerk_requested": 0.30135,
+     "sparse": 0.19989
+    }
+   ],
+   "prediction": "in every seed the mean-action arm's mean-command jerk on sampled rollouts, the measure its reward used, is above the starting policy's",
+   "verdict": "supported"
+  }
+ }
+}

@@ -498,11 +498,17 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       (it saturated less than sparse, not about as often); K0, K2–K6
       supported. It still repeats its previous command.
       [Protocol and result](EVAL_PROTOCOL_JERK_BEFORE_LIMIT_2026-12-16.md#result--december-16-2026).
-- [ ] The smoothness term measured on the mean action, the next lever on the
-      same toy. Registered December 26, CPU only, seeds 301–305; not yet
-      run. A pilot on development seeds suggests the lever does not work
-      as hoped: the command saturates again.
-      [Protocol](EVAL_PROTOCOL_JERK_MEAN_ACTION_2026-12-26.md).
+- [x] The smoothness term measured on the mean action, the next lever on the
+      same toy (registered and run December 26, CPU only, seeds 301–305).
+      It is not the fix. The command sat at the limit on 78% of cycles
+      (before the limit: 40%), the noise-free policy was the roughest of
+      the three (mean-action jerk 0.118 against 0.055 and 0.064), and it
+      cost 12.7 points of success against 5.5. M0–M6 supported; they were
+      set from a pilot that had shown the pattern.
+      [Protocol and result](EVAL_PROTOCOL_JERK_MEAN_ACTION_2026-12-26.md#result--december-26-2026).
+- [ ] Less noise for the policy to filter, or the smoothness term read on a
+      rollout with no noise in it: the levers the December 26 result leaves.
+      Not registered.
 - [x] Amended mask-fidelity check for future runs: pixels within 0.01 px of
       the jaw's outline are not judged. The user approved it on October 2,
       and it is registered in the

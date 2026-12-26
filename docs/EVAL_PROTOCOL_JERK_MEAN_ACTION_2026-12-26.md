@@ -203,3 +203,86 @@ The pilot chose the predictions. It did not change a setting.
 
 No GPU. One CPU job, about three minutes a seed: the pilot took 5.7 minutes
 for two seeds.
+
+## Result — December 26, 2026
+
+Registered at `42e373a`, with CI passed on all three workflows before the run
+was submitted. CPU job `22520271` (dgxh-2, 4 CPUs, 14 min 6 s) ran seeds 301 to
+305 and the registered scorer from a clean clone of `42e373a`, and the verdict
+file confirms the revision and a clean tree. Both files are copied unchanged:
+[study](evidence/jerk_mean_action_study_2026-12-26.json) (sha256 `72e862f6…`)
+and [verdicts](evidence/jerk_mean_action_verdicts_2026-12-26.json)
+(`379e3d35…`).
+
+| Prediction | Verdict | By seed (301 to 305) |
+|---|---|---|
+| M0 — the registered run, starting policy in 60% to 95% | **supported** | 83.55%, 85.65%, 87.4%, 87.35%, 89.1% |
+| M1 — at the limit at least 0.15 above sparse and above the before-limit arm | **supported** | above sparse by 0.27, 0.25, 0.30, 0.28, 0.21; above the before-limit arm by 0.38, 0.36, 0.39, 0.37, 0.39 |
+| M2 — still repeats at least 0.4 of its previous command | **supported** | 0.69, 0.71, 0.72, 0.72, 0.79 |
+| M3 — mean-action jerk above sparse's and above the before-limit arm's | **supported** | 0.117, 0.114, 0.118, 0.114, 0.126, against sparse 0.053 to 0.058 and before-limit 0.063 to 0.065 |
+| M4 — mean sampled success 5 to 16 points below sparse | **supported** | 12.45, 11.35, 14.05, 14.2, 11.6 points; mean **12.7** |
+| M5 — mean sampled success below the before-limit arm's | **supported** | mean cost 12.7 points against the before-limit arm's 5.5 (4.85, 4.55, 7.45, 5.4, 5.45) |
+| M6 — mean-command jerk, sampled, above the starting policy's | **supported** | 0.249, 0.261, 0.253, 0.252, 0.265, against 0.187, 0.186, 0.190, 0.188, 0.193 |
+
+Means over the five seeds, sampled evaluation unless marked:
+
+| Policy | Success | Jerk, executed | Jerk, requested | Mean-command jerk | At the limit | Overshoot | Repeats last command | Std | Jerk, mean action | Success, mean action |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Starting policy | 86.6% | 1.11 | 1.18 | 0.19 | 22% | 0.04 | 0.11 | 0.30 | 0.024 | 97.2% |
+| `sparse` | 98.6% | 0.82 | 0.96 | 0.21 | 52% | 0.16 | 0.23 | 0.25 | 0.055 | 99.4% |
+| `jerk_requested` (before the limit) | 93.1% | 0.55 | 0.64 | 0.30 | 40% | 0.09 | 0.59 | 0.21 | 0.064 | 98.1% |
+| `jerk_mean` (on the mean) | 85.9% | 0.38 | 0.79 | 0.26 | 78% | 0.69 | 0.73 | 0.21 | 0.118 | 94.6% |
+
+**What it says.**
+
+- **Measuring the term on the mean action is not the fix on this task.** All
+  seven predictions held, and they were predictions that the lever fails. The
+  command sat at the limit on 78% of cycles and asked for 0.69 of a step
+  beyond it. That is the after-limit arm's pattern from December 16 (81% and
+  0.76), which measuring before the limit had removed (40% here, 0.09).
+- **The noise-free policy is the roughest of the three.** Its mean-action
+  jerk was 0.118, against 0.055 for sparse and 0.064 for the before-limit arm,
+  and five times the starting policy's 0.024.
+- **The term it was trained on did not fall.** Its mean-command jerk ended at
+  0.26, above the starting policy's 0.19 in every seed.
+- **It cost the most success.** 12.7 points below sparse, against 5.5 for the
+  before-limit arm.
+- **The before-limit arm repeated December 16 on new seeds.** 93.1% success,
+  at the limit on 40% of cycles, 0.59 of its previous command repeated,
+  mean-action jerk 0.064. On seeds 201 to 205 these were 93.4%, 39%, 0.58 and
+  0.063.
+
+Two things outside the predictions:
+
+- **Fine-tuning with this reward bought no success.** Its sampled success,
+  85.9%, is at the starting policy's 86.6%, and below it in three of the five
+  seeds. Without noise it succeeded in 94.6% of scenes, below the starting
+  policy in all five seeds (97.2% on average). The policy a robot would run
+  got worse at the task and rougher.
+- **The numbers fit the reading in "What has already been seen", and do not
+  test it.** With noise, the arm's mean-command jerk was 2.1 to 2.3 times its
+  noise-free jerk. For the starting policy the ratio was 7.8 to 8.2, for
+  sparse 3.4 to 3.9 and for the before-limit arm 4.6 to 4.8. So this arm's
+  mean is the least disturbed by its own noise, which is what keeping the
+  noise behind the limit would do. No arm changed what the policy observes,
+  so the route is still a hypothesis.
+
+**What follows.** The registered consequences for M1, M2, M3 and M6 holding
+apply as written:
+
+- measuring on the mean action brings back the saturation that measuring
+  before the limit had removed, and leaves the noise-free policy rougher than
+  one trained with no smoothness term;
+- where the term was lowered at all, it was lowered by keeping the noise out
+  of the states the mean sees, not by a smoother mean;
+- the levers left are giving the policy less noise to filter, and measuring
+  the term on a rollout with no noise in it. Neither is run here;
+- the December 16 advice stands: a smoothness term carried into the Isaac
+  scene should be measured before the limit.
+
+**What it does not show.** Everything under "What this cannot show" stands:
+a toy with exact positions, five seeds, one weight and one measure, and one
+way of reading the mean. All seven predictions were set from a pilot that had
+already shown this pattern on two seeds, so this is a pattern confirmed on
+five new seeds, not a surprise survived. It says nothing about SmoothVLA's
+method or about a vision-language-action model.

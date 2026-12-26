@@ -39,7 +39,13 @@ DEC 26 2026 — USER SAID "Continue through tasks and make sure to front load GP
     NOT COVERED: the planned path to 19444 (the search leaves 530 and 19444 out; 19444's 14 recordings are all
     above the ground). Wording narrowed from "today's paths" to these 478 paths in the docs, guide and website.
     wired into the planner or the launcher. docs/GROUND_AUDIT_2026-11-25.md has the section.
-  OPEN, CPU, not started: smoothness on the mean action; P3.3 heartbeat/watchdog.
+  42e373a (registration) + the commit after it (result): jerk measured on the MEAN ACTION, toy task, CPU, seeds
+    301-305, job 22520271 from a clean clone of 42e373a. M0-M6 ALL SUPPORTED, and they predicted the lever FAILS
+    (set from a pilot on seeds 3/4): at the limit 78% (before-limit 40%, sparse 52%), noise-free jerk 0.118
+    (0.064, 0.055), cost 12.7 points (5.5), the trained term above the starting policy's. Reading, untested: the
+    limit keeps the noise out of the states the mean sees. Levers left: less noise; a noise-free rollout.
+  OPEN, not started: P3.3 heartbeat/watchdog (its pass test kills the gate in a simulator run: needs a GPU budget;
+    a CPU-only watchdog slice with a container rehearsal is possible).
   TRAPS FOUND TODAY: /apps/slurm/bin/sbatch is a wrapper that word-splits quoted script arguments (pass text as a
     file); tools/export_gate_parity.py --roots artifacts takes in runs that are still recording (leave the batch out);
     the depth-env ruff formatter disagrees with CI on tools/score_control_rerun.py (format-check changed files only).
