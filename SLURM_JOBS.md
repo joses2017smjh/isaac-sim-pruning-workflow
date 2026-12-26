@@ -1125,3 +1125,12 @@ No GPU. [Section](docs/ROS2_SIL.md#december-26-what-the-arm-side-does-when-the-g
 |---|---|---|
 | `22520736` | `tools/rehearse_gate_loss.py` in the SIL container, from the working tree, before the tool was committed | COMPLETED in 3:54. A dry run, not evidence |
 | `22520817` | The same from a clean clone of `4157bc0` | COMPLETED in 3:54. In the container, 38 Python and 40 C++ tests passed; all nine checks hold |
+
+### The answer wait, and two live options wired (CPU, December 26, afternoon)
+
+No GPU. [What changed](docs/ROS2_SIL.md#december-26-what-the-arm-side-does-when-the-gate-dies).
+
+| Job | What | Outcome |
+|---|---|---|
+| `22524515` | The container's tests and a rehearsal with the per-sensor ToF limit sent the way a live run sends it, from the working tree, before the wiring was committed | COMPLETED. A dry run, not evidence: 39 Python and 40 C++ tests passed; the gate's command line carried the limit and all 201 decisions carried it |
+| `22524550` | `tools/live_round_trips.py` from a clean clone of `0b7cb1b` | COMPLETED in under a minute. 23 live runs, 5,222 answered bundles, slowest 1.63 s; [evidence](docs/evidence/live_round_trips_2026-12-26.json) |

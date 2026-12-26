@@ -663,7 +663,8 @@ answer. No test touched it, and no gate had ever been killed.
 
 **What the code does.** For each sensor bundle the arm side waits for the
 gate's command, jaw command and decision, and for the controller's evidence.
-If any is missing when the wait ends (`PRUNING_ROS2_WAIT_S`, 120 s), it stops
+If any is missing when the wait ends (`PRUNING_ROS2_WAIT_S`; 120 s when this
+was written, 30 s since that afternoon, see the end of this section), it stops
 for the rest of the run:
 
 - the command it returns is the pose the arm is measured at, with the reason
@@ -760,7 +761,13 @@ above. 30 s is about eighteen times the slowest recorded answer.
   (`ros2_loop.answer_wait_s`), and a plan row can pin it (`answer_wait_s`).
   `PRUNING_ROS2_WAIT_S` still overrides it for one run.
 - **Where the count comes from.** `tools/live_round_trips.py` recounts the
-  recorded answers from the stored runs.
+  recorded answers from the stored runs. Run from a clean clone of `0b7cb1b`
+  (job `22524550`, CPU), it gives the same numbers as the count the wait was
+  chosen from: 23 live runs, 5,222 answered bundles, slowest 1.63 s on a
+  run's first bundle, none over the limit and no time-out. After a run's
+  first bundle the slowest answer took 0.034 s; the median is 3.3 ms.
+  [Evidence](evidence/live_round_trips_2026-12-26.json). It is a recount, not
+  a test: the 30 s was picked after these numbers had been seen.
 
 Two live runs are wired the same afternoon and not yet run: the December 26
 row on 14944 with the per-sensor ToF rule on (`tof_per_sensor`), and the same
