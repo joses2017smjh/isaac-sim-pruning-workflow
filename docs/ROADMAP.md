@@ -499,7 +499,10 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       supported. It still repeats its previous command.
       [Protocol and result](EVAL_PROTOCOL_JERK_BEFORE_LIMIT_2026-12-16.md#result--december-16-2026).
 - [ ] The smoothness term measured on the mean action, the next lever on the
-      same toy. Not registered.
+      same toy. Registered December 26, CPU only, seeds 301–305; not yet
+      run. A pilot on development seeds suggests the lever does not work
+      as hoped: the command saturates again.
+      [Protocol](EVAL_PROTOCOL_JERK_MEAN_ACTION_2026-12-26.md).
 - [x] Amended mask-fidelity check for future runs: pixels within 0.01 px of
       the jaw's outline are not judged. The user approved it on October 2,
       and it is registered in the

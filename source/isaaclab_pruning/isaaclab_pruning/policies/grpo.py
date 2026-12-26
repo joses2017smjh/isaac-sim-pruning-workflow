@@ -18,6 +18,9 @@ Rewards (``episode_return``), for one finished episode:
   action_rate   success x (1 - weight x action-rate term)  the usual smoothness penalty, for comparison
   jerk_requested  success x (1 - weight x jerk term), the jerk measured on the command as requested, before the
                   limit (the December 16 follow-up; a policy cannot satisfy it by asking for more than the limit)
+  jerk_mean       success x (1 - weight x jerk term), the jerk measured on the policy's mean command at the states
+                  the rollout visited: before its noise is added and before the limit (the December 26 study; the
+                  term then pays nothing for filtering the policy's own noise out of the command)
 Every term is the episode's mean measure over a fixed reference, capped at 1. ``jerk`` and ``action_rate`` are
 measured on the command as executed, after the limit.
 """
@@ -34,6 +37,8 @@ from . import cut_approach_env as task
 ARMS = ("sparse", "jerk", "action_rate")
 #: Arms of the follow-up study (docs/EVAL_PROTOCOL_JERK_BEFORE_LIMIT_2026-12-16.md).
 BEFORE_LIMIT_ARMS = ("sparse", "jerk", "jerk_requested")
+#: Arms of the mean-action study (docs/EVAL_PROTOCOL_JERK_MEAN_ACTION_2026-12-26.md).
+MEAN_ACTION_ARMS = ("sparse", "jerk_requested", "jerk_mean")
 
 
 @dataclass(frozen=True)
@@ -91,10 +96,11 @@ def rollout(policy, scenes: dict, generator: torch.Generator, env_config=None, *
     """Run every scene to its end. Returns tensors stacked over time: [time, batch, ...]."""
     env = task.CutApproachEnv(env_config)
     observation = env.reset(scenes)
-    observations, actions, log_probs, valid = [], [], [], []
+    observations, actions, means, log_probs, valid = [], [], [], [], []
     with torch.no_grad():
         for _ in range(env.config.horizon):
             mean = policy.mean(observation)
+            means.append(mean)
             if deterministic:
                 action = mean
             else:
@@ -110,6 +116,8 @@ def rollout(policy, scenes: dict, generator: torch.Generator, env_config=None, *
     measures = task.trajectory_measures(actions.clamp(-1.0, 1.0), valid)
     # The same measures on the command as requested, before the limit cuts it (and its noise) off.
     requested = task.trajectory_measures(actions, valid)
+    # And on the policy's mean at the states this rollout visited: no noise of its own, and no limit.
+    mean_command = task.trajectory_measures(torch.stack(means), valid)
     live = valid.to(actions.dtype)
     excess = (actions.abs() - 1.0).clamp_min(0.0).amax(dim=-1)
     return {
@@ -123,12 +131,13 @@ def rollout(policy, scenes: dict, generator: torch.Generator, env_config=None, *
         **measures,
         "jerk_requested": requested["jerk"],
         "action_rate_requested": requested["action_rate"],
+        "jerk_mean": mean_command["jerk"],
         "overshoot": (excess * live).sum(dim=0) / live.sum(dim=0).clamp_min(1.0),
     }
 
 
 def episode_return(arm: str, batch: dict, config: TrainConfig) -> torch.Tensor:
-    """The return of each finished episode under one of the rewards (ARMS and BEFORE_LIMIT_ARMS)."""
+    """The return of each finished episode under one of the rewards (ARMS and the two follow-ups' arms)."""
     success = batch["success"].to(torch.float64)
     if arm == "sparse":
         return success
@@ -138,6 +147,8 @@ def episode_return(arm: str, batch: dict, config: TrainConfig) -> torch.Tensor:
         term = (batch["action_rate"] / config.action_rate_reference).clamp(max=1.0)
     elif arm == "jerk_requested":
         term = (batch["jerk_requested"] / config.jerk_reference).clamp(max=1.0)
+    elif arm == "jerk_mean":
+        term = (batch["jerk_mean"] / config.jerk_reference).clamp(max=1.0)
     else:
         raise ValueError(f"unknown reward arm {arm!r}")
     return success * (1.0 - config.smooth_weight * term)
@@ -215,6 +226,7 @@ def fine_tune(policy, arm: str, generator: torch.Generator, config: TrainConfig,
             "success": round(float(batch["success"].double().mean()), 4),
             "jerk": round(float(batch["jerk"].mean()), 4),
             "jerk_requested": round(float(batch["jerk_requested"].mean()), 4),
+            "jerk_mean": round(float(batch["jerk_mean"].mean()), 4),
             "std": round(float(policy.std().mean().detach()), 4),
             **{key: round(value, 5) for key, value in stats.items()},
         }
@@ -268,6 +280,7 @@ def evaluate(policy, scenes: dict, generator: torch.Generator, env_config=None, 
         "saturated_steps": mean(batch["saturated"]),
         "jerk_requested": mean(batch["jerk_requested"]),
         "action_rate_requested": mean(batch["action_rate_requested"]),
+        "jerk_mean": mean(batch["jerk_mean"]),
         "overshoot": mean(batch["overshoot"]),
         "previous_command_gain": round(previous_command_gain(policy, batch), 5),
         "steps_on_successes": mean(batch["steps"], success),

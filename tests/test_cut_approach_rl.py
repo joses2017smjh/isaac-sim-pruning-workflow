@@ -221,6 +221,79 @@ def test_the_before_limit_tool_runs_its_arms_and_keeps_both_studies_seeds_out_of
         study.main(["--pilot", "--seeds", "3", "--output", str(out)])  # never overwrites
 
 
+def test_the_mean_action_arm_scales_success_by_the_jerk_of_the_mean_command():
+    config = grpo.TrainConfig()
+    batch = {
+        "success": torch.tensor([True, True, False]),
+        "jerk": torch.zeros(3, dtype=torch.float64),
+        "jerk_requested": torch.tensor([1.5, 1.5, 1.5], dtype=torch.float64),
+        "jerk_mean": torch.tensor([0.0, 0.75, 9.0], dtype=torch.float64),
+        "action_rate": torch.zeros(3, dtype=torch.float64),
+    }
+    assert grpo.episode_return("jerk_mean", batch, config).tolist() == [1.0, 0.75, 0.0]
+    # The requested command is fully rough here, so the before-limit arm pays the whole weight.
+    assert grpo.episode_return("jerk_requested", batch, config).tolist() == [0.5, 0.5, 0.0]
+    assert grpo.MEAN_ACTION_ARMS == ("sparse", "jerk_requested", "jerk_mean")
+
+
+def test_the_mean_command_carries_none_of_the_policys_own_noise():
+    """A policy whose mean is steady has no jerk in its mean command, however noisy the command it sends."""
+
+    class Steady:
+        def mean(self, observation):
+            return torch.full((observation.shape[0], task.ACTION_SIZE), 0.2, dtype=torch.float64)
+
+        def std(self):
+            return torch.full((task.ACTION_SIZE,), 0.3, dtype=torch.float64)
+
+        def log_prob(self, observation, action):
+            return torch.zeros(observation.shape[0], dtype=torch.float64)
+
+    class Echo(Steady):
+        """Repeats the command it sent last, so its mean inherits last cycle's noise."""
+
+        def mean(self, observation):
+            return observation[:, task.PREVIOUS_COMMAND_START : task.PREVIOUS_COMMAND_START + task.ACTION_SIZE]
+
+    scenes = task.sample_scenes(8, torch.Generator().manual_seed(5))
+    steady = grpo.rollout(Steady(), scenes, torch.Generator().manual_seed(6))
+    long = steady["valid"].sum(dim=0) >= 3
+    assert bool(long.any()) and float(steady["jerk_requested"][long].min()) > 0.3
+    assert float(steady["jerk_mean"].max()) == 0.0
+    # Repeating the last command does not hide noise from this measure: the mean is as rough as the command was.
+    echo = grpo.rollout(Echo(), scenes, torch.Generator().manual_seed(6))
+    assert float(echo["jerk_mean"][echo["valid"].sum(dim=0) >= 4].min()) > 0.1
+    # Without noise the command is the mean, so the two measures are the same number.
+    quiet = grpo.rollout(Echo(), scenes, torch.Generator().manual_seed(6), deterministic=True)
+    assert torch.equal(quiet["jerk_mean"], quiet["jerk_requested"])
+    assert "jerk_mean" in grpo.evaluate(Steady(), scenes, torch.Generator().manual_seed(6))
+
+
+def test_the_mean_action_tool_runs_its_arms_and_keeps_all_three_studies_seeds_out_of_pilots(tmp_path, monkeypatch):
+    study = _tool("run_jerk_mean_action_study")
+    monkeypatch.setattr(study.earlier, "EVAL_SCENES", 40)
+    small = grpo.TrainConfig(clone_scenes=64, clone_steps=50, scenes=4, group=4, iterations=2)
+    monkeypatch.setattr(grpo, "TrainConfig", lambda: small)
+    out = tmp_path / "pilot.json"
+    assert study.main(["--pilot", "--seeds", "3", "--iterations", "2", "--output", str(out)]) == 0
+    document = json.loads(out.read_text())
+    assert document["pilot"] is True and document["arms"] == list(grpo.MEAN_ACTION_ARMS)
+    assert document["protocol"] == "docs/EVAL_PROTOCOL_JERK_MEAN_ACTION_2026-12-26.md"
+    assert document["tool"] == "tools/run_jerk_mean_action_study.py"
+    run = document["runs"][0]
+    assert set(run["arms"]) == set(grpo.MEAN_ACTION_ARMS)
+    assert run["arms"]["jerk_mean"]["sampled"]["jerk_mean"] is not None
+    assert "jerk_mean" in run["arms"]["jerk_mean"]["history"][0]
+    assert study.SEEDS == (301, 302, 303, 304, 305)
+    for seed in ("301", "201", "101"):
+        with pytest.raises(SystemExit):
+            study.main(["--pilot", "--seeds", seed, "--output", str(tmp_path / f"x{seed}.json")])
+    with pytest.raises(SystemExit):
+        study.main(["--seeds", "3", "--output", str(tmp_path / "y.json")])
+    with pytest.raises(SystemExit):
+        study.main(["--pilot", "--seeds", "3", "--output", str(out)])  # never overwrites
+
+
 def test_the_advantage_is_relative_to_the_rollouts_of_the_same_scene():
     returns = torch.tensor([1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.2, 0.4, 0.6, 0.8], dtype=torch.float64)
     advantage = grpo.group_advantage(returns, 4).reshape(3, 4)
@@ -474,3 +547,121 @@ def test_the_before_limit_scorer_refuses_pilots_and_a_starting_policy_with_no_ro
     result = scorer.score(no_room, "e" * 40)
     assert result["verdicts"]["K0_the_registered_run_with_a_usable_starting_policy"]["verdict"] == "refuted"
     assert result["verdicts"]["K3_it_still_repeats_its_previous_command"]["verdict"].startswith("not supported")
+
+
+def _mean_action_document(scorer, at_limit=None, quiet=None, successes=None, mean_jerk=None, gains=None):
+    """A registered-looking file with the pilot's pattern; arguments override one measure per policy."""
+    registered = scorer.registered_settings()
+    at_limit = at_limit or {"base": 0.21, "sparse": 0.44, "jerk_requested": 0.42, "jerk_mean": 0.77}
+    quiet = quiet or {"base": 0.022, "sparse": 0.049, "jerk_requested": 0.065, "jerk_mean": 0.114}
+    successes = successes or {"base": 0.85, "sparse": 0.98, "jerk_requested": 0.925, "jerk_mean": 0.88}
+    mean_jerk = mean_jerk or {"base": 0.19, "sparse": 0.21, "jerk_requested": 0.30, "jerk_mean": 0.25}
+    gains = gains or {"base": 0.11, "sparse": 0.22, "jerk_requested": 0.6, "jerk_mean": 0.67}
+    executed = {"base": 1.11, "sparse": 0.84, "jerk_requested": 0.545, "jerk_mean": 0.39}
+    requested = {"base": 1.17, "sparse": 0.96, "jerk_requested": 0.64, "jerk_mean": 0.78}
+
+    def measured(policy):
+        sampled = {
+            "success": successes[policy],
+            "hazard_contact": 0.01,
+            "timeout": 0.01,
+            "jerk": executed[policy],
+            "jerk_requested": requested[policy],
+            "jerk_mean": mean_jerk[policy],
+            "action_rate": 0.4,
+            "saturated_steps": at_limit[policy],
+            "overshoot": 0.1,
+            "previous_command_gain": gains[policy],
+            "steps_on_successes": 40.0,
+        }
+        quiet_row = {"success": 0.98, "jerk": quiet[policy], "jerk_mean": quiet[policy], "saturated_steps": 0.5}
+        return {"sampled": sampled, "mean_action": {**quiet_row, "overshoot": 0.1, "hazard_contact": 0.0}, "std": 0.2}
+
+    runs = [
+        {"seed": seed, "base": measured("base"), "arms": {arm: measured(arm) for arm in registered["arms"]}}
+        for seed in registered["seeds"]
+    ]
+    return {
+        "tool": "tools/run_jerk_mean_action_study.py",
+        "pilot": False,
+        **registered,
+        "runs": runs,
+        "scripted_demonstrator": {"success": 1.0},
+        "provenance": {"code_revision": "e" * 40, "tracked_tree_clean": True},
+    }
+
+
+def test_the_mean_action_scorer_judges_m0_to_m6():
+    scorer = _tool("score_jerk_mean_action_study")
+    result = scorer.score(_mean_action_document(scorer), "e" * 40)
+    assert {name[:2]: item["verdict"] for name, item in result["verdicts"].items()} == {
+        f"M{k}": "supported" for k in range(7)
+    }
+    assert result["registered"]["seeds"] == [301, 302, 303, 304, 305]
+    assert result["mean_over_seeds"]["jerk_mean"]["mean_action_jerk"] == 0.114
+    assert result["verdicts"]["M4_it_costs_success"]["mean_cost"] == pytest.approx(0.10)
+    m5 = result["verdicts"]["M5_it_costs_more_success_than_measuring_before_the_limit"]
+    assert m5["before_limit_arm_mean_cost"] == pytest.approx(0.055)
+
+    def verdict(prefix, **changes):
+        scored = scorer.score(_mean_action_document(scorer, **changes), "e" * 40)["verdicts"]
+        return next(item["verdict"] for name, item in scored.items() if name.startswith(prefix))
+
+    # At the limit no more often than the before-limit arm, or than the sparse arm, refutes M1.
+    assert verdict("M1", at_limit={"base": 0.21, "sparse": 0.44, "jerk_requested": 0.42, "jerk_mean": 0.5}) == (
+        "refuted"
+    )
+    assert verdict("M1", at_limit={"base": 0.21, "sparse": 0.7, "jerk_requested": 0.42, "jerk_mean": 0.77}) == (
+        "refuted"
+    )
+    # A mean that ignores its previous command refutes M2.
+    assert verdict("M2", gains={"base": 0.11, "sparse": 0.22, "jerk_requested": 0.6, "jerk_mean": 0.2}) == "refuted"
+    # A noise-free policy smoother than either other arm refutes M3: that is what the term was meant to buy.
+    assert verdict("M3", quiet={"base": 0.022, "sparse": 0.049, "jerk_requested": 0.065, "jerk_mean": 0.06}) == (
+        "refuted"
+    )
+    assert verdict("M3", quiet={"base": 0.022, "sparse": 0.049, "jerk_requested": 0.065, "jerk_mean": 0.03}) == (
+        "refuted"
+    )
+    # Smoothness almost for free refutes M4, and so does a cost above the range; M5 only asks which arm costs more.
+    cheap = {"base": 0.85, "sparse": 0.98, "jerk_requested": 0.925, "jerk_mean": 0.95}
+    assert verdict("M4", successes=cheap) == "refuted" and verdict("M5", successes=cheap) == "refuted"
+    dear = {"base": 0.85, "sparse": 0.98, "jerk_requested": 0.925, "jerk_mean": 0.80}
+    assert verdict("M4", successes=dear) == "refuted" and verdict("M5", successes=dear) == "supported"
+    # A term that does fall below the starting policy's refutes M6.
+    assert verdict("M6", mean_jerk={"base": 0.19, "sparse": 0.21, "jerk_requested": 0.30, "jerk_mean": 0.12}) == (
+        "refuted"
+    )
+
+
+def test_the_mean_action_scorer_refuses_pilots_and_a_starting_policy_with_no_room():
+    scorer = _tool("score_jerk_mean_action_study")
+    pilot = {**_mean_action_document(scorer), "pilot": True}
+    result = scorer.score(pilot, "e" * 40)["verdicts"]
+    assert result["M0_the_registered_run_with_a_usable_starting_policy"]["verdict"] == "refuted"
+    assert result["M0_the_registered_run_with_a_usable_starting_policy"]["problems"] == ["not_a_registered_run"]
+    assert result["M1_measured_on_the_mean_the_command_saturates_again"]["verdict"].startswith("not supported")
+    # Scored at another revision than the one the study ran from.
+    other = scorer.score(_mean_action_document(scorer), "d" * 40)["verdicts"]
+    assert other["M3_without_noise_it_is_rougher_than_both"]["verdict"].startswith("not supported")
+    # The earlier study's file is not this study's.
+    earlier = {**_mean_action_document(scorer), "tool": "tools/run_jerk_before_limit_study.py"}
+    assert scorer.score(earlier, "e" * 40)["verdicts"]["M0_the_registered_run_with_a_usable_starting_policy"][
+        "problems"
+    ] == ["not_a_registered_run"]
+    no_room = _mean_action_document(
+        scorer, successes={"base": 0.97, "sparse": 0.99, "jerk_requested": 0.94, "jerk_mean": 0.9}
+    )
+    result = scorer.score(no_room, "e" * 40)["verdicts"]
+    assert result["M0_the_registered_run_with_a_usable_starting_policy"]["verdict"] == "refuted"
+    assert result["M2_it_still_repeats_its_previous_command"]["verdict"].startswith("not supported")
+    missing = _mean_action_document(scorer)
+    del missing["runs"][1]["arms"]["jerk_mean"]
+    assert (
+        "a_seed_or_an_arm_is_missing"
+        in (
+            scorer.score(missing, "e" * 40)["verdicts"]["M0_the_registered_run_with_a_usable_starting_policy"][
+                "problems"
+            ]
+        )
+    )
