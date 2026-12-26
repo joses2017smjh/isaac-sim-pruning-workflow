@@ -437,7 +437,7 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       planner's straight path for all 444 pool spurs and its planned path
       for all 34 search candidates, frame by frame. None goes beneath the
       ground unless the robot starts beneath it (63 and 4, all already
-      known), so the home screen misses nothing on today's paths. Modelled
+      known), so the home screen misses nothing on those 478 paths. Modelled
       paths, not recorded motion; nothing wired in.
       [Section](GROUND_AUDIT_2026-11-25.md#december-26-a-ground-check-for-planned-paths).
 - [x] 8 mm is the gate's default centre limit (December 16, evening), as the

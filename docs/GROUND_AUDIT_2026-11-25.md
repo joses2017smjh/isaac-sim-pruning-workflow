@@ -210,8 +210,8 @@ planner models.
 ([Evidence](evidence/path_ground_2026-12-26.json), clean clone at `ab9eaaa`,
 CPU job `22519959`.)
 
-**No modelled path goes beneath the ground unless the robot starts beneath
-it.** For these paths the home screen misses nothing, so the launcher's
+**None of these 478 modelled paths goes beneath the ground unless the robot
+starts beneath it.** For them the home screen misses nothing, so the launcher's
 refusal, which reads the screen, already covers them.
 
 - **The 63 are the screen's 63.** At the home frame this tool names the same
@@ -250,13 +250,21 @@ never been seen to fire.
 - **"Clear" is clear at the sampled points.** Each link hull is tested at its
   vertices and 80 surface samples, and the camera is one point, not a body.
   A path that is clear by 2.7 mm is not shown to be clear.
-- **Only today's paths.** A new kind of path, or a new home pose, needs the
-  check run again.
+- **Only these paths.** The 444 straight paths and the planned paths of the
+  search's 34 candidates. The search leaves out 530 and 19444, whose planned
+  poses were committed on September 27, so their planned paths are not among
+  the 34. 530 is beneath the ground from home. The planned path to 19444 was
+  not rebuilt here; its 14 recordings are all above the ground in the audit.
+  A new kind of path, or a new home pose, needs the check run again.
+- **For a spur with no recording, mostly the straight path.** 388 of the
+  pool's 444 spurs have no recording. For them the new coverage is the
+  straight path. Only 3 of the 34 candidates have no recording (tree1 22182,
+  22242 and 34185), and their planned paths are clear.
 - **The margins are descriptive.** 10, 50 and 100 mm were picked after a dry
   run had shown the heights. Nothing is accepted or refused by them.
 - **Nothing is wired in.** The launcher still reads the home screen only, and
   the ground still collides with nothing. Whether a path that fails this check
-  should be refused is the user's decision; today no modelled path would be.
+  should be refused is the user's decision; none of the 478 paths would be.
 
 ## What this audit does not say
 
