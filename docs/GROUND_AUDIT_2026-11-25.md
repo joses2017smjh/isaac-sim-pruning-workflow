@@ -287,6 +287,25 @@ whose modelled path goes beneath the ground on the way is stopped, unless
 - **The ground still collides with nothing**, and the check is still the
   planner's model, not recorded motion.
 
+**Corrected the same afternoon.** The first version (`0b7cb1b`) counted some
+paths as checked when the check had followed a different one. It refused and
+let through nothing wrongly, because no path fails the check, but its count of
+"checked" was too high. Now:
+
+- A strategy counts as the check's straight path only with the planner's 4 mm
+  step, no standoff and no mirrored mount. `fine_step` and the mount-side
+  strategies are not checked.
+- A planned path counts only with the planner's step and rotation limit, at
+  the standoff the check used, among the 31 planned paths it followed all the
+  way to the target. The other 3 were modelled stopping 8 mm short, and a run
+  cannot state that.
+- The fields that leave the path alone (the tracker, the scene, the jaw
+  rules, the ToF mesh list, the episode length) are listed by name. A new
+  strategy field makes a path not checked until someone lists it.
+- All four planned paths of the September 27 register (530, 19444, 14944 and
+  15004) are not checked: the check's 34 planned paths are the search's
+  candidates, and none of the four is among them.
+
 ## What this audit does not say
 
 - **It does not explain any recorded stop.** No hazard contact, ToF stop or

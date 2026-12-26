@@ -407,13 +407,54 @@ def refuse_beneath_ground(targets, allow, screen_path=GROUND_SCREEN):
 #: The path check of December 26 (tools/check_path_ground.py): for each modelled path, whether any part of the
 #: robot goes beneath the orchard's ground on the way when nothing is beneath it at home.
 PATH_GROUND = Path(__file__).resolve().parents[1] / "docs/evidence/path_ground_2026-12-26.json"
+#: What the check followed (tools/check_path_ground.py through tools/known_map_planner.py): the planner's step
+#: and its rotation limit per frame. A strategy with another value runs a path the check did not follow.
+PATH_GROUND_STEP_M = 0.004
+PATH_GROUND_MAX_ROTATION_DEG = 1.5
+#: Strategy fields that leave the planner's path alone: the tracker, the scene, the jaw rules, the ToF mesh list
+#: and the episode length. Any other field is taken to shape the path, so a new one is not checked until it is
+#: listed here on purpose.
+PATH_NEUTRAL_FIELDS = frozenset(
+    {
+        "name",
+        "frames",
+        "motion_model",
+        "jaw_casts_shadow",
+        "jaw_self_mask",
+        "closure_hold",
+        "tof_ground",
+        "depth_appearance",
+        "depth_appearance_arm",
+    }
+)
+
+
+def modelled_path(strategy):
+    """Which of the check's two kinds of path a strategy runs: ``"straight"``, ``"planned"`` or None.
+
+    No strategy is the straight baseline. A mirrored mount, another step, another rotation limit and every other
+    standoff mode are paths the check did not model."""
+    if strategy is None:
+        return "straight"
+    shaping = {key: value for key, value in strategy.items() if key not in PATH_NEUTRAL_FIELDS}
+    if shaping == {"mode": "straight", "standoff_m": 0.0, "max_step_m": PATH_GROUND_STEP_M}:
+        return "straight"
+    planned = {
+        "mode": "planned_pose_standoff",
+        "standoff_m": shaping.get("standoff_m"),
+        "max_step_m": PATH_GROUND_STEP_M,
+        "max_rotation_deg": PATH_GROUND_MAX_ROTATION_DEG,
+    }
+    return "planned" if shaping == planned and shaping.get("standoff_m") is not None else None
 
 
 def path_ground_findings(targets, strategy, path_ground=PATH_GROUND):
     """What the path check says about each target's path under this strategy: (beneath along the path, not checked).
 
-    Both are lists of (tree, first vertex). The check models two kinds of path. A straight approach is looked up
-    by its spur. A planned approach is looked up by its spur and its standoff; the check stores one planned path
+    Both are lists of (tree, first vertex). The check models two kinds of path (``modelled_path``). A straight
+    approach is looked up by its spur. A planned approach is looked up by its spur and its standoff, among the
+    planned paths the check followed all the way to the target: a run cannot state the short distance three of
+    them were modelled with, so those three are not the path a run would take. The check stores one planned path
     per spur and not its orientation, so the orientation is not compared. Every other path, and a spur the check
     has no row for, is not checked. "Not checked" is not "clear"."""
     document = json.loads(Path(path_ground).read_text(encoding="utf-8"))
@@ -421,14 +462,15 @@ def path_ground_findings(targets, strategy, path_ground=PATH_GROUND):
     planned = {
         (int(row["tree"]), int(row["first_vertex"]), round(float(row["standoff_m"]), 6)): row["class"]
         for row in document["planned"]["rows"]
+        if float(row.get("short_m", 0.0)) == 0.0
     }
-    mode = (strategy or {}).get("mode", "straight")
+    kind = modelled_path(strategy)
     along, unchecked = [], []
     for target in targets:
         key = (int(target["target_tree_index"]), int(target["component_first_vertex"]))
-        if mode == "straight":
+        if kind == "straight":
             found = straight.get(key)
-        elif mode == "planned_pose_standoff" and target.get("planned_final_tool_quat_wxyz") is not None:
+        elif kind == "planned" and target.get("planned_final_tool_quat_wxyz") is not None:
             found = planned.get((*key, round(float(strategy["standoff_m"]), 6)))
         else:
             found = None
@@ -455,6 +497,7 @@ def refuse_path_beneath_ground(targets, strategy, allow, path_ground=PATH_GROUND
     return {
         "check": "docs/evidence/path_ground_2026-12-26.json",
         "mode": (strategy or {}).get("mode", "straight"),
+        "modelled_path": modelled_path(strategy),
         "beneath_along_path": [list(key) for key in along],
         "not_checked": [list(key) for key in unchecked],
         "checked": len(targets) - len(unchecked),

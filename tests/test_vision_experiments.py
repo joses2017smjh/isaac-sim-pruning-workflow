@@ -627,8 +627,15 @@ def test_the_launcher_refuses_a_path_that_goes_beneath_the_ground_on_the_way(tmp
                 },
                 "planned": {
                     "rows": [
-                        {"tree": 0, "first_vertex": 100, "standoff_m": 0.06, "class": "beneath_along_path"},
-                        {"tree": 1, "first_vertex": 300, "standoff_m": 0.06, "class": "clear"},
+                        {
+                            "tree": 0,
+                            "first_vertex": 100,
+                            "standoff_m": 0.06,
+                            "short_m": 0.0,
+                            "class": "beneath_along_path",
+                        },
+                        {"tree": 1, "first_vertex": 300, "standoff_m": 0.06, "short_m": 0.0, "class": "clear"},
+                        {"tree": 1, "first_vertex": 400, "standoff_m": 0.06, "short_m": 0.008, "class": "clear"},
                     ]
                 },
             }
@@ -659,11 +666,27 @@ def test_the_launcher_refuses_a_path_that_goes_beneath_the_ground_on_the_way(tmp
         ([spur(1, 300)], planned),  # a planned approach with no planned orientation
         ([spur(1, 300, planned=True)], {**planned, "standoff_m": 0.1}),  # another standoff than the one checked
         ([spur(0, 100)], launcher.STRATEGIES["tool_axis_standoff"]),  # a path the check does not model
+        ([spur(0, 100)], launcher.STRATEGIES["mount_side"]),  # straight, with the mount mirrored
+        ([spur(0, 100)], launcher.STRATEGIES["fine_step"]),  # straight, at another step
+        ([spur(0, 100)], {**straight, "a_new_field": 1}),  # a field nobody has called path-neutral
+        ([spur(1, 400, planned=True)], planned),  # modelled stopping short, which a run cannot state
+        ([spur(1, 300, planned=True)], {**planned, "max_rotation_deg": 3.0}),  # another rotation limit
     ):
         record = launcher.refuse_path_beneath_ground(targets, strategy, False, check)
         assert record["not_checked"] == [[targets[0]["target_tree_index"], targets[0]["component_first_vertex"]]]
         assert (record["checked"], record["beneath_along_path"]) == (0, [])
     assert launcher.refuse_path_beneath_ground([spur(1, 300, planned=True)], planned, False, check)["checked"] == 1
+    # Fields that leave the path alone do not make it unchecked: the tracker, the scene, the jaw rules.
+    for name in ("baseline_ground", "similarity_tracker", "jaw_no_shadow", "baseline_depth_agreement"):
+        assert launcher.modelled_path(launcher.STRATEGIES[name]) == "straight", name
+    for name in ("planned_pose_jaw_hold", "planned_pose_jaw_hold_ground", "planned_pose_jaw_hold_gen_s100"):
+        assert launcher.modelled_path(launcher.STRATEGIES[name]) == "planned", name
+    for name in ("mount_side", "similarity_mount", "fine_step", "tool_axis_standoff", "horizontal_standoff"):
+        assert launcher.modelled_path(launcher.STRATEGIES[name]) is None, name
+    # The check's own step and rotation limit are the planner's.
+    planner = (Path(__file__).resolve().parents[1] / "tools/known_map_planner.py").read_text()
+    assert f"STEP_M = {launcher.PATH_GROUND_STEP_M}\n" in planner
+    assert f"MAX_ROTATION_RAD = math.radians({launcher.PATH_GROUND_MAX_ROTATION_DEG})\n" in planner
     # A plan with no strategy is the straight baseline.
     assert launcher.path_ground_findings([spur(0, 200)], None, check) == ([(0, 200)], [])
 
@@ -682,6 +705,19 @@ def test_the_committed_path_check_refuses_nothing_today_and_names_what_it_did_no
     planned = launcher.refuse_path_beneath_ground(register, launcher.STRATEGIES["planned_pose"], False)
     assert planned["beneath_along_path"] == [] and [1, 19444] in planned["not_checked"]
     assert planned["checked"] + len(planned["not_checked"]) == len(register)
+    # Three of the 34 planned paths were modelled stopping 8 mm short of the target; a run cannot state that.
+    short = [row for row in document["planned"]["rows"] if row["short_m"]]
+    assert sorted((row["tree"], row["first_vertex"]) for row in short) == [(1, 22182), (1, 22242), (1, 34185)]
+    stopped_short = [
+        {
+            "target_tree_index": 1,
+            "component_first_vertex": row["first_vertex"],
+            "planned_final_tool_quat_wxyz": [1, 0, 0, 0],
+        }
+        for row in short
+    ]
+    record = launcher.refuse_path_beneath_ground(stopped_short, launcher.STRATEGIES["planned_pose"], False)
+    assert record["checked"] == 0 and len(record["not_checked"]) == 3
     # The spurs of the live-loop designs run straight, and their paths are checked and clear.
     live = [
         {"target_tree_index": tree, "component_first_vertex": vertex}
