@@ -112,6 +112,30 @@ def jaw_reading_summary(rows, limits, source):
     }
 
 
+def tof_per_sensor_summary(rows, limit):
+    """What the gate's decisions say about its per-sensor ToF rule: the limit it ran with, and its two counters."""
+    decisions = [row["result"]["decision"] for row in rows]
+    counters = [d.get("tof_sensor_missing_frames") for d in decisions]
+    stated = [c for c in counters if isinstance(c, list) and len(c) == 2 and min(c) >= 0]
+    one_sensor = ("tof_left_missing", "tof_right_missing")
+    return {
+        "limit_asked_for": limit,
+        "decisions": len(decisions),
+        "decisions_with_the_limit": sum(d.get("tof_sensor_missing_limit") == limit for d in decisions),
+        "decisions_with_both_counters": len(stated),
+        "largest_count": {
+            "left": max((c[0] for c in stated), default=None),
+            "right": max((c[1] for c in stated), default=None),
+        },
+        "held_for_one_sensor": [
+            row["index"]
+            for row in rows
+            if row["result"]["decision"].get("reason") in one_sensor
+            or row["result"]["decision"].get("tof_reason") in one_sensor
+        ],
+    }
+
+
 def config_from(report):
     target = report["blender_scene"]["target"]
     approach = report.get("approach_strategy") or {}
@@ -154,6 +178,9 @@ def main(argv=None):
     parser.add_argument("--panel-hold-after", type=int, default=60)
     parser.add_argument("--jaw-readings", type=Path, help="readings from tools/export_jaw_readings.py")
     parser.add_argument("--jaw-centre-max-mm", type=float, help="the gate's centre limit; needs --jaw-readings")
+    parser.add_argument(
+        "--tof-sensor-missing-frames", type=int, default=0, help="the gate's per-sensor ToF limit; 0 leaves it off"
+    )
     args = parser.parse_args(argv)
     if (args.jaw_readings is None) != (args.jaw_centre_max_mm is None):
         parser.error("--jaw-readings and --jaw-centre-max-mm go together")
@@ -192,6 +219,8 @@ def main(argv=None):
             "thickness_slack_m": limits.thickness_slack_m,
             "min_spur_beams": limits.min_spur_beams,
         }
+    if args.tof_sensor_missing_frames:
+        config["tof_sensor_missing_frames"] = args.tof_sensor_missing_frames
     bridge.publish_config(config)
     connect = bridge.wait_for_graph(120.0, expect_panel=bool(args.panel))
     del connect
@@ -315,6 +344,8 @@ def main(argv=None):
         summary["panel"] = panel_summary(work, rows)
     if readings is not None:
         summary["jaw_reading"] = jaw_reading_summary(rows, config["jaw_reading"], str(args.jaw_readings))
+    if args.tof_sensor_missing_frames:
+        summary["tof_per_sensor"] = tof_per_sensor_summary(rows, args.tof_sensor_missing_frames)
     args.output.write_text(json.dumps(summary, indent=2, default=str) + "\n")
     print(json.dumps({k: v for k, v in summary.items() if k not in ("disagreements", "bringup")}, indent=2))
     return 0

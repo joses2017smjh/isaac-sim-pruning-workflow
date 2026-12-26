@@ -1061,3 +1061,150 @@ def test_jaw_reading_designs_name_their_spurs_and_fit_the_approved_budget(monkey
         assert all("jaw_reading" not in run["ros2_loop"] for run in queue.experiment_plan(design)["runs"])
     with pytest.raises(ValueError, match="Unknown design"):
         queue.experiment_plan("jaw_reading_everything")
+
+
+def _option_row(extra, tree=1, vertex=14944):
+    row = _jaw_row(tree, vertex)
+    row["ros2_loop"].update({"answer_wait_s": 30.0, **extra})
+    return row
+
+
+def test_live_option_rows_state_the_limit_and_the_wait_and_name_what_they_change(scripts, tmp_path):
+    _, run = scripts
+    plan = {"render_samples": 64, "overview_width": 1280, "frames": 200}
+    stale = {"PRUNING_TOF_SENSOR_MISSING_FRAMES": "9", "PRUNING_ROS2_WAIT_S": "999"}
+    env = run.run_environment(plan, _option_row({"tof_sensor_missing_frames": 4}), tmp_path, tmp_path / "out", stale)
+    assert (env["PRUNING_TOF_SENSOR_MISSING_FRAMES"], env["PRUNING_ROS2_WAIT_S"]) == ("4", "30.0")
+    assert (env["PRUNING_JAW_READING"], env["PRUNING_TOF_GROUND"]) == ("1", "1")
+    # The kill travels in the plan to the bring-up (hpc/slurm/ros2_live_loop.sbatch), not to the recorder.
+    killed = run.run_environment(plan, _option_row({"gate_kill_after_decisions": 40}), tmp_path, tmp_path / "k", stale)
+    assert "PRUNING_TOF_SENSOR_MISSING_FRAMES" not in killed and killed["PRUNING_ROS2_WAIT_S"] == "30.0"
+    assert not any("KILL" in key for key in killed)
+    # A row that states neither leaves both unset, whatever was inherited: the recorder's defaults apply.
+    plain = run.run_environment(plan, _jaw_row(), tmp_path, tmp_path / "p", stale)
+    assert "PRUNING_TOF_SENSOR_MISSING_FRAMES" not in plain and "PRUNING_ROS2_WAIT_S" not in plain
+    assert run.run_label(0, _option_row({"tof_sensor_missing_frames": 4})) == (
+        "run_00_source_tree1_v14944_baseline_ground_ros2_delay0_jaw8mm_tofeach4"
+    )
+    assert run.run_label(1, _option_row({"gate_kill_after_decisions": 40}, vertex=14884)) == (
+        "run_01_source_tree1_v14884_baseline_ground_ros2_delay0_jaw8mm_gatekill40"
+    )
+    assert run.run_label(0, _jaw_row()) == "run_00_source_tree1_v14944_baseline_ground_ros2_delay0_jaw8mm"
+
+
+def test_a_per_sensor_capture_must_show_the_limit_sent_and_the_gate_running_with_it(scripts):
+    _, run = scripts
+    plan = {"frames": 200}
+    on = {"enabled": True, "centre_max_m": 0.008}
+
+    def report(sent=None, decided="absent", wait=30.0):
+        decision = {"jaw_reading_enabled": True}
+        if decided != "absent":
+            decision["tof_sensor_missing_limit"] = decided
+        loop = {
+            "enabled": True,
+            "delay_steps": 0,
+            "config": {"jaw_reading": on},
+            "jaw_range_sensor": on,
+            "initial_cycle": {"gate_decision": decision},
+        }
+        if sent is not None:
+            loop["config"]["tof_sensor_missing_frames"] = sent
+        if wait is not None:
+            loop["answer_wait_s"] = wait
+        scene = {"daylight": {"preset": "source"}, "target": {"id": "tree1_SPUR_component_14944"}}
+        scene["tof_ground_mesh_paths"] = ["/World/Orchard/ground/ground_mesh"]
+        return {
+            "photometric_normalization": "raw",
+            "frame_count": 200,
+            "blender_scene": scene,
+            "approach_strategy": {"mode": "straight", "standoff_m": 0.0, "max_step_m": 0.004},
+            "ros2_loop": loop,
+        }
+
+    row = _option_row({"tof_sensor_missing_frames": 4})
+    assert run.configuration_matches(report(4, 4), row, plan) is True
+    # Both records are needed, at the row's limit: what was sent, and the gate's own first decision.
+    assert run.configuration_matches(report(None, 4), row, plan) is False
+    assert run.configuration_matches(report(4, 0), row, plan) is False
+    assert run.configuration_matches(report(4), row, plan) is False
+    assert run.configuration_matches(report(3, 3), row, plan) is False
+    # The wait the row states is the wait the run had.
+    assert run.configuration_matches(report(4, 4, wait=120.0), row, plan) is False
+    assert run.configuration_matches(report(4, 4, wait=None), row, plan) is False
+    # The other direction: a row that does not ask for the rule must not have run with it.
+    killed = _option_row({"gate_kill_after_decisions": 40})
+    assert run.configuration_matches(report(None, 0), killed, plan) is True
+    assert run.configuration_matches(report(None, 4), killed, plan) is False
+    assert run.configuration_matches(report(4, 0), killed, plan) is False
+    # A row from before December 26 states no wait and no limit: a gate built before the rule carries no limit
+    # in its decision, and a report from then carries no wait.
+    assert run.configuration_matches(report(None, wait=None), _jaw_row(), plan) is True
+    assert run.configuration_matches(report(None, 0, wait=120.0), _jaw_row(), plan) is True
+
+
+def test_live_option_designs_change_one_thing_each_and_fit_the_approved_budget(monkeypatch):
+    tools = Path(__file__).resolve().parents[1] / "tools"
+    monkeypatch.syspath_prepend(str(tools))
+    monkeypatch.syspath_prepend(str(tools.parent / "hpc/inner"))
+    spec = importlib.util.spec_from_file_location("queue_ros2_live_loop_options", tools / "queue_ros2_live_loop.py")
+    queue = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(queue)
+    smoke = queue.experiment_plan("live_options_smoke")
+    rule, kill = queue.experiment_plan("tof_per_sensor"), queue.experiment_plan("gate_kill")
+    # The user approved these two on 2026-12-26 at about 70 GPU-minutes each: a smoke run and one registered run
+    # at 35 minutes. The time limits bound the worst case, and there is no room for a repeat.
+    assert smoke["maximum_gpu_minutes"] + rule["maximum_gpu_minutes"] + kill["maximum_gpu_minutes"] == 140
+    assert [len(plan["runs"]) for plan in (smoke, rule, kill)] == [2, 1, 1]
+    spurs = [
+        [(r["target_tree_index"], r["component_first_vertex"]) for r in plan["runs"]] for plan in (smoke, rule, kill)
+    ]
+    assert spurs == [[(1, 14884), (1, 14884)], [(1, 14944)], [(1, 14944)]]
+    # Each row is the December 26 jaw-reading row with the wait stated and one thing added.
+    base = queue.experiment_plan("jaw_reading")["runs"][0]
+    for run, added in zip(
+        smoke["runs"] + rule["runs"] + kill["runs"],
+        (
+            {"tof_sensor_missing_frames": 4},
+            {"gate_kill_after_decisions": 40},
+            {"tof_sensor_missing_frames": 4},
+            {"gate_kill_after_decisions": 40},
+        ),
+        strict=True,
+    ):
+        assert run["strategy"] == base["strategy"] == queue.BASELINE_GROUND
+        assert run["ros2_loop"] == {**base["ros2_loop"], "answer_wait_s": 30.0, **added}
+    assert rule["protocol"] == "docs/EVAL_PROTOCOL_TOF_PER_SENSOR_LIVE_2026-12-26.md"
+    assert kill["protocol"] == "docs/EVAL_PROTOCOL_GATE_KILL_LIVE_2026-12-26.md"
+    assert "not part of the registered result" in smoke["protocol"]
+    assert all(
+        queue.design_settings(d)["constraint"] == "a40" for d in ("live_options_smoke", "tof_per_sensor", "gate_kill")
+    )
+    # The row's wait is the recorder's default, and the kill lands in the approach of both spurs (frames 0 to 67).
+    bridge = importlib.util.spec_from_file_location(
+        "ros2_loop_bridge_for_queue", tools.parent / "hpc/inner/ros2_loop_bridge.py"
+    )
+    module = importlib.util.module_from_spec(bridge)
+    bridge.loader.exec_module(module)
+    assert queue.ANSWER_WAIT_S == module.ANSWER_WAIT_S == 30.0
+    assert 10 <= queue.GATE_KILL_AFTER_DECISIONS <= 60
+    # The earlier designs are unchanged: none of their rows states a wait, a limit or a kill.
+    for design in ("smoke", "delay_sweep", "long_episode", "jaw_reading_smoke", "jaw_reading"):
+        for run in queue.experiment_plan(design)["runs"]:
+            assert not {"answer_wait_s", "tof_sensor_missing_frames", "gate_kill_after_decisions"} & set(
+                run["ros2_loop"]
+            )
+
+
+def test_the_recorder_states_the_per_sensor_limit_and_the_wait_it_ran_with():
+    recorder = (Path(__file__).resolve().parents[1] / "hpc/inner/render_pruning_workflow.py").read_text()
+    # The limit is read once, refused outside the ROS 2 loop, and sent only when the run turns the rule on.
+    assert recorder.count('os.environ.get("PRUNING_TOF_SENSOR_MISSING_FRAMES", "0")') == 1
+    assert "PRUNING_TOF_SENSOR_MISSING_FRAMES needs PRUNING_ROS2_LOOP=1" in recorder
+    sent = recorder.index('ros_config["tof_sensor_missing_frames"] = tof_sensor_missing_frames')
+    assert recorder.rindex("if tof_sensor_missing_frames:", 0, sent) > recorder.index("ros_config = {")
+    assert sent < recorder.index("ros_bridge.publish_config(ros_config)")
+    # The wait comes from the bridge's constant unless the run's environment states one, and the report keeps it.
+    assert 'float(os.environ.get("PRUNING_ROS2_WAIT_S", str(ANSWER_WAIT_S)))' in recorder
+    assert '"answer_wait_s": answer_wait_s,' in recorder
+    assert '"120"' not in recorder

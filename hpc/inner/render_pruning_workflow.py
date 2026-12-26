@@ -223,6 +223,16 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
     jaw_centre_max_mm = os.environ.get("PRUNING_JAW_CENTRE_MAX_MM")
     if (jaw_centre_max_mm is not None) != (jaw_reading == "1"):
         raise ValueError("PRUNING_JAW_CENTRE_MAX_MM is required with PRUNING_JAW_READING=1 and refused without it")
+    # The gate's optional per-sensor ToF rule (isaaclab_pruning.task.safety_gate): hold once either sensor has
+    # had no usable zone for this many cycles in a row. 0, the default, leaves it off. Only the ROS 2 gate has
+    # the rule; the in-process sensor guard pools both sensors.
+    tof_sensor_missing_frames = int(os.environ.get("PRUNING_TOF_SENSOR_MISSING_FRAMES", "0"))
+    if tof_sensor_missing_frames < 0:
+        raise ValueError("PRUNING_TOF_SENSOR_MISSING_FRAMES must be 0 (off) or a positive number of cycles")
+    if tof_sensor_missing_frames and ros2_loop != "1":
+        raise ValueError(
+            "PRUNING_TOF_SENSOR_MISSING_FRAMES needs PRUNING_ROS2_LOOP=1: only the ROS 2 gate has the rule"
+        )
     planned_quat = os.environ.get("PRUNING_PLANNED_TOOL_QUAT")
     approach = ApproachStrategy(
         mode=os.environ.get("PRUNING_APPROACH_MODE", "straight"),
@@ -755,7 +765,7 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
             report["tracker_config"] = demo.evidence()["tracker_config"]
             report["blender_scene"] = env.blender_scene.evidence
             if ros2_loop == "1":
-                from ros2_loop_bridge import RosControllerProxy, RosLoopBridge
+                from ros2_loop_bridge import ANSWER_WAIT_S, RosControllerProxy, RosLoopBridge
 
                 jaw_sensor_report = {"enabled": False}
                 if jaw_reading == "1":
@@ -807,9 +817,8 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
                         "transport": "JSON in std_msgs/String, retyped by pruning_sil.jaw_range_relay",
                     }
                     del names, vertices, triangles, ground
-                ros_bridge = RosLoopBridge(
-                    wait_s=float(os.environ.get("PRUNING_ROS2_WAIT_S", "120")), jaw_ranges=jaw_sensor is not None
-                )
+                answer_wait_s = float(os.environ.get("PRUNING_ROS2_WAIT_S", str(ANSWER_WAIT_S)))
+                ros_bridge = RosLoopBridge(wait_s=answer_wait_s, jaw_ranges=jaw_sensor is not None)
                 ros_config = {
                     "target_id": env.blender_scene.target_id,
                     "target_axis_w": np.asarray(env.blender_scene.target_axis_w, dtype=float).tolist(),
@@ -835,6 +844,9 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
                         "thickness_slack_m": jaw_limits.thickness_slack_m,
                         "min_spur_beams": jaw_limits.min_spur_beams,
                     }
+                if tof_sensor_missing_frames:
+                    # Stated only when the run turns the rule on; live_bringup starts the gate with it.
+                    ros_config["tof_sensor_missing_frames"] = tof_sensor_missing_frames
                 ros_bridge.publish_config(ros_config)
                 waited = time_module.monotonic()
                 ros_bridge.wait_for_graph(
@@ -850,6 +862,7 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
                     "lockstep": "simulation waits for each gated command; transport time is not simulated time",
                     "config": ros_config,
                     "graph_connect_wait_s": time_module.monotonic() - waited,
+                    "answer_wait_s": answer_wait_s,
                     "in_process_sensor_guard": "disabled; the C++ gate checks ToF",
                     "jaw_range_sensor": jaw_sensor_report,
                 }

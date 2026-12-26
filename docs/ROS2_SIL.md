@@ -743,6 +743,30 @@ What this does not show:
 
 Evidence: [rehearsal](evidence/gate_loss_rehearsal_2026-12-26.json).
 
+**Changed later on December 26: the wait is 30 s.** The user asked for the
+open decisions to be acted on, and this was one of them. `ANSWER_WAIT_S` in
+`hpc/inner/ros2_loop_bridge.py` is now 30 s. It was 120 s in everything
+above. 30 s is about eighteen times the slowest recorded answer.
+
+- **What it changes.** A silent gate now costs 30 s of wall-clock time before
+  the hold, and an answer slower than 30 s now stops the run with
+  `ros2_loop_timeout`. The simulation is paused while the arm side waits, so
+  no simulated behaviour changes.
+- **What it risks.** A slow answer that is not a dead gate, for example a
+  stalled file system under the controller, would now end a run that the
+  longer wait would have let finish. None of the recorded answers came near
+  it, and such a stop is labelled.
+- **How a run states it.** The report carries the wait it ran with
+  (`ros2_loop.answer_wait_s`), and a plan row can pin it (`answer_wait_s`).
+  `PRUNING_ROS2_WAIT_S` still overrides it for one run.
+- **Where the count comes from.** `tools/live_round_trips.py` recounts the
+  recorded answers from the stored runs.
+
+Two live runs are wired the same afternoon and not yet run: the December 26
+row on 14944 with the per-sensor ToF rule on (`tof_per_sensor`), and the same
+row with the gate killed mid-approach (`gate_kill`). The per-sensor limit
+travels from the plan row to the gate's command line like the jaw limits do.
+
 ## Running it
 
 Everything runs in an Apptainer image built from the official ROS 2 Humble

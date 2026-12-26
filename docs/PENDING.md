@@ -145,6 +145,9 @@ Finished and published:
   one cycle, the limit was kept after seeing those recordings, and no simulator
   run has had the rule on. Open: whether it becomes the default (the user's
   decision) and how often a real sensor drops out.
+  **Decided December 26, afternoon:** the user asked for it as the default,
+  after one simulator run with it on. That run is wired as the
+  `tof_per_sensor` design; it is not yet run, and the default has not changed.
 - **Who stops the arm when the gate dies.** The simulator's arm side holds
   at the measured pose once a bundle goes unanswered, and stays held.
   **Tested and rehearsed December 26, on CPU**
@@ -156,6 +159,9 @@ Finished and published:
   and a protocol; the switch exists and is off), whether the wait should be
   shorter (the slowest of 5,222 recorded answers took 1.63 s), and the rest
   of the hardening.
+  **Decided December 26, afternoon:** the user asked for both. The wait is now
+  30 s ([what changed](ROS2_SIL.md#december-26-what-the-arm-side-does-when-the-gate-dies)),
+  and the live kill is wired as the `gate_kill` design; it is not yet run.
 - **Pixel-centre convention (measured November 22).** The jaw self-mask and
   the depth-aware check treat pixel index u as continuous u + 0.5, which the
   renderer's camera and every mask-fidelity check support. The point tracker

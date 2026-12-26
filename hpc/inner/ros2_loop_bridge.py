@@ -27,6 +27,12 @@ from types import SimpleNamespace
 
 import numpy as np
 
+#: How long the arm side waits for the gate's answer to one sensor bundle, in wall-clock seconds. It was 120 s
+#: until December 26, 2026. The slowest of 5,222 recorded answers took 1.63 s (a run's first bundle), so 30 s is
+#: about eighteen times the slowest seen. The simulation is paused while it waits, so the value changes no
+#: simulated behaviour: it sets what a silent gate costs in wall-clock time, and how long a slow answer may take
+#: before the run is stopped for it. PRUNING_ROS2_WAIT_S overrides it for one run.
+ANSWER_WAIT_S = 30.0
 FRAME_WORLD = "world"
 FRAME_OPTICAL = "mock_pruner__wrist_camera_optical_frame"
 TOPIC_JAW_RANGES_RAW = "/pruning/sim/jaw_ranges_raw"
@@ -91,7 +97,7 @@ class RosLoopBridge:
     With ``jaw_ranges`` every bundle also carries the simulated jaw-range sensor's reading, and the graph is
     not ready until the relay and the gate's subscription to its typed topic are there."""
 
-    def __init__(self, *, wait_s=120.0, jaw_ranges=False):
+    def __init__(self, *, wait_s=ANSWER_WAIT_S, jaw_ranges=False):
         import rclpy
         from geometry_msgs.msg import PoseStamped, WrenchStamped
         from rclpy.qos import QoSDurabilityPolicy, QoSHistoryPolicy, QoSProfile, QoSReliabilityPolicy

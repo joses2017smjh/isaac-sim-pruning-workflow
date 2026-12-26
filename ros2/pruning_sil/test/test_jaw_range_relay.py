@@ -107,3 +107,21 @@ def test_the_gate_is_started_with_the_runs_own_jaw_limits_or_without_the_reading
     # A run with the reading on states every limit; a missing one is an error, not the node's default.
     with pytest.raises(KeyError):
         live_bringup.gate_command("gate", {**CONFIG, "jaw_reading": {"enabled": True, "centre_max_m": 0.008}}, 30)
+
+
+def test_the_gate_gets_the_per_sensor_tof_limit_only_from_a_run_that_states_it():
+    plain = live_bringup.gate_command("gate", CONFIG, 30)
+    assert not any("tof_sensor_missing_frames" in part for part in plain)
+    assert live_bringup.tof_sensor_missing_frames_of(CONFIG) == 0
+
+    command = live_bringup.gate_command("gate", {**CONFIG, "tof_sensor_missing_frames": 4}, 30)
+    assert command == [*plain, "-p", "tof_sensor_missing_frames:=4"]
+    # After the jaw limits when a run has both, and neither changes the other's parameters.
+    limits = {"enabled": True, "centre_max_m": 0.008, "thickness_slack_m": 0.002, "min_spur_beams": 2}
+    both = live_bringup.gate_command("gate", {**CONFIG, "jaw_reading": limits, "tof_sensor_missing_frames": 4}, 30)
+    assert both[-2:] == ["-p", "tof_sensor_missing_frames:=4"]
+    assert both[:-2] == live_bringup.gate_command("gate", {**CONFIG, "jaw_reading": limits}, 30)
+    # A limit that is not a positive whole number of cycles is an error, not a rule quietly left off.
+    for bad in (0, -1, 4.0, "4", True):
+        with pytest.raises(ValueError, match="tof_sensor_missing_frames"):
+            live_bringup.gate_command("gate", {**CONFIG, "tof_sensor_missing_frames": bad}, 30)

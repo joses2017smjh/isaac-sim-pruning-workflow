@@ -91,6 +91,12 @@ def run_environment(plan, row, batch, output, inherited):
                 PRUNING_JAW_READING="1",
                 PRUNING_JAW_CENTRE_MAX_MM=repr(float(row["ros2_loop"]["jaw_reading"]["centre_max_mm"])),
             )
+        if row["ros2_loop"].get("tof_sensor_missing_frames") is not None:
+            # The gate's optional per-sensor ToF rule, at this many consecutive cycles.
+            env["PRUNING_TOF_SENSOR_MISSING_FRAMES"] = str(int(row["ros2_loop"]["tof_sensor_missing_frames"]))
+        if row["ros2_loop"].get("answer_wait_s") is not None:
+            # How long the arm side waits for the gate's answer to a bundle; a row that states it pins it.
+            env["PRUNING_ROS2_WAIT_S"] = repr(float(row["ros2_loop"]["answer_wait_s"]))
     return env
 
 
@@ -103,6 +109,10 @@ def run_label(index, row):
             suffix += "_panel_hold"
         if row["ros2_loop"].get("jaw_reading") is not None:
             suffix += f"_jaw{float(row['ros2_loop']['jaw_reading']['centre_max_mm']):g}mm"
+        if row["ros2_loop"].get("tof_sensor_missing_frames") is not None:
+            suffix += f"_tofeach{int(row['ros2_loop']['tof_sensor_missing_frames'])}"
+        if row["ros2_loop"].get("gate_kill_after_decisions") is not None:
+            suffix += f"_gatekill{int(row['ros2_loop']['gate_kill_after_decisions'])}"
     if "component_first_vertex" in row:
         label = f"run_{index:02d}_{row['daylight']}_tree{row['target_tree_index']}_v{row['component_first_vertex']}"
         return label + suffix
@@ -200,7 +210,35 @@ def configuration_matches(report, row, plan):
         matches = matches and loop.get("enabled") is True and loop.get("delay_steps") == row["ros2_loop"]["delay_steps"]
     else:
         matches = matches and loop.get("enabled") is not True
-    return matches and jaw_reading_matches(loop, (row.get("ros2_loop") or {}).get("jaw_reading"))
+    wanted_loop = row.get("ros2_loop") or {}
+    return (
+        matches
+        and jaw_reading_matches(loop, wanted_loop.get("jaw_reading"))
+        and tof_per_sensor_matches(loop, wanted_loop.get("tof_sensor_missing_frames"))
+        and answer_wait_matches(loop, wanted_loop.get("answer_wait_s"))
+    )
+
+
+def tof_per_sensor_matches(loop, wanted):
+    """Whether the gate's per-sensor ToF rule ran as the row asked: on at that limit, or off.
+
+    Two records must agree: the limit the recorder sent the ROS 2 side, and the limit in the gate's own first
+    decision. A row that does not ask for the rule must show neither. A gate built before the rule existed
+    carries no limit in its decision, which is the rule off."""
+    sent = (loop.get("config") or {}).get("tof_sensor_missing_frames")
+    decided = ((loop.get("initial_cycle") or {}).get("gate_decision") or {}).get("tof_sensor_missing_limit")
+    if wanted is None:
+        return sent is None and decided in (None, 0)
+    return sent == int(wanted) and decided == int(wanted)
+
+
+def answer_wait_matches(loop, wanted):
+    """Whether the arm side's wait for an answer was the one the row states. A row that states none accepts any:
+    reports written before December 26, 2026 do not carry the wait."""
+    if wanted is None:
+        return True
+    recorded = loop.get("answer_wait_s")
+    return isinstance(recorded, float) and abs(recorded - float(wanted)) < 1e-9
 
 
 def jaw_reading_matches(loop, wanted):

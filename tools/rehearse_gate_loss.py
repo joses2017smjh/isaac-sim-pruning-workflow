@@ -15,7 +15,8 @@ What it can show: which bundle goes unanswered, what the arm side returns as its
 publishes nothing more. What it cannot show: an arm standing still. The recorded poses do not respond to commands
 (open loop), and no physics runs. The loop is also lockstep: while the arm side waits for an answer no simulated
 time passes, so "it holds on the first unanswered bundle" is true by construction and is not a real-time bound.
-The wait itself (``--wait-s``, 120 s in a live run) is wall-clock time in which a real arm would have no command.
+The wait itself (``--wait-s``; ``ANSWER_WAIT_S`` in a live run, 120 s when this was first run and 30 s since) is
+wall-clock time in which a real arm would have no command.
 """
 
 from __future__ import annotations
@@ -36,7 +37,7 @@ for path in (REPO / "hpc/inner", REPO / "tools"):
         sys.path.insert(0, str(path))
 
 import rehearse_ros2_loop as rehearse  # noqa: E402
-from ros2_loop_bridge import RosControllerProxy, RosLoopBridge, RosLoopTimeout  # noqa: E402
+from ros2_loop_bridge import ANSWER_WAIT_S, RosControllerProxy, RosLoopBridge, RosLoopTimeout  # noqa: E402
 
 SCHEMA_VERSION = 1
 SCENARIOS = ("control", "gate_killed", "no_gate")
@@ -399,7 +400,7 @@ def main(argv=None):
             "frames": args.frames,
             "kill_after_decisions": args.kill_after,
             "wait_s": args.wait_s,
-            "live_run_wait_s_default": 120.0,
+            "live_run_wait_s_default": ANSWER_WAIT_S,
             "absent_gate": ABSENT_GATE,
         },
         "checks": checks,

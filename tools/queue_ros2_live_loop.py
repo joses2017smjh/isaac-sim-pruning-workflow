@@ -79,6 +79,27 @@ JAW_READING_DESIGNS = {
     # one whose recorded closures are all refused because a neighbour is between the jaws.
     "jaw_reading": [(1, 14944), (0, 8235)],
 }
+#: The arm side's wait for the gate's answer to a bundle, stated in every row below (wall-clock seconds; the
+#: recorder's default since December 26, hpc/inner/ros2_loop_bridge.py). A row that states it pins it.
+ANSWER_WAIT_S = 30.0
+#: The per-sensor ToF rule's limit in a row that turns it on: the pooled rule's limit, as in the harness.
+TOF_SENSOR_MISSING_FRAMES = 4
+#: A gate-kill row kills the gate once it has logged this many decisions: the first bundle and frames 0 to 38.
+#: In every stored live run of these two spurs the tool is then mid-approach, moving about 3.9 mm a frame.
+GATE_KILL_AFTER_DECISIONS = 40
+#: Rows that change one thing in a jaw-reading row: (tree, spur, the ros2_loop fields added).
+LIVE_OPTION_DESIGNS = {
+    # Unscored: 14884 is in no registered row. One row per option, so one batch shows both wirings end to end.
+    "live_options_smoke": [
+        (1, 14884, {"tof_sensor_missing_frames": TOF_SENSOR_MISSING_FRAMES}),
+        (1, 14884, {"gate_kill_after_decisions": GATE_KILL_AFTER_DECISIONS}),
+    ],
+    # Registered (docs/EVAL_PROTOCOL_TOF_PER_SENSOR_LIVE_2026-12-26.md): the December 26 row on 14944 with the
+    # gate's per-sensor ToF rule on.
+    "tof_per_sensor": [(1, 14944, {"tof_sensor_missing_frames": TOF_SENSOR_MISSING_FRAMES})],
+    # Registered (docs/EVAL_PROTOCOL_GATE_KILL_LIVE_2026-12-26.md): the same row with the gate killed mid-approach.
+    "gate_kill": [(1, 14944, {"gate_kill_after_decisions": GATE_KILL_AFTER_DECISIONS})],
+}
 PROTOCOL = "docs/EVAL_PROTOCOL_ROS2_LIVE_LOOP_2026-11-05.md"
 #: Per-design episode length (frames at 10 fps), task time limit and protocol; other designs use the defaults.
 DESIGN_SETTINGS = {
@@ -86,6 +107,9 @@ DESIGN_SETTINGS = {
     # and a registered run that hits its 35-minute limit cannot be quietly repeated.
     "jaw_reading_smoke": {"constraint": "a40"},
     "jaw_reading": {"constraint": "a40", "protocol": "docs/EVAL_PROTOCOL_JAW_READING_LIVE_2026-12-26.md"},
+    "live_options_smoke": {"constraint": "a40"},
+    "tof_per_sensor": {"constraint": "a40", "protocol": "docs/EVAL_PROTOCOL_TOF_PER_SENSOR_LIVE_2026-12-26.md"},
+    "gate_kill": {"constraint": "a40", "protocol": "docs/EVAL_PROTOCOL_GATE_KILL_LIVE_2026-12-26.md"},
     "long_episode": {
         "frames": 300,
         "minutes_per_task": 40,
@@ -120,15 +144,22 @@ def design_settings(design):
         "protocol": PROTOCOL,
     }
     settings.update(DESIGN_SETTINGS.get(design, {}))
-    if design in ("smoke", "jaw_reading_smoke"):
+    if design in ("smoke", "jaw_reading_smoke", "live_options_smoke"):
         settings["protocol"] = "exploratory smoke run; not part of the registered result"
     return settings
 
 
 def jaw_reading_runs(design):
-    """The rows of a jaw-reading design: one named spur each, ground relief on, the reading on, no delay."""
+    """The rows of a jaw-reading design: one named spur each, ground relief on, the reading on, no delay.
+
+    A live-option design is the same row with one thing added, and it states the answer wait."""
+    rows = [(tree, vertex, {}) for tree, vertex in JAW_READING_DESIGNS.get(design, [])]
+    rows += [
+        (tree, vertex, {"answer_wait_s": ANSWER_WAIT_S, **extra})
+        for tree, vertex, extra in LIVE_OPTION_DESIGNS.get(design, [])
+    ]
     runs = []
-    for index, (tree, vertex) in enumerate(JAW_READING_DESIGNS[design]):
+    for index, (tree, vertex, extra) in enumerate(rows):
         runs.append(
             {
                 "index": index,
@@ -142,6 +173,7 @@ def jaw_reading_runs(design):
                     "delay_ms": 0.0,
                     "operator_hold_after_cycles": None,
                     "jaw_reading": dict(JAW_READING),
+                    **extra,
                 },
             }
         )
@@ -149,9 +181,11 @@ def jaw_reading_runs(design):
 
 
 def experiment_plan(design):
-    if design not in DESIGNS and design not in JAW_READING_DESIGNS:
-        raise ValueError(f"Unknown design {design!r}; registered: {sorted([*DESIGNS, *JAW_READING_DESIGNS])}")
-    runs = jaw_reading_runs(design) if design in JAW_READING_DESIGNS else []
+    named_spur = design in JAW_READING_DESIGNS or design in LIVE_OPTION_DESIGNS
+    if design not in DESIGNS and not named_spur:
+        known = sorted([*DESIGNS, *JAW_READING_DESIGNS, *LIVE_OPTION_DESIGNS])
+        raise ValueError(f"Unknown design {design!r}; registered: {known}")
+    runs = jaw_reading_runs(design) if named_spur else []
     for index, (delay, hold_after) in enumerate(DESIGNS.get(design, [])):
         runs.append(
             {
@@ -176,7 +210,7 @@ def experiment_plan(design):
         "scope": (
             "Named spurs driven through a live ROS 2 loop in Isaac Sim with a simulated jaw-range sensor feeding "
             "the safety gate's jaw reading. Simulation only; the sensor is ideal geometry, not hardware."
-            if design in JAW_READING_DESIGNS
+            if named_spur
             else "The known target driven through a live ROS 2 loop in Isaac Sim, with modelled message delay. "
             "Simulation only; one target and one light; not a hardware or latency-guarantee result."
         ),
@@ -274,7 +308,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--batch-id", required=True)
-    parser.add_argument("--design", choices=sorted([*DESIGNS, *JAW_READING_DESIGNS]), required=True)
+    parser.add_argument(
+        "--design", choices=sorted([*DESIGNS, *JAW_READING_DESIGNS, *LIVE_OPTION_DESIGNS]), required=True
+    )
     parser.add_argument("--image", type=Path, default=Path(DEFAULT_IMAGE))
     parser.add_argument("--after", help="Start the build only after this job ends (afterany); it is never modified")
     parser.add_argument("--submit", action="store_true", help="Freeze and submit; the default only prints the plan")

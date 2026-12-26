@@ -83,6 +83,16 @@ def jaw_reading_of(config):
     }
 
 
+def tof_sensor_missing_frames_of(config):
+    """The run's per-sensor ToF limit when its config states one, else 0: the gate's own default, the rule off."""
+    value = config.get("tof_sensor_missing_frames")
+    if value is None:
+        return 0
+    if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+        raise ValueError(f"tof_sensor_missing_frames must be a positive whole number of cycles, not {value!r}")
+    return value
+
+
 def gate_command(executable, config, input_timeout_s):
     """The safety gate's command line for one run's config."""
     command = [
@@ -101,6 +111,9 @@ def gate_command(executable, config, input_timeout_s):
             "-p", f"jaw_reading_thickness_slack_m:={reading['thickness_slack_m']!r}",
             "-p", f"jaw_reading_min_spur_beams:={reading['min_spur_beams']}",
         ]  # fmt: skip
+    limit = tof_sensor_missing_frames_of(config)
+    if limit:
+        command += ["-p", f"tof_sensor_missing_frames:={limit}"]
     return command
 
 
@@ -225,6 +238,7 @@ def main(argv=None):
             input_timeout_s=args.input_timeout_s,
             gate_command=gate_command(args.gate, config, args.input_timeout_s),
             jaw_reading=jaw_reading_of(config),
+            tof_sensor_missing_frames=tof_sensor_missing_frames_of(config),
         )
         if gate_kill is not None:
             summary["gate_kill"] = gate_kill
