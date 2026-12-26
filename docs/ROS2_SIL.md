@@ -693,8 +693,28 @@ row, is not stopped by the rule, and makes its cut. It did
 - **The in-process recorder is unchanged.** It runs without ROS, calls the
   pooled check directly and has no per-sensor rule.
 
-The container harness was run from a clean clone of the commit that makes
-this change, before that commit was pushed.
+From a clean clone of `da897f4` (CPU job `22525038`, dgxh-3, 12:13), before
+that commit was pushed, the node was rebuilt and driven over ROS 2 with no
+limit stated, so with its default. The cycles are the morning's export, reused
+and checked by hash: the same 254 captures, none of them from that
+afternoon.
+
+| Measure | Result |
+|---|---|
+| Default on: cycles where the node made the reference's call for the same reason | **51,623 / 51,623** (254 captures); 25,197 held cycles in both, as with the rule off |
+| Decisions that logged the default limit of 4 | 51,623 / 51,623 |
+| Recorded cycles where the default turns a pass into a hold, or a hold into a pass | **0** |
+| Recorded cycles where only the reason's name changes | 20, all on cycles that were already held |
+| Stopping faults held from the expected cycle to the end | **24 / 24**; one dead sensor is now among them and holds at its fourth cycle with `tof_left_missing` |
+| Both sensors dead | still `both_tof_missing_4_frames`: the pooled reason comes first |
+| One dead sensor with the rule switched off by an explicit 0 | not held, and every decision logged limit 0 |
+| The live graph rehearsed on the stored 14944 run with no limit stated | 201 of 201 decisions logged limit 4; no hold, both counters at 0 |
+| Tests in the container | 39 Python and 41 C++, none failing |
+
+Evidence: [node harness, default on](evidence/tof_per_sensor_default_harness_2026-12-26.json)
+(sha256 `ec6a8b90…`). The 20 renamed cycles are all in
+`artifacts/isaac_render/job_21222710`, a capture of 60 cycles that is held
+from its first cycle with the rule off as well.
 
 What this does not show:
 

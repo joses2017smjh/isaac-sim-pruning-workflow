@@ -254,3 +254,10 @@ been seen.
    it: every phase started on the control's frame.
 2. *Cost.* 16 min 35 s of the 35 minutes reserved. The smoke row for this
    rule used 17 min 31 s of its 35.
+
+**Added later on December 26: the default changed.** At `da897f4` a gate
+that is given no limit runs the rule at 4 cycles. The container harness
+passed from a clean clone of that commit before it was pushed: the node
+against the reference on 51,623 of 51,623 recorded cycles, 24 of 24 stopping
+faults, one dead sensor among them
+([what changed, and the table](ROS2_SIL.md#december-26-afternoon-the-per-sensor-rule-becomes-the-default)).

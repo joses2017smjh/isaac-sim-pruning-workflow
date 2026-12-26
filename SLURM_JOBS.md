@@ -1170,3 +1170,9 @@ committed. Neither is evidence:
 |---|---|---|
 | `22524589` | The container's tests, the node harness and a rehearsal with the per-sensor rule on by default | COMPLETED in 12:07 |
 | `22524652` | The same after the harness's counters were split | COMPLETED in 12:08 |
+
+The default change, from a clean clone of `da897f4` before it was pushed:
+
+| Job | What | Outcome |
+|---|---|---|
+| `22525038` | The container's tests, the node harness with the per-sensor rule on by default, and a rehearsal with no limit stated; the morning's cycles, checked by hash | COMPLETED in 12:13. 51,623 of 51,623 cycles, 24 of 24 stopping faults. [Evidence](docs/evidence/tof_per_sensor_default_harness_2026-12-26.json) |
