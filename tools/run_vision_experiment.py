@@ -85,6 +85,12 @@ def run_environment(plan, row, batch, output, inherited):
         if row["ros2_loop"].get("operator_hold_after_cycles") is not None:
             # The operator panel must be listening before the first frame, or it would miss it.
             env["PRUNING_ROS2_EXPECT_PANEL"] = "1"
+        if row["ros2_loop"].get("jaw_reading") is not None:
+            # The simulated jaw-range sensor publishes with every bundle and the gate reads it, at this limit.
+            env.update(
+                PRUNING_JAW_READING="1",
+                PRUNING_JAW_CENTRE_MAX_MM=repr(float(row["ros2_loop"]["jaw_reading"]["centre_max_mm"])),
+            )
     return env
 
 
@@ -95,6 +101,8 @@ def run_label(index, row):
         suffix += f"_ros2_delay{int(row['ros2_loop']['delay_steps'])}"
         if row["ros2_loop"].get("operator_hold_after_cycles") is not None:
             suffix += "_panel_hold"
+        if row["ros2_loop"].get("jaw_reading") is not None:
+            suffix += f"_jaw{float(row['ros2_loop']['jaw_reading']['centre_max_mm']):g}mm"
     if "component_first_vertex" in row:
         label = f"run_{index:02d}_{row['daylight']}_tree{row['target_tree_index']}_v{row['component_first_vertex']}"
         return label + suffix
@@ -192,7 +200,27 @@ def configuration_matches(report, row, plan):
         matches = matches and loop.get("enabled") is True and loop.get("delay_steps") == row["ros2_loop"]["delay_steps"]
     else:
         matches = matches and loop.get("enabled") is not True
-    return matches
+    return matches and jaw_reading_matches(loop, (row.get("ros2_loop") or {}).get("jaw_reading"))
+
+
+def jaw_reading_matches(loop, wanted):
+    """Whether the run's jaw reading was as the row asked: on at that limit and read by the gate, or off.
+
+    Three records must agree when it is on: the recorder's sensor block, the limits it sent the ROS 2 side, and
+    the gate's own first decision, which says whether the gate ran with the reading. A row that does not ask
+    for the reading must show none of them."""
+    sensor = loop.get("jaw_range_sensor") or {}
+    sent = (loop.get("config") or {}).get("jaw_reading") or {}
+    decided = ((loop.get("initial_cycle") or {}).get("gate_decision") or {}).get("jaw_reading_enabled")
+    if wanted is None:
+        return sensor.get("enabled") is not True and sent.get("enabled") is not True and decided is not True
+    limit_m = float(wanted["centre_max_mm"]) / 1000.0
+
+    def at_limit(block):
+        value = block.get("centre_max_m")
+        return block.get("enabled") is True and isinstance(value, float) and abs(value - limit_m) < 1e-12
+
+    return at_limit(sensor) and at_limit(sent) and decided is True
 
 
 def verify_snapshot(batch, plan):

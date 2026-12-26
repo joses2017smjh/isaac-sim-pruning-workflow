@@ -27,6 +27,7 @@ setup(
             "replay_player = pruning_sil.replay_player:main",
             "live_controller = pruning_sil.live_controller:main",
             "live_bringup = pruning_sil.live_bringup:main",
+            "jaw_range_relay = pruning_sil.jaw_range_relay:main",
         ],
     },
 )

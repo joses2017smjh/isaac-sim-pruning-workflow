@@ -178,3 +178,30 @@ def test_bad_inputs_are_refused():
         _sensor(target_start_pose_wxyz=[0.0, 0.0, 0.0])
     with pytest.raises(ValueError):
         _sensor().read_mm([0.0, 0.0, 0.0, 1.0, 0.0, 0.0], 0.0)
+
+
+def test_the_check_tool_never_shares_a_sensor_between_captures_that_differ_in_roll_or_radius(monkeypatch):
+    """The first full comparison shared one sensor per placed scene and read 400 wrong answers into the sensor.
+
+    The offline cast takes the jaw's roll and the spur's radius with every cast; the sensor is built with them."""
+    monkeypatch.syspath_prepend(str(TOOLS))
+    spec = importlib.util.spec_from_file_location("check_jaw_range_sensor", TOOLS / "check_jaw_range_sensor.py")
+    check = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(check)
+
+    def report(roll, radius=0.005):
+        return {
+            "blender_scene": {
+                "translation_w_m": [0.25, 0.63, 0.7],
+                "yaw_degrees": 0.0,
+                "target_tree_index": 1,
+                "visual_proxy_roll_rad": roll,
+                "target": {"radius_m": radius, "source_component": {"source_vertex_indices": [3, 4, 5]}},
+            }
+        }
+
+    same_scene = check.cjb.scene_key(report(0.7)) == check.cjb.scene_key(report(-0.5))
+    assert same_scene, "the offline tool's scene key does not include the roll"
+    assert check.sensor_key(report(0.7)) != check.sensor_key(report(-0.5))
+    assert check.sensor_key(report(0.7)) != check.sensor_key(report(0.7, 0.0050000001))
+    assert check.sensor_key(report(0.7)) == check.sensor_key(report(0.7))

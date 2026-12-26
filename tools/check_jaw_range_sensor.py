@@ -131,6 +131,16 @@ def build_sensor(export, names, ground, report):
     )
 
 
+def sensor_key(report):
+    """What one sensor is good for: the placed scene and target, and the jaw's own roll and the spur's radius.
+
+    ``cast_jaw_beams.scene_key`` alone is not enough. The offline tool passes the roll and the radius with every
+    cast, but the sensor is built with them, and captures of one spur differ in both (the camera mount decides
+    the roll). Sharing a sensor across such captures reads the wrong beams."""
+    scene = report["blender_scene"]
+    return (*cjb.scene_key(report), float(scene["visual_proxy_roll_rad"]), float(scene["target"]["radius_m"]))
+
+
 def shifted(pose, roll, offset_jaw):
     """The tool pose translated by an offset given in the jaw frame, as ``study.Rig.shifted`` does."""
     out = np.asarray(pose, dtype=float).copy()
@@ -235,7 +245,7 @@ def main(argv=None):
                 records, _, _ = egp.capture_cycles(directory)
                 if [record["index"] for record in records] != stored["index"]:
                     raise RuntimeError(f"{label}: the sidecar and the capture do not hold the same cycles")
-                key = cjb.scene_key(report)
+                key = sensor_key(report)
                 if key not in sensors:
                     sensors[key] = build_sensor(export, names, ground, report)
                 sensor = sensors[key]
@@ -287,7 +297,7 @@ def main(argv=None):
             "A check of code on recorded geometry; not a simulator run."
         ),
         "captures": len(captures),
-        "scenes": len(sensors),
+        "sensors_built": len(sensors),
         "triangles": triangles,
         "groups": {name: tally.document() for name, tally in groups.items()},
         "examples": {name: tally.examples for name, tally in groups.items()},

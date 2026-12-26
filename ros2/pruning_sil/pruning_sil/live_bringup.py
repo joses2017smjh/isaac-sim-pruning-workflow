@@ -3,7 +3,10 @@
 Waits for the simulator's latched ``/pruning/controller/config``, starts
 ``safety_gate_node`` with that run's target and jaw geometry, runs the
 ``LiveController`` in this process, and optionally starts the Qt/QML operator
-panel. Every gate decision (JSON mirror) is appended to
+panel. When the run's config asks for the jaw reading, the gate is started with
+``jaw_reading_enabled`` and that run's limits, and ``jaw_range_relay`` is started
+as its own process to carry the simulated sensor's readings to the gate; the
+controller never sees them. Every gate decision (JSON mirror) is appended to
 ``<output>/ros2_loop_decisions.jsonl`` with its receive time, and a summary is
 written to ``<output>/ros2_loop_bringup.json`` when the simulator sends its end
 marker. Runs inside the SIL container on the same node as Isaac Sim.
@@ -61,7 +64,22 @@ def _array(values):
     return "[" + ", ".join(repr(float(v)) for v in values) + "]"
 
 
-def start_gate(executable, config, input_timeout_s, log_path):
+def jaw_reading_of(config):
+    """The run's jaw-reading limits when its config turns the reading on, else None.
+
+    All three limits must be stated: a run with the reading on never falls back to the node's defaults."""
+    block = config.get("jaw_reading") or {}
+    if not block.get("enabled"):
+        return None
+    return {
+        "centre_max_m": float(block["centre_max_m"]),
+        "thickness_slack_m": float(block["thickness_slack_m"]),
+        "min_spur_beams": int(block["min_spur_beams"]),
+    }
+
+
+def gate_command(executable, config, input_timeout_s):
+    """The safety gate's command line for one run's config."""
     command = [
         executable,
         "--ros-args",
@@ -70,6 +88,26 @@ def start_gate(executable, config, input_timeout_s, log_path):
         "-p", f"closing_axis_tool:={_array(config['closing_axis_tool'])}",
         "-p", f"input_timeout_s:={float(input_timeout_s)}",
     ]  # fmt: skip
+    reading = jaw_reading_of(config)
+    if reading is not None:
+        command += [
+            "-p", "jaw_reading_enabled:=true",
+            "-p", f"jaw_reading_centre_max_m:={reading['centre_max_m']!r}",
+            "-p", f"jaw_reading_thickness_slack_m:={reading['thickness_slack_m']!r}",
+            "-p", f"jaw_reading_min_spur_beams:={reading['min_spur_beams']}",
+        ]  # fmt: skip
+    return command
+
+
+def start_gate(executable, config, input_timeout_s, log_path):
+    command = gate_command(executable, config, input_timeout_s)
+    stream = open(log_path, "w", encoding="utf-8")  # noqa: SIM115 - handed to the child
+    return subprocess.Popen(command, stdout=stream, stderr=subprocess.STDOUT, text=True), stream
+
+
+def start_relay(summary_path, log_path):
+    """The jaw-range sensor's driver, in its own process: it must not share a node with the controller."""
+    command = [sys.executable, "-m", "pruning_sil.jaw_range_relay", "--summary", str(summary_path)]
     stream = open(log_path, "w", encoding="utf-8")  # noqa: SIM115 - handed to the child
     return subprocess.Popen(command, stdout=stream, stderr=subprocess.STDOUT, text=True), stream
 
@@ -112,6 +150,10 @@ def main(argv=None):
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
     gate, gate_log = start_gate(args.gate, config, args.input_timeout_s, args.output_dir / "safety_gate_node.log")
+    relay = relay_log = None
+    relay_summary = args.output_dir / "jaw_range_relay.json"
+    if jaw_reading_of(config) is not None:
+        relay, relay_log = start_relay(relay_summary, args.output_dir / "jaw_range_relay.log")
     panel = panel_log = None
     if args.panel:
         panel_log = open(args.output_dir / "operator_panel.log", "w", encoding="utf-8")  # noqa: SIM115
@@ -148,7 +190,15 @@ def main(argv=None):
             gate_returncode=stop(gate),
             panel_returncode=stop(panel),
             input_timeout_s=args.input_timeout_s,
+            gate_command=gate_command(args.gate, config, args.input_timeout_s),
+            jaw_reading=jaw_reading_of(config),
         )
+        if relay is not None:
+            summary["jaw_range_relay_returncode"] = stop(relay)
+            relay_log.close()
+            summary["jaw_range_relay"] = (
+                json.loads(relay_summary.read_text(encoding="utf-8")) if relay_summary.exists() else None
+            )
         log.close()
         gate_log.close()
         if panel_log:

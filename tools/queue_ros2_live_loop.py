@@ -10,6 +10,11 @@ the gated command. A row's ``delay_steps`` is the modelled message delay, in
 ``panel`` row also runs the Qt/QML operator panel, which clicks its own Hold
 button after ``operator_hold_after_cycles`` gate decisions.
 
+The ``jaw_reading`` designs are different rows: each names its own spur, records
+with the ground relief in the ToF mesh list (the recorder's default since
+December 16, 2026), and turns on the simulated jaw-range sensor and the gate's
+jaw reading at a stated centre limit.
+
 Without ``--submit`` this prints the plan and changes nothing. Submission
 follows tools/queue_vision_robustness.py: committed files only, a storage
 preflight, the intent written before the one scheduler call, no retries.
@@ -56,9 +61,31 @@ DESIGNS = {
     # three repeats each, interleaved, with a 30 s episode instead of 20 s. Nothing else changes.
     "long_episode": [(delay, None) for _ in range(3) for delay in (4, 6)],
 }
+#: The straight baseline with the ground relief in the ToF mesh list, as the December 16 fresh closures ran.
+BASELINE_GROUND = {
+    "name": "baseline_ground",
+    "mode": "straight",
+    "standoff_m": 0.0,
+    "max_step_m": 0.004,
+    "tof_ground": True,
+}
+#: The gate's centre limit for the jaw reading, stated in every row that turns it on (8 mm since December 16).
+JAW_READING = {"centre_max_mm": 8.0}
+#: Rows that turn on the simulated jaw-range sensor: (tree, spur). Zero modelled delay, no panel.
+JAW_READING_DESIGNS = {
+    # Unscored: one spur that is in no registered row, to show the sensor, the relay and the gate run end to end.
+    "jaw_reading_smoke": [(1, 14884)],
+    # Registered (docs/EVAL_PROTOCOL_JAW_READING_LIVE_2026-12-26.md): a spur every recorded reading keeps, and
+    # one whose recorded closures are all refused because a neighbour is between the jaws.
+    "jaw_reading": [(1, 14944), (0, 8235)],
+}
 PROTOCOL = "docs/EVAL_PROTOCOL_ROS2_LIVE_LOOP_2026-11-05.md"
 #: Per-design episode length (frames at 10 fps), task time limit and protocol; other designs use the defaults.
 DESIGN_SETTINGS = {
+    # A40 only, like long_episode: the one RTX 8000 timing on record for a 200-frame run is 27 minutes in process,
+    # and a registered run that hits its 35-minute limit cannot be quietly repeated.
+    "jaw_reading_smoke": {"constraint": "a40"},
+    "jaw_reading": {"constraint": "a40", "protocol": "docs/EVAL_PROTOCOL_JAW_READING_LIVE_2026-12-26.md"},
     "long_episode": {
         "frames": 300,
         "minutes_per_task": 40,
@@ -74,7 +101,9 @@ REQUIRED = (
     "tools/run_vision_experiment.py",
     "ros2/pruning_sil/pruning_sil/live_bringup.py",
     "ros2/pruning_sil/pruning_sil/live_controller.py",
+    "ros2/pruning_sil/pruning_sil/jaw_range_relay.py",
     "ros2/pruning_sil_cpp/src/safety_gate_node.cpp",
+    "source/isaaclab_pruning/isaaclab_pruning/sensors/jaw_range_sensor.py",
 )
 DEFAULT_IMAGE = "/nfs/hpc/share/sanchej7/containers/pruning_sil_humble_qt.sif"
 MINUTES_PER_TASK = 35
@@ -91,16 +120,39 @@ def design_settings(design):
         "protocol": PROTOCOL,
     }
     settings.update(DESIGN_SETTINGS.get(design, {}))
-    if design == "smoke":
+    if design in ("smoke", "jaw_reading_smoke"):
         settings["protocol"] = "exploratory smoke run; not part of the registered result"
     return settings
 
 
-def experiment_plan(design):
-    if design not in DESIGNS:
-        raise ValueError(f"Unknown design {design!r}; registered: {sorted(DESIGNS)}")
+def jaw_reading_runs(design):
+    """The rows of a jaw-reading design: one named spur each, ground relief on, the reading on, no delay."""
     runs = []
-    for index, (delay, hold_after) in enumerate(DESIGNS[design]):
+    for index, (tree, vertex) in enumerate(JAW_READING_DESIGNS[design]):
+        runs.append(
+            {
+                "index": index,
+                "daylight": KNOWN_TARGET["daylight"],
+                "photometric_normalization": KNOWN_TARGET["photometric_normalization"],
+                "target_tree_index": tree,
+                "component_first_vertex": vertex,
+                "strategy": dict(BASELINE_GROUND),
+                "ros2_loop": {
+                    "delay_steps": 0,
+                    "delay_ms": 0.0,
+                    "operator_hold_after_cycles": None,
+                    "jaw_reading": dict(JAW_READING),
+                },
+            }
+        )
+    return runs
+
+
+def experiment_plan(design):
+    if design not in DESIGNS and design not in JAW_READING_DESIGNS:
+        raise ValueError(f"Unknown design {design!r}; registered: {sorted([*DESIGNS, *JAW_READING_DESIGNS])}")
+    runs = jaw_reading_runs(design) if design in JAW_READING_DESIGNS else []
+    for index, (delay, hold_after) in enumerate(DESIGNS.get(design, [])):
         runs.append(
             {
                 "index": index,
@@ -122,7 +174,10 @@ def experiment_plan(design):
         "render_samples": 64,
         "overview_width": 1280,
         "scope": (
-            "The known target driven through a live ROS 2 loop in Isaac Sim, with modelled message delay. "
+            "Named spurs driven through a live ROS 2 loop in Isaac Sim with a simulated jaw-range sensor feeding "
+            "the safety gate's jaw reading. Simulation only; the sensor is ideal geometry, not hardware."
+            if design in JAW_READING_DESIGNS
+            else "The known target driven through a live ROS 2 loop in Isaac Sim, with modelled message delay. "
             "Simulation only; one target and one light; not a hardware or latency-guarantee result."
         ),
         "protocol": settings["protocol"],
@@ -219,7 +274,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--batch-id", required=True)
-    parser.add_argument("--design", choices=sorted(DESIGNS), required=True)
+    parser.add_argument("--design", choices=sorted([*DESIGNS, *JAW_READING_DESIGNS]), required=True)
     parser.add_argument("--image", type=Path, default=Path(DEFAULT_IMAGE))
     parser.add_argument("--after", help="Start the build only after this job ends (afterany); it is never modified")
     parser.add_argument("--submit", action="store_true", help="Freeze and submit; the default only prints the plan")

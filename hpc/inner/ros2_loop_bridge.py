@@ -12,8 +12,10 @@ leaks into simulated time. Message delay is instead modelled in simulated time:
 
 Only standard messages cross into this process. Isaac Sim's bundled rclpy is the
 Humble build for its own Python, which cannot load ``pruning_sil_msgs``; the gate
-mirrors its decision as JSON for that reason. Import this module only after the
-bundled ROS 2 libraries are on the path (hpc/inner/render_pruning_workflow.sh).
+mirrors its decision as JSON for that reason, and the simulated jaw-range sensor's
+reading leaves as JSON for ``pruning_sil.jaw_range_relay`` to retype. Import this
+module only after the bundled ROS 2 libraries are on the path
+(hpc/inner/render_pruning_workflow.sh).
 """
 
 from __future__ import annotations
@@ -27,6 +29,8 @@ import numpy as np
 
 FRAME_WORLD = "world"
 FRAME_OPTICAL = "mock_pruner__wrist_camera_optical_frame"
+TOPIC_JAW_RANGES_RAW = "/pruning/sim/jaw_ranges_raw"
+TOPIC_JAW_RANGES = "/pruning/jaw/ranges"
 TOF_FRAMES = ("mock_pruner__tof0", "mock_pruner__tof1")
 UR_JOINTS = (
     "ur5e__shoulder_pan_joint",
@@ -72,10 +76,22 @@ def _quaternion_wxyz(rotation):
     return tuple(v / norm for v in q)
 
 
-class RosLoopBridge:
-    """Publishes sensor bundles and collects the gated answers, keyed by capture stamp."""
+def jaw_ranges_json(stamp, reading):
+    """One jaw reading as the raw topic carries it: the bundle's stamp, the gap and the two range lists, metres."""
+    near, far = [float(v) for v in reading["near_m"]], [float(v) for v in reading["far_m"]]
+    if not near or len(near) != len(far):
+        raise ValueError("a jaw reading needs one near and one far range per beam")
+    record = {"stamp_ns": int(stamp), "gap_m": float(reading["gap_m"]), "near_m": near, "far_m": far}
+    return json.dumps(record, sort_keys=True)
 
-    def __init__(self, *, wait_s=120.0):
+
+class RosLoopBridge:
+    """Publishes sensor bundles and collects the gated answers, keyed by capture stamp.
+
+    With ``jaw_ranges`` every bundle also carries the simulated jaw-range sensor's reading, and the graph is
+    not ready until the relay and the gate's subscription to its typed topic are there."""
+
+    def __init__(self, *, wait_s=120.0, jaw_ranges=False):
         import rclpy
         from geometry_msgs.msg import PoseStamped, WrenchStamped
         from rclpy.qos import QoSDurabilityPolicy, QoSHistoryPolicy, QoSProfile, QoSReliabilityPolicy
@@ -118,6 +134,9 @@ class RosLoopBridge:
             "joints": node.create_publisher(JointState, "/joint_states", reliable),
             "cycle": node.create_publisher(String, "/pruning/sim/cycle", reliable),
         }
+        self.jaw_ranges = bool(jaw_ranges)
+        if self.jaw_ranges:
+            self.pub["jaw_ranges"] = node.create_publisher(String, TOPIC_JAW_RANGES_RAW, reliable)
         self.config_publisher = node.create_publisher(String, "/pruning/controller/config", latched)
         self.commands, self.jaws, self.evidence, self.decisions, self.arrivals = {}, {}, {}, {}, {}
         node.create_subscription(PoseStamped, "/pruning/gated/command_pose", self._command, reliable)
@@ -168,14 +187,24 @@ class RosLoopBridge:
             panel = not expect_panel or (
                 self.pub["rgb"].get_subscription_count() >= 2 and self.pub["cycle"].get_subscription_count() >= 2
             )
-            if gate and controller and readers and panel and self.pub["tof_left"].get_subscription_count() >= 1:
+            # The jaw reading: the relay hears the raw topic, and the gate hears the relay's typed one.
+            jaw = not self.jaw_ranges or (
+                self.pub["jaw_ranges"].get_subscription_count() >= 1
+                and node.count_publishers(TOPIC_JAW_RANGES) >= 1
+                and node.count_subscribers(TOPIC_JAW_RANGES) >= 1
+            )
+            ready = gate and controller and readers and panel and jaw
+            if ready and self.pub["tof_left"].get_subscription_count() >= 1:
                 return time.monotonic()
             self.rclpy.spin_once(node, timeout_sec=0.2)
         raise RosLoopTimeout("ROS 2 controller and safety gate did not connect")
 
     def publish_cycle(self, stamp, marker, *, rgb, depth, camera_matrix, world_from_optical, tool_pose_wxyz,
-                      tof, contact_force_w, joints):  # fmt: skip
+                      tof, contact_force_w, joints, jaw_ranges=None):  # fmt: skip
         m, header_stamp = self.msg, _time(stamp)
+        if self.jaw_ranges != (jaw_ranges is not None):
+            # Never a silent default: with the sensor on every bundle has a reading, and no other run has one.
+            raise RuntimeError("a jaw reading must be given exactly when the bridge was built with jaw_ranges")
 
         def image(array, encoding, frame):
             message = m.Image()
@@ -248,6 +277,11 @@ class RosLoopBridge:
         state.velocity = [float(v) for v in joints["velocity"]]
         self.pub["joints"].publish(state)
 
+        if self.jaw_ranges:
+            raw = m.String()
+            raw.data = jaw_ranges_json(stamp, jaw_ranges)
+            self.pub["jaw_ranges"].publish(raw)
+
         cycle = m.String()
         cycle.data = json.dumps(dict(marker, stamp_ns=int(stamp)), sort_keys=True)
         self.published_wall_ns[stamp] = time.time_ns()
@@ -289,7 +323,8 @@ class RosControllerProxy:
     """Stands in for VisionPruningDemo inside the recorder; the controller itself runs in ROS 2.
 
     ``next_sensors`` must be set before each ``observe``: the ToF grids, the largest
-    arm contact force vector and the joint state measured with that frame.
+    arm contact force vector and the joint state measured with that frame, and the
+    jaw-range reading (``jaw_ranges``) when the bridge carries one.
     """
 
     def __init__(self, bridge, local_demo):
@@ -360,6 +395,7 @@ class RosControllerProxy:
             tof=sensors["tof"],
             contact_force_w=sensors["contact_force_w"],
             joints=sensors["joints"],
+            jaw_ranges=sensors.get("jaw_ranges"),
         )
         try:
             result = self.bridge.wait(stamp)

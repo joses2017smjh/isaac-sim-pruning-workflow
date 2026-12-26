@@ -10,6 +10,12 @@ in-process decisions. It does not show closed-loop behaviour; the GPU runs do.
 
 The t = 0 camera pose is rebuilt from the recorded tool pose and wrist mount, and
 the initial ToF sample (not recorded) is frame 0's. Run inside the SIL container.
+
+With ``--jaw-readings`` (a file from ``tools/export_jaw_readings.py`` for the same
+capture) and ``--jaw-centre-max-mm``, every bundle also carries the jaw-range
+sensor's reading, the gate is started with its jaw reading on at that limit, and
+``jaw_range_relay`` carries the readings to it: the path a live run with the
+simulated sensor uses. The summary then says where the gate first held and why.
 """
 
 from __future__ import annotations
@@ -85,6 +91,27 @@ def panel_summary(work, rows):
     }
 
 
+def jaw_reading_summary(rows, limits, source):
+    """What the gate did with the jaw readings: per cycle whether it read and accepted one, and its first hold."""
+    decisions = [(row["index"], row["result"]["decision"], row["result"]["jaw"]) for row in rows]
+    first_hold = next(((index, d) for index, d, _ in decisions if not d["passed"]), None)
+    accepted = [index for index, d, _ in decisions if d.get("jaw_reading_accept")]
+    return {
+        "limits": limits,
+        "readings_from": source,
+        "cycles": len(decisions),
+        "gate_read_the_jaw_every_cycle": all(d.get("jaw_reading_enabled") is True for _, d, _ in decisions),
+        "cycles_with_a_usable_reading": sum(d.get("jaw_reading_spur_beams", -1) >= 0 for _, d, _ in decisions),
+        "accepted_cycles": len(accepted),
+        "first_accepted_index": accepted[0] if accepted else None,
+        "first_hold_index": first_hold and first_hold[0],
+        "first_hold_reason": first_hold and first_hold[1].get("reason"),
+        "closure_authorized_cycles": sum(bool(d.get("closure_authorized")) for _, d, _ in decisions),
+        "max_gated_jaw": max(float(jaw) for _, _, jaw in decisions),
+        "input_fault_cycles": [index for index, d, _ in decisions if str(d.get("reason") or "").startswith("input_")],
+    }
+
+
 def config_from(report):
     target = report["blender_scene"]["target"]
     approach = report.get("approach_strategy") or {}
@@ -125,10 +152,19 @@ def main(argv=None):
     parser.add_argument("--frames", type=int, default=None)
     parser.add_argument("--panel", help="operator_panel executable: also run the panel, which clicks Hold")
     parser.add_argument("--panel-hold-after", type=int, default=60)
+    parser.add_argument("--jaw-readings", type=Path, help="readings from tools/export_jaw_readings.py")
+    parser.add_argument("--jaw-centre-max-mm", type=float, help="the gate's centre limit; needs --jaw-readings")
     args = parser.parse_args(argv)
+    if (args.jaw_readings is None) != (args.jaw_centre_max_mm is None):
+        parser.error("--jaw-readings and --jaw-centre-max-mm go together")
     report = json.loads((args.capture / "report.json").read_text())
     frames = json.loads((args.capture / "frames.json").read_text())["frames"]
     count = len(frames) if args.frames is None else min(len(frames), args.frames)
+    readings = None
+    if args.jaw_readings is not None:
+        readings = json.loads(args.jaw_readings.read_text())
+        if readings["target_id"] != report["blender_scene"]["target"]["id"] or len(readings["frames"]) != len(frames):
+            parser.error("the jaw readings were not made from this capture")
     work = args.output.parent / (args.output.stem + "_bringup")
     work.mkdir(parents=True, exist_ok=True)
 
@@ -143,8 +179,19 @@ def main(argv=None):
          "--config-timeout-s", "120", "--input-timeout-s", "10", *panel],
         stdout=bringup_log, stderr=subprocess.STDOUT,
     )  # fmt: skip
-    bridge = RosLoopBridge(wait_s=60.0)
+    bridge = RosLoopBridge(wait_s=60.0, jaw_ranges=readings is not None)
     config = config_from(report)
+    if readings is not None:
+        from isaaclab_pruning.task.jaw_reading import JawReadingConfig
+
+        limits = JawReadingConfig(centre_max_m=args.jaw_centre_max_mm / 1000.0)
+        limits.validate()
+        config["jaw_reading"] = {
+            "enabled": True,
+            "centre_max_m": limits.centre_max_m,
+            "thickness_slack_m": limits.thickness_slack_m,
+            "min_spur_beams": limits.min_spur_beams,
+        }
     bridge.publish_config(config)
     connect = bridge.wait_for_graph(120.0, expect_panel=bool(args.panel))
     del connect
@@ -160,7 +207,7 @@ def main(argv=None):
 
     rows = []
 
-    def cycle(stamp_ns, marker, rgb, depth, transform, tool, frame):
+    def cycle(stamp_ns, marker, rgb, depth, transform, tool, frame, jaw_ranges=None):
         started = time.monotonic()
         bridge.publish_cycle(
             stamp_ns,
@@ -173,6 +220,7 @@ def main(argv=None):
             tof={"left": grid(frame, "left"), "right": grid(frame, "right")},
             contact_force_w=[float(frame.get("contact_force_n") or 0.0), 0.0, 0.0],
             joints={"position": frame["joint_position_rad"], "velocity": frame["joint_velocity_rad_s"]},
+            jaw_ranges=jaw_ranges,
         )
         result = bridge.wait(stamp_ns)
         result["wall_s"] = time.monotonic() - started
@@ -185,7 +233,7 @@ def main(argv=None):
          "seed_pixel": report["vision_initialization"]["pixel_xy"], "visible": True},
         load_png_rgb(args.capture / "preview_wrist.png"),
         np.load(args.capture / "preview_depth.npy").astype(np.float32),
-        t0, home, frames[0],
+        t0, home, frames[0], readings and readings["initial"],
     )  # fmt: skip
     rows.append({"index": -1, "result": initial})
     for index in range(count):
@@ -202,6 +250,7 @@ def main(argv=None):
             transform,
             frame["tool_pose_wxyz"],
             frame,
+            readings and readings["frames"][index],
         )
         rows.append({"index": index, "result": result})
     bridge.end()
@@ -264,6 +313,8 @@ def main(argv=None):
     }
     if args.panel:
         summary["panel"] = panel_summary(work, rows)
+    if readings is not None:
+        summary["jaw_reading"] = jaw_reading_summary(rows, config["jaw_reading"], str(args.jaw_readings))
     args.output.write_text(json.dumps(summary, indent=2, default=str) + "\n")
     print(json.dumps({k: v for k, v in summary.items() if k not in ("disagreements", "bringup")}, indent=2))
     return 0

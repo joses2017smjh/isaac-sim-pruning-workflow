@@ -945,3 +945,119 @@ def test_long_episode_design_changes_only_the_episode_and_fits_the_approved_budg
     assert {k: plan[k] for k in ("fps", "render_samples", "overview_width")} == {
         k: sweep[k] for k in ("fps", "render_samples", "overview_width")
     }
+
+
+def _jaw_row(tree=1, vertex=14944, centre_max_mm=8.0):
+    return {
+        "daylight": "source",
+        "photometric_normalization": "raw",
+        "target_tree_index": tree,
+        "component_first_vertex": vertex,
+        "strategy": {
+            "name": "baseline_ground",
+            "mode": "straight",
+            "standoff_m": 0.0,
+            "max_step_m": 0.004,
+            "tof_ground": True,
+        },
+        "ros2_loop": {
+            "delay_steps": 0,
+            "operator_hold_after_cycles": None,
+            "jaw_reading": {"centre_max_mm": centre_max_mm},
+        },
+    }
+
+
+def test_jaw_reading_rows_turn_the_sensor_on_and_state_the_limit(scripts, tmp_path):
+    _, run = scripts
+    plan = {"render_samples": 64, "overview_width": 1280, "frames": 200}
+    stale = {"PRUNING_JAW_READING": "stale", "PRUNING_JAW_CENTRE_MAX_MM": "99"}
+    env = run.run_environment(plan, _jaw_row(), tmp_path, tmp_path / "out", stale)
+    assert (env["PRUNING_ROS2_LOOP"], env["PRUNING_JAW_READING"], env["PRUNING_JAW_CENTRE_MAX_MM"]) == ("1", "1", "8.0")
+    assert env["PRUNING_TOF_GROUND"] == "1"
+    assert (
+        run.run_environment(plan, _jaw_row(centre_max_mm=6), tmp_path, tmp_path / "o", {})["PRUNING_JAW_CENTRE_MAX_MM"]
+        == "6.0"
+    )
+    # A live-loop row that does not ask for the reading leaves both switches unset, whatever was inherited.
+    plain = run.run_environment(plan, _ros2_row(0), tmp_path, tmp_path / "p", stale)
+    assert "PRUNING_JAW_READING" not in plain and "PRUNING_JAW_CENTRE_MAX_MM" not in plain
+    assert run.run_label(1, _jaw_row(0, 8235)) == "run_01_source_tree0_v8235_baseline_ground_ros2_delay0_jaw8mm"
+    assert run.run_label(0, _ros2_row(0)) == "run_00_source_tree1_v14944_baseline_ros2_delay0"
+
+
+def test_a_jaw_reading_capture_must_show_the_sensor_the_limit_and_the_gate_reading_it(scripts):
+    _, run = scripts
+    plan = {"frames": 200}
+
+    def report(sensor=None, sent=None, decided=None, ground=True):
+        loop = {"enabled": True, "delay_steps": 0, "config": {}}
+        if sensor is not None:
+            loop["jaw_range_sensor"] = sensor
+        if sent is not None:
+            loop["config"]["jaw_reading"] = sent
+        if decided is not None:
+            loop["initial_cycle"] = {"gate_decision": {"jaw_reading_enabled": decided}}
+        scene = {"daylight": {"preset": "source"}, "target": {"id": "tree1_SPUR_component_14944"}}
+        if ground:
+            scene["tof_ground_mesh_paths"] = ["/World/Orchard/ground/ground_mesh"]
+        return {
+            "photometric_normalization": "raw",
+            "frame_count": 200,
+            "blender_scene": scene,
+            "approach_strategy": {"mode": "straight", "standoff_m": 0.0, "max_step_m": 0.004},
+            "ros2_loop": loop,
+        }
+
+    on = {"enabled": True, "centre_max_m": 0.008}
+    assert run.configuration_matches(report(on, on, True), _jaw_row(), plan) is True
+    # Each of the three records is needed: the recorder's sensor, the limits it sent, the gate's own word.
+    assert run.configuration_matches(report(None, on, True), _jaw_row(), plan) is False
+    assert run.configuration_matches(report(on, None, True), _jaw_row(), plan) is False
+    assert run.configuration_matches(report(on, on, False), _jaw_row(), plan) is False
+    assert run.configuration_matches(report(on, on, None), _jaw_row(), plan) is False
+    # The limit must be the row's, in both records.
+    six = {"enabled": True, "centre_max_m": 0.006}
+    assert run.configuration_matches(report(six, on, True), _jaw_row(), plan) is False
+    assert run.configuration_matches(report(on, six, True), _jaw_row(), plan) is False
+    assert run.configuration_matches(report(six, six, True), _jaw_row(centre_max_mm=6.0), plan) is True
+    # The ground relief is part of the row.
+    assert run.configuration_matches(report(on, on, True, ground=False), _jaw_row(), plan) is False
+    # And the other direction: a row that does not ask for the reading must not have run with any part of it.
+    plain = {**_jaw_row(), "ros2_loop": {"delay_steps": 0, "operator_hold_after_cycles": None}}
+    assert run.configuration_matches(report({"enabled": False}), plain, plan) is True
+    assert run.configuration_matches(report(on, None, None), plain, plan) is False
+    assert run.configuration_matches(report(None, on, None), plain, plan) is False
+    assert run.configuration_matches(report(None, None, True), plain, plan) is False
+
+
+def test_jaw_reading_designs_name_their_spurs_and_fit_the_approved_budget(monkeypatch):
+    tools = Path(__file__).resolve().parents[1] / "tools"
+    monkeypatch.syspath_prepend(str(tools))
+    spec = importlib.util.spec_from_file_location("queue_ros2_live_loop_jaw", tools / "queue_ros2_live_loop.py")
+    queue = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(queue)
+    smoke, plan = queue.experiment_plan("jaw_reading_smoke"), queue.experiment_plan("jaw_reading")
+    # The user approved 150 GPU-minutes for this on 2026-12-25; the time limits bound the worst case, with
+    # room left for one repeat of the smoke run.
+    assert smoke["maximum_gpu_minutes"] * 2 + plan["maximum_gpu_minutes"] <= 150
+    assert [(r["target_tree_index"], r["component_first_vertex"]) for r in plan["runs"]] == [(1, 14944), (0, 8235)]
+    assert [(r["target_tree_index"], r["component_first_vertex"]) for r in smoke["runs"]] == [(1, 14884)]
+    registered = {(r["target_tree_index"], r["component_first_vertex"]) for r in plan["runs"]}
+    assert not registered & {(r["target_tree_index"], r["component_first_vertex"]) for r in smoke["runs"]}
+    for run in smoke["runs"] + plan["runs"]:
+        assert run["strategy"] == queue.BASELINE_GROUND and run["strategy"]["tof_ground"] is True
+        assert run["ros2_loop"]["jaw_reading"] == {"centre_max_mm": 8.0}
+        assert run["ros2_loop"]["delay_steps"] == 0 and run["ros2_loop"]["operator_hold_after_cycles"] is None
+    assert plan["protocol"] == "docs/EVAL_PROTOCOL_JAW_READING_LIVE_2026-12-26.md"
+    assert "not part of the registered result" in smoke["protocol"]
+    # A40 only: an RTX 8000 renders about 1.8x slower, too close to the 35-minute limit for a registered run.
+    assert plan["frames"] == 200
+    assert queue.design_settings("jaw_reading")["constraint"] == "a40"
+    assert queue.design_settings("jaw_reading_smoke")["constraint"] == "a40"
+    assert queue.design_settings("delay_sweep")["constraint"] == "a40|rtx8000"
+    # The earlier designs are unchanged: no row of theirs asks for the reading.
+    for design in ("smoke", "delay_sweep", "long_episode"):
+        assert all("jaw_reading" not in run["ros2_loop"] for run in queue.experiment_plan(design)["runs"])
+    with pytest.raises(ValueError, match="Unknown design"):
+        queue.experiment_plan("jaw_reading_everything")

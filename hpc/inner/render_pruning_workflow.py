@@ -211,6 +211,18 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
         raise ValueError("PRUNING_ROS2_LOOP needs PRUNING_RENDER_MODE=blender_vision")
     if ros2_loop == "0" and ros2_delay_steps:
         raise ValueError("PRUNING_ROS2_DELAY_STEPS applies only with PRUNING_ROS2_LOOP=1")
+    # The simulated jaw-range sensor, default off (isaaclab_pruning.sensors.jaw_range_sensor). With the ROS 2
+    # loop, every sensor bundle also carries the beam grid's reading across the jaw gap, and the C++ gate is
+    # started with its jaw reading on at the stated centre limit. The limit has no default here: a run that
+    # turns the reading on says which limit it ran with.
+    jaw_reading = os.environ.get("PRUNING_JAW_READING", "0")
+    if jaw_reading not in ("0", "1"):
+        raise ValueError("PRUNING_JAW_READING must be 0 or 1")
+    if jaw_reading == "1" and ros2_loop != "1":
+        raise ValueError("PRUNING_JAW_READING needs PRUNING_ROS2_LOOP=1: only the ROS 2 safety gate reads it")
+    jaw_centre_max_mm = os.environ.get("PRUNING_JAW_CENTRE_MAX_MM")
+    if (jaw_centre_max_mm is not None) != (jaw_reading == "1"):
+        raise ValueError("PRUNING_JAW_CENTRE_MAX_MM is required with PRUNING_JAW_READING=1 and refused without it")
     planned_quat = os.environ.get("PRUNING_PLANNED_TOOL_QUAT")
     approach = ApproachStrategy(
         mode=os.environ.get("PRUNING_APPROACH_MODE", "straight"),
@@ -345,6 +357,8 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
     simulation_app = None
     env = None
     ros_bridge = None
+    jaw_sensor = None
+    jaw_read_s = []
     sim_stop_reason = None
     try:
         from isaaclab.app import AppLauncher
@@ -743,7 +757,59 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
             if ros2_loop == "1":
                 from ros2_loop_bridge import RosControllerProxy, RosLoopBridge
 
-                ros_bridge = RosLoopBridge(wait_s=float(os.environ.get("PRUNING_ROS2_WAIT_S", "120")))
+                jaw_sensor_report = {"enabled": False}
+                if jaw_reading == "1":
+                    from isaaclab_pruning.sensors import jaw_beam_grid
+                    from isaaclab_pruning.sensors.jaw_range_sensor import (
+                        RANGE_RESOLUTION_MM,
+                        JawRangeSensor,
+                        read_export_meshes,
+                    )
+                    from isaaclab_pruning.task.jaw_reading import JawReadingConfig
+
+                    jaw_limits = JawReadingConfig(centre_max_m=float(jaw_centre_max_mm) / 1000.0)
+                    jaw_limits.validate()
+                    scene = env.blender_scene.evidence
+                    loading = time_module.monotonic()
+                    names, vertices, triangles, ground = read_export_meshes(scene["export_dir"])
+                    jaw_sensor = JawRangeSensor.from_export(
+                        names,
+                        vertices,
+                        triangles,
+                        translation_w_m=scene["translation_w_m"],
+                        yaw_degrees=scene["yaw_degrees"],
+                        target_tree_index=scene["target_tree_index"],
+                        target_vertex_ids=scene["target"]["source_component"]["source_vertex_indices"],
+                        roll_rad=float(scene["visual_proxy_roll_rad"]),
+                        radius_m=float(scene["target"]["radius_m"]),
+                        ground=ground,
+                        target_start_pose_wxyz=report["initial_piece_pose_wxyz"],
+                    )
+                    jaw_sensor_report = {
+                        "enabled": True,
+                        "source": (
+                            "isaaclab_pruning.sensors.jaw_range_sensor: the nine-beam grid cast against the exported "
+                            "orchard at the measured tool pose, the drawn jaw closure and the measured pose of the "
+                            "selected piece; simulator state only, never the tracker"
+                        ),
+                        "centre_max_m": jaw_limits.centre_max_m,
+                        "thickness_slack_m": jaw_limits.thickness_slack_m,
+                        "min_spur_beams": jaw_limits.min_spur_beams,
+                        "beams": jaw_beam_grid.BEAM_COUNT,
+                        "range_resolution_mm": RANGE_RESOLUTION_MM,
+                        "static_triangles": len(jaw_sensor.static),
+                        "target_triangles": len(jaw_sensor.target),
+                        "ground_relief_included": ground is not None,
+                        "export_meshes": len(names),
+                        "load_s": time_module.monotonic() - loading,
+                        "raw_topic": "/pruning/sim/jaw_ranges_raw",
+                        "gate_topic": "/pruning/jaw/ranges",
+                        "transport": "JSON in std_msgs/String, retyped by pruning_sil.jaw_range_relay",
+                    }
+                    del names, vertices, triangles, ground
+                ros_bridge = RosLoopBridge(
+                    wait_s=float(os.environ.get("PRUNING_ROS2_WAIT_S", "120")), jaw_ranges=jaw_sensor is not None
+                )
                 ros_config = {
                     "target_id": env.blender_scene.target_id,
                     "target_axis_w": np.asarray(env.blender_scene.target_axis_w, dtype=float).tolist(),
@@ -761,6 +827,14 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
                     "fps": fps,
                     "output_dir": str(output),
                 }
+                if jaw_sensor is not None:
+                    # The gate's limits for this run, stated in full; live_bringup starts the gate and the relay.
+                    ros_config["jaw_reading"] = {
+                        "enabled": True,
+                        "centre_max_m": jaw_limits.centre_max_m,
+                        "thickness_slack_m": jaw_limits.thickness_slack_m,
+                        "min_spur_beams": jaw_limits.min_spur_beams,
+                    }
                 ros_bridge.publish_config(ros_config)
                 waited = time_module.monotonic()
                 ros_bridge.wait_for_graph(
@@ -777,12 +851,16 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
                     "config": ros_config,
                     "graph_connect_wait_s": time_module.monotonic() - waited,
                     "in_process_sensor_guard": "disabled; the C++ gate checks ToF",
+                    "jaw_range_sensor": jaw_sensor_report,
                 }
                 demo = RosControllerProxy(ros_bridge, demo)
                 demo.delay_ms = ros2_delay_steps * env.step_dt * 1000.0
 
-                def ros_sensor_snapshot():
-                    """ToF grids, the largest arm contact force vector and joints, measured with this frame."""
+                def ros_sensor_snapshot(tool_pose_wxyz, closure_progress):
+                    """ToF grids, the largest arm contact force vector and joints, measured with this frame.
+
+                    With the jaw-range sensor on, also its reading at this frame's measured tool pose and the jaw
+                    closure drawn in it, with the selected piece where the simulation has it."""
                     sensors = getattr(env, "contact_sensors", {"legacy_contact": env.contact})
                     forces = np.concatenate(
                         [as_torch(c.data.net_forces_w).detach().cpu().numpy().reshape(-1, 3) for c in sensors.values()]
@@ -792,7 +870,7 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
                     def grid(ranges, valid):
                         return {"ranges": ranges.detach().cpu().numpy()[0], "valid": valid.detach().cpu().numpy()[0]}
 
-                    return {
+                    snapshot = {
                         "tof": {"left": grid(env.tof0, env.tof0_valid), "right": grid(env.tof1, env.tof1_valid)},
                         "contact_force_w": largest.astype(float),
                         "joints": {
@@ -800,6 +878,15 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
                             "velocity": as_torch(env.robot.data.joint_vel).detach().cpu().numpy()[0][:6],
                         },
                     }
+                    if jaw_sensor is not None:
+                        reading_started = time_module.perf_counter()
+                        snapshot["jaw_ranges"] = jaw_sensor.read(
+                            np.asarray(tool_pose_wxyz, dtype=np.float64),
+                            float(closure_progress),
+                            env.blender_scene.measured_piece_pose_wxyz(),
+                        ).as_dict()
+                        jaw_read_s.append(time_module.perf_counter() - reading_started)
+                    return snapshot
 
             report["camera_mount_selection"] = {
                 "method": "fixed offset perpendicular to proxy closing axis; looks along jaw opening",
@@ -976,7 +1063,8 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
                 else {"state": "initialization_rejected", "reason": visibility["reason"]},
             }
             if ros_bridge is not None:
-                demo.next_sensors = ros_sensor_snapshot()
+                # The preview: the tool at its start pose with the jaw drawn open.
+                demo.next_sensors = initial_sensors = ros_sensor_snapshot(initial_tool[0].detach().cpu().numpy(), 0.0)
             report["initial_live_vision"] = demo.observe(
                 preview_rgb,
                 preview_depth,
@@ -995,6 +1083,8 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
                     "gated_jaw": first.get("jaw"),
                     "round_trip_s": first.get("round_trip_s"),
                 }
+                if jaw_sensor is not None:
+                    report["ros2_loop"]["initial_cycle"]["jaw_ranges"] = initial_sensors["jaw_ranges"]
                 if demo.timed_out:
                     sim_stop_reason = "ros2_loop_timeout"
         report["artifact_inventory"]["preview"] = [
@@ -1150,6 +1240,7 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
                 float(np.linalg.norm(np.asarray(values), axis=-1).max()) for values in forces.values()
             )
             live_vision = None
+            frame_sensors = None
             detach_requested = False
             if demo:
                 # Validate the freshly captured range sample before authorizing
@@ -1169,7 +1260,8 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
                 else:
                     if sim_stop_reason:
                         demo.stop(sim_stop_reason)
-                    demo.next_sensors = ros_sensor_snapshot()
+                    # The jaw reading belongs to this capture: the measured pose and the closure drawn in it.
+                    demo.next_sensors = frame_sensors = ros_sensor_snapshot(tool, proxy_closure)
                 live_vision = demo.observe(
                     wrist.copy(),
                     depth.copy(),
@@ -1252,6 +1344,10 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
                     "applied_command_wall_ns": applied_wall_ns,
                     "timed_out": demo.timed_out,
                 }
+                if jaw_sensor is not None:
+                    # What the sensor published with this frame's bundle; the gate's answer to it is
+                    # gate_decision_next_cycle.
+                    record["ros2_loop"]["jaw_ranges"] = frame_sensors["jaw_ranges"]
             if shadow is not None:
                 tracker = (live_vision or {}).get("measurement", {})
                 pixel = tracker.get("pixel_xy") if tracker.get("state") == "tracking" else None
@@ -1365,6 +1461,16 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
                 first_gate_hold_reason=held[0]["reason"] if held else None,
                 delay_s=ros2_delay_steps * env.step_dt,
             )
+            if jaw_sensor is not None:
+                reads = np.asarray(jaw_read_s or [np.nan])
+                report["ros2_loop"]["jaw_range_sensor"].update(
+                    readings=len(jaw_read_s),
+                    read_ms={
+                        "p50": float(np.nanpercentile(reads, 50)) * 1000.0,
+                        "p95": float(np.nanpercentile(reads, 95)) * 1000.0,
+                        "max": float(np.nanmax(reads)) * 1000.0,
+                    },
+                )
         stage.GetRootLayer().Export(str(output / "scene.usda"))
         flush()
         (output / "manifest.json").write_text(json.dumps(_json_safe(report), indent=2, allow_nan=False) + "\n")

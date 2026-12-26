@@ -210,7 +210,8 @@ class JawRangeSensor:
 
     def cast(self, tool_pose_wxyz, closure_progress, target_pose_wxyz=None):
         """``(gap_m, forward, backward)``: unrounded first-hit distances from the first and the second jaw face."""
-        origins, axis, gap = jbg.beam_segments(tool_pose_wxyz, self.roll_rad, closure_progress, self.radius_m)
+        tool = _pose(tool_pose_wxyz)  # double precision whatever the caller holds
+        origins, axis, gap = jbg.beam_segments(tool, self.roll_rad, closure_progress, self.radius_m)
         ends = origins + gap * axis
         lo, hi = np.minimum(origins, ends).min(axis=0), np.maximum(origins, ends).max(axis=0)
         target = self._target_at(target_pose_wxyz)

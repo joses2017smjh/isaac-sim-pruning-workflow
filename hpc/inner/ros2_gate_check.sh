@@ -5,7 +5,8 @@
 #   $2  cycles_all.jsonl.gz from tools/export_gate_parity.py ("-" to skip the harness)
 #   $3  evidence output path for tools/validate_safety_gate.py
 #   $4  optional: "panel" to also build and test ros2/pruning_operator_panel
-# Optional: REHEARSE_CAPTURE=<capture dir> REHEARSE_OUT=<json> runs tools/rehearse_ros2_loop.py.
+# Optional: REHEARSE_CAPTURE=<capture dir> REHEARSE_OUT=<json> runs tools/rehearse_ros2_loop.py;
+# REHEARSE_ARGS adds arguments to it (for example the jaw readings and the gate's centre limit).
 set -eo pipefail
 REPO=$1; CYCLES=$2; OUT=$3; WITH_PANEL=${4:-}
 WS=$(mktemp -d -p /tmp pruning-ws.XXXXXX)
@@ -40,6 +41,7 @@ if [ -n "${REHEARSE_CAPTURE:-}" ]; then
   PANEL_ARGS=()
   [ "$WITH_PANEL" = panel ] && PANEL_ARGS=(--panel $WS/install/pruning_operator_panel/lib/pruning_operator_panel/operator_panel)
   python3 $REPO/tools/rehearse_ros2_loop.py --capture "$REHEARSE_CAPTURE" \
-    --gate $WS/install/pruning_sil_cpp/lib/pruning_sil_cpp/safety_gate_node --output "$REHEARSE_OUT" "${PANEL_ARGS[@]}" 2>&1 | tail -60
+    --gate $WS/install/pruning_sil_cpp/lib/pruning_sil_cpp/safety_gate_node --output "$REHEARSE_OUT" "${PANEL_ARGS[@]}" \
+    ${REHEARSE_ARGS:-} 2>&1 | tail -80
 fi
 echo "== done $(date -Is)"

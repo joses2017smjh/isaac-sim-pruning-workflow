@@ -69,6 +69,13 @@ TOPIC_SIM_CYCLE = "/pruning/sim/cycle"
 TOPIC_CONTROLLER_CONFIG = "/pruning/controller/config"
 TOPIC_CONTROLLER_EVIDENCE = "/pruning/controller/evidence"
 
+# The simulated jaw-range sensor (isaaclab_pruning.sensors.jaw_range_sensor). Isaac Sim's bundled rclpy cannot
+# load pruning_sil_msgs, so the simulator publishes each reading as JSON on the raw topic and
+# pruning_sil.jaw_range_relay, standing where the sensor's driver would, republishes it as a typed
+# pruning_sil_msgs/JawRanges for the safety gate. The controller never subscribes to either.
+TOPIC_JAW_RANGES_RAW = "/pruning/sim/jaw_ranges_raw"
+TOPIC_JAW_RANGES = "/pruning/jaw/ranges"
+
 # 8x8 grid layout, mirroring vl53l8cx_msgs/Config8x8.
 TOF_ROWS = 8
 TOF_COLS = 8

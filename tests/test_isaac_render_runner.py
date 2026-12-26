@@ -315,11 +315,21 @@ def test_ros2_loop_skips_the_in_process_tof_guard_and_records_the_gates_stop():
             self.cut_step = SimpleNamespace(phase="stopped", stopped_reason="tof_minimum_clearance", detach_event=False)
             return {"cut": {"detached": False}}
 
-    namespace.update(ros_bridge=object(), demo=GateDemo(), ros_sensor_snapshot=lambda: sensors)
+    asked = []
+
+    def snapshot(tool_pose_wxyz, closure_progress):
+        asked.append((tool_pose_wxyz, closure_progress))
+        return sensors
+
+    namespace.update(ros_bridge=object(), demo=GateDemo(), ros_sensor_snapshot=snapshot, proxy_closure=0.4)
     _execute_capture_nodes([live_block], namespace)
     assert events == ["observe"], "the recorder's own ToF guard must not run in the ROS 2 loop"
     assert namespace["stopped_reason"] == "tof_minimum_clearance"
     assert namespace["report"]["sensor_stop_frame"] == 9
+    # The sensors, the jaw reading among them, are taken once per frame at this frame's measured tool pose and
+    # the jaw closure drawn in it, and the same snapshot is kept for the frame record.
+    assert len(asked) == 1 and asked[0][0] is namespace["tool"] and asked[0][1] == 0.4
+    assert namespace["frame_sensors"] is sensors
 
 
 def test_ros2_delay_keeps_the_previous_command_for_the_first_steps():
