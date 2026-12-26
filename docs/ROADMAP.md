@@ -467,8 +467,12 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       4 cycles it changes no recorded first hold, by a margin of one cycle.
       CPU replay and injected faults only.
       [Section](ROS2_SIL.md#december-26-an-optional-per-sensor-tof-rule).
-- [ ] Decide whether the per-sensor ToF rule becomes the default, and run it
-      once in the simulator if so (the user's decision; needs GPU time).
+- [x] Decide whether the per-sensor ToF rule becomes the default, and run it
+      once in the simulator if so. The user asked for it on December 26. The
+      registered run on 14944 with the rule on at 4 cycles supported all six
+      predictions: no hold, both counters at 0, 17 of 17, the control's phase
+      starts. By the registered rule the default follows, in its own commit.
+      [Result](EVAL_PROTOCOL_TOF_PER_SENSOR_LIVE_2026-12-26.md#result--december-26-2026).
 - [x] What the arm side does when the gate dies (December 26, CPU): tests
       for a hold that was already there, a kill switch in the bring-up that
       is off by default, and a rehearsal with a real gate death. The arm

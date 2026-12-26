@@ -1134,3 +1134,39 @@ No GPU. [What changed](docs/ROS2_SIL.md#december-26-what-the-arm-side-does-when-
 |---|---|---|
 | `22524515` | The container's tests and a rehearsal with the per-sensor ToF limit sent the way a live run sends it, from the working tree, before the wiring was committed | COMPLETED. A dry run, not evidence: 39 Python and 40 C++ tests passed; the gate's command line carried the limit and all 201 decisions carried it |
 | `22524550` | `tools/live_round_trips.py` from a clean clone of `0b7cb1b` | COMPLETED in under a minute. 23 live runs, 5,222 answered bundles, slowest 1.63 s; [evidence](docs/evidence/live_round_trips_2026-12-26.json) |
+
+### The per-sensor ToF rule and the gate kill in live runs (submitted December 26, afternoon)
+
+On December 26 the user answered "Do all of these" to five open decisions.
+Two were GPU runs offered at about 70 GPU-minutes each. That is read as
+approval of both at a cap of 140 GPU-minutes, counted by reserved time limits
+([per-sensor protocol](docs/EVAL_PROTOCOL_TOF_PER_SENSOR_LIVE_2026-12-26.md),
+[gate-kill protocol](docs/EVAL_PROTOCOL_GATE_KILL_LIVE_2026-12-26.md)).
+Reserved: 140, in four 35-minute reservations. Nothing can be resubmitted.
+
+Smoke runs, unregistered and never scored, from `78be0b0`, both on tree1 14884:
+
+| Job | What | Outcome |
+|---|---|---|
+| `22524526` | CPU build of the ROS 2 packages for `live-options-smoke-20261226` | COMPLETED in 1:41 |
+| `22524527_0` | The December 26 row with the per-sensor rule on at 4 cycles, A40 (`cn-r-4`), 35-minute limit | 17:31. FAILED is the runner's exit for a run that does not pass 17 of 17: it failed `piece_dropped_after_release` only, as all 11 runs of this spur stored before it did. Every criterion written beforehand was met |
+| `22524527_1` | The same row with the gate killed after 40 decisions, A40 (`cn-r-4`), 35-minute limit | 14:46. FAILED is the expected exit: the arm side timed out on the first unanswered bundle and held to the end. Every criterion written beforehand was met |
+
+Registered jobs, from `bb82126`:
+
+| Job | What | Outcome |
+|---|---|---|
+| `22524626` | CPU build of the ROS 2 packages for `tof-per-sensor-live-20261226` | COMPLETED in 1:58 |
+| `22524627_0` | The per-sensor rule on at 4 cycles, tree1 14944, A40 (`cn-r-6`), 35-minute limit | COMPLETED in 16:35. 17 of 17 |
+| `22524628` | CPU scoring, from a clean clone of `bb82126` | COMPLETED in 20 s. S0 to S5 supported. [Result](docs/EVAL_PROTOCOL_TOF_PER_SENSOR_LIVE_2026-12-26.md#result--december-26-2026) |
+| `22524629` | CPU build of the ROS 2 packages for `gate-kill-live-20261226` | COMPLETED in 2:45 |
+| `22524630_0` | The gate killed after 40 decisions, tree1 14944, A40, 35-minute limit | Queued when this was written |
+| `22524631` | CPU scoring of it, chained behind the run | Queued |
+
+CPU dry runs of the default change, from a side clone that was never
+committed. Neither is evidence:
+
+| Job | What | Outcome |
+|---|---|---|
+| `22524589` | The container's tests, the node harness and a rehearsal with the per-sensor rule on by default | COMPLETED in 12:07 |
+| `22524652` | The same after the harness's counters were split | COMPLETED in 12:08 |

@@ -185,3 +185,72 @@ reason outside the experiment, is reported as it is.
 clean clone of the registration commit, on CPU, after the run. The verdict
 file and this document's Result section are added in a later commit. This
 text is not edited after registration; corrections are dated additions.
+
+## Submission — December 26, 2026
+
+Submitted at 14:00 PST from the registration commit `bb82126`, after the
+checks this protocol names: the tree clean and pushed, no run code changed
+since the smoke run, and the batch directory absent. Build job `22524626`,
+array `22524627`, scoring job `22524628` chained behind it.
+
+## Result — December 26, 2026
+
+The run ran on one A40 (`cn-r-6`) from the frozen `bb82126` snapshot, from
+14:37 to 14:54 (16 min 35 s), and Slurm lists it as completed. CPU job
+`22524628` (dgxh-1, 20 s) scored it from a clean clone of `bb82126`. The file
+is copied unchanged:
+[verdicts](evidence/tof_per_sensor_live_verdicts_2026-12-26.json) (sha256
+`90b72f79…`). The run recorded all 200 frames and is scored.
+
+| Prediction | Verdict | Count |
+|---|---|---|
+| S0 — the run is its row and the rule ran in every cycle | **supported** | The gate's command line ends `tof_sensor_missing_frames:=4`. 201 of 201 decisions carry the limit and both counters. The wait was 30 s. The jaw-reading path is whole: 201 readings received and relayed, none rejected, no input fault |
+| S1 — the rule does not stop the known cut | **supported** | The gate held in 0 cycles, and no decision names one sensor |
+| S2 — the cut goes through | **supported** | 17 of 17 checks. The gated jaw reached 1.0 and the piece was released after frame 77. The reading was accepted on 12 cycles, first on frame 66's bundle, and no closure was authorized without it |
+| S3 — the run keeps the control's timing | **supported** | The same five phases in the same order, each starting on the control's frame: 0, 68, 72, 78, 146 |
+| S4 — neither sensor is counted blind | **supported** | Both counters stayed at 0 in all 201 decisions |
+| S5 — no bundle goes unanswered | **supported** | 201 of 201 answered. The slowest answer took 1.42 s, on the preview bundle |
+
+**What follows for the default.** S0, S1 and S2 are supported, so by the rule
+registered above the per-sensor rule becomes the gate's default at 4 cycles.
+The change is its own commit, made after the container harness has passed
+with the default on. Until that commit the default is still off.
+
+**Reported without a prediction.**
+
+| | This run | The control (rule off, 120 s wait) |
+|---|---|---|
+| Phase starts | 0, 68, 72, 78, 146 | 0, 68, 72, 78, 146 |
+| First accepted reading, by the frame whose bundle it was | 66 | 66 |
+| Release | after frame 77 | after frame 77 |
+| Round trip on the 200 frame cycles: median, 95th percentile, largest | 1.6, 8.5, 22.5 ms | 2.2, 8.7, 15.5 ms |
+| Round trip of the preview bundle | 1.42 s | 1.40 s |
+| Wall time | 16 min 35 s | 17 min 7 s |
+
+The tool's path is not a copy of the control's. The two differ from frame 1
+on, by at most 1.28 mm (frame 71) and by 0.0005 mm in the last frame. The
+four other stored zero-delay live runs of this spur that made the cut differ
+from the control by at most 0.08, 0.14, 0.74 and 2.37 mm. The round trips and
+the path comparison were read from the runs' frame records afterwards; the
+scorer's file holds the rest.
+
+**What it means.** In simulation, with the rule on at 4 cycles, the gate let a
+known cut through in closed loop: it held in no cycle, neither counter left
+0, and the run kept the control's phases frame for frame. That is the one
+thing this run could show, and it is why the default changes.
+
+**What it does not show** is unchanged from the section above. The run did
+not show the rule catching anything: no sensor was blind in any cycle, so the
+rule had nothing to act on. That a dead sensor stops the arm is shown on CPU
+only, with injected faults. It is one run, on a spur that has been run many
+times, with ideal sensors, and 4 cycles was kept after the recordings had
+been seen.
+
+**Notes on this record.**
+
+1. *The smoke run's shift did not recur.* On 14884 the smoke run's phases
+   started 1 to 2 frames earlier than that spur's morning run, and S3's
+   tolerance of 3 frames was chosen after seeing it. This run needed none of
+   it: every phase started on the control's frame.
+2. *Cost.* 16 min 35 s of the 35 minutes reserved. The smoke row for this
+   rule used 17 min 31 s of its 35.

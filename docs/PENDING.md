@@ -150,8 +150,13 @@ Finished and published:
   run has had the rule on. Open: whether it becomes the default (the user's
   decision) and how often a real sensor drops out.
   **Decided December 26, afternoon:** the user asked for it as the default,
-  after one simulator run with it on. That run is wired as the
-  `tof_per_sensor` design; it is not yet run, and the default has not changed.
+  after one simulator run with it on. **Run and scored the same afternoon**
+  ([result](EVAL_PROTOCOL_TOF_PER_SENSOR_LIVE_2026-12-26.md#result--december-26-2026)):
+  all six predictions supported on tree1 14944. The gate held in no cycle,
+  both counters stayed at 0 and the run passed 17 of 17. By the registered
+  rule the default follows, in its own commit. Still open: no sensor was
+  blind in that run, so the rule catching a dead sensor is shown on CPU only,
+  and how often a real sensor drops out is not known.
 - **Who stops the arm when the gate dies.** The simulator's arm side holds
   at the measured pose once a bundle goes unanswered, and stays held.
   **Tested and rehearsed December 26, on CPU**

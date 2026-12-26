@@ -1,0 +1,439 @@
+{
+  "schema_version": 1,
+  "tool": "tools/score_tof_per_sensor_live.py",
+  "protocol": "docs/EVAL_PROTOCOL_TOF_PER_SENSOR_LIVE_2026-12-26.md",
+  "batch": "tof-per-sensor-live-20261226",
+  "code_revision": "bb82126e4862d36e6e52edc4b44b36c3dcfeaea0",
+  "control": "/nfs/hpc/share/sanchej7/pruning_work/grading/src_bb82126/artifacts/vision_robustness/jaw-reading-live-20261226/run_00_source_tree1_v14944_baseline_ground_ros2_delay0_jaw8mm",
+  "scope": "One run in simulation, on one spur seen before, with working ideal sensors. It can show the rule does not stop a known cut in closed loop. It cannot show the rule catching a dead sensor: the simulated sensors do not fail.",
+  "supported": 6,
+  "refuted": 0,
+  "unscored": 0,
+  "predictions": 6,
+  "run_scored": true,
+  "default_follows": "the_rule_becomes_the_default_at_4_cycles",
+  "verdicts": {
+    "S0_the_run_is_its_row_and_the_rule_ran": {
+      "state": "supported",
+      "supported": true,
+      "ok": true,
+      "problems": [],
+      "cycles": 201,
+      "limit_sent": 4,
+      "decisions_with_the_limit": 201,
+      "decisions_with_both_counters": 201,
+      "decisions_without_the_limit": [],
+      "decisions_without_both_counters": [],
+      "answer_wait_s": 30.0,
+      "gate_command": [
+        "/nfs/hpc/share/sanchej7/isaac-sim-pruning-workflow/artifacts/vision_robustness/tof-per-sensor-live-20261226/ros2_ws/install/pruning_sil_cpp/lib/pruning_sil_cpp/safety_gate_node",
+        "--ros-args",
+        "-p",
+        "selected_target_id:=tree1_SPUR_component_14944",
+        "-p",
+        "mouth_offset_tool:=[0.0, 0.0, 0.07]",
+        "-p",
+        "closing_axis_tool:=[0.6638202019716468, 0.7478921977493294, -1.5600852142419278e-17]",
+        "-p",
+        "input_timeout_s:=30.0",
+        "-p",
+        "jaw_reading_enabled:=true",
+        "-p",
+        "jaw_reading_centre_max_m:=0.008",
+        "-p",
+        "jaw_reading_thickness_slack_m:=0.002",
+        "-p",
+        "jaw_reading_min_spur_beams:=2",
+        "-p",
+        "tof_sensor_missing_frames:=4"
+      ],
+      "as_the_jaw_reading_row": {
+        "ok": true,
+        "problems": [],
+        "cycles": 201,
+        "bundles_without_a_published_reading": [],
+        "cycles_decided_without_the_reading": [],
+        "input_faults": [],
+        "relay": {
+          "received": 201,
+          "relayed": 201,
+          "rejected": 0,
+          "never_delivered": 0
+        },
+        "gate_command": [
+          "/nfs/hpc/share/sanchej7/isaac-sim-pruning-workflow/artifacts/vision_robustness/tof-per-sensor-live-20261226/ros2_ws/install/pruning_sil_cpp/lib/pruning_sil_cpp/safety_gate_node",
+          "--ros-args",
+          "-p",
+          "selected_target_id:=tree1_SPUR_component_14944",
+          "-p",
+          "mouth_offset_tool:=[0.0, 0.0, 0.07]",
+          "-p",
+          "closing_axis_tool:=[0.6638202019716468, 0.7478921977493294, -1.5600852142419278e-17]",
+          "-p",
+          "input_timeout_s:=30.0",
+          "-p",
+          "jaw_reading_enabled:=true",
+          "-p",
+          "jaw_reading_centre_max_m:=0.008",
+          "-p",
+          "jaw_reading_thickness_slack_m:=0.002",
+          "-p",
+          "jaw_reading_min_spur_beams:=2",
+          "-p",
+          "tof_sensor_missing_frames:=4"
+        ],
+        "decisions_logged": 201,
+        "ros2_drove_the_arm": {
+          "ok": true,
+          "problems": [],
+          "frames": 200,
+          "frames_without_gate_decision": [],
+          "applied_not_gated_frames": [],
+          "simulator_stop_overrides": [],
+          "round_trip_s": {
+            "p50": 0.001606919,
+            "p95": 0.01073788,
+            "max": 1.415773077
+          },
+          "gate_held_cycles": 0
+        },
+        "sensor": {
+          "enabled": true,
+          "source": "isaaclab_pruning.sensors.jaw_range_sensor: the nine-beam grid cast against the exported orchard at the measured tool pose, the drawn jaw closure and the measured pose of the selected piece; simulator state only, never the tracker",
+          "centre_max_m": 0.008,
+          "thickness_slack_m": 0.002,
+          "min_spur_beams": 2,
+          "beams": 9,
+          "range_resolution_mm": 0.1,
+          "static_triangles": 133545,
+          "target_triangles": 60,
+          "ground_relief_included": true,
+          "export_meshes": 24,
+          "load_s": 0.20042223716154695,
+          "raw_topic": "/pruning/sim/jaw_ranges_raw",
+          "gate_topic": "/pruning/jaw/ranges",
+          "transport": "JSON in std_msgs/String, retyped by pruning_sil.jaw_range_relay",
+          "readings": 201,
+          "read_ms": {
+            "p50": 7.374150212854147,
+            "p95": 8.322667796164751,
+            "max": 16.946873161941767
+          }
+        }
+      }
+    },
+    "S1_the_rule_does_not_stop_the_cut": {
+      "state": "supported",
+      "supported": true,
+      "ok": true,
+      "held_cycles": 0,
+      "first_hold": null,
+      "decisions_naming_one_sensor": []
+    },
+    "S2_the_cut_goes_through": {
+      "state": "supported",
+      "supported": true,
+      "passed_all_checks": true,
+      "failed_checks": [],
+      "task_outcome": "vision_guided_simulated_detachment_and_retreat",
+      "first_hold": null,
+      "max_gated_jaw": 1.0,
+      "piece_released_after_frame": 77,
+      "first_accepted_reading_index": 66,
+      "accepted_reading_cycles": 12,
+      "closure_authorized_without_an_accepted_reading": [],
+      "ok": true
+    },
+    "S3_the_run_keeps_the_controls_timing": {
+      "state": "supported",
+      "supported": true,
+      "ok": true,
+      "phase_starts": [
+        [
+          0,
+          "vision_approach"
+        ],
+        [
+          68,
+          "align"
+        ],
+        [
+          72,
+          "simulated_closure"
+        ],
+        [
+          78,
+          "retreat"
+        ],
+        [
+          146,
+          "complete"
+        ]
+      ],
+      "control_phase_starts": [
+        [
+          0,
+          "vision_approach"
+        ],
+        [
+          68,
+          "align"
+        ],
+        [
+          72,
+          "simulated_closure"
+        ],
+        [
+          78,
+          "retreat"
+        ],
+        [
+          146,
+          "complete"
+        ]
+      ],
+      "same_phases_in_the_same_order": true,
+      "shift_frames": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "tolerance_frames": 3
+    },
+    "S4_neither_sensor_is_counted_blind": {
+      "state": "supported",
+      "supported": true,
+      "ok": true,
+      "largest_count": {
+        "left": 0,
+        "right": 0
+      },
+      "limit": 4,
+      "cycles_with_a_sensor_counted_blind": 0,
+      "first_such_cycles": []
+    },
+    "S5_no_bundle_goes_unanswered": {
+      "state": "supported",
+      "supported": true,
+      "ok": true,
+      "timed_out": null,
+      "frames_after_a_time_out": [],
+      "answers_timed": 201,
+      "bundles": 201,
+      "slowest_answer_s": 1.415773077,
+      "answer_wait_s": 30.0
+    }
+  },
+  "run": {
+    "run": "run_00_source_tree1_v14944_baseline_ground_ros2_delay0_jaw8mm_tofeach4",
+    "scored": true,
+    "frames_recorded": 200,
+    "frames_planned": 200,
+    "job_id": "22524627",
+    "pass": true,
+    "failed_checks": [],
+    "task_outcome": "vision_guided_simulated_detachment_and_retreat",
+    "s0": {
+      "ok": true,
+      "problems": [],
+      "cycles": 201,
+      "limit_sent": 4,
+      "decisions_with_the_limit": 201,
+      "decisions_with_both_counters": 201,
+      "decisions_without_the_limit": [],
+      "decisions_without_both_counters": [],
+      "answer_wait_s": 30.0,
+      "gate_command": [
+        "/nfs/hpc/share/sanchej7/isaac-sim-pruning-workflow/artifacts/vision_robustness/tof-per-sensor-live-20261226/ros2_ws/install/pruning_sil_cpp/lib/pruning_sil_cpp/safety_gate_node",
+        "--ros-args",
+        "-p",
+        "selected_target_id:=tree1_SPUR_component_14944",
+        "-p",
+        "mouth_offset_tool:=[0.0, 0.0, 0.07]",
+        "-p",
+        "closing_axis_tool:=[0.6638202019716468, 0.7478921977493294, -1.5600852142419278e-17]",
+        "-p",
+        "input_timeout_s:=30.0",
+        "-p",
+        "jaw_reading_enabled:=true",
+        "-p",
+        "jaw_reading_centre_max_m:=0.008",
+        "-p",
+        "jaw_reading_thickness_slack_m:=0.002",
+        "-p",
+        "jaw_reading_min_spur_beams:=2",
+        "-p",
+        "tof_sensor_missing_frames:=4"
+      ],
+      "as_the_jaw_reading_row": {
+        "ok": true,
+        "problems": [],
+        "cycles": 201,
+        "bundles_without_a_published_reading": [],
+        "cycles_decided_without_the_reading": [],
+        "input_faults": [],
+        "relay": {
+          "received": 201,
+          "relayed": 201,
+          "rejected": 0,
+          "never_delivered": 0
+        },
+        "gate_command": [
+          "/nfs/hpc/share/sanchej7/isaac-sim-pruning-workflow/artifacts/vision_robustness/tof-per-sensor-live-20261226/ros2_ws/install/pruning_sil_cpp/lib/pruning_sil_cpp/safety_gate_node",
+          "--ros-args",
+          "-p",
+          "selected_target_id:=tree1_SPUR_component_14944",
+          "-p",
+          "mouth_offset_tool:=[0.0, 0.0, 0.07]",
+          "-p",
+          "closing_axis_tool:=[0.6638202019716468, 0.7478921977493294, -1.5600852142419278e-17]",
+          "-p",
+          "input_timeout_s:=30.0",
+          "-p",
+          "jaw_reading_enabled:=true",
+          "-p",
+          "jaw_reading_centre_max_m:=0.008",
+          "-p",
+          "jaw_reading_thickness_slack_m:=0.002",
+          "-p",
+          "jaw_reading_min_spur_beams:=2",
+          "-p",
+          "tof_sensor_missing_frames:=4"
+        ],
+        "decisions_logged": 201,
+        "ros2_drove_the_arm": {
+          "ok": true,
+          "problems": [],
+          "frames": 200,
+          "frames_without_gate_decision": [],
+          "applied_not_gated_frames": [],
+          "simulator_stop_overrides": [],
+          "round_trip_s": {
+            "p50": 0.001606919,
+            "p95": 0.01073788,
+            "max": 1.415773077
+          },
+          "gate_held_cycles": 0
+        },
+        "sensor": {
+          "enabled": true,
+          "source": "isaaclab_pruning.sensors.jaw_range_sensor: the nine-beam grid cast against the exported orchard at the measured tool pose, the drawn jaw closure and the measured pose of the selected piece; simulator state only, never the tracker",
+          "centre_max_m": 0.008,
+          "thickness_slack_m": 0.002,
+          "min_spur_beams": 2,
+          "beams": 9,
+          "range_resolution_mm": 0.1,
+          "static_triangles": 133545,
+          "target_triangles": 60,
+          "ground_relief_included": true,
+          "export_meshes": 24,
+          "load_s": 0.20042223716154695,
+          "raw_topic": "/pruning/sim/jaw_ranges_raw",
+          "gate_topic": "/pruning/jaw/ranges",
+          "transport": "JSON in std_msgs/String, retyped by pruning_sil.jaw_range_relay",
+          "readings": 201,
+          "read_ms": {
+            "p50": 7.374150212854147,
+            "p95": 8.322667796164751,
+            "max": 16.946873161941767
+          }
+        }
+      }
+    },
+    "s1": {
+      "ok": true,
+      "held_cycles": 0,
+      "first_hold": null,
+      "decisions_naming_one_sensor": []
+    },
+    "s2": {
+      "passed_all_checks": true,
+      "failed_checks": [],
+      "task_outcome": "vision_guided_simulated_detachment_and_retreat",
+      "first_hold": null,
+      "max_gated_jaw": 1.0,
+      "piece_released_after_frame": 77,
+      "first_accepted_reading_index": 66,
+      "accepted_reading_cycles": 12,
+      "closure_authorized_without_an_accepted_reading": [],
+      "ok": true
+    },
+    "s3": {
+      "ok": true,
+      "phase_starts": [
+        [
+          0,
+          "vision_approach"
+        ],
+        [
+          68,
+          "align"
+        ],
+        [
+          72,
+          "simulated_closure"
+        ],
+        [
+          78,
+          "retreat"
+        ],
+        [
+          146,
+          "complete"
+        ]
+      ],
+      "control_phase_starts": [
+        [
+          0,
+          "vision_approach"
+        ],
+        [
+          68,
+          "align"
+        ],
+        [
+          72,
+          "simulated_closure"
+        ],
+        [
+          78,
+          "retreat"
+        ],
+        [
+          146,
+          "complete"
+        ]
+      ],
+      "same_phases_in_the_same_order": true,
+      "shift_frames": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "tolerance_frames": 3
+    },
+    "s4": {
+      "ok": true,
+      "largest_count": {
+        "left": 0,
+        "right": 0
+      },
+      "limit": 4,
+      "cycles_with_a_sensor_counted_blind": 0,
+      "first_such_cycles": []
+    },
+    "s5": {
+      "ok": true,
+      "timed_out": null,
+      "frames_after_a_time_out": [],
+      "answers_timed": 201,
+      "bundles": 201,
+      "slowest_answer_s": 1.415773077,
+      "answer_wait_s": 30.0
+    }
+  }
+}

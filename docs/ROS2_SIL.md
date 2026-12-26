@@ -643,12 +643,14 @@ What this does not show:
   returns nothing on thin wood is not known here, and 4 may be too tight on
   hardware.
 - **No simulator run has had the rule on.** Every number above is a replay or
-  an injected fault on CPU.
+  an injected fault on CPU. (One has since, that afternoon:
+  [result](EVAL_PROTOCOL_TOF_PER_SENSOR_LIVE_2026-12-26.md#result--december-26-2026).)
 - **The two live runs of December 26 are not in the 254.** They were still
   recording when this ran.
 - **The harness compares the node's decision, not the mirrored counters.**
 - **Whether it becomes the default is not decided.** That is a change to what
-  stops the arm, and it is the user's call.
+  stops the arm, and it is the user's call. (Decided that afternoon: the user
+  asked for it, on a condition registered before the run that met it.)
 
 Evidence: [replay](evidence/tof_per_sensor_replay_2026-12-26.json) ·
 [node harness](evidence/tof_per_sensor_harness_2026-12-26.json).
@@ -769,10 +771,14 @@ above. 30 s is about eighteen times the slowest recorded answer.
   [Evidence](evidence/live_round_trips_2026-12-26.json). It is a recount, not
   a test: the 30 s was picked after these numbers had been seen.
 
-Two live runs are wired the same afternoon and not yet run: the December 26
-row on 14944 with the per-sensor ToF rule on (`tof_per_sensor`), and the same
-row with the gate killed mid-approach (`gate_kill`). The per-sensor limit
-travels from the plan row to the gate's command line like the jaw limits do.
+Two live runs were wired the same afternoon: the December 26 row on 14944
+with the per-sensor ToF rule on (`tof_per_sensor`), and the same row with the
+gate killed mid-approach (`gate_kill`). The per-sensor limit travels from the
+plan row to the gate's command line like the jaw limits do. The first ran and
+was scored that afternoon: all six predictions supported
+([result](EVAL_PROTOCOL_TOF_PER_SENSOR_LIVE_2026-12-26.md#result--december-26-2026)).
+The second is registered and queued
+([protocol](EVAL_PROTOCOL_GATE_KILL_LIVE_2026-12-26.md)).
 
 ## Running it
 
