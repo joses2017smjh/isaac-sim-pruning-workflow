@@ -47,7 +47,7 @@ DEC 26 2026 — USER SAID "Continue through tasks and make sure to front load GP
     limit keeps the noise out of the states the mean sees. Scope (dated note under the Result): a REWARD term under
     this sampled-action, group-relative update; a term read on a noise-free rollout would cancel in the advantage
     (tested), so the levers left are less noise, or a smoothness term in the loss on the mean itself.
-  4157bc0 (code) + 49ba6f8 (evidence, docs) (CI green on both; in guide v27 and website 903c3fa): WHAT THE ARM SIDE
+  4157bc0 (code) + 49ba6f8 (evidence, docs) + 4129986 (two corrections) (in guide v28 and website a903bb8): WHAT THE ARM SIDE
     DOES WHEN THE GATE DIES (P3.3, CPU slice). The hold was already in RosControllerProxy; now tested (tests/test_ros2_loop_gate_loss.py) and
     rehearsed with a real gate death (tools/rehearse_gate_loss.py, CPU job 22520817, clean clone of 4157bc0): gate
     SIGKILLed by live_bringup --kill-gate-after-decisions 77 (OFF by default; the live sbatch passes it only for a
