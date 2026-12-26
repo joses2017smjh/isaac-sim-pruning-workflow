@@ -16,6 +16,7 @@ the reference's jaw-presence rule on and feeds it the count of blocked beams.
 Jaw reading (December 16, 2026): a record may carry ``jaw_ranges``, ``{"gap_mm": ..., "ranges": [[near_mm,
 far_mm], ...]}`` from the same casts. ``jaw_reading`` (a ``JawReadingConfig``) switches the reference's ranged
 rule on. ``ranges_m`` is the one conversion to metres, used here and by the harness for the node's messages.
+A record may instead carry the reading in metres, as a live loop publishes it; ``ranges_m`` passes it through.
 """
 
 from __future__ import annotations
@@ -101,9 +102,17 @@ def attach_ranges(records, reading, key="ranges", jaw_key="jaw_ranges"):
 def ranges_m(value):
     """A record's ``jaw_ranges`` as the gate's ``JawRanges`` in metres; None when the record has none.
 
-    Casts give millimetres and -1 for a side that sees nothing; a negative range stays negative."""
+    Casts give millimetres and -1 for a side that sees nothing; a negative range stays negative. A reading that
+    is already in metres (``gap_m``, ``near_m``, ``far_m``: what the simulated sensor publishes in a live loop and
+    the recorder writes down) is used exactly as it is."""
     if value is None:
         return None
+    if "gap_m" in value:
+        return JawRanges(
+            gap_m=float(value["gap_m"]),
+            near_m=tuple(float(v) for v in value["near_m"]),
+            far_m=tuple(float(v) for v in value["far_m"]),
+        )
     pairs = value["ranges"]
     return JawRanges(
         gap_m=float(value["gap_mm"]) / 1000.0,

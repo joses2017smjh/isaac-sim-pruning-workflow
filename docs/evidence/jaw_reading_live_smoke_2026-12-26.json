@@ -1,0 +1,165 @@
+{
+ "run": "run_00_source_tree1_v14884_baseline_ground_ros2_delay0_jaw8mm",
+ "result": {
+  "condition": {
+   "index": 0,
+   "daylight": "source",
+   "photometric_normalization": "raw",
+   "target_tree_index": 1,
+   "component_first_vertex": 14884,
+   "strategy": {
+    "name": "baseline_ground",
+    "mode": "straight",
+    "standoff_m": 0.0,
+    "max_step_m": 0.004,
+    "tof_ground": true
+   },
+   "ros2_loop": {
+    "delay_steps": 0,
+    "delay_ms": 0.0,
+    "operator_hold_after_cycles": null,
+    "jaw_reading": {
+     "centre_max_mm": 8.0
+    }
+   }
+  },
+  "code_revision": "5ec2f7d5f86ff19122f608a6ba0df635e6ef25b7",
+  "job_id": "22518250",
+  "capture_exit_code": 0,
+  "capture_ok": true,
+  "sequence_ok": false,
+  "task_outcome": "simulated_detachment_requested",
+  "configuration_matches": true,
+  "ok": false
+ },
+ "failed_checks": [
+  "piece_dropped_after_release"
+ ],
+ "l0": {
+  "ok": true,
+  "problems": [],
+  "cycles": 201,
+  "bundles_without_a_published_reading": [],
+  "cycles_decided_without_the_reading": [],
+  "input_faults": [],
+  "relay": {
+   "received": 201,
+   "relayed": 201,
+   "rejected": 0,
+   "never_delivered": 0
+  },
+  "gate_command": [
+   "/nfs/hpc/share/sanchej7/isaac-sim-pruning-workflow/artifacts/vision_robustness/jaw-reading-smoke-20261226/ros2_ws/install/pruning_sil_cpp/lib/pruning_sil_cpp/safety_gate_node",
+   "--ros-args",
+   "-p",
+   "selected_target_id:=tree1_SPUR_component_14884",
+   "-p",
+   "mouth_offset_tool:=[0.0, 0.0, 0.07]",
+   "-p",
+   "closing_axis_tool:=[0.7078640784989676, 0.7063486719537366, 1.612241937399309e-17]",
+   "-p",
+   "input_timeout_s:=30.0",
+   "-p",
+   "jaw_reading_enabled:=true",
+   "-p",
+   "jaw_reading_centre_max_m:=0.008",
+   "-p",
+   "jaw_reading_thickness_slack_m:=0.002",
+   "-p",
+   "jaw_reading_min_spur_beams:=2"
+  ],
+  "decisions_logged": 201,
+  "ros2_drove_the_arm": {
+   "ok": true,
+   "problems": [],
+   "frames": 200,
+   "frames_without_gate_decision": [],
+   "applied_not_gated_frames": [],
+   "simulator_stop_overrides": [],
+   "round_trip_s": {
+    "p50": 0.001658654,
+    "p95": 0.010949445,
+    "max": 1.378319333
+   },
+   "gate_held_cycles": 0
+  },
+  "sensor": {
+   "enabled": true,
+   "source": "isaaclab_pruning.sensors.jaw_range_sensor: the nine-beam grid cast against the exported orchard at the measured tool pose, the drawn jaw closure and the measured pose of the selected piece; simulator state only, never the tracker",
+   "centre_max_m": 0.008,
+   "thickness_slack_m": 0.002,
+   "min_spur_beams": 2,
+   "beams": 9,
+   "range_resolution_mm": 0.1,
+   "static_triangles": 133545,
+   "target_triangles": 60,
+   "ground_relief_included": true,
+   "export_meshes": 24,
+   "load_s": 0.20155831100419164,
+   "raw_topic": "/pruning/sim/jaw_ranges_raw",
+   "gate_topic": "/pruning/jaw/ranges",
+   "transport": "JSON in std_msgs/String, retyped by pruning_sil.jaw_range_relay",
+   "readings": 201,
+   "read_ms": {
+    "p50": 7.356918882578611,
+    "p95": 8.35497910156846,
+    "max": 14.703677035868168
+   }
+  }
+ },
+ "l1": {
+  "passed_all_checks": false,
+  "failed_checks": [
+   "piece_dropped_after_release"
+  ],
+  "task_outcome": "simulated_detachment_requested",
+  "first_hold": null,
+  "max_gated_jaw": 1.0,
+  "piece_released_after_frame": 77,
+  "first_accepted_reading_index": 66,
+  "accepted_reading_cycles": 14,
+  "closure_authorized_without_an_accepted_reading": [],
+  "ok": false
+ },
+ "l2": {
+  "passed_all_checks": false,
+  "failed_checks": [
+   "piece_dropped_after_release"
+  ],
+  "task_outcome": "simulated_detachment_requested",
+  "first_hold": null,
+  "foreign_beams_at_the_hold": null,
+  "spur_beams_at_the_hold": null,
+  "max_gated_jaw": 1.0,
+  "piece_released_after_frame": 77,
+  "frames_with_the_piece_at_its_start": 78,
+  "frames": 200,
+  "frames_not_held_after_the_hold": [],
+  "tool_travel_after_the_hold_mm": null,
+  "ok": false
+ },
+ "l3": {
+  "ok": true,
+  "cycles_compared": 200,
+  "cycles_that_differ": 0,
+  "first_differences": [],
+  "reference_first_hold": {
+   "index": null,
+   "reason": null
+  }
+ },
+ "l4": {
+  "ok": true,
+  "cycles": 78,
+  "sides": 1404,
+  "identical": 1404,
+  "one_step": 0,
+  "more": 0,
+  "hit_or_miss": 0,
+  "gap_differs": 0,
+  "max_abs_diff_mm": 0.0,
+  "cycles_whose_answer_differs": [],
+  "cycles_not_compared_piece_moved": 122,
+  "examples": []
+ }
+}

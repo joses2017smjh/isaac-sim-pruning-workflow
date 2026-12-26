@@ -1,0 +1,31 @@
+Smoke run criteria, written 2026-12-26 before the smoke batch is submitted.
+
+Batch: jaw-reading-smoke-20261226, design jaw_reading_smoke: tree1 14884, baseline_ground, zero delay, simulated
+jaw-range sensor on, gate jaw reading on at 8 mm. UNREGISTERED and UNSCORED: it tests that the wiring runs in
+Isaac Sim. It is not evidence for any prediction, and 14884 is in no registered row.
+
+The smoke has answered its question when all of these hold:
+  a. experiment_result.configuration_matches is true (sensor block, limits sent, gate's first decision);
+  b. the relay summary shows received = relayed = 201, rejected = 0, never_delivered = 0;
+  c. every gate decision (preview and 200 frames) has jaw_reading_enabled true;
+  d. no decision has an input fault (input_missing:*, invalid_*);
+  e. the gated jaw reaches 1.0 (the gate accepted readings through a whole closure);
+  f. the scorer's L0, L1, L3 and L4 functions run on the run directory from a labelled side script, with an
+     offline cast made by tools/cast_jaw_beams.py, without a plumbing error.
+
+NOT a criterion: 17 of 17 checks. The December 16 run of this spur under this arm (fresh-straight-20261216 run 1)
+failed piece_dropped_after_release only; the same failure here would not be a wiring fault.
+
+A repeat smoke is justified only by a failure of a to f that a code fix addresses. 150 GPU-minutes approved on
+2026-12-25: smoke 35, registered 70, 45 spare.
+
+Added 2026-12-26 00:50 PST, while the smoke run (22518250_0) is still PENDING and has produced nothing.
+"Without a plumbing error" in f is too weak: it would not catch a one-frame offset between a frame, the gate's
+decision and the reading. On the smoke run the scorer's functions must also report:
+  g. L3: 0 differing cycles of 200 (node against the reference on the recorded inputs, published readings in);
+  h. L4: ok, that is no side with a return in one and none in the other, no side more than 0.1 mm apart, no gap
+     difference and no changed answer, on the cycles with the piece at its start;
+  i. L1's parts: a release frame, a first accepted reading, and closure_authorized_without_an_accepted_reading
+     empty. L1's own ok may be false if 14884 fails piece_dropped_after_release again (see above).
+A failure of g, h or i is a finding about the wiring or the scorer and is fixed before anything is registered.
+A second smoke would take the reserved total to 140 of 150 minutes and leave no room for a resubmission.

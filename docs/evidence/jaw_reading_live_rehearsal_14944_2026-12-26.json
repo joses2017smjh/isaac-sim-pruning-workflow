@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "tool": "tools/rehearse_ros2_loop.py",
+  "capture": "/nfs/hpc/share/sanchej7/pruning_work/grading/src_5ec2f7d/artifacts/vision_robustness/ros2-loop-smoke-20261105/run_00_source_tree1_v14944_baseline_ros2_delay0",
+  "scope": "open-loop rehearsal of the live graph on recorded bundles; not closed-loop evidence",
+  "cycles_published": 201,
+  "cycles_answered": 201,
+  "decision_state_agreement": [
+    200,
+    200
+  ],
+  "motion_phase_agreement": [
+    200,
+    200
+  ],
+  "cut_phase_agreement": [
+    200,
+    200
+  ],
+  "gate_held_cycles": [],
+  "cycle_wall_s": {
+    "p50": 0.18106821412220597,
+    "p95": 0.18875943310558796,
+    "max": 0.8045029691420496
+  },
+  "sensor_to_gated_command_s": {
+    "p50": 0.00441275,
+    "p95": 0.008535441000000001,
+    "max": 0.627472354
+  },
+  "disagreements": [],
+  "bringup": {
+    "schema_version": 1,
+    "config_received": true,
+    "target_id": "tree1_SPUR_component_14944",
+    "ended_by_marker": true,
+    "controller_cycles": 201,
+    "controller_errors": [],
+    "controller_cycle_s": {
+      "p50": 0.0023765559308230877,
+      "p95": 0.00651188101619482,
+      "max": 0.43418646277859807
+    },
+    "decisions_logged": 201,
+    "gate_returncode": 0,
+    "panel_returncode": null,
+    "input_timeout_s": 10.0,
+    "gate_command": [
+      "/tmp/pruning-ws.wtqvoM/install/pruning_sil_cpp/lib/pruning_sil_cpp/safety_gate_node",
+      "--ros-args",
+      "-p",
+      "selected_target_id:=tree1_SPUR_component_14944",
+      "-p",
+      "mouth_offset_tool:=[0.0, 0.0, 0.07]",
+      "-p",
+      "closing_axis_tool:=[0.6638202019716468, 0.7478921977493294, -1.5600852142419278e-17]",
+      "-p",
+      "input_timeout_s:=10.0",
+      "-p",
+      "jaw_reading_enabled:=true",
+      "-p",
+      "jaw_reading_centre_max_m:=0.008",
+      "-p",
+      "jaw_reading_thickness_slack_m:=0.002",
+      "-p",
+      "jaw_reading_min_spur_beams:=2"
+    ],
+    "jaw_reading": {
+      "centre_max_m": 0.008,
+      "thickness_slack_m": 0.002,
+      "min_spur_beams": 2
+    },
+    "jaw_range_relay_returncode": 0,
+    "jaw_range_relay": {
+      "schema_version": 1,
+      "node": "pruning_jaw_range_driver",
+      "raw_topic": "/pruning/sim/jaw_ranges_raw",
+      "topic": "/pruning/jaw/ranges",
+      "frame_id": "mock_pruner__tool0",
+      "received": 201,
+      "relayed": 201,
+      "rejected": 0,
+      "rejections": [],
+      "never_delivered": 0
+    }
+  },
+  "jaw_reading": {
+    "limits": {
+      "enabled": true,
+      "centre_max_m": 0.008,
+      "thickness_slack_m": 0.002,
+      "min_spur_beams": 2
+    },
+    "readings_from": "/nfs/hpc/share/sanchej7/pruning_work/jaw_sensor_20261225/rehearsal_5ec2f7d_22518265/readings_14944.json",
+    "cycles": 201,
+    "gate_read_the_jaw_every_cycle": true,
+    "cycles_with_a_usable_reading": 201,
+    "accepted_cycles": 12,
+    "first_accepted_index": 66,
+    "first_hold_index": null,
+    "first_hold_reason": null,
+    "closure_authorized_cycles": 133,
+    "max_gated_jaw": 1.0,
+    "input_fault_cycles": []
+  }
+}

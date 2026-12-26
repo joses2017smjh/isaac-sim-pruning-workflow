@@ -1,0 +1,456 @@
+{
+  "schema_version": 1,
+  "tool": "tools/rehearse_ros2_loop.py",
+  "capture": "/nfs/hpc/share/sanchej7/pruning_work/grading/src_5ec2f7d/artifacts/vision_robustness/fresh-straight-20261216/run_00_source_tree0_v8235_baseline_ground",
+  "scope": "open-loop rehearsal of the live graph on recorded bundles; not closed-loop evidence",
+  "cycles_published": 201,
+  "cycles_answered": 201,
+  "decision_state_agreement": [
+    78,
+    200
+  ],
+  "motion_phase_agreement": [
+    74,
+    200
+  ],
+  "cut_phase_agreement": [
+    73,
+    200
+  ],
+  "gate_held_cycles": [
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199
+  ],
+  "cycle_wall_s": {
+    "p50": 0.1810250161215663,
+    "p95": 0.18725672457367182,
+    "max": 0.8285605516284704
+  },
+  "sensor_to_gated_command_s": {
+    "p50": 0.0035617300000000004,
+    "p95": 0.011663843,
+    "max": 0.65142668
+  },
+  "disagreements": [
+    {
+      "after_frame": 73,
+      "state": [
+        "hold",
+        "hold"
+      ],
+      "phase": [
+        "stopped_failure",
+        "simulated_closure"
+      ]
+    },
+    {
+      "after_frame": 74,
+      "state": [
+        "hold",
+        "hold"
+      ],
+      "phase": [
+        "stopped_failure",
+        "simulated_closure"
+      ]
+    },
+    {
+      "after_frame": 75,
+      "state": [
+        "hold",
+        "hold"
+      ],
+      "phase": [
+        "stopped_failure",
+        "simulated_closure"
+      ]
+    },
+    {
+      "after_frame": 76,
+      "state": [
+        "hold",
+        "hold"
+      ],
+      "phase": [
+        "stopped_failure",
+        "simulated_closure"
+      ]
+    },
+    {
+      "after_frame": 77,
+      "state": [
+        "hold",
+        "retreat"
+      ],
+      "phase": [
+        "stopped_failure",
+        "retreat"
+      ]
+    },
+    {
+      "after_frame": 78,
+      "state": [
+        "hold",
+        "retreat"
+      ],
+      "phase": [
+        "stopped_failure",
+        "retreat"
+      ]
+    },
+    {
+      "after_frame": 79,
+      "state": [
+        "hold",
+        "retreat"
+      ],
+      "phase": [
+        "stopped_failure",
+        "retreat"
+      ]
+    },
+    {
+      "after_frame": 80,
+      "state": [
+        "hold",
+        "retreat"
+      ],
+      "phase": [
+        "stopped_failure",
+        "retreat"
+      ]
+    },
+    {
+      "after_frame": 81,
+      "state": [
+        "hold",
+        "retreat"
+      ],
+      "phase": [
+        "stopped_failure",
+        "retreat"
+      ]
+    },
+    {
+      "after_frame": 82,
+      "state": [
+        "hold",
+        "retreat"
+      ],
+      "phase": [
+        "stopped_failure",
+        "retreat"
+      ]
+    },
+    {
+      "after_frame": 83,
+      "state": [
+        "hold",
+        "retreat"
+      ],
+      "phase": [
+        "stopped_failure",
+        "retreat"
+      ]
+    },
+    {
+      "after_frame": 84,
+      "state": [
+        "hold",
+        "retreat"
+      ],
+      "phase": [
+        "stopped_failure",
+        "retreat"
+      ]
+    },
+    {
+      "after_frame": 85,
+      "state": [
+        "hold",
+        "retreat"
+      ],
+      "phase": [
+        "stopped_failure",
+        "retreat"
+      ]
+    },
+    {
+      "after_frame": 86,
+      "state": [
+        "hold",
+        "retreat"
+      ],
+      "phase": [
+        "stopped_failure",
+        "retreat"
+      ]
+    },
+    {
+      "after_frame": 87,
+      "state": [
+        "hold",
+        "retreat"
+      ],
+      "phase": [
+        "stopped_failure",
+        "retreat"
+      ]
+    },
+    {
+      "after_frame": 88,
+      "state": [
+        "hold",
+        "retreat"
+      ],
+      "phase": [
+        "stopped_failure",
+        "retreat"
+      ]
+    },
+    {
+      "after_frame": 89,
+      "state": [
+        "hold",
+        "retreat"
+      ],
+      "phase": [
+        "stopped_failure",
+        "retreat"
+      ]
+    },
+    {
+      "after_frame": 90,
+      "state": [
+        "hold",
+        "retreat"
+      ],
+      "phase": [
+        "stopped_failure",
+        "retreat"
+      ]
+    },
+    {
+      "after_frame": 91,
+      "state": [
+        "hold",
+        "retreat"
+      ],
+      "phase": [
+        "stopped_failure",
+        "retreat"
+      ]
+    },
+    {
+      "after_frame": 92,
+      "state": [
+        "hold",
+        "retreat"
+      ],
+      "phase": [
+        "stopped_failure",
+        "retreat"
+      ]
+    }
+  ],
+  "bringup": {
+    "schema_version": 1,
+    "config_received": true,
+    "target_id": "tree0_SPUR_component_8235",
+    "ended_by_marker": true,
+    "controller_cycles": 201,
+    "controller_errors": [],
+    "controller_cycle_s": {
+      "p50": 0.001919758040457964,
+      "p95": 0.010247628670185804,
+      "max": 0.43811682891100645
+    },
+    "decisions_logged": 201,
+    "gate_returncode": 0,
+    "panel_returncode": null,
+    "input_timeout_s": 10.0,
+    "gate_command": [
+      "/tmp/pruning-ws.Oir8g9/install/pruning_sil_cpp/lib/pruning_sil_cpp/safety_gate_node",
+      "--ros-args",
+      "-p",
+      "selected_target_id:=tree0_SPUR_component_8235",
+      "-p",
+      "mouth_offset_tool:=[0.0, 0.0, 0.07]",
+      "-p",
+      "closing_axis_tool:=[-0.8560902396081252, 0.516826374760134, -1.177535529443734e-16]",
+      "-p",
+      "input_timeout_s:=10.0",
+      "-p",
+      "jaw_reading_enabled:=true",
+      "-p",
+      "jaw_reading_centre_max_m:=0.008",
+      "-p",
+      "jaw_reading_thickness_slack_m:=0.002",
+      "-p",
+      "jaw_reading_min_spur_beams:=2"
+    ],
+    "jaw_reading": {
+      "centre_max_m": 0.008,
+      "thickness_slack_m": 0.002,
+      "min_spur_beams": 2
+    },
+    "jaw_range_relay_returncode": 0,
+    "jaw_range_relay": {
+      "schema_version": 1,
+      "node": "pruning_jaw_range_driver",
+      "raw_topic": "/pruning/sim/jaw_ranges_raw",
+      "topic": "/pruning/jaw/ranges",
+      "frame_id": "mock_pruner__tool0",
+      "received": 201,
+      "relayed": 201,
+      "rejected": 0,
+      "rejections": [],
+      "never_delivered": 0
+    }
+  },
+  "jaw_reading": {
+    "limits": {
+      "enabled": true,
+      "centre_max_m": 0.008,
+      "thickness_slack_m": 0.002,
+      "min_spur_beams": 2
+    },
+    "readings_from": "/nfs/hpc/share/sanchej7/pruning_work/jaw_sensor_20261225/rehearsal_5ec2f7d_22518265/readings_8235.json",
+    "cycles": 201,
+    "gate_read_the_jaw_every_cycle": true,
+    "cycles_with_a_usable_reading": 201,
+    "accepted_cycles": 7,
+    "first_accepted_index": 65,
+    "first_hold_index": 72,
+    "first_hold_reason": "jaw_reading_refused_during_closure",
+    "closure_authorized_cycles": 0,
+    "max_gated_jaw": 0.0,
+    "input_fault_cycles": []
+  }
+}

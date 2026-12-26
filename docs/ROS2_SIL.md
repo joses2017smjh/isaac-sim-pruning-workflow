@@ -503,6 +503,67 @@ on, 53,733 of 53,733 cycles matched, 87 of 87 short jaws were refused and 3 of
 [readings on](evidence/jaw_reading_gate_harness_8mm_default_2026-12-16.json).
 The earlier files are unchanged.
 
+### December 26: a simulated sensor publishes the reading in a live run
+
+Until now the readings were cast offline at poses a finished run had recorded.
+At `963d872` and `5ec2f7d` the simulation can produce them while it runs, so
+the gate can act on one in closed loop. The gate, the rule, the controller and
+the grader did not change.
+
+```
+Isaac recorder: jaw-range sensor (nine beams, from each jaw face)
+    │  std_msgs/String, JSON           /pruning/sim/jaw_ranges_raw
+    ▼
+pruning_sil.jaw_range_relay (its own process)
+    │  pruning_sil_msgs/JawRanges      /pruning/jaw/ranges
+    ▼
+safety_gate_node (C++), started with jaw_reading_enabled and its three limits
+```
+
+- **The sensor** (`isaaclab_pruning.sensors.jaw_range_sensor`) casts the grid
+  against the exported orchard meshes, placed as the run placed them, at the
+  measured tool pose, the jaw closure drawn in that frame and the measured pose
+  of the selected piece. Ranges are rounded to 0.1 mm. It is exact geometry
+  computed in the recorder's process, an ideal sensor, not a rendered one.
+- **Why a relay.** Isaac Sim's bundled ROS 2 can only load standard messages,
+  so the reading leaves it as JSON on a string topic. The relay turns it into
+  the typed message the gate already reads. It is a separate process that
+  imports nothing from the controller, because the reading exists to be an
+  input the controller cannot touch. It drops a malformed reading, so the gate
+  then holds on a missing input, and it waits for the gate's subscription
+  before it publishes anything.
+- **No default limit in a run.** The recorder refuses the jaw-reading switch
+  without a centre limit, the gate is started with all three limits on its
+  command line, and the launcher's configuration check compares the recorder's
+  report, the limits sent and the gate's own first decision.
+
+Checked on CPU before any simulator run:
+
+| Check | Result |
+|---|---|
+| The sensor against the stored offline casts, at every recorded cycle of 243 captures | 900,017 of 900,018 beam sides identical in 50,001 readings; one differs by 0.1 mm; the rule's answer is the same on every reading at 6 and 8 mm |
+| The same with the tool 20 mm short or displaced | 7 of 973,242 sides differ by 0.1 mm; no answer changes |
+| The recorder's mesh loader against the offline tool's | the same 24 meshes |
+| Rehearsal on a recorded 14944 run, real relay and gate, 8 mm | 201 of 201 bundles answered; the gate never holds; the reading is accepted on 12 cycles from frame 66; the jaw reaches 1.0 |
+| Rehearsal on a recorded 8235 run | first hold on frame 72's bundle, `jaw_reading_refused_during_closure`, three spur beams and three foreign; the jaw stays at 0.0 |
+| The relay, in both rehearsals | 201 readings received, 201 relayed, none rejected |
+
+Evidence: [sensor](evidence/jaw_range_sensor_check_2026-12-26.json),
+[14944](evidence/jaw_reading_live_rehearsal_14944_2026-12-26.json),
+[8235](evidence/jaw_reading_live_rehearsal_8235_2026-12-26.json), all from a
+clean clone of `5ec2f7d`. The rehearsals are open loop, so they test the message
+path and the gate's answer to those readings, not what the arm does next.
+
+The first run of the sensor comparison, at `963d872`, reported 400 changed
+answers at 8 mm. The sensor was right and the comparison was wrong: it built one
+sensor per placed scene, but the sensor also depends on the jaw's roll and the
+spur's radius, which differ between captures of one spur. That output is marked
+void and is cited nowhere. `5ec2f7d` builds a sensor per roll and radius, with a
+test.
+
+Two live runs, one cut the rule keeps and one it refuses, are registered in the
+[protocol](EVAL_PROTOCOL_JAW_READING_LIVE_2026-12-26.md).
+
 ## Running it
 
 Everything runs in an Apptainer image built from the official ROS 2 Humble
@@ -551,6 +612,17 @@ python3 tools/validate_safety_gate.py --cycles /scratch/$USER/cycles.jsonl.gz \
 On this cluster `hpc/slurm/ros2_gate_check.sbatch` builds the packages in
 node-local scratch, runs the pytest and gtest suites and then the harness.
 
+The live loop's ROS 2 side can be rehearsed on CPU with the jaw reading on. The
+container has no USD reader, so the readings for a recorded capture are written
+on the host first:
+
+```bash
+python3 tools/export_jaw_readings.py --capture <capture> --output readings.json
+REHEARSE_CAPTURE=<capture> REHEARSE_OUT=rehearsal.json \
+  REHEARSE_ARGS="--jaw-readings readings.json --jaw-centre-max-mm 8" \
+  sbatch hpc/slurm/ros2_gate_check.sbatch - unused.json
+```
+
 An RViz2 layout is at [`ros2/pruning_sil/config/pruning_sil.rviz`](../ros2/pruning_sil/config/pruning_sil.rviz):
 wrist RGB, wrist depth, TF, and the recorded and proposed command poses side by
 side. The proposed pose is labelled advisory in the display name, because a
@@ -579,7 +651,8 @@ viewer should never mistake it for something the robot executed.
 | `/pruning/perception/target` | `pruning_sil_msgs/TargetEstimate` | `world` | reliable |
 | `/pruning/proposed/proposal` | `pruning_sil_msgs/ControllerProposal` | `world` | reliable |
 | `/pruning/jaw/presence` | `pruning_sil_msgs/JawPresence` (nine beam flags); read only when `jaw_presence_min_beams` is above 0 | `mock_pruner__tool0` | reliable |
-| `/pruning/jaw/ranges` | `pruning_sil_msgs/JawRanges` (gap and per-beam near and far ranges, metres, -1 = no return); read only when `jaw_reading_enabled` is true | `mock_pruner__tool0` | reliable |
+| `/pruning/jaw/ranges` | `pruning_sil_msgs/JawRanges` (gap and per-beam near and far ranges, metres, -1 = no return); read only when `jaw_reading_enabled` is true. In a live run `pruning_sil.jaw_range_relay` publishes it | `mock_pruner__tool0` | reliable |
+| `/pruning/sim/jaw_ranges_raw` | `std_msgs/String` (JSON: stamp, gap, near and far ranges); the simulated jaw-range sensor's reading as it leaves Isaac Sim, whose bundled ROS 2 cannot load `JawRanges`. Only the relay reads it | — | reliable |
 | `/pruning/safety/decision` | `pruning_sil_msgs/SafetyDecision` (+ `decision_json` mirror) | — | reliable |
 | `/pruning/gated/command_pose` | `geometry_msgs/PoseStamped`, the only command the simulated arm obeys | `world` | reliable |
 | `/pruning/gated/jaw` | `sensor_msgs/JointState` (`mock_pruner__jaw_closure`, 0–1) | — | reliable |
