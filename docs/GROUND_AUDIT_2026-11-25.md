@@ -266,6 +266,27 @@ never been seen to fire.
   the ground still collides with nothing. Whether a path that fails this check
   should be refused is the user's decision; none of the 478 paths would be.
 
+**Decided later on December 26: the launcher refuses such a path.** The user
+asked for it. `tools/queue_vision_robustness.py` now reads the check's file
+next to the home screen (`refuse_path_beneath_ground`). A batch with a target
+whose modelled path goes beneath the ground on the way is stopped, unless
+`--allow-beneath-ground` says that is the point of the run.
+
+- **It refuses nothing today.** None of the 478 checked paths fails.
+- **The path depends on the strategy.** A straight approach is looked up by
+  its spur. A planned approach is looked up by its spur and its standoff. The
+  check stores one planned path per spur and not its orientation, so the
+  orientation is not compared.
+- **A path the check did not model is not refused.** The plan lists it as
+  not checked, which is not the same as clear. The planned path to 19444 is
+  one; so is every standoff strategy other than the planned one, and a
+  planned approach at another standoff than the one checked.
+- **The live-loop designs** (`tools/queue_ros2_live_loop.py`) name their spurs
+  in the tool. A test checks that those three spurs' straight paths are
+  checked and clear, and that none starts beneath the ground.
+- **The ground still collides with nothing**, and the check is still the
+  planner's model, not recorded motion.
+
 ## What this audit does not say
 
 - **It does not explain any recorded stop.** No hazard contact, ToF stop or

@@ -404,6 +404,65 @@ def refuse_beneath_ground(targets, allow, screen_path=GROUND_SCREEN):
     }
 
 
+#: The path check of December 26 (tools/check_path_ground.py): for each modelled path, whether any part of the
+#: robot goes beneath the orchard's ground on the way when nothing is beneath it at home.
+PATH_GROUND = Path(__file__).resolve().parents[1] / "docs/evidence/path_ground_2026-12-26.json"
+
+
+def path_ground_findings(targets, strategy, path_ground=PATH_GROUND):
+    """What the path check says about each target's path under this strategy: (beneath along the path, not checked).
+
+    Both are lists of (tree, first vertex). The check models two kinds of path. A straight approach is looked up
+    by its spur. A planned approach is looked up by its spur and its standoff; the check stores one planned path
+    per spur and not its orientation, so the orientation is not compared. Every other path, and a spur the check
+    has no row for, is not checked. "Not checked" is not "clear"."""
+    document = json.loads(Path(path_ground).read_text(encoding="utf-8"))
+    straight = {(int(row["tree"]), int(row["first_vertex"])): row["class"] for row in document["straight"]["rows"]}
+    planned = {
+        (int(row["tree"]), int(row["first_vertex"]), round(float(row["standoff_m"]), 6)): row["class"]
+        for row in document["planned"]["rows"]
+    }
+    mode = (strategy or {}).get("mode", "straight")
+    along, unchecked = [], []
+    for target in targets:
+        key = (int(target["target_tree_index"]), int(target["component_first_vertex"]))
+        if mode == "straight":
+            found = straight.get(key)
+        elif mode == "planned_pose_standoff" and target.get("planned_final_tool_quat_wxyz") is not None:
+            found = planned.get((*key, round(float(strategy["standoff_m"]), 6)))
+        else:
+            found = None
+        if found is None:
+            unchecked.append(key)
+        elif found == "beneath_along_path":
+            along.append(key)
+    return along, unchecked
+
+
+def refuse_path_beneath_ground(targets, strategy, allow, path_ground=PATH_GROUND):
+    """Stop a batch with a path that takes the robot beneath the ground on the way, unless that is the point.
+
+    The home screen (``refuse_beneath_ground``) finds a robot that starts beneath the ground. This finds one that
+    starts above it and goes beneath it later. On December 26, 2026 no modelled path does, so this refuses
+    nothing today. A path the check did not model is not refused: it is listed in the plan as not checked."""
+    along, unchecked = path_ground_findings(targets, strategy, path_ground)
+    if along and not allow:
+        listed = ", ".join(f"tree{tree} {vertex}" for tree, vertex in along)
+        raise ValueError(
+            f"The path check takes the robot beneath the orchard's ground on the way for: {listed}. "
+            "Pass --allow-beneath-ground only if that is the point of the run."
+        )
+    return {
+        "check": "docs/evidence/path_ground_2026-12-26.json",
+        "mode": (strategy or {}).get("mode", "straight"),
+        "beneath_along_path": [list(key) for key in along],
+        "not_checked": [list(key) for key in unchecked],
+        "checked": len(targets) - len(unchecked),
+        "allowed": bool(allow),
+        "scope": "the planner's model of the path, not recorded motion; a planned path is matched by spur and standoff",
+    }
+
+
 def _strategy_row(strategy, target):
     """The strategy as frozen in one plan row; a planned approach carries this target's own orientation."""
     row = {k: v for k, v in strategy.items() if k != "frames"}
@@ -680,7 +739,7 @@ def main():
     parser.add_argument(
         "--allow-beneath-ground",
         action="store_true",
-        help="Run a target the ground screen puts the robot beneath the ground for; refused otherwise",
+        help="Run a target that the ground screen or the path check puts beneath the ground; refused otherwise",
     )
     args = parser.parse_args()
     placement = None
@@ -695,6 +754,9 @@ def main():
     if args.targets_file is not None:
         targets, provenance = load_targets(args.targets_file)
         provenance["ground_screen"] = refuse_beneath_ground(targets, args.allow_beneath_ground)
+        provenance["path_ground"] = refuse_path_beneath_ground(
+            targets, STRATEGIES.get(args.strategy) if args.strategy else None, args.allow_beneath_ground
+        )
 
     if args.submit:
         result = queue_batch(

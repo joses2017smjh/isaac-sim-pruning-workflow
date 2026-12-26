@@ -438,7 +438,9 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       for all 34 search candidates, frame by frame. None goes beneath the
       ground unless the robot starts beneath it (63 and 4, all already
       known), so the home screen misses nothing on those 478 paths. Modelled
-      paths, not recorded motion; nothing wired in.
+      paths, not recorded motion. Wired into the launcher the same afternoon,
+      as the user decided: a path that fails is refused, a path the check did
+      not model is listed as not checked. It refuses nothing today.
       [Section](GROUND_AUDIT_2026-11-25.md#december-26-a-ground-check-for-planned-paths).
 - [x] 8 mm is the gate's default centre limit (December 16, evening), as the
       fresh-closure protocol registered once W1 to W3 held: Python, C++ and

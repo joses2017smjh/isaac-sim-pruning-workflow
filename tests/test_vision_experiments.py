@@ -612,6 +612,86 @@ def test_the_launcher_refuses_a_target_that_puts_the_robot_beneath_the_ground(tm
     assert launcher.beneath_ground_targets(above) == []
 
 
+def test_the_launcher_refuses_a_path_that_goes_beneath_the_ground_on_the_way(tmp_path, scripts):
+    launcher, _ = scripts
+    check = tmp_path / "path_ground.json"
+    check.write_text(
+        json.dumps(
+            {
+                "straight": {
+                    "rows": [
+                        {"tree": 0, "first_vertex": 100, "class": "clear"},
+                        {"tree": 0, "first_vertex": 200, "class": "beneath_along_path"},
+                        {"tree": 0, "first_vertex": 530, "class": "beneath_from_home"},
+                    ]
+                },
+                "planned": {
+                    "rows": [
+                        {"tree": 0, "first_vertex": 100, "standoff_m": 0.06, "class": "beneath_along_path"},
+                        {"tree": 1, "first_vertex": 300, "standoff_m": 0.06, "class": "clear"},
+                    ]
+                },
+            }
+        )
+    )
+
+    def spur(tree, vertex, planned=False):
+        target = {"target_tree_index": tree, "component_first_vertex": vertex}
+        if planned:
+            target["planned_final_tool_quat_wxyz"] = [1.0, 0.0, 0.0, 0.0]
+        return target
+
+    straight, planned = launcher.STRATEGIES["baseline"], launcher.STRATEGIES["planned_pose"]
+    clear = launcher.refuse_path_beneath_ground([spur(0, 100)], straight, False, check)
+    assert (clear["beneath_along_path"], clear["not_checked"], clear["checked"]) == ([], [], 1)
+    with pytest.raises(ValueError, match="beneath the orchard's ground on the way for: tree0 200"):
+        launcher.refuse_path_beneath_ground([spur(0, 100), spur(0, 200)], straight, False, check)
+    allowed = launcher.refuse_path_beneath_ground([spur(0, 200)], straight, True, check)
+    assert allowed["beneath_along_path"] == [[0, 200]] and allowed["allowed"] is True
+    # A robot that starts beneath the ground is the home screen's finding, not this one's.
+    assert launcher.refuse_path_beneath_ground([spur(0, 530)], straight, False, check)["beneath_along_path"] == []
+    # The path depends on the strategy: the same spur is clear straight and beneath the ground as planned.
+    with pytest.raises(ValueError, match="tree0 100"):
+        launcher.refuse_path_beneath_ground([spur(0, 100, planned=True)], planned, False, check)
+    # Not checked is not clear, and it is not refused either: the plan says which paths the check did not model.
+    for targets, strategy in (
+        ([spur(1, 999)], straight),  # a spur the check has no row for
+        ([spur(1, 300)], planned),  # a planned approach with no planned orientation
+        ([spur(1, 300, planned=True)], {**planned, "standoff_m": 0.1}),  # another standoff than the one checked
+        ([spur(0, 100)], launcher.STRATEGIES["tool_axis_standoff"]),  # a path the check does not model
+    ):
+        record = launcher.refuse_path_beneath_ground(targets, strategy, False, check)
+        assert record["not_checked"] == [[targets[0]["target_tree_index"], targets[0]["component_first_vertex"]]]
+        assert (record["checked"], record["beneath_along_path"]) == (0, [])
+    assert launcher.refuse_path_beneath_ground([spur(1, 300, planned=True)], planned, False, check)["checked"] == 1
+    # A plan with no strategy is the straight baseline.
+    assert launcher.path_ground_findings([spur(0, 200)], None, check) == ([(0, 200)], [])
+
+
+def test_the_committed_path_check_refuses_nothing_today_and_names_what_it_did_not_check(scripts):
+    launcher, _ = scripts
+    evidence = Path(__file__).resolve().parents[1] / "docs/evidence"
+    document = json.loads((evidence / "path_ground_2026-12-26.json").read_text())
+    rows = document["straight"]["rows"] + document["planned"]["rows"]
+    assert len(rows) == 478 and not any(row["class"] == "beneath_along_path" for row in rows)
+    pool = [{"target_tree_index": row["tree"], "component_first_vertex": row["first_vertex"]} for row in rows[:444]]
+    record = launcher.refuse_path_beneath_ground(pool, launcher.STRATEGIES["baseline"], False)
+    assert (record["checked"], record["beneath_along_path"], record["not_checked"]) == (444, [], [])
+    # The planned register of September 27: the planned path to tree1 19444 is one the check did not model.
+    register = json.loads((evidence / "eval_targets_planned_pose_2026-09-27.json").read_text())["targets"]
+    planned = launcher.refuse_path_beneath_ground(register, launcher.STRATEGIES["planned_pose"], False)
+    assert planned["beneath_along_path"] == [] and [1, 19444] in planned["not_checked"]
+    assert planned["checked"] + len(planned["not_checked"]) == len(register)
+    # The spurs of the live-loop designs run straight, and their paths are checked and clear.
+    live = [
+        {"target_tree_index": tree, "component_first_vertex": vertex}
+        for tree, vertex in ((1, 14944), (1, 14884), (0, 8235))
+    ]
+    record = launcher.refuse_path_beneath_ground(live, launcher.STRATEGIES["baseline"], False)
+    assert (record["checked"], record["beneath_along_path"]) == (3, [])
+    assert launcher.beneath_ground_targets(live) == []
+
+
 def test_the_hold_sweep_strategy_is_the_jaw_hold_arm_under_its_own_protocol(scripts):
     launcher, _ = scripts
     reference = {k: v for k, v in launcher.STRATEGIES["planned_pose_jaw_hold"].items() if k != "name"}

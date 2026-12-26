@@ -136,6 +136,10 @@ Finished and published:
   beneath it, so the home screen misses nothing on those 478 paths. It checks
   the planner's model, not recorded motion, and nothing is wired into the
   launcher.
+  **Decided December 26, afternoon:** the user asked for the launcher to
+  refuse a path that fails. It does now
+  ([what it does with a path it has not checked](GROUND_AUDIT_2026-11-25.md#december-26-a-ground-check-for-planned-paths)).
+  It refuses nothing today.
 - **Blind ToF cycles per sensor.** One dead sensor is invisible to the gate
   by default (the documented non-stopping fault). **Built December 26 as an
   option, off by default**
