@@ -19,6 +19,15 @@ DEC 26 2026 — USER SAID "Continue through tasks and make sure to front load GP
       Clean-clone evidence, CPU job 22519129: off = 51,623/51,623 cycles (254 captures), 23/23 faults; on at 4 = 3/3
       one-sensor faults held at the 4th cycle, no recorded first hold moves, margin ONE cycle (limit 3 stops the
       Oct 6 sweep run on 36786). 22519065 and 22519108 are VOID (they read a registered run while it recorded).
+  7d29fdb: the result (protocol Submission + Result sections, verdict file, README/RESULTS/ROADMAP/PENDING rows).
+    CI green at 7d29fdb (Foundation, ROS 2 SIL, Pages).
+  STUDY GUIDE (private artifact) updated to version 22 (1798281866-74f2), pinned to 7d29fdb: new ch00 section
+    "December 26: the jaw reading runs live, and a per-sensor option"; "The next GPU decision" rewritten
+    (option (a) done; (b), (c) and a possible run with the per-sensor rule on all need a new budget); new ch03
+    section on the jaw reading in the live loop; ch02, ch09, ch10 and roadmap P2.1 no longer say the reading has
+    not run live. Sources in pruning_work/study_guide (pre-edit copy in backup_fb8de64/).
+  Practice_Website e2d2ebd + 43d648c: new public/learn/pruning/december-26.html, lessons 1 and 2 and the section
+    index updated, every pruning page links to it. The user's own push (teleop section) was fast-forwarded first.
   OPEN, the user's decisions: whether the per-sensor ToF rule becomes the default; the next GPU budget ((b) or (c)).
   OPEN, CPU, not started: a ground check for planned paths; smoothness on the mean action; P3.3 heartbeat/watchdog.
   TRAPS FOUND TODAY: /apps/slurm/bin/sbatch is a wrapper that word-splits quoted script arguments (pass text as a
@@ -127,7 +136,7 @@ DEC 16 2026 — USER SAID "lets do all 3" + learned work + Practice_Website + qu
       Study guide v18 (1797477432-87e0) pinned to fb8de64: fresh closures, 8 mm default, per-target side check,
         jerk follow-up under P6.2, the 530 ground stop under P0.6.
       LATER (~20:45, user: "add these to a artifact and the website"): guide v20 (1797483112-9d91), still pinned
-        to fb8de64: new ch00 sections "December 16: four results and three corrections" and "The next GPU
+        to fb8de64: new ch00 sections "December 16: four studies and three corrections" and "The next GPU
         decision" (all four registered studies, 8 mm cost on fresh AND seen data); four rows in the ch10 claims ledger; ch02 and ch10 no longer say the ranged rule is unbuilt.
         Practice_Website 71959dc + cd171e9: new public/learn/pruning/december-16.html (results, corrections, not done,
         next options without GPU figures), linked from every page header. Nothing submitted.
