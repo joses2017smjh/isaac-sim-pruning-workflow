@@ -1,3 +1,30 @@
+DEC 26 2026 — USER SAID "Continue through tasks and make sure to front load GPU usage" (read this first)
+  Read as approval of the Dec 16 option (a): a simulated jaw-range sensor plus a live run at 8 mm, cap 150 GPU-minutes
+  by reserved limits. NOT approved: (b) a second branch finder, (c) RL inside Isaac. Ask before any further GPU work.
+  Two departures from the offer, both written into the protocol: TWO registered runs (one kept cut, one refused), and
+  35-minute reservations (the offer said ~25 for the smoke). Reserved 105 of 150; used 50 min 23 s; no resubmission.
+  DONE (all pushed to develop):
+    963d872 simulated jaw-range sensor (sensors/jaw_range_sensor.py); 5ec2f7d recorder + relay node
+      (pruning_sil.jaw_range_relay, /pruning/sim/jaw_ranges_raw -> /pruning/jaw/ranges) + launcher/queue designs
+      jaw_reading_smoke and jaw_reading (A40 only).
+    60c3c2c registration: docs/EVAL_PROTOCOL_JAW_READING_LIVE_2026-12-26.md (L0-L4), tools/score_jaw_reading_live.py
+      (three states: supported / refuted / unscored), CPU evidence, smoke section.
+    Smoke (unregistered): batch jaw-reading-smoke-20261226, job 22518250, tree1 14884, 17:05 on cn-r-6.
+    Registered: batch jaw-reading-live-20261226, array 22518920 on cn-r-3. Run 0 (14944) 17/17 in 17:07. Run 1 (8235)
+      held on frame 72's bundle, jaw_reading_refused_during_closure, jaw 0.0, arm still from frame 73, 16:11.
+      Scored by CPU job 22518921 from a clean clone of 60c3c2c: L0-L4 ALL SUPPORTED.
+      Evidence: docs/evidence/jaw_reading_live_verdicts_2026-12-26.json (sha256 6bb48848...).
+    156a0e7 + 66afc69: optional per-sensor ToF rule (tof_sensor_missing_frames, OFF by default) in the Python
+      reference, the C++ gate and the node; tools/replay_tof_per_sensor.py; validate_safety_gate.py --tof-per-sensor.
+      Clean-clone evidence, CPU job 22519129: off = 51,623/51,623 cycles (254 captures), 23/23 faults; on at 4 = 3/3
+      one-sensor faults held at the 4th cycle, no recorded first hold moves, margin ONE cycle (limit 3 stops the
+      Oct 6 sweep run on 36786). 22519065 and 22519108 are VOID (they read a registered run while it recorded).
+  OPEN, the user's decisions: whether the per-sensor ToF rule becomes the default; the next GPU budget ((b) or (c)).
+  OPEN, CPU, not started: a ground check for planned paths; smoothness on the mean action; P3.3 heartbeat/watchdog.
+  TRAPS FOUND TODAY: /apps/slurm/bin/sbatch is a wrapper that word-splits quoted script arguments (pass text as a
+    file); tools/export_gate_parity.py --roots artifacts takes in runs that are still recording (leave the batch out);
+    the depth-env ruff formatter disagrees with CI on tools/score_control_rerun.py (format-check changed files only).
+
 DEC 16 2026 — USER SAID "lets do all 3" + learned work + Practice_Website + quota (read this first)
   The three decisions, all YES: (1) ToF ground switch becomes the default, (2) the gate refuses a cut with other wood
   between the jaws (build the centred-spur rule into the gate), (3) test the wider 8 mm centre limit.

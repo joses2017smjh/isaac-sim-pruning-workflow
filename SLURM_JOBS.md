@@ -1052,3 +1052,49 @@ were allowed onto `dgxh` as well.
 | `22431279` | Harness, jaw presence and the jaw reading on, rerun at `ad89b04` | COMPLETED in 23:44. Jaw reading: 53,733 of 53,733 cycles in 261 scenarios, short jaws refused in all 87 closure captures (48 held-out, 39 design), 3 of 3 input faults held. Jaw presence: every check passed, no late commands |
 | `22434017` | Build, tests and harness with the reading off, at `38af092` (8 mm default) | COMPLETED in 11:25. 35 of 35 C++ tests; 48,223 of 48,223 cycles; 23 of 23 faults held; no late commands |
 | `22434018` | Build, tests and harness with jaw presence and the jaw reading on, at `38af092` (8 mm default) | COMPLETED in 23:51. Same counts as `22431279`: 53,733 of 53,733 cycles in 261 scenarios, 87 of 87 short jaws refused, 3 of 3 input faults held; jaw presence passed |
+
+### The jaw reading in a live run (submitted and scored December 26)
+
+On December 25 the user answered "Continue through tasks and make sure to
+front load GPU usage" to the December 16 offer of a simulated jaw-range sensor
+and a live run at 8 mm. That is read as approval of that option at 150
+GPU-minutes, counted by reserved time limits
+([protocol](docs/EVAL_PROTOCOL_JAW_READING_LIVE_2026-12-26.md)). Reserved: 105.
+Used: 50 min 23 s.
+
+CPU checks before any GPU time, none of them scored:
+
+| Job | What | Outcome |
+|---|---|---|
+| `22517876` | The simulated sensor against the stored offline casts, at `963d872` | COMPLETED in 10:43. **Void:** the check tool shared one sensor between captures with different jaw rolls. Cited nowhere |
+| `22517985`, `22517986` | Rehearsal of the live loop's ROS 2 side on one recording of each spur, from the working tree | COMPLETED in 2:16 and 3:38. Dry runs, not evidence |
+| `22518264` | The sensor check again, from a clean clone of `5ec2f7d` | COMPLETED in 12:08. 900,017 of 900,018 beam sides identical over 50,001 readings; no answer of the rule changes |
+| `22518265` | The two rehearsals, from a clean clone of `5ec2f7d`, with the real relay and C++ gate | COMPLETED in 10:03. 14944 closes; 8235 is held on frame 72's bundle with `jaw_reading_refused_during_closure` |
+
+Smoke run, unregistered and never scored:
+
+| Job | What | Outcome |
+|---|---|---|
+| `22518249` | CPU build of the ROS 2 packages for `jaw-reading-smoke-20261226`, from `5ec2f7d` | COMPLETED in 2:18 |
+| `22518250` | Simulator smoke on tree1 14884, the registered condition otherwise, A40 (`cn-r-6`), 35-minute limit | 17:05. FAILED is the runner's exit for a run that does not pass 17 of 17: it failed `piece_dropped_after_release` only, as this spur did on December 16. Every criterion written beforehand was met |
+| `22518251` | CPU: the scorer's functions on the smoke capture | COMPLETED in 42 s. L0, L3 and L4 conditions held |
+
+Registered jobs, from `60c3c2c`:
+
+| Job | What | Outcome |
+|---|---|---|
+| `22518919` | CPU build of the ROS 2 packages from the frozen code | COMPLETED in 2:49 |
+| `22518920_0` | Kept run, tree1 14944, A40 (`cn-r-3`), 35-minute limit | COMPLETED in 17:07. 17 of 17 |
+| `22518920_1` | Refused run, tree0 8235, A40 (`cn-r-3`), 35-minute limit | 16:11. FAILED is the expected exit: the gate held before the jaw moved, so the run cannot pass the grader |
+| `22518921` | CPU scoring of both, from a clean clone of `60c3c2c` | COMPLETED in 27 s. L0 to L4 supported. [Result](docs/EVAL_PROTOCOL_JAW_READING_LIVE_2026-12-26.md#result--december-26-2026) |
+
+### Optional per-sensor ToF rule (CPU, December 26)
+
+No GPU. [Section](docs/ROS2_SIL.md#december-26-an-optional-per-sensor-tof-rule).
+
+| Job | What | Outcome |
+|---|---|---|
+| `22518625`, `22518653` | Build, tests and a short harness run of the uncommitted change | COMPLETED in 1:53 and 2:05. Dry runs, not evidence |
+| `22519065` | Export, replay and harness from a clean clone of `156a0e7` | Cancelled by its submitter after 3:09. **Void:** its export took in one frame of registered run `22518920_0` while that run was recording |
+| `22519108` | The same, meant to leave that batch out | Cancelled after 1:59. **Void:** the cluster's `sbatch` wrapper split a quoted argument, so nothing was left out and 51 frames of the same run were taken in |
+| `22519129` | The same, with the note passed as a file and the batch left out | COMPLETED in 12:51. 51,623 of 51,623 cycles with the rule off; 23 of 23 faults; with the rule on, 3 of 3 one-sensor faults held at the fourth cycle and 6 of 6 affected recordings matched |

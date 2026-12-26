@@ -310,3 +310,108 @@ Counted by reserved time limits, one GPU per run.
 
 The smoke run used 17 of its 35 reserved minutes. Scoring, the offline cast and
 every check listed under "What has already been seen" are CPU only.
+
+## Submission — December 26, 2026
+
+The smoke run met its written criteria, and this protocol, the scorer and the
+CPU evidence were pushed as `60c3c2c` at about 01:31 PST. CI was green there.
+At 01:33 a guarded script froze batch `jaw-reading-live-20261226` from
+`60c3c2c` and submitted it. The script refuses unless the working tree is that
+commit, pushed and clean, this protocol has no unfilled text, and no run code
+differs from `5ec2f7d`, the commit the smoke run tested.
+
+| Job | What |
+|---|---|
+| `22518919` | CPU: builds the ROS 2 packages from the frozen code |
+| `22518920` | GPU array, two tasks, one at a time, A40 only, 35 minutes each: 70 GPU-minutes reserved |
+| `22518921` | CPU, after both tasks whatever their outcome: from a clean clone of `60c3c2c`, the offline cast at the recorded poses, then the committed scorer |
+
+Reserved in all: 35 (smoke) + 70 = 105 of 150 GPU-minutes.
+
+## Result — December 26, 2026
+
+Both runs ran on one A40 (`cn-r-3`) from the frozen `60c3c2c` snapshot: the
+kept run from 01:46 to 02:03 (17 min 7 s) and the refused run from 02:03 to
+02:19 (16 min 11 s), **33 GPU-minutes**. With the smoke run the experiment used
+50 GPU-minutes of the 105 reserved. Nothing was resubmitted. CPU job
+`22518921` (dgxh-1, 27 s) scored them from a clean clone of `60c3c2c`. The
+files are copied unchanged:
+
+- [verdicts](evidence/jaw_reading_live_verdicts_2026-12-26.json) (sha256
+  `6bb48848…`);
+- the [summary of the offline cast](evidence/jaw_reading_live_jaw_beams_summary_2026-12-26.json)
+  (`b65fa9a4…`). The cast itself (`41917994…`) stays in
+  `pruning_work/jaw_sensor_20261225/scored_60c3c2c_22518921/`.
+
+Slurm lists the refused run as failed. The runner exits non-zero for any run
+that does not pass all 17 checks, which is what L2 predicts for it. Both runs
+recorded all 200 frames, and both are scored.
+
+| Prediction | Verdict | Count |
+|---|---|---|
+| L0 — each run is what its row says | **supported** | In both runs: the configuration check passed; 201 of 201 bundles carried a reading and 201 of 201 decisions had the reading on; no input fault; the relay received 201, relayed 201, rejected none; 201 log lines |
+| L1 — the kept spur is cut | **supported** | 14944 passed 17 of 17. The gate never held, the gated jaw reached 1.0 and the piece was released after frame 77. The reading was accepted on 12 cycles, and no decision authorized closure without it |
+| L2 — the refused spur is not cut | **supported** | 8235: first hold on frame 72's bundle, `jaw_reading_refused_during_closure`, three spur beams and three foreign. Gated jaw 0.0 in every cycle. Never released; the piece at its starting pose in 200 of 200 frames; every frame after the hold in `stopped_failure` |
+| L3 — live, the node decides what the reference decides | **supported** | 0 of 200 cycles differ in each run. On 8235 the reference holds on the same bundle for the same reason |
+| L4 — the published readings are the offline cast | **supported** | 14944: 1,404 of 1,404 beam sides identical on the 78 cycles before the release (the 122 after it are not compared, as registered). 8235: 3,600 of 3,600 on all 200 cycles |
+
+**Reported without a prediction.**
+
+| | Kept (14944) | Refused (8235) |
+|---|---|---|
+| First accepted reading, by the frame whose bundle it was | 66 | 64, once: two spur beams and nothing else, the mouth still 18 mm from the spur. Closure was never authorized |
+| Release | after frame 77, as on November 5 | none |
+| Hold | none | frame 72, as in ten of the eleven recordings |
+| Tool travel after the hold | not applicable | 0.0 mm |
+| Sensor read time: median, 95th percentile, largest | 8.5, 9.7, 13.9 ms | 9.7, 9.9, 15.5 ms |
+| Round trip on the 200 frame cycles: median, 95th percentile, largest | 2.2, 8.7, 15.5 ms | 4.0, 10.2, 34.3 ms |
+| Round trip of the preview bundle | 1.40 s | 1.36 s |
+| Wall time | 17 min 7 s | 16 min 11 s |
+
+The 8235 row's accepted reading and the per-frame round trips were read from
+the runs' decision logs and frame records afterwards; the scorer's file holds
+the rest.
+
+**What it means.** By the registered reading of "all five hold": in
+simulation, the gate's jaw reading works as a live input. A sensor inside the
+running simulation published the reading, the C++ gate acted on it in closed
+loop, a known cut went through, and another was stopped before the jaw moved,
+with the arm motionless from the next frame. The node's live decisions were
+the Python reference's on every cycle, including the 127 after the first hold,
+which no earlier check had covered. "Nothing publishes the reading" is no
+longer true for the simulation. It is still true for hardware.
+
+**What the refused run cost.** The grader counts 8235's cut as a success: it
+passed 17 of 17 in process on December 16. With the reading on, the gate stops
+it, so this run fails eight checks, all of them the ones that need a
+detachment and a return home. That is the policy chosen on December 16 doing
+what it was chosen to do, at the price this protocol named. It is not evidence
+that refusing this cut is right.
+
+**What it does not show** is unchanged from the section above: one run per
+spur, both spurs seen before, an ideal sensor that reads the simulator's own
+meshes, and a limit chosen after seeing these spurs. It is not a success rate
+and not a test of the 8 mm limit.
+
+**Notes on this record.**
+
+1. *What "round trip" measures.* The smoke section calls its 1.7 ms figure the
+   time "from sensor publish to gated command". More exactly, the recorder's
+   clock starts when it has published a cycle's whole bundle (the jaw reading
+   is the second-to-last message) and stops when the gated command arrives. It
+   does not include the sensor's read time. The 1.4 s maximum in the smoke
+   section is the preview bundle, the first exchange with the ROS 2 graph; on
+   the smoke run's 200 frame cycles the largest was 13.9 ms.
+2. *The runs were watched.* The gate's decision log of each run was read while
+   it ran, at its closing cycles. The scorer was already committed, and
+   nothing was changed.
+3. *An unrelated job read the kept run while it was recording.* Two CPU jobs
+   for a different change, the per-sensor ToF rule (`22519065` and `22519108`),
+   rebuilt gate cycles from all of `artifacts/` and took in the kept run's
+   first 1 and 51 frames. Both were cancelled, their output is marked void and
+   cited nowhere, and the job was rerun with this batch left out. They read ToF
+   grids and poses for another tool. Nothing from them reached this scorer.
+4. *`develop` moved during the refused run.* `156a0e7` and `66afc69`, the
+   per-sensor ToF rule (off by default), were pushed at 02:11. The batch ran
+   from its frozen copy of `60c3c2c` and was scored from a clean clone of
+   `60c3c2c`; neither commit is in either.

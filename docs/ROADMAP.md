@@ -444,8 +444,21 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       with it off, the node and today's reference both reproduced all 48,223
       stored verdicts. Not yet fed by a simulated sensor.
       [Section](ROS2_SIL.md#december-16-the-ranged-jaw-reading-in-the-gate).
-- [ ] Publish the jaw-range reading from the simulated tool, so a live run can
-      use the gate's new input (needs GPU time; not asked for).
+- [x] Publish the jaw-range reading from the simulated tool, so a live run can
+      use the gate's new input (registered and scored December 26). A
+      simulated sensor casts the nine beams inside the running simulation and
+      a relay hands them to the C++ gate. Two runs at 8 mm: 14944 passed
+      17/17, and 8235 was held before the jaw moved, with the arm motionless
+      from the next frame. All five predictions supported, 50 GPU-minutes.
+      One run per spur, both seen before, an ideal sensor.
+      [Result](EVAL_PROTOCOL_JAW_READING_LIVE_2026-12-26.md#result--december-26-2026).
+- [x] An optional per-sensor ToF rule (December 26): one dead sensor can stop
+      the arm, where the pooled rule lets it carry on. Off by default; on at
+      4 cycles it changes no recorded first hold, by a margin of one cycle.
+      CPU replay and injected faults only.
+      [Section](ROS2_SIL.md#december-26-an-optional-per-sensor-tof-rule).
+- [ ] Decide whether the per-sensor ToF rule becomes the default, and run it
+      once in the simulator if so (the user's decision; needs GPU time).
 - [x] A learned seed (registered and scored December 16): a small network
       finds the cut point in the first wrist image, trained on one tree's
       recordings and tested offline on the other's. It hit 1 of 25 and 1 of

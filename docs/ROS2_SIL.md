@@ -566,6 +566,28 @@ test.
 Two live runs, one cut the rule keeps and one it refuses, are registered in the
 [protocol](EVAL_PROTOCOL_JAW_READING_LIVE_2026-12-26.md).
 
+**Result (December 26).** Both ran in Isaac Sim on an A40 from the frozen
+`60c3c2c`, and all five registered predictions are supported
+([result](EVAL_PROTOCOL_JAW_READING_LIVE_2026-12-26.md#result--december-26-2026),
+[verdicts](evidence/jaw_reading_live_verdicts_2026-12-26.json)):
+
+| | Kept: tree1 14944 | Refused: tree0 8235 |
+|---|---|---|
+| Bundles with a reading, and decisions with the reading on | 201 / 201 | 201 / 201 |
+| What the gate did | never held; accepted the reading on 12 cycles | held on frame 72's bundle, `jaw_reading_refused_during_closure`, three spur beams and three foreign |
+| Gated jaw | reached 1.0 | 0.0 in every cycle |
+| The piece | released after frame 77 | at its starting pose in 200 of 200 frames |
+| The arm after the decision | cut, retreated, home | motionless from frame 73 (`stopped_failure`) |
+| Grader | 17 of 17 | fails, as it must: no detachment |
+| Node against the Python reference, live cycles | 0 of 200 differ | 0 of 200 differ |
+| Published readings against the offline cast, beam sides | 1,404 of 1,404 before the release | 3,600 of 3,600 |
+| Sensor read time, median | 8.5 ms | 9.7 ms |
+
+One run per spur, both spurs seen before, with a sensor that reads the
+simulator's own meshes exactly. It shows the path works in closed loop in
+simulation. It is not a success rate, not a test of the 8 mm limit, and not a
+hardware result.
+
 ### December 26: an optional per-sensor ToF rule
 
 Since November 5 the fault table has carried one fault that does not stop the

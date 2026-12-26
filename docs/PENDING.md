@@ -98,6 +98,12 @@ Finished and published:
   ([section](ROS2_SIL.md#december-16-the-ranged-jaw-reading-in-the-gate)).
   Still open: nothing publishes the reading in a live run, and the 8 mm default
   waits for the fresh-closures verdict.
+  **Done December 26:** a simulated sensor publishes the reading and the gate
+  acted on it in two live runs, one cut kept and one refused
+  ([result](EVAL_PROTOCOL_JAW_READING_LIVE_2026-12-26.md#result--december-26-2026)).
+  The 8 mm default was settled on December 16. Still open: the sensor is
+  ideal geometry, the reading stays off by default, and no hardware sensor
+  exists.
 - **The cut closes near the jaw tips (found November 25).** In the nine usable
   runs of the mouth study the spur's centre was 9.4 to 12.8 mm ahead of the mouth
   centre when the cut became ready. Whether to change the approach so it closes
