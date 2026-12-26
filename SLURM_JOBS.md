@@ -1116,3 +1116,12 @@ No GPU. [Protocol and result](docs/EVAL_PROTOCOL_JERK_MEAN_ACTION_2026-12-26.md#
 |---|---|---|
 | CPU worker `145` | Pilot on development seeds 3 and 4, from the working tree | 5.7 minutes. Not registered, never scored; it set the predictions |
 | `22520271` | Seeds 301 to 305 and the registered scorer, from a clean clone of `42e373a` | COMPLETED in 14:06. M0 to M6 supported |
+
+### Gate-loss rehearsal (CPU, December 26)
+
+No GPU. [Section](docs/ROS2_SIL.md#december-26-what-the-arm-side-does-when-the-gate-dies).
+
+| Job | What | Outcome |
+|---|---|---|
+| `22520736` | `tools/rehearse_gate_loss.py` in the SIL container, from the working tree, before the tool was committed | COMPLETED in 3:54. A dry run, not evidence |
+| `22520817` | The same from a clean clone of `4157bc0` | COMPLETED in 3:54. In the container, 38 Python and 40 C++ tests passed; all nine checks hold |

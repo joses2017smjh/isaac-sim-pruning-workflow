@@ -653,6 +653,86 @@ What this does not show:
 Evidence: [replay](evidence/tof_per_sensor_replay_2026-12-26.json) ·
 [node harness](evidence/tof_per_sensor_harness_2026-12-26.json).
 
+### December 26: what the arm side does when the gate dies
+
+Since November 5 the gated command is the only command the simulated arm
+obeys. That leaves a question the gate cannot answer about itself: what
+happens when the gate stops answering. The simulator's arm side
+(`RosControllerProxy` in `hpc/inner/ros2_loop_bridge.py`) already had an
+answer. No test touched it, and no gate had ever been killed.
+
+**What the code does.** For each sensor bundle the arm side waits for the
+gate's command, jaw command and decision, and for the controller's evidence.
+If any is missing when the wait ends (`PRUNING_ROS2_WAIT_S`, 120 s), it stops
+for the rest of the run:
+
+- the command it returns is the pose the arm is measured at, with the reason
+  `ros2_loop_timeout`;
+- it publishes no further bundle, so nothing can answer it again;
+- the jaw command stays where the gate last put it.
+
+A graph that never connects fails earlier. The recorder waits for the
+controller and the gate before it builds the arm side
+(`PRUNING_ROS2_GRAPH_WAIT_S`, 900 s). A failure there ends the run as a
+runtime failure before its frame loop, the only place a command is applied.
+
+**Tests.** `tests/test_ros2_loop_gate_loss.py` pins this with a fake bridge
+and no ROS 2:
+
+- an unanswered bundle gives a hold at the measured pose;
+- the hold is latched, and nothing more is published even if answers resume;
+- the jaw command is frozen;
+- a gate that refuses is passed on with the gate's own reason, not as a
+  timeout.
+
+**A rehearsal with a real gate death.** `tools/rehearse_gate_loss.py` runs
+three scenarios in the SIL container on CPU, on the first 90 frames of the
+recorded capture of the known cut (14944). Each scenario has its own
+controller and C++ gate, and is driven through the two classes the simulator
+uses. CPU job `22520817`, from a clean clone of `4157bc0`:
+
+| Scenario | What happened |
+|---|---|
+| Nothing killed | The gate answered 91 of 91 bundles, and its jaw command went on to fully closed |
+| The gate killed after 77 decisions, with the jaw two thirds closed | The bring-up killed its own gate child (SIGKILL, return code −9). The next bundle went unanswered. The arm side waited its 60 s and then stopped: all 14 commands from there on were the measured pose (offset 0), with `ros2_loop_timeout`. It had published 78 bundles and published no more. The jaw command stayed at 0.667 |
+| No gate at all | The graph did not connect within 30 s: one controller, no gate. No bundle was published |
+
+All nine of the tool's checks hold. Up to the kill, the gate answered the 77
+bundles as it did with nothing killed: the same decisions, and commands that
+differ by 0.
+
+**The kill switch.** `live_bringup --kill-gate-after-decisions N` is fault
+injection, and it is off at its default of 0. With N above 0 the bring-up
+kills the gate child it started, by its handle, once N decisions are logged,
+and its summary says when. The live job passes the flag only for a run whose
+plan names `gate_kill_after_decisions`. No design does, so no live run can
+turn it on today.
+
+What this does not show:
+
+- **Not an arm standing still.** The rehearsal replays recorded poses, which
+  do not respond to commands, and no physics runs. It shows what the arm side
+  is told to do.
+- **Not a real-time bound.** The loop is lockstep: no simulated time passes
+  while the arm side waits. So "it stops on the first unanswered bundle" is
+  true by construction. The wait itself is wall-clock time, 120 s in a live
+  run and 60 s here, and a real arm would spend it with no fresh command.
+- **The wait is long against what has been recorded.** In the 23 stored live
+  runs that recorded timing (5,222 answered bundles), the slowest answer took
+  1.63 s, on a run's first bundle. No stored run has timed out. A shorter wait
+  is a change to what stops the arm, and it is not made here.
+- **Not a watchdog on the actuator side.** This is the simulator's own wait.
+  A real driver needs its own deadline, and the gate is neither
+  lifecycle-managed nor behind a standard control interface. None of that is
+  built.
+- **Only the gate's death was rehearsed.** The wait covers a missing answer
+  from either node. A dead controller, a dead relay and a gate that hangs
+  without dying were not run.
+- **No simulator run.** Killing the gate in a live run needs GPU time that
+  has not been approved.
+
+Evidence: [rehearsal](evidence/gate_loss_rehearsal_2026-12-26.json).
+
 ## Running it
 
 Everything runs in an Apptainer image built from the official ROS 2 Humble

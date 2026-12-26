@@ -145,6 +145,17 @@ Finished and published:
   one cycle, the limit was kept after seeing those recordings, and no simulator
   run has had the rule on. Open: whether it becomes the default (the user's
   decision) and how often a real sensor drops out.
+- **Who stops the arm when the gate dies.** The simulator's arm side holds
+  at the measured pose once a bundle goes unanswered, and stays held.
+  **Tested and rehearsed December 26, on CPU**
+  ([what was run and what it cannot show](ROS2_SIL.md#december-26-what-the-arm-side-does-when-the-gate-dies)):
+  with the gate killed mid-closure in the container, every later command was
+  a hold and no further bundle was published. This is the simulator's own
+  wait (120 s of wall-clock time in a live run), not a deadline on the
+  actuator side. Open: the same kill in a live simulator run (needs GPU time
+  and a protocol; the switch exists and is off), whether the wait should be
+  shorter (the slowest of 5,222 recorded answers took 1.63 s), and the rest
+  of the hardening.
 - **Pixel-centre convention (measured November 22).** The jaw self-mask and
   the depth-aware check treat pixel index u as continuous u + 0.5, which the
   renderer's camera and every mask-fidelity check support. The point tracker

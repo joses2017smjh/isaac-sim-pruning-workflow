@@ -47,8 +47,16 @@ DEC 26 2026 — USER SAID "Continue through tasks and make sure to front load GP
     limit keeps the noise out of the states the mean sees. Scope (dated note under the Result): a REWARD term under
     this sampled-action, group-relative update; a term read on a noise-free rollout would cancel in the advantage
     (tested), so the levers left are less noise, or a smoothness term in the loss on the mean itself.
-  OPEN, not started: P3.3 heartbeat/watchdog (its pass test kills the gate in a simulator run: needs a GPU budget;
-    a CPU-only watchdog slice with a container rehearsal is possible).
+  4157bc0 (code, CI green) + the commit after it (evidence, docs): WHAT THE ARM SIDE DOES WHEN THE GATE DIES (P3.3,
+    CPU slice). The hold was already in RosControllerProxy; now tested (tests/test_ros2_loop_gate_loss.py) and
+    rehearsed with a real gate death (tools/rehearse_gate_loss.py, CPU job 22520817, clean clone of 4157bc0): gate
+    SIGKILLed by live_bringup --kill-gate-after-decisions 77 (OFF by default; the live sbatch passes it only for a
+    plan field no design sets) -> next bundle unanswered, 14/14 later commands hold at the measured pose, nothing
+    more published, jaw frozen at 0.667; no gate -> graph never connects, 0 bundles. 9/9 checks hold.
+    LIMITS: open loop + lockstep (not an arm standing still, not a real-time bound); the wait is 120 s wall clock
+    (slowest of 5,222 recorded answers: 1.63 s). No gate/controller/recorder code changed.
+  OPEN (P3.3 stays open): the live gate kill in the simulator (needs GPU approval + a protocol + one design row);
+    actuator-side deadline, lifecycle gate, ros2_control: not started.
   TRAPS FOUND TODAY: /apps/slurm/bin/sbatch is a wrapper that word-splits quoted script arguments (pass text as a
     file); tools/export_gate_parity.py --roots artifacts takes in runs that are still recording (leave the batch out);
     the depth-env ruff formatter disagrees with CI on tools/score_control_rerun.py (format-check changed files only).

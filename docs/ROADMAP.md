@@ -467,6 +467,17 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       [Section](ROS2_SIL.md#december-26-an-optional-per-sensor-tof-rule).
 - [ ] Decide whether the per-sensor ToF rule becomes the default, and run it
       once in the simulator if so (the user's decision; needs GPU time).
+- [x] What the arm side does when the gate dies (December 26, CPU): tests
+      for a hold that was already there, a kill switch in the bring-up that
+      is off by default, and a rehearsal with a real gate death. The arm
+      side held at the measured pose from the first unanswered bundle and
+      published nothing more. Open loop and lockstep: not an arm standing
+      still, and not a real-time bound.
+      [Section](ROS2_SIL.md#december-26-what-the-arm-side-does-when-the-gate-dies).
+- [ ] Kill the gate in a live simulator run (needs GPU time and a registered
+      protocol). The rest of that hardening is not started: a deadline on
+      the actuator side, a lifecycle-managed gate, a standard control
+      interface.
 - [x] A learned seed (registered and scored December 16): a small network
       finds the cut point in the first wrist image, trained on one tree's
       recordings and tested offline on the other's. It hit 1 of 25 and 1 of
