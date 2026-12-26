@@ -432,6 +432,14 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       short jaw and other wood. 6 mm would have stopped 8175's real cut again
       (spur 7.1 mm off centre). Same spurs, new runs; not new geometry.
       [Protocol and result](EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md#result--december-16-2026).
+- [x] A ground check for planned paths (December 26, CPU), the item the
+      ground audit left open. `tools/check_path_ground.py` follows the
+      planner's straight path for all 444 pool spurs and its planned path
+      for all 34 search candidates, frame by frame. None goes beneath the
+      ground unless the robot starts beneath it (63 and 4, all already
+      known), so the home screen misses nothing on today's paths. Modelled
+      paths, not recorded motion; nothing wired in.
+      [Section](GROUND_AUDIT_2026-11-25.md#december-26-a-ground-check-for-planned-paths).
 - [x] 8 mm is the gate's default centre limit (December 16, evening), as the
       fresh-closure protocol registered once W1 to W3 held: Python, C++ and
       the node parameter together. The reading itself stays off by default.

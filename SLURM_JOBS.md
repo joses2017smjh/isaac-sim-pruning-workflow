@@ -1098,3 +1098,12 @@ No GPU. [Section](docs/ROS2_SIL.md#december-26-an-optional-per-sensor-tof-rule).
 | `22519065` | Export, replay and harness from a clean clone of `156a0e7` | Cancelled by its submitter after 3:09. **Void:** its export took in one frame of registered run `22518920_0` while that run was recording |
 | `22519108` | The same, meant to leave that batch out | Cancelled after 1:59. **Void:** the cluster's `sbatch` wrapper split a quoted argument, so nothing was left out and 51 frames of the same run were taken in |
 | `22519129` | The same, with the note passed as a file and the batch left out | COMPLETED in 12:51. 51,623 of 51,623 cycles with the rule off; 23 of 23 faults; with the rule on, 3 of 3 one-sensor faults held at the fourth cycle and 6 of 6 affected recordings matched |
+
+### Ground check for planned paths (CPU, December 26)
+
+No GPU. [Section](docs/GROUND_AUDIT_2026-11-25.md#december-26-a-ground-check-for-planned-paths).
+
+| Job | What | Outcome |
+|---|---|---|
+| `22519873` | `tools/check_path_ground.py` from the working tree, before the tool was committed | COMPLETED in 2:53. A dry run, not evidence |
+| `22519959` | The same from a clean clone of `ab9eaaa` | COMPLETED in 2:25. Straight path: 381 of 444 clear, 63 beneath from home, 0 beneath only along the path. Planned path: 30 of 34 clear, 4 beneath from home, 0 along the path. Home frame equal to the committed screen on 444 of 444 spurs |

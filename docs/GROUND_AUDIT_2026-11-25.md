@@ -190,6 +190,74 @@ The first registered runs with the ground on by default, and one simulator run
 on 530 that tests the replay's frame-0 stop, are in the
 [fresh-closures protocol](EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md).
 
+## December 26: a ground check for planned paths
+
+The screen above tests the home pose only, and "Not done" lists a ground check
+of a planned path. This section adds one. The sections above are as they were.
+
+`tools/check_path_ground.py` follows the planner's model of a path frame by
+frame and asks the screen's question at every frame: is any link hull, the
+tool point, the jaw mouth or the wrist camera beneath the ground? It rebuilds
+each path with the planner's own functions and inverse kinematics, and
+`tools/known_map_planner.py` is unchanged. It covers the two kinds of path the
+planner models.
+
+| Path | Paths | Clear | Beneath from home | Beneath only along the path |
+|---|---|---|---|---|
+| Straight approach and retreat, one for every spur of the pool | 444 | 381 | 63 | **0** |
+| Planned, re-oriented approach and retreat, one for every candidate of the [October 4 search](evidence/search_known_map_planner_2026-10-04.json) | 34 | 30 | 4 | **0** |
+
+([Evidence](evidence/path_ground_2026-12-26.json), clean clone at `ab9eaaa`,
+CPU job `22519959`.)
+
+**No modelled path goes beneath the ground unless the robot starts beneath
+it.** For these paths the home screen misses nothing, so the launcher's
+refusal, which reads the screen, already covers them.
+
+- **The 63 are the screen's 63.** At the home frame this tool names the same
+  parts as the committed screen for all 444 spurs.
+- **The four planned candidates are already known.** They are 3721 and 4438 on
+  tree0 and 3433 and 3673 on tree1, beneath the ground at every frame of their
+  planned path. The audit above found all four in recordings. The search kept
+  them because the planner has no ground.
+- **The straight path never comes nearer the ground than home does.** On all
+  381 clear straight paths the point nearest the ground is at the home pose.
+  One spur is clear by very little: with tree1 2183 at the target point, the
+  home camera is 2.7 mm above the ground. 13 are clear by less than 50 mm and
+  27 by less than 100 mm.
+- **A planned path can come nearer.** On 9 of the 30 clear planned paths some
+  part is nearer the ground on the way than at home. The nearest is the camera
+  on tree0 7760, 24.3 mm above the ground during the approach; one path is
+  under 50 mm and two are under 100 mm.
+
+**Checks of the tool, all in the evidence file.** The home frame equals the
+committed screen on 444 of 444 spurs, part for part. All 34 rebuilt planned
+paths have the frame counts and the rotation the search stored. The planner's
+file has the hash the search recorded. The inverse kinematics reached every
+pose within 1.3 µm. And `tests/test_check_path_ground.py` runs the tool on a
+hand-built ground that a path crosses on the way in, and on one it crosses only
+on the way back, because a count of zero means little from a tool that has
+never been seen to fire.
+
+**What this does not show.**
+
+- **It checks modelled paths, not recorded motion.** The recorded runs are
+  closed loop and their joints differ from the model's. For a recorded run the
+  audit above, on the recorded joints, stays the authority, and nothing here
+  explains a recorded stop. The modelled straight path agrees with the audit
+  on which of the 56 recorded targets have anything beneath the ground (7
+  beneath, 49 above), but that agreement comes from the home frame.
+- **"Clear" is clear at the sampled points.** Each link hull is tested at its
+  vertices and 80 surface samples, and the camera is one point, not a body.
+  A path that is clear by 2.7 mm is not shown to be clear.
+- **Only today's paths.** A new kind of path, or a new home pose, needs the
+  check run again.
+- **The margins are descriptive.** 10, 50 and 100 mm were picked after a dry
+  run had shown the heights. Nothing is accepted or refused by them.
+- **Nothing is wired in.** The launcher still reads the home screen only, and
+  the ground still collides with nothing. Whether a path that fails this check
+  should be refused is the user's decision; today no modelled path would be.
+
 ## What this audit does not say
 
 - **It does not explain any recorded stop.** No hazard contact, ToF stop or

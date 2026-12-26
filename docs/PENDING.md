@@ -124,8 +124,13 @@ Finished and published:
   planned paths.
   **Decided December 16:** the switch is the default
   ([what changed](GROUND_AUDIT_2026-11-25.md#december-16-the-switch-becomes-the-default)),
-  and one run on 530 with the robot beneath the ground is registered. Still
-  open: a ground check for planned paths.
+  and one run on 530 with the robot beneath the ground is registered.
+  **Done December 26:** [a ground check for planned paths](GROUND_AUDIT_2026-11-25.md#december-26-a-ground-check-for-planned-paths)
+  (`tools/check_path_ground.py`, CPU). No modelled path, straight (444 spurs)
+  or planned (34 candidates), goes beneath the ground unless the robot starts
+  beneath it, so the home screen misses nothing on today's paths. It checks
+  the planner's model, not recorded motion, and nothing is wired into the
+  launcher.
 - **Blind ToF cycles per sensor.** One dead sensor is invisible to the gate
   by default (the documented non-stopping fault). **Built December 26 as an
   option, off by default**

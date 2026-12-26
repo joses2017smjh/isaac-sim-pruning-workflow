@@ -32,7 +32,12 @@ DEC 26 2026 — USER SAID "Continue through tasks and make sure to front load GP
     CORRECTED on the way: guide v21 and website e2d2ebd carried a "how it was caught" column written from memory
     and a read time of "8 to 10 ms"; v22/43d648c state only what the records show (7 to 10 ms).
   OPEN, the user's decisions: whether the per-sensor ToF rule becomes the default; the next GPU budget ((b) or (c)).
-  OPEN, CPU, not started: a ground check for planned paths; smoothness on the mean action; P3.3 heartbeat/watchdog.
+  ab9eaaa + the commit after it: a ground check for planned paths (tools/check_path_ground.py, CPU job 22519959
+    from a clean clone). Straight path, 444 pool spurs: 381 clear, 63 beneath from home, 0 beneath only along the
+    path. Planned path, 34 search candidates: 30 clear, 4 beneath from home (3721, 4438, 3433, 3673: already in
+    the audit), 0 along the path. Home frame = the committed screen on 444 of 444. Modelled paths only; nothing
+    wired into the planner or the launcher. docs/GROUND_AUDIT_2026-11-25.md has the section.
+  OPEN, CPU, not started: smoothness on the mean action; P3.3 heartbeat/watchdog.
   TRAPS FOUND TODAY: /apps/slurm/bin/sbatch is a wrapper that word-splits quoted script arguments (pass text as a
     file); tools/export_gate_parity.py --roots artifacts takes in runs that are still recording (leave the batch out);
     the depth-env ruff formatter disagrees with CI on tools/score_control_rerun.py (format-check changed files only).
