@@ -113,15 +113,21 @@ def jaw_reading_summary(rows, limits, source):
 
 
 def tof_per_sensor_summary(rows, limit):
-    """What the gate's decisions say about its per-sensor ToF rule: the limit it ran with, and its two counters."""
+    """What the gate's decisions say about its per-sensor ToF rule: the limit it ran with, and its two counters.
+
+    ``limit`` is the one the rehearsal stated, or None when it stated none and the gate ran its own default."""
     decisions = [row["result"]["decision"] for row in rows]
     counters = [d.get("tof_sensor_missing_frames") for d in decisions]
     stated = [c for c in counters if isinstance(c, list) and len(c) == 2 and min(c) >= 0]
     one_sensor = ("tof_left_missing", "tof_right_missing")
     return {
         "limit_asked_for": limit,
+        "limits_in_the_decisions": sorted({d.get("tof_sensor_missing_limit") for d in decisions}, key=str),
         "decisions": len(decisions),
-        "decisions_with_the_limit": sum(d.get("tof_sensor_missing_limit") == limit for d in decisions),
+        # Counted only against a stated limit; with none stated, "limits_in_the_decisions" says what the gate ran.
+        "decisions_with_the_limit": (
+            None if limit is None else sum(d.get("tof_sensor_missing_limit") == limit for d in decisions)
+        ),
         "decisions_with_both_counters": len(stated),
         "largest_count": {
             "left": max((c[0] for c in stated), default=None),
@@ -179,7 +185,9 @@ def main(argv=None):
     parser.add_argument("--jaw-readings", type=Path, help="readings from tools/export_jaw_readings.py")
     parser.add_argument("--jaw-centre-max-mm", type=float, help="the gate's centre limit; needs --jaw-readings")
     parser.add_argument(
-        "--tof-sensor-missing-frames", type=int, default=0, help="the gate's per-sensor ToF limit; 0 leaves it off"
+        "--tof-sensor-missing-frames",
+        type=int,
+        help="the gate's per-sensor ToF limit; omit for the gate's own default, 0 switches the rule off",
     )
     args = parser.parse_args(argv)
     if (args.jaw_readings is None) != (args.jaw_centre_max_mm is None):
@@ -219,7 +227,7 @@ def main(argv=None):
             "thickness_slack_m": limits.thickness_slack_m,
             "min_spur_beams": limits.min_spur_beams,
         }
-    if args.tof_sensor_missing_frames:
+    if args.tof_sensor_missing_frames is not None:
         config["tof_sensor_missing_frames"] = args.tof_sensor_missing_frames
     bridge.publish_config(config)
     connect = bridge.wait_for_graph(120.0, expect_panel=bool(args.panel))
@@ -344,8 +352,8 @@ def main(argv=None):
         summary["panel"] = panel_summary(work, rows)
     if readings is not None:
         summary["jaw_reading"] = jaw_reading_summary(rows, config["jaw_reading"], str(args.jaw_readings))
-    if args.tof_sensor_missing_frames:
-        summary["tof_per_sensor"] = tof_per_sensor_summary(rows, args.tof_sensor_missing_frames)
+    # Always reported: with no limit stated the gate runs its own default, and its decisions say which.
+    summary["tof_per_sensor"] = tof_per_sensor_summary(rows, args.tof_sensor_missing_frames)
     args.output.write_text(json.dumps(summary, indent=2, default=str) + "\n")
     print(json.dumps({k: v for k, v in summary.items() if k not in ("disagreements", "bringup")}, indent=2))
     return 0

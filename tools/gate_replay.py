@@ -34,7 +34,11 @@ if str(REPO / "source/isaaclab_pruning") not in sys.path:
     sys.path.insert(0, str(REPO / "source/isaaclab_pruning"))
 
 from isaaclab_pruning.task.jaw_reading import JawRanges  # noqa: E402
-from isaaclab_pruning.task.safety_gate import GateCycle, SafetyGateReference  # noqa: E402
+from isaaclab_pruning.task.safety_gate import (  # noqa: E402
+    TOF_SENSOR_MISSING_FRAMES_DEFAULT,
+    GateCycle,
+    SafetyGateReference,
+)
 from isaaclab_pruning.task.simulated_cut import CutConfig, CutObservation, tool_mouth_geometry  # noqa: E402
 
 CLOSURE_WITHOUT_READY_GATE = "closure_without_ready_gate"
@@ -176,13 +180,20 @@ def replay(
     ranges_key=None,
     tof_sensor_missing_frames=0,
 ):
-    """Verdict dicts, one per record. With ``node_rules`` each also carries the node's ``gated_jaw``."""
+    """Verdict dicts, one per record. With ``node_rules`` each also carries the node's ``gated_jaw``.
+
+    ``tof_sensor_missing_frames`` is the per-sensor ToF limit the replayed gate has. It defaults to 0, the rule
+    off, and not to the gate's own default: the recordings this replays were made by a gate without the rule,
+    and a score of a recorded run must not change when the gate's default does. Pass ``None`` for the gate's
+    own default, or the limit a run recorded in its decisions (``tof_sensor_missing_limit``).
+    """
     first = records[0]
+    limit = TOF_SENSOR_MISSING_FRAMES_DEFAULT if tof_sensor_missing_frames is None else int(tof_sensor_missing_frames)
     reference = SafetyGateReference(
         demo_config(first["target"]["id"]),
         jaw_presence_min_beams=int(jaw_min_beams),
         jaw_reading=jaw_reading,
-        tof_sensor_missing_frames=int(tof_sensor_missing_frames),
+        tof_sensor_missing_frames=limit,
     )
     reference.missing = seeded_missing(first)
     gated_jaw = 0.0

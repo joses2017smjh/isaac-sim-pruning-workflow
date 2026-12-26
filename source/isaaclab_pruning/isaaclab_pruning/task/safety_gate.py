@@ -32,12 +32,14 @@ The claimed radius is the target estimate's. The two jaw channels are
 independent; with both on, both must agree. With it off, every verdict is the
 same as before this rule existed.
 
-Per-sensor ToF (optional, off by default; December 26, 2026). ``sensor_guard``
-pools both sensors, so a sensor that reports nothing is invisible for as long as
-the other one sees anything. ``tof_sensor_missing_frames`` counts each sensor's
-consecutive cycles without a usable zone and stops when either count reaches
-the limit. It adds a stop and removes none: the pooled rule still runs first.
-With it off (0), every verdict is the same as before this rule existed.
+Per-sensor ToF (December 26, 2026; on by default at 4 cycles since later
+that day). ``sensor_guard`` pools both sensors, so a sensor that reports nothing
+is invisible for as long as the other one sees anything.
+``tof_sensor_missing_frames`` counts each sensor's consecutive cycles without a
+usable zone and stops when either count reaches the limit. It adds a stop and
+removes none: the pooled rule still runs first. A gate built without a limit
+gets ``TOF_SENSOR_MISSING_FRAMES_DEFAULT``. With it off (an explicit 0), every
+verdict is the same as before this rule existed.
 """
 
 from __future__ import annotations
@@ -55,6 +57,10 @@ MINIMUM_CLEARANCE_M = 0.06
 #: Consecutive cycles with no usable zone on either sensor before the arm stops.
 MISSING_FRAMES_LIMIT = 4
 TOF_REASONS = ("tof_minimum_clearance", "both_tof_missing_4_frames")
+#: The per-sensor rule's limit for a gate built without one: consecutive cycles in which one sensor has no usable
+#: zone before the arm stops. The pooled rule's limit. The C++ gate has the same constant
+#: (``kTofSensorMissingFramesDefault``). 0 switches the rule off and has to be stated.
+TOF_SENSOR_MISSING_FRAMES_DEFAULT = 4
 #: One sensor had no usable zone for the configured number of consecutive cycles (left, right).
 TOF_SENSOR_MISSING = ("tof_left_missing", "tof_right_missing")
 OPERATOR_HOLD = "operator_hold"
@@ -154,7 +160,7 @@ class SafetyGateReference:
         minimum_clearance_m: float = MINIMUM_CLEARANCE_M,
         jaw_presence_min_beams: int = 0,
         jaw_reading: JawReadingConfig | None = None,
-        tof_sensor_missing_frames: int = 0,
+        tof_sensor_missing_frames: int = TOF_SENSOR_MISSING_FRAMES_DEFAULT,
     ):
         if isinstance(tof_sensor_missing_frames, bool) or not isinstance(tof_sensor_missing_frames, int):
             raise ValueError("tof_sensor_missing_frames must be an integer")

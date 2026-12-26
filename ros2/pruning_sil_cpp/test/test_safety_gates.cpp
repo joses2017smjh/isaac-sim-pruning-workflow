@@ -289,7 +289,7 @@ TEST(SafetyGate, OperatorHoldWinsAndLatches)
   EXPECT_FALSE(gate.step(inputs).passed);
 }
 
-// The per-sensor ToF rule (optional). The pooled check cannot see one sensor that reports
+// The per-sensor ToF rule (on by default). The pooled check cannot see one sensor that reports
 // nothing while the other still sees something. Mirrors tests/test_tof_per_sensor.py.
 namespace
 {
@@ -348,9 +348,22 @@ TEST(SensorMissingGuard, CountsEachSensorOnItsOwn)
     std::invalid_argument);
 }
 
-TEST(SafetyGate, PerSensorTofIsOffByDefaultAndADeadSensorIsThenInvisible)
+TEST(SafetyGate, PerSensorTofIsOnByDefaultAtTheSharedLimit)
 {
+  EXPECT_EQ(pruning_sil_cpp::kTofSensorMissingFramesDefault, 4);
   SafetyGate gate(demo_config());
+  EXPECT_EQ(gate.tof_sensor_missing_frames(), pruning_sil_cpp::kTofSensorMissingFramesDefault);
+  for (int cycle = 1; cycle <= 4; ++cycle) {
+    const auto verdict = gate.step(dead_inputs(true, false));
+    EXPECT_EQ(verdict.passed, cycle < 4) << cycle;
+    EXPECT_EQ(verdict.reason, cycle < 4 ? "" : "tof_left_missing") << cycle;
+    ASSERT_TRUE(verdict.tof_sensor_missing_frames.has_value());
+  }
+}
+
+TEST(SafetyGate, PerSensorTofSwitchedOffLeavesADeadSensorInvisible)
+{
+  auto gate = per_sensor_gate(0);
   for (int cycle = 0; cycle < 12; ++cycle) {
     const auto verdict = gate.step(dead_inputs(true, false));
     EXPECT_TRUE(verdict.passed);
@@ -358,7 +371,7 @@ TEST(SafetyGate, PerSensorTofIsOffByDefaultAndADeadSensorIsThenInvisible)
     EXPECT_EQ(verdict.tof.consecutive_missing, 0);
   }
   // With healthy sensors the rule changes nothing but its own count.
-  SafetyGate plain(demo_config());
+  auto plain = per_sensor_gate(0);
   auto checked = per_sensor_gate(4);
   auto inputs = clear_inputs();
   inputs.prior_cut_phase = "closing";

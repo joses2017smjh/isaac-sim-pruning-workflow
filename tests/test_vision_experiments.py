@@ -1015,11 +1015,16 @@ def test_ros2_loop_capture_must_show_the_loop_and_its_delay(scripts):
             **({"ros2_loop": loop} if loop is not None else {}),
         }
 
-    assert run.configuration_matches(report({"enabled": True, "delay_steps": 2}), _ros2_row(2), plan) is True
-    assert run.configuration_matches(report({"enabled": True, "delay_steps": 0}), _ros2_row(2), plan) is False
+    # A live run's gate says which per-sensor ToF limit it decided with; a row that states none expects the default.
+    first = {"initial_cycle": {"gate_decision": {"tof_sensor_missing_limit": 4}}}
+    assert run.configuration_matches(report({"enabled": True, "delay_steps": 2, **first}), _ros2_row(2), plan) is True
+    assert run.configuration_matches(report({"enabled": True, "delay_steps": 0, **first}), _ros2_row(2), plan) is False
+    assert run.configuration_matches(report({"enabled": True, "delay_steps": 2}), _ros2_row(2), plan) is False
     assert run.configuration_matches(report(None), _ros2_row(0), plan) is False
     in_process = {k: v for k, v in _ros2_row(0).items() if k != "ros2_loop"}
-    assert run.configuration_matches(report({"enabled": True, "delay_steps": 0}), in_process, plan) is False
+    assert run.configuration_matches(report({"enabled": True, "delay_steps": 0, **first}), in_process, plan) is False
+    # A run without the loop has no gate and shows no limit.
+    assert run.configuration_matches(report(None), in_process, plan) is True
 
 
 def test_ros2_live_loop_plans_stay_inside_the_approved_gpu_budget(monkeypatch):
@@ -1112,8 +1117,10 @@ def test_a_jaw_reading_capture_must_show_the_sensor_the_limit_and_the_gate_readi
             loop["jaw_range_sensor"] = sensor
         if sent is not None:
             loop["config"]["jaw_reading"] = sent
+        # Every live run's gate names the per-sensor ToF limit it decided with; these rows state none.
+        loop["initial_cycle"] = {"gate_decision": {"tof_sensor_missing_limit": 4}}
         if decided is not None:
-            loop["initial_cycle"] = {"gate_decision": {"jaw_reading_enabled": decided}}
+            loop["initial_cycle"]["gate_decision"]["jaw_reading_enabled"] = decided
         scene = {"daylight": {"preset": "source"}, "target": {"id": "tree1_SPUR_component_14944"}}
         if ground:
             scene["tof_ground_mesh_paths"] = ["/World/Orchard/ground/ground_mesh"]
@@ -1202,6 +1209,10 @@ def test_live_option_rows_state_the_limit_and_the_wait_and_name_what_they_change
     assert run.run_label(0, _option_row({"tof_sensor_missing_frames": 4})) == (
         "run_00_source_tree1_v14944_baseline_ground_ros2_delay0_jaw8mm_tofeach4"
     )
+    # 0 is a statement and travels like any other limit: the rule off, named in the label.
+    off = _option_row({"tof_sensor_missing_frames": 0})
+    assert run.run_environment(plan, off, tmp_path, tmp_path / "z", stale)["PRUNING_TOF_SENSOR_MISSING_FRAMES"] == "0"
+    assert run.run_label(0, off).endswith("_jaw8mm_tofeach0")
     assert run.run_label(1, _option_row({"gate_kill_after_decisions": 40}, vertex=14884)) == (
         "run_01_source_tree1_v14884_baseline_ground_ros2_delay0_jaw8mm_gatekill40"
     )
@@ -1248,15 +1259,24 @@ def test_a_per_sensor_capture_must_show_the_limit_sent_and_the_gate_running_with
     # The wait the row states is the wait the run had.
     assert run.configuration_matches(report(4, 4, wait=120.0), row, plan) is False
     assert run.configuration_matches(report(4, 4, wait=None), row, plan) is False
-    # The other direction: a row that does not ask for the rule must not have run with it.
+    # A row that states no limit sends none, and its gate must have decided with the gate's own default.
+    assert run.GATE_TOF_SENSOR_MISSING_FRAMES_DEFAULT == 4
     killed = _option_row({"gate_kill_after_decisions": 40})
-    assert run.configuration_matches(report(None, 0), killed, plan) is True
-    assert run.configuration_matches(report(None, 4), killed, plan) is False
-    assert run.configuration_matches(report(4, 0), killed, plan) is False
-    # A row from before December 26 states no wait and no limit: a gate built before the rule carries no limit
-    # in its decision, and a report from then carries no wait.
-    assert run.configuration_matches(report(None, wait=None), _jaw_row(), plan) is True
-    assert run.configuration_matches(report(None, 0, wait=120.0), _jaw_row(), plan) is True
+    assert run.configuration_matches(report(None, 4), killed, plan) is True
+    assert run.configuration_matches(report(None, 0), killed, plan) is False
+    assert run.configuration_matches(report(None, 3), killed, plan) is False
+    assert run.configuration_matches(report(4, 4), killed, plan) is False
+    # A gate built before the rule carries no limit in its decision: not the gate this code starts.
+    assert run.configuration_matches(report(None), killed, plan) is False
+    # 0 is a statement, the rule off, and both records must show it.
+    off = _option_row({"tof_sensor_missing_frames": 0})
+    assert run.configuration_matches(report(0, 0), off, plan) is True
+    assert run.configuration_matches(report(None, 0), off, plan) is False
+    assert run.configuration_matches(report(0, 4), off, plan) is False
+    assert run.configuration_matches(report(None, 4), off, plan) is False
+    # A row that states no wait accepts any: reports from before December 26 carry none.
+    assert run.configuration_matches(report(None, 4, wait=None), _jaw_row(), plan) is True
+    assert run.configuration_matches(report(None, 4, wait=120.0), _jaw_row(), plan) is True
 
 
 def test_live_option_designs_change_one_thing_each_and_fit_the_approved_budget(monkeypatch):
@@ -1314,11 +1334,14 @@ def test_live_option_designs_change_one_thing_each_and_fit_the_approved_budget(m
 
 def test_the_recorder_states_the_per_sensor_limit_and_the_wait_it_ran_with():
     recorder = (Path(__file__).resolve().parents[1] / "hpc/inner/render_pruning_workflow.py").read_text()
-    # The limit is read once, refused outside the ROS 2 loop, and sent only when the run turns the rule on.
-    assert recorder.count('os.environ.get("PRUNING_TOF_SENSOR_MISSING_FRAMES", "0")') == 1
+    # The limit is read once with no default of its own, refused outside the ROS 2 loop, and sent whenever the run
+    # states one. 0 is a statement, so the test is "is not None" and not truthiness.
+    assert recorder.count('os.environ.get("PRUNING_TOF_SENSOR_MISSING_FRAMES")') == 1
+    assert 'PRUNING_TOF_SENSOR_MISSING_FRAMES", "0"' not in recorder
     assert "PRUNING_TOF_SENSOR_MISSING_FRAMES needs PRUNING_ROS2_LOOP=1" in recorder
     sent = recorder.index('ros_config["tof_sensor_missing_frames"] = tof_sensor_missing_frames')
-    assert recorder.rindex("if tof_sensor_missing_frames:", 0, sent) > recorder.index("ros_config = {")
+    assert recorder.rindex("if tof_sensor_missing_frames is not None:", 0, sent) > recorder.index("ros_config = {")
+    assert "if tof_sensor_missing_frames:" not in recorder
     assert sent < recorder.index("ros_bridge.publish_config(ros_config)")
     # The wait comes from the bridge's constant unless the run's environment states one, and the report keeps it.
     assert 'float(os.environ.get("PRUNING_ROS2_WAIT_S", str(ANSWER_WAIT_S)))' in recorder

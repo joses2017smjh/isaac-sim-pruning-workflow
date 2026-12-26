@@ -148,9 +148,10 @@ The 23 faults run on the replayed capture `21328323`, starting at cycle 60:
 After the first hold, no fault run commanded motion. One case is reported
 because it does **not** stop: with only one dead sensor the arm carries on,
 because the Python rule pools both sensors. That is a limitation of the rule as
-recorded, kept unchanged. (Since December 26 an
-[optional per-sensor rule](#december-26-an-optional-per-sensor-tof-rule) stops
-it; the default is unchanged.)
+recorded, kept unchanged. (Since December 26 a
+[per-sensor rule](#december-26-an-optional-per-sensor-tof-rule) stops it. It
+was an option that morning and has been
+[the gate's default](#december-26-afternoon-the-per-sensor-rule-becomes-the-default) since that afternoon.)
 
 Evidence: [C++ vs Python and faults](evidence/cpp_safety_gate_parity_2026-11-05.json)
 · [rebuilt inputs vs recordings](evidence/safety_gate_input_rebuild_2026-11-05.json),
@@ -600,8 +601,9 @@ At `156a0e7` the gate has a second, optional counter. With
 with `tof_left_missing` or `tof_right_missing` once one of them has had no
 usable zone for that many cycles in a row. The reason sits directly after the
 pooled ToF reason in the precedence, and it latches like any other hold.
-**It is off by default.** At 0 no counter runs and the decision is the one the
-gate made before. The Python reference, the C++ gate and the node parameter
+**It was off by default when this section was written, and has been
+[on by default](#december-26-afternoon-the-per-sensor-rule-becomes-the-default) since that afternoon.** At 0 no counter runs and
+the decision is the one the gate made before. The Python reference, the C++ gate and the node parameter
 changed together; the decision's JSON mirror carries the limit and both
 counters.
 
@@ -654,6 +656,57 @@ What this does not show:
 
 Evidence: [replay](evidence/tof_per_sensor_replay_2026-12-26.json) ·
 [node harness](evidence/tof_per_sensor_harness_2026-12-26.json).
+
+### December 26, afternoon: the per-sensor rule becomes the default
+
+On December 26 the user was shown the open decision "per-sensor ToF rule as
+the default" and asked for it. The condition was registered before the run
+that tested it
+([protocol](EVAL_PROTOCOL_TOF_PER_SENSOR_LIVE_2026-12-26.md#what-the-result-does-to-the-default)):
+the default changes only if one live simulator run with the rule on is its
+row, is not stopped by the rule, and makes its cut. It did
+([result](EVAL_PROTOCOL_TOF_PER_SENSOR_LIVE_2026-12-26.md#result--december-26-2026)).
+
+**What changed.** A gate that is given no limit now runs the rule at 4 cycles.
+
+- **One number in three places.** The C++ gate and the node's parameter take
+  it from `kTofSensorMissingFramesDefault`; the Python reference has
+  `TOF_SENSOR_MISSING_FRAMES_DEFAULT`. A test pins them to each other and to
+  the copy the runner keeps.
+- **0 is still off, and has to be stated.** `tof_sensor_missing_frames:=0` on
+  the node, or `tof_sensor_missing_frames=0` on the reference.
+- **A live run can state a limit, state 0, or state nothing.** Stated, the
+  limit travels to the gate's command line as before. Unstated, the gate runs
+  its default, and the runner counts the run as its row only if the gate's
+  own first decision carries that default.
+- **Recorded runs are replayed as they were.** `tools/gate_replay.py` still
+  replays with the rule off unless a limit is passed, and
+  `tools/export_gate_parity.py` states 0: its verdict is the gate's base
+  rules, the baseline the harness reports changes against. A score of a
+  stored run must not move when a default does.
+- **The harness runs the node at its default.** `tools/validate_safety_gate.py`
+  compares the node with the reference at the same default on every recorded
+  cycle, checks that every decision logged that limit, and counts what the
+  default changes against the exported verdict. One dead sensor is now among
+  the stopping faults. The old expectation, that it does not stop, is kept as
+  a scenario with the rule switched off by an explicit 0.
+- **The in-process recorder is unchanged.** It runs without ROS, calls the
+  pooled check directly and has no per-sensor rule.
+
+The container harness was run from a clean clone of the commit that makes
+this change, before that commit was pushed.
+
+What this does not show:
+
+- **The rule catching a dead sensor in the simulator.** The simulated sensors
+  do not fail and the live loop has no switch to make one fail. In the live
+  run no sensor was blind in any cycle. The catch is shown on CPU only, with
+  injected faults.
+- **That 4 cycles suits hardware.** The margin on recorded runs is one cycle,
+  the limit was kept after those recordings had been seen, and the recordings
+  are of ideal sensors. A real 8×8 sensor that returns nothing on thin wood
+  for four cycles in a row would now stop the arm.
+- **More than one live run.** One spur, run many times before.
 
 ### December 26: what the arm side does when the gate dies
 
@@ -840,7 +893,8 @@ REHEARSE_CAPTURE=<capture> REHEARSE_OUT=rehearsal.json \
 ```
 
 The per-sensor ToF rule has its own harness section and a replay that needs no
-ROS:
+ROS. Since the afternoon of December 26 the node runs the rule by default;
+`-p tof_sensor_missing_frames:=0` switches it off:
 
 ```bash
 python3 tools/replay_tof_per_sensor.py --cycles /scratch/$USER/cycles.jsonl.gz \

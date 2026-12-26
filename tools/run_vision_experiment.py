@@ -15,6 +15,11 @@ from pathlib import Path
 from validate_vision_sequence import grade_sequence
 from vision_experiment_assets import verify_assets
 
+#: The per-sensor ToF limit a gate runs with when a row states none: the ROS 2 gate's own default
+#: (``kTofSensorMissingFramesDefault`` in the C++ gate, ``TOF_SENSOR_MISSING_FRAMES_DEFAULT`` in the Python
+#: reference). Kept here as a number so the runner needs nothing but the standard library; a test pins the three.
+GATE_TOF_SENSOR_MISSING_FRAMES_DEFAULT = 4
+
 
 def run_environment(plan, row, batch, output, inherited):
     env = {key: value for key, value in inherited.items() if not key.startswith("PRUNING_")}
@@ -92,7 +97,7 @@ def run_environment(plan, row, batch, output, inherited):
                 PRUNING_JAW_CENTRE_MAX_MM=repr(float(row["ros2_loop"]["jaw_reading"]["centre_max_mm"])),
             )
         if row["ros2_loop"].get("tof_sensor_missing_frames") is not None:
-            # The gate's optional per-sensor ToF rule, at this many consecutive cycles.
+            # The gate's per-sensor ToF rule, at this many consecutive cycles (0 states it off).
             env["PRUNING_TOF_SENSOR_MISSING_FRAMES"] = str(int(row["ros2_loop"]["tof_sensor_missing_frames"]))
         if row["ros2_loop"].get("answer_wait_s") is not None:
             # How long the arm side waits for the gate's answer to a bundle; a row that states it pins it.
@@ -214,21 +219,24 @@ def configuration_matches(report, row, plan):
     return (
         matches
         and jaw_reading_matches(loop, wanted_loop.get("jaw_reading"))
-        and tof_per_sensor_matches(loop, wanted_loop.get("tof_sensor_missing_frames"))
+        and tof_per_sensor_matches(loop, wanted_loop.get("tof_sensor_missing_frames"), live="ros2_loop" in row)
         and answer_wait_matches(loop, wanted_loop.get("answer_wait_s"))
     )
 
 
-def tof_per_sensor_matches(loop, wanted):
-    """Whether the gate's per-sensor ToF rule ran as the row asked: on at that limit, or off.
+def tof_per_sensor_matches(loop, wanted, live=True):
+    """Whether the gate's per-sensor ToF rule ran as the row asked.
 
     Two records must agree: the limit the recorder sent the ROS 2 side, and the limit in the gate's own first
-    decision. A row that does not ask for the rule must show neither. A gate built before the rule existed
-    carries no limit in its decision, which is the rule off."""
+    decision. A row that states a limit (0 is one: the rule off) must show it in both. A row that states none
+    must have sent none, and the gate must have decided with its own default. A row without the live loop
+    (``live`` false) has no gate, so it must show neither."""
     sent = (loop.get("config") or {}).get("tof_sensor_missing_frames")
     decided = ((loop.get("initial_cycle") or {}).get("gate_decision") or {}).get("tof_sensor_missing_limit")
+    if not live:
+        return sent is None and decided is None
     if wanted is None:
-        return sent is None and decided in (None, 0)
+        return sent is None and decided == GATE_TOF_SENSOR_MISSING_FRAMES_DEFAULT
     return sent == int(wanted) and decided == int(wanted)
 
 

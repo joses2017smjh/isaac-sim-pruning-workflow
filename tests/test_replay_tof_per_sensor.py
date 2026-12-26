@@ -63,6 +63,27 @@ def run(blind, **kwargs):
     return out
 
 
+def test_a_recorded_run_is_replayed_with_the_gate_it_was_recorded_with(tool):
+    repo = Path(__file__).resolve().parents[1]
+    records = run({2: "l", 3: "l", 4: "l", 5: "l"})
+    # No limit stated: the recording's gate, which had no per-sensor rule. The gate's default is not used, so a
+    # score of a stored run does not change when the default does.
+    assert tool.gate_replay.first_hold(tool.gate_replay.replay(records), records) == (None, None)
+    # None asks for the gate's own default, which holds for the silent sensor at its fourth cycle.
+    default = tool.gate_replay.replay(records, tof_sensor_missing_frames=None)
+    assert tool.gate_replay.first_hold(default, records) == (5, "tof_left_missing")
+    assert default == tool.gate_replay.replay(records, tof_sensor_missing_frames=4)
+    # The export of recorded cycles states the same thing, and the harness runs the node at its own default.
+    assert (
+        "SafetyGateReference(config, tof_sensor_missing_frames=0)" in (repo / "tools/export_gate_parity.py").read_text()
+    )
+    harness = (repo / "tools/validate_safety_gate.py").read_text()
+    assert '"tof_one_sensor_dead": (lambda r: _tof(r, left=[None] * 64), None, "tof_left_missing", 3, True),' in harness
+    assert "NON_STOPPING" not in harness and '"tof_one_sensor_dead_rule_off"' in harness
+    assert "if tof_sensor_missing_frames is not None:" in harness
+    assert "expected = gate_replay.replay(records, tof_sensor_missing_frames=None)" in harness
+
+
 def test_the_replay_passes_the_limit_to_the_reference(tool):
     records = run({2: "l", 3: "l", 4: "l", 5: "l"})
     plain = tool.gate_replay.replay(records)

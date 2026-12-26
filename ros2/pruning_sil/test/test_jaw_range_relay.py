@@ -110,9 +110,14 @@ def test_the_gate_is_started_with_the_runs_own_jaw_limits_or_without_the_reading
 
 
 def test_the_gate_gets_the_per_sensor_tof_limit_only_from_a_run_that_states_it():
+    # A run that states no limit leaves the parameter out: the gate runs its own default.
     plain = live_bringup.gate_command("gate", CONFIG, 30)
     assert not any("tof_sensor_missing_frames" in part for part in plain)
-    assert live_bringup.tof_sensor_missing_frames_of(CONFIG) == 0
+    assert live_bringup.tof_sensor_missing_frames_of(CONFIG) is None
+    # 0 is a statement, the rule off, and it reaches the gate as one.
+    off = live_bringup.gate_command("gate", {**CONFIG, "tof_sensor_missing_frames": 0}, 30)
+    assert off == [*plain, "-p", "tof_sensor_missing_frames:=0"]
+    assert live_bringup.tof_sensor_missing_frames_of({**CONFIG, "tof_sensor_missing_frames": 0}) == 0
 
     command = live_bringup.gate_command("gate", {**CONFIG, "tof_sensor_missing_frames": 4}, 30)
     assert command == [*plain, "-p", "tof_sensor_missing_frames:=4"]
@@ -121,7 +126,7 @@ def test_the_gate_gets_the_per_sensor_tof_limit_only_from_a_run_that_states_it()
     both = live_bringup.gate_command("gate", {**CONFIG, "jaw_reading": limits, "tof_sensor_missing_frames": 4}, 30)
     assert both[-2:] == ["-p", "tof_sensor_missing_frames:=4"]
     assert both[:-2] == live_bringup.gate_command("gate", {**CONFIG, "jaw_reading": limits}, 30)
-    # A limit that is not a positive whole number of cycles is an error, not a rule quietly left off.
-    for bad in (0, -1, 4.0, "4", True):
+    # A limit that is not a whole number of cycles is an error, not a rule quietly left at the default.
+    for bad in (-1, 4.0, "4", True, False):
         with pytest.raises(ValueError, match="tof_sensor_missing_frames"):
             live_bringup.gate_command("gate", {**CONFIG, "tof_sensor_missing_frames": bad}, 30)

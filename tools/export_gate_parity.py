@@ -174,7 +174,10 @@ def capture_cycles(directory):
     recorded_first = frames[0].get("sensor_guard_consecutive_missing_frames")
     seeded_missing = 0 if first_ranges or recorded_first is None else max(0, int(recorded_first) - 1)
 
-    reference = SafetyGateReference(config)
+    # The exported verdict is the gate's base rules: no jaw reading and no per-sensor ToF rule, whatever options
+    # the recording's own gate ran with. The limit is stated as 0 so the export does not move with the gate's
+    # default; the harness reports what the default changes against this baseline.
+    reference = SafetyGateReference(config, tof_sensor_missing_frames=0)
     reference.missing = seeded_missing
     closure_reference = None  # (target position, vision timestamp) of the closure-start observation
     records = []
@@ -512,6 +515,8 @@ def main(argv=None):
     summary["cycles_path"] = str(cycles_path)
     summary["notes"] = [
         "Python = isaaclab_pruning.task.safety_gate.SafetyGateReference on inputs rebuilt from frames.json.",
+        "The reference runs its base rules: no jaw reading and the per-sensor ToF rule off (limit 0), whatever "
+        "options a recording's own gate had.",
         "Recorded = what the Isaac recorder logged at run time, possibly under an older frozen code copy.",
         "The pre-loop ToF guard state is not recorded; frame 0's counter seeds it (see capture_cycles).",
     ]

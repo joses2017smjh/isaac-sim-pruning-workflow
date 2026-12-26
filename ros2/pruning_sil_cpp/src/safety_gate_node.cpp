@@ -204,10 +204,10 @@ public:
       reading_config.validate();
       jaw_reading = reading_config;
     }
-    // Per-sensor ToF: 0 (the default) leaves the rule off. With it on, either sensor going
-    // this many consecutive cycles without a usable zone holds the arm.
-    tof_sensor_missing_frames_ =
-      static_cast<int>(declare_parameter<int64_t>("tof_sensor_missing_frames", 0));
+    // Per-sensor ToF: either sensor going this many consecutive cycles without a usable zone
+    // holds the arm. On by default; 0 switches the rule off and has to be stated.
+    tof_sensor_missing_frames_ = static_cast<int>(declare_parameter<int64_t>(
+        "tof_sensor_missing_frames", pruning_sil_cpp::kTofSensorMissingFramesDefault));
     if (tof_sensor_missing_frames_ < 0) {
       throw std::invalid_argument("tof_sensor_missing_frames must be non-negative");
     }
@@ -682,7 +682,7 @@ private:
   /// The last decided cycle's ranged reading; empty when the channel is off or unusable.
   std::optional<JawReadingResult> last_reading_;
   /// Per-sensor ToF rule: 0 is off.
-  int tof_sensor_missing_frames_{0};
+  int tof_sensor_missing_frames_{pruning_sil_cpp::kTofSensorMissingFramesDefault};
   /// Each sensor's consecutive cycles without a usable zone in the last decided cycle
   /// (left, right); -1 when the rule is off or the cycle was an input fault.
   std::array<int, 2> last_sensor_missing_{{-1, -1}};

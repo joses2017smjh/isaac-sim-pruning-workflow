@@ -223,13 +223,15 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
     jaw_centre_max_mm = os.environ.get("PRUNING_JAW_CENTRE_MAX_MM")
     if (jaw_centre_max_mm is not None) != (jaw_reading == "1"):
         raise ValueError("PRUNING_JAW_CENTRE_MAX_MM is required with PRUNING_JAW_READING=1 and refused without it")
-    # The gate's optional per-sensor ToF rule (isaaclab_pruning.task.safety_gate): hold once either sensor has
-    # had no usable zone for this many cycles in a row. 0, the default, leaves it off. Only the ROS 2 gate has
-    # the rule; the in-process sensor guard pools both sensors.
-    tof_sensor_missing_frames = int(os.environ.get("PRUNING_TOF_SENSOR_MISSING_FRAMES", "0"))
-    if tof_sensor_missing_frames < 0:
+    # The gate's per-sensor ToF rule (isaaclab_pruning.task.safety_gate): hold once either sensor has had no
+    # usable zone for this many cycles in a row. Unset, the gate runs its own default; 0 is a statement and
+    # switches the rule off. Only the ROS 2 gate has the rule; the in-process sensor guard pools both sensors.
+    tof_sensor_missing_frames = os.environ.get("PRUNING_TOF_SENSOR_MISSING_FRAMES")
+    if tof_sensor_missing_frames is not None:
+        tof_sensor_missing_frames = int(tof_sensor_missing_frames)
+    if tof_sensor_missing_frames is not None and tof_sensor_missing_frames < 0:
         raise ValueError("PRUNING_TOF_SENSOR_MISSING_FRAMES must be 0 (off) or a positive number of cycles")
-    if tof_sensor_missing_frames and ros2_loop != "1":
+    if tof_sensor_missing_frames is not None and ros2_loop != "1":
         raise ValueError(
             "PRUNING_TOF_SENSOR_MISSING_FRAMES needs PRUNING_ROS2_LOOP=1: only the ROS 2 gate has the rule"
         )
@@ -844,8 +846,9 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
                         "thickness_slack_m": jaw_limits.thickness_slack_m,
                         "min_spur_beams": jaw_limits.min_spur_beams,
                     }
-                if tof_sensor_missing_frames:
-                    # Stated only when the run turns the rule on; live_bringup starts the gate with it.
+                if tof_sensor_missing_frames is not None:
+                    # Stated only when the run states a limit (0 is one: the rule off); live_bringup starts the
+                    # gate with it. Unstated, the gate runs its own default.
                     ros_config["tof_sensor_missing_frames"] = tof_sensor_missing_frames
                 ros_bridge.publish_config(ros_config)
                 waited = time_module.monotonic()

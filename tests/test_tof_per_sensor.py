@@ -1,4 +1,4 @@
-"""The optional per-sensor ToF rule in the Python reference gate: one sensor that reports nothing stops the arm."""
+"""The per-sensor ToF rule in the Python reference gate: one sensor that reports nothing stops the arm."""
 
 from __future__ import annotations
 
@@ -10,7 +10,9 @@ import pytest
 
 from isaaclab_pruning.sim.vision_demo_controller import demo_cut_config
 from isaaclab_pruning.task.safety_gate import (
+    MISSING_FRAMES_LIMIT,
     TOF_SENSOR_MISSING,
+    TOF_SENSOR_MISSING_FRAMES_DEFAULT,
     GateCycle,
     SafetyGateReference,
     sensor_missing_guard,
@@ -54,16 +56,30 @@ def gate(limit=4):
     return SafetyGateReference(demo_cut_config(TARGET), tof_sensor_missing_frames=limit)
 
 
-def test_the_rule_is_off_by_default_and_a_dead_sensor_is_then_invisible():
-    """The documented fault: with the pooled rule alone, one dead sensor never stops the arm."""
-    plain = SafetyGateReference(demo_cut_config(TARGET))
+def test_the_rule_is_on_by_default_at_the_pooled_limit():
+    """A gate built without a limit stops for one dead sensor at its fourth cycle."""
+    assert TOF_SENSOR_MISSING_FRAMES_DEFAULT == MISSING_FRAMES_LIMIT == 4
+    default = SafetyGateReference(demo_cut_config(TARGET))
+    assert default.tof_sensor_missing_frames == TOF_SENSOR_MISSING_FRAMES_DEFAULT
+    verdicts = [default.step(cycle(dead=(LEFT,))) for _ in range(6)]
+    assert [v.passed for v in verdicts] == [True, True, True, False, False, False]
+    assert verdicts[3].reason == "tof_left_missing" and verdicts[3].tof_sensor_missing_frames == (4, 0)
+    # The same gate as one that states the default.
+    stated = gate(TOF_SENSOR_MISSING_FRAMES_DEFAULT).step(cycle(dead=(LEFT,)))
+    assert stated == SafetyGateReference(demo_cut_config(TARGET)).step(cycle(dead=(LEFT,)))
+
+
+def test_switched_off_by_a_stated_zero_a_dead_sensor_is_invisible():
+    """What the gate did before the rule was the default: with the pooled rule alone, one dead sensor never stops
+    the arm. Off now has to be stated."""
+    plain = gate(0)
     verdicts = [plain.step(cycle(dead=(LEFT,))) for _ in range(12)]
     assert all(v.passed and v.tof_sensor_missing_frames is None for v in verdicts)
     assert all(v.tof_missing_frames == 0 for v in verdicts)
 
 
 def test_with_healthy_sensors_the_rule_changes_nothing_but_its_own_count():
-    plain, checked = SafetyGateReference(demo_cut_config(TARGET)), gate()
+    plain, checked = gate(0), gate()
     for _ in range(6):
         left, right = plain.step(cycle(prior_cut_phase="closing")), checked.step(cycle(prior_cut_phase="closing"))
         assert right.tof_sensor_missing_frames == (0, 0)
@@ -138,11 +154,7 @@ def test_bad_limits_and_unsplittable_grids_are_refused():
     with pytest.raises(ValueError):
         gate().step(GateCycle(tof_ranges=odd, tof_valid=np.isfinite(odd), observation=observation()))
     # With the rule off the grid's shape is not looked at, as before.
-    assert (
-        SafetyGateReference(demo_cut_config(TARGET))
-        .step(GateCycle(tof_ranges=odd, tof_valid=np.isfinite(odd), observation=observation()))
-        .passed
-    )
+    assert gate(0).step(GateCycle(tof_ranges=odd, tof_valid=np.isfinite(odd), observation=observation())).passed
 
 
 def test_the_cpp_gate_names_the_same_reasons_and_parameter():
@@ -150,6 +162,13 @@ def test_the_cpp_gate_names_the_same_reasons_and_parameter():
     for reason in TOF_SENSOR_MISSING:
         assert f'"{reason}"' in header
     node = (ROOT / "ros2/pruning_sil_cpp/src/safety_gate_node.cpp").read_text()
-    # Off by default in the node too, and reported in the decision mirror.
-    assert 'declare_parameter<int64_t>("tof_sensor_missing_frames", 0)' in node
+    # One default in three places: the Python reference, the C++ class and the node's parameter. The node and the
+    # class both take theirs from the header's constant, and the runner keeps the same number.
+    assert f"inline constexpr int kTofSensorMissingFramesDefault = {TOF_SENSOR_MISSING_FRAMES_DEFAULT};" in header
+    assert "int tof_sensor_missing_frames = kTofSensorMissingFramesDefault);" in header
+    assert '"tof_sensor_missing_frames", pruning_sil_cpp::kTofSensorMissingFramesDefault));' in " ".join(node.split())
+    assert "int tof_sensor_missing_frames_{pruning_sil_cpp::kTofSensorMissingFramesDefault};" in node
+    runner = (ROOT / "tools/run_vision_experiment.py").read_text()
+    assert f"GATE_TOF_SENSOR_MISSING_FRAMES_DEFAULT = {TOF_SENSOR_MISSING_FRAMES_DEFAULT}\n" in runner
+    # Reported in the decision mirror, so a run's own log says which limit decided it.
     assert "tof_sensor_missing_limit" in node and '\\"tof_sensor_missing_frames\\":[' in node

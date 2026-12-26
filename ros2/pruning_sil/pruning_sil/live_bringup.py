@@ -84,12 +84,15 @@ def jaw_reading_of(config):
 
 
 def tof_sensor_missing_frames_of(config):
-    """The run's per-sensor ToF limit when its config states one, else 0: the gate's own default, the rule off."""
+    """The per-sensor ToF limit the run's config states, or None when it states none.
+
+    None leaves the parameter off the gate's command line, so the gate runs its own default. 0 is a statement:
+    the rule off."""
     value = config.get("tof_sensor_missing_frames")
     if value is None:
-        return 0
-    if isinstance(value, bool) or not isinstance(value, int) or value < 1:
-        raise ValueError(f"tof_sensor_missing_frames must be a positive whole number of cycles, not {value!r}")
+        return None
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+        raise ValueError(f"tof_sensor_missing_frames must be 0 (off) or a whole number of cycles, not {value!r}")
     return value
 
 
@@ -112,7 +115,7 @@ def gate_command(executable, config, input_timeout_s):
             "-p", f"jaw_reading_min_spur_beams:={reading['min_spur_beams']}",
         ]  # fmt: skip
     limit = tof_sensor_missing_frames_of(config)
-    if limit:
+    if limit is not None:
         command += ["-p", f"tof_sensor_missing_frames:={limit}"]
     return command
 

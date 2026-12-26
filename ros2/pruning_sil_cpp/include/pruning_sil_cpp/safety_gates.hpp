@@ -30,6 +30,10 @@ using Vec3 = std::array<double, 3>;
 
 inline constexpr double kMinimumClearanceM = 0.06;
 inline constexpr int kMissingFramesLimit = 4;
+/// The per-sensor ToF rule's limit for a gate built without one, and the node parameter's
+/// default. 0 switches the rule off and has to be stated. The Python reference has the same
+/// constant (TOF_SENSOR_MISSING_FRAMES_DEFAULT).
+inline constexpr int kTofSensorMissingFramesDefault = 4;
 inline constexpr double kHazardContactForceN = 5.0;
 
 inline const char * const kOperatorHold = "operator_hold";
@@ -226,10 +230,11 @@ struct GateVerdict
 /// claimed radius and nothing else between the jaws, and a closure that continues without
 /// that stops. The two jaw channels are independent; with both on, both must agree.
 ///
-/// The per-sensor ToF rule is optional and off at `tof_sensor_missing_frames` 0. The
-/// pooled check cannot see one sensor that reports nothing while the other still sees
-/// something. With the rule on, either sensor going that many consecutive cycles without
-/// a usable zone stops the arm. It adds a stop and removes none.
+/// The per-sensor ToF rule is on by default at `kTofSensorMissingFramesDefault` cycles and
+/// off at `tof_sensor_missing_frames` 0. The pooled check cannot see one sensor that
+/// reports nothing while the other still sees something. With the rule on, either sensor
+/// going that many consecutive cycles without a usable zone stops the arm. It adds a stop
+/// and removes none.
 class SafetyGate
 {
 public:
@@ -240,7 +245,7 @@ public:
     std::string initial_latched_reason = {},
     int jaw_presence_min_beams = 0,
     std::optional<JawReadingConfig> jaw_reading = std::nullopt,
-    int tof_sensor_missing_frames = 0);
+    int tof_sensor_missing_frames = kTofSensorMissingFramesDefault);
 
   GateVerdict step(const GateInputs & inputs);
 

@@ -51,6 +51,7 @@ from pruning_sil_msgs.msg import JawRanges as JawRangesMessage
 from rclpy.node import Node
 from rclpy.qos import QoSDurabilityPolicy, QoSHistoryPolicy, QoSProfile, QoSReliabilityPolicy
 from sensor_msgs.msg import Image, JointState
+from std_msgs.msg import String
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "source/isaaclab_pruning"))
@@ -59,7 +60,11 @@ sys.path.insert(0, str(REPO / "tools"))
 import gate_replay  # noqa: E402
 
 from isaaclab_pruning.task.jaw_reading import JawReadingConfig  # noqa: E402
-from isaaclab_pruning.task.safety_gate import GateCycle, SafetyGateReference  # noqa: E402
+from isaaclab_pruning.task.safety_gate import (  # noqa: E402
+    TOF_SENSOR_MISSING_FRAMES_DEFAULT,
+    GateCycle,
+    SafetyGateReference,
+)
 from isaaclab_pruning.task.simulated_cut import CutConfig, CutObservation, tool_mouth_geometry  # noqa: E402
 
 RELIABLE = QoSProfile(
@@ -208,15 +213,24 @@ class Harness(Node):
         self.jaw_pub = self.create_publisher(JawPresence, "/pruning/jaw/presence", RELIABLE)
         # Likewise: subscribed only when the jaw reading is switched on.
         self.ranges_pub = self.create_publisher(JawRangesMessage, "/pruning/jaw/ranges", RELIABLE)
-        self.decisions, self.commands, self.jaws = {}, {}, {}
+        self.decisions, self.commands, self.jaws, self.logged = {}, {}, {}, {}
         self.subs = [
             self.create_subscription(SafetyDecision, "/pruning/safety/decision", self._decision, RELIABLE),
             self.create_subscription(PoseStamped, "/pruning/gated/command_pose", self._command, RELIABLE),
             self.create_subscription(JointState, "/pruning/gated/jaw", self._jaw, RELIABLE),
+            # The decision as the node logs it. Only this copy carries the per-sensor limit the node runs with.
+            self.create_subscription(String, "/pruning/safety/decision_json", self._logged, RELIABLE),
         ]
 
     def _decision(self, message):
         self.decisions[ns_of(message.header.stamp)] = message
+
+    def _logged(self, message):
+        try:
+            logged = json.loads(message.data)
+        except ValueError:
+            return
+        self.logged[int(logged["stamp_ns"])] = logged
 
     def _command(self, message):
         self.commands[ns_of(message.header.stamp)] = message
@@ -228,6 +242,7 @@ class Harness(Node):
         self.decisions.clear()
         self.commands.clear()
         self.jaws.clear()
+        self.logged.clear()
 
     def connected(self, need_jaw=False, need_ranges=False):
         # Humble's Subscription has no publisher count; ask the graph by topic instead.
@@ -255,8 +270,10 @@ def start_gate(
     initial_missing,
     jaw_min_beams=0,
     jaw_reading=None,
-    tof_sensor_missing_frames=0,
+    tof_sensor_missing_frames=None,
 ):
+    """Start the node. ``tof_sensor_missing_frames`` None leaves that parameter out, so the node's own default
+    runs; a number is passed as it is, and 0 switches the per-sensor rule off."""
     target = record["target"]
     offset, closing = record["mouth_offset_tool_m"], record["closing_axis_tool"]
 
@@ -283,7 +300,7 @@ def start_gate(
             "-p", f"jaw_reading_thickness_slack_m:={float(jaw_reading.thickness_slack_m)!r}",
             "-p", f"jaw_reading_min_spur_beams:={int(jaw_reading.min_spur_beams)}",
         ]  # fmt: skip
-    if tof_sensor_missing_frames:
+    if tof_sensor_missing_frames is not None:
         command += ["-p", f"tof_sensor_missing_frames:={int(tof_sensor_missing_frames)}"]
     return subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 
@@ -315,9 +332,11 @@ def run_cycles(
     wait_s=8.0,
     jaw_min_beams=0,
     jaw_reading=None,
-    tof_sensor_missing_frames=0,
+    tof_sensor_missing_frames=None,
 ):
-    """Publish each cycle in order and collect what the node decided. Returns (rows, gate log)."""
+    """Publish each cycle in order and collect what the node decided. Returns (rows, gate log).
+
+    The log carries ``limits_logged``: the per-sensor limits the node's own decision log named, with their counts."""
     harness.reset()
     process = start_gate(
         executable,
@@ -346,10 +365,12 @@ def run_cycles(
                     publisher = {"jaw_presence": harness.jaw_pub, "jaw_ranges": harness.ranges_pub}.get(name)
                     (publisher or harness.pubs[name]).publish(message)
             got = harness.spin_until(lambda: stamp in harness.decisions and stamp in harness.jaws, wait_s)
+            harness.spin_until(lambda: stamp in harness.logged, 1.0)
             rows.append(
                 {
                     "record": record,
                     "sent": cycle,
+                    "logged": harness.logged.get(stamp),
                     "decision": harness.decisions.get(stamp),
                     "command": harness.commands.get(stamp),
                     "jaw": harness.jaws.get(stamp),
@@ -366,7 +387,8 @@ def run_cycles(
                 late += 1
     finally:
         code, log = stop_gate(process)
-    return rows, {"returncode": code, "log_tail": log, "late_commands": late}
+    limits = Counter(str((row["logged"] or {}).get("tof_sensor_missing_limit")) for row in rows)
+    return rows, {"returncode": code, "log_tail": log, "late_commands": late, "limits_logged": dict(limits)}
 
 
 # ----------------------------------------------------------------------------- comparison
@@ -463,10 +485,13 @@ def check_outputs(rows):
 # ----------------------------------------------------------------------------- Python reference for faults
 
 
-def python_reference(records):
-    """Run SafetyGateReference on (possibly faulted) records; returns the verdict dicts."""
+def python_reference(records, tof_sensor_missing_frames=None):
+    """Run SafetyGateReference on (possibly faulted) records; returns the verdict dicts.
+
+    ``tof_sensor_missing_frames`` None builds the reference without a limit, so its own default runs."""
     first = records[0]
-    reference = SafetyGateReference(demo_config(first["target"]["id"]))
+    stated = {} if tof_sensor_missing_frames is None else {"tof_sensor_missing_frames": int(tof_sensor_missing_frames)}
+    reference = SafetyGateReference(demo_config(first["target"]["id"]), **stated)
     reference.missing = seeded_missing(first)
     out = []
     for record in records:
@@ -556,6 +581,7 @@ def _set_frame(frame):
 FAULTS = {
     "tof_both_sensors_dead": (lambda r: _tof(r, [None] * 64, [None] * 64), None, "both_tof_missing_4_frames", 3, True),
     "tof_garbage_ranges": (lambda r: _tof(r, GARBAGE, GARBAGE), None, "both_tof_missing_4_frames", 3, True),
+    "tof_one_sensor_dead": (lambda r: _tof(r, left=[None] * 64), None, "tof_left_missing", 3, True),
     "tof_obstacle_3cm": (lambda r: _tof(r, [0.03] + list(r["tof_left"][1:])), None, "tof_minimum_clearance", 0, True),
     "vision_stale_300ms": (_shift_vision(-0.30), None, "vision_stale_or_future", 0, True),
     "vision_from_future_50ms": (_shift_vision(0.05), None, "vision_stale_or_future", 0, True),
@@ -578,9 +604,10 @@ FAULTS = {
     "closure_without_ready_gate": (None, ("proposal", "closure"), "closure_without_ready_gate", 0, False),
     "operator_hold": (None, ("operator", None), "operator_hold", 0, False),
 }  # fmt: skip
-#: Not stops by design, reported so a reader sees what the gate does *not* catch.
-NON_STOPPING = {
-    "tof_one_sensor_dead": (lambda r: _tof(r, left=[None] * 64), None, None, None, True),
+#: The per-sensor ToF rule switched off by an explicit 0: one dead sensor is then not a stop, which is what the gate
+#: did before the rule became the default. Reported so a reader sees what switching it off gives up.
+RULE_OFF = {
+    "tof_one_sensor_dead_rule_off": (lambda r: _tof(r, left=[None] * 64), None, None, None, True),
 }
 
 
@@ -603,8 +630,11 @@ def mutate_message(messages, spec, record):
     return messages
 
 
-def run_fault(harness, executable, records, name, spec):
+def run_fault(harness, executable, records, name, spec, tof_sensor_missing_frames=None):
+    """One injected fault. ``tof_sensor_missing_frames`` None runs the node and the reference at their own
+    defaults; the limit the node logged has to be the one expected, in every cycle."""
     record_mutation, message_spec, reason, offset, python_visible = spec
+    limit = TOF_SENSOR_MISSING_FRAMES_DEFAULT if tof_sensor_missing_frames is None else int(tof_sensor_missing_frames)
     window = range(FAULT_START, FAULT_START + FAULT_CYCLES)
     selected = records[: FAULT_START + FAULT_CYCLES + FAULT_TAIL]
     faulted = [record_mutation(r) if (record_mutation and r["index"] in window) else r for r in selected]
@@ -628,7 +658,15 @@ def run_fault(harness, executable, records, name, spec):
             harness.spin_until(lambda: False, 0.3)  # let the hold arrive before cycle FAULT_START
 
     try:
-        rows, log = run_cycles(harness, executable, faulted, messages, input_timeout_s=0.5, before_cycle=before)
+        rows, log = run_cycles(
+            harness,
+            executable,
+            faulted,
+            messages,
+            input_timeout_s=0.5,
+            before_cycle=before,
+            tof_sensor_missing_frames=tof_sensor_missing_frames,
+        )
     finally:
         if hold_publisher is not None:
             harness.destroy_publisher(hold_publisher)
@@ -656,6 +694,9 @@ def run_fault(harness, executable, records, name, spec):
         "held_cycles_commanding_motion": moved_while_held,
         "gate_returncode": log["returncode"],
         "late_commands": log["late_commands"],
+        "tof_sensor_missing_limit_stated": tof_sensor_missing_frames,
+        "tof_sensor_missing_limit_expected": limit,
+        "limits_logged": log["limits_logged"],
     }
     if reason is None:
         outcome["ok"] = not held and not outcome["forwarding_problems"]
@@ -666,9 +707,9 @@ def run_fault(harness, executable, records, name, spec):
             and outcome["held_through_end"]
             and not outcome["forwarding_problems"]
         )
-    outcome["ok"] = outcome["ok"] and moved_while_held == 0
+    outcome["ok"] = outcome["ok"] and moved_while_held == 0 and set(log["limits_logged"]) == {str(limit)}
     if python_visible:
-        expected = python_reference(faulted)
+        expected = python_reference(faulted, tof_sensor_missing_frames)
         differ = Counter()
         for row, verdict in zip(rows, expected):
             for key in compare_decision(row["decision"], verdict):
@@ -703,7 +744,9 @@ def jaw_cycles(records):
 def run_jaw_scenario(harness, executable, records):
     """Replay one capture with jaw presence on; compare the node with the reference plus the node's jaw rule."""
     rows, log = run_cycles(harness, executable, records, jaw_cycles(records), jaw_min_beams=JAW_MIN_BEAMS)
-    expected = gate_replay.replay(records, jaw_min_beams=JAW_MIN_BEAMS, jaw_key="jaw_beams", node_rules=True)
+    expected = gate_replay.replay(
+        records, jaw_min_beams=JAW_MIN_BEAMS, jaw_key="jaw_beams", node_rules=True, tof_sensor_missing_frames=None
+    )
     differ = Counter()
     for row, verdict in zip(rows, expected):
         for key in compare_decision(row["decision"], verdict):
@@ -861,7 +904,9 @@ def ranges_cycles(records):
 def run_ranges_scenario(harness, executable, records, config):
     """Replay one capture with the jaw reading on; compare the node with the reference plus the node's jaw rule."""
     rows, log = run_cycles(harness, executable, records, ranges_cycles(records), jaw_reading=config)
-    expected = gate_replay.replay(records, jaw_reading=config, ranges_key="jaw_ranges", node_rules=True)
+    expected = gate_replay.replay(
+        records, jaw_reading=config, ranges_key="jaw_ranges", node_rules=True, tof_sensor_missing_frames=None
+    )
     differ = Counter()
     for row, verdict in zip(rows, expected):
         for key in compare_decision(row["decision"], verdict):
@@ -1197,11 +1242,24 @@ def main(argv=None):
                 if args.only and label not in args.only:
                     continue
                 messages = [cycle_messages(record) for record in records]
+                # The node gets no per-sensor parameter and the reference no limit: each runs its own default.
                 rows, log = run_cycles(harness, args.gate, records, messages)
+                expected = gate_replay.replay(records, tof_sensor_missing_frames=None)
                 counts = Counter()
-                for row in rows:
+                for row, verdict in zip(rows, expected):
                     counts["cycles"] += 1
-                    differ = compare_decision(row["decision"], row["record"]["python"])
+                    differ = compare_decision(row["decision"], verdict)
+                    recorded = row["record"]["python"]
+                    # What the default changes on recordings made without the rule: the exported verdict is the
+                    # pooled-only gate's. A changed pass or hold is a changed decision; a changed reason on a
+                    # cycle both hold in is the same decision under another name.
+                    counts["recorded_pass_or_hold_changed"] += int(verdict["passed"] != recorded["passed"])
+                    counts["recorded_reason_changed"] += int(
+                        verdict["passed"] == recorded["passed"] and verdict["reason"] != recorded["reason"]
+                    )
+                    counts["logged_at_the_default_limit"] += int(
+                        (row["logged"] or {}).get("tof_sensor_missing_limit") == TOF_SENSOR_MISSING_FRAMES_DEFAULT
+                    )
                     if differ:
                         counts["mismatched_cycles"] += 1
                         for key in differ:
@@ -1212,7 +1270,7 @@ def main(argv=None):
                             )
                     else:
                         counts["matched_cycles"] += 1
-                    counts["python_holds"] += int(not row["record"]["python"]["passed"])
+                    counts["python_holds"] += int(not verdict["passed"])
                     counts["cpp_holds"] += int(row["decision"] is not None and not row["decision"].passed)
                     counts["round_trip_ms_max"] = max(counts["round_trip_ms_max"], int(row["round_trip_s"] * 1000))
                 forwarding, _ = check_outputs(rows)
@@ -1247,9 +1305,12 @@ def main(argv=None):
 
         fault_records = captures[args.fault_capture]
         faults = {}
-        scenarios = {} if args.skip_faults else {**FAULTS, **NON_STOPPING}
+        scenarios = {} if args.skip_faults else {**FAULTS, **RULE_OFF}
         for name, spec in scenarios.items():
-            faults[name] = run_fault(harness, args.gate, fault_records, name, spec)
+            # The stopping faults run at the default. The rule-off scenario states 0.
+            faults[name] = run_fault(
+                harness, args.gate, fault_records, name, spec, tof_sensor_missing_frames=0 if name in RULE_OFF else None
+            )
             print(
                 f"fault {name}: ok={faults[name]['ok']} first={faults[name]['first_hold_index']} "
                 f"reason={faults[name]['first_hold_reason']}",
@@ -1262,7 +1323,8 @@ def main(argv=None):
             "scenarios": faults,
             "stopping_faults": len(stopping),
             "stopping_faults_held": sum(1 for name in stopping if faults[name]["ok"]),
-            "non_stopping_documented": [name for name in NON_STOPPING if name in faults],
+            "rule_off_documented": [name for name in RULE_OFF if name in faults],
+            "tof_sensor_missing_frames_default": TOF_SENSOR_MISSING_FRAMES_DEFAULT,
             "skipped": bool(args.skip_faults),
         }
     finally:
@@ -1273,6 +1335,8 @@ def main(argv=None):
         totals["mismatched_cycles"] == 0
         and not any(key.startswith("forwarding_") and value for key, value in totals.items())
         and totals["cycles"] > 0
+        # Every cycle was decided by a node running the default limit, by its own log.
+        and totals["logged_at_the_default_limit"] == totals["cycles"]
     )
     faults_ok = all(item["ok"] for item in evidence["faults"]["scenarios"].values())
     jaw_ok = "jaw_presence" not in evidence or evidence["jaw_presence"]["harness_ok"]

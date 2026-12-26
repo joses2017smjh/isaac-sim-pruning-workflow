@@ -140,9 +140,9 @@ Finished and published:
   refuse a path that fails. It does now
   ([what it does with a path it has not checked](GROUND_AUDIT_2026-11-25.md#december-26-a-ground-check-for-planned-paths)).
   It refuses nothing today.
-- **Blind ToF cycles per sensor.** One dead sensor is invisible to the gate
-  by default (the documented non-stopping fault). **Built December 26 as an
-  option, off by default**
+- **Blind ToF cycles per sensor.** One dead sensor was invisible to the gate
+  (the documented non-stopping fault). **Built December 26 as an option, off
+  by default that morning and the default since that afternoon**
   ([what it does and what it costs](ROS2_SIL.md#december-26-an-optional-per-sensor-tof-rule)):
   with `tof_sensor_missing_frames` at 4 the node stops on one dead sensor at
   its fourth cycle, and on 254 recordings no first hold moves. The margin is
@@ -154,7 +154,8 @@ Finished and published:
   ([result](EVAL_PROTOCOL_TOF_PER_SENSOR_LIVE_2026-12-26.md#result--december-26-2026)):
   all six predictions supported on tree1 14944. The gate held in no cycle,
   both counters stayed at 0 and the run passed 17 of 17. By the registered
-  rule the default follows, in its own commit. Still open: no sensor was
+  rule it became the gate's default at 4 cycles
+  ([what changed](ROS2_SIL.md#december-26-afternoon-the-per-sensor-rule-becomes-the-default)). Still open: no sensor was
   blind in that run, so the rule catching a dead sensor is shown on CPU only,
   and how often a real sensor drops out is not known.
 - **Who stops the arm when the gate dies.** The simulator's arm side holds
