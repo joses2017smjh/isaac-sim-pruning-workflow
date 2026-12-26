@@ -289,6 +289,152 @@ TEST(SafetyGate, OperatorHoldWinsAndLatches)
   EXPECT_FALSE(gate.step(inputs).passed);
 }
 
+// The per-sensor ToF rule (optional). The pooled check cannot see one sensor that reports
+// nothing while the other still sees something. Mirrors tests/test_tof_per_sensor.py.
+namespace
+{
+
+GateInputs dead_inputs(bool left, bool right)
+{
+  GateInputs inputs = clear_inputs();
+  for (std::size_t index = 0; index < inputs.tof_ranges.size(); ++index) {
+    if ((index < 64 && left) || (index >= 64 && right)) {
+      inputs.tof_ranges[index] = kNan;
+      inputs.tof_valid[index] = false;
+    }
+  }
+  return inputs;
+}
+
+SafetyGate per_sensor_gate(int limit)
+{
+  return SafetyGate(demo_config(), kMinimumClearanceM, 0, std::string(), 0, std::nullopt, limit);
+}
+
+}  // namespace
+
+TEST(SensorMissingGuard, CountsEachSensorOnItsOwn)
+{
+  std::vector<double> ranges(128, 0.3);
+  std::vector<bool> valid(128, true);
+  // Every way a zone can be unusable, across the whole left sensor.
+  for (std::size_t index = 0; index < 64; ++index) {
+    if (index < 16) {
+      ranges[index] = std::numeric_limits<double>::infinity();
+    } else if (index < 32) {
+      ranges[index] = 0.0;
+    } else if (index < 48) {
+      ranges[index] = -1.0;
+    } else {
+      valid[index] = false;
+    }
+  }
+  auto result = pruning_sil_cpp::sensor_missing_guard(ranges, valid, {{0, 0}}, 4);
+  EXPECT_TRUE(result.reason.empty());
+  EXPECT_EQ(result.consecutive_missing, (std::array<int, 2>{{1, 0}}));
+  result = pruning_sil_cpp::sensor_missing_guard(ranges, valid, {{3, 2}}, 4);
+  EXPECT_EQ(result.reason, "tof_left_missing");
+  EXPECT_EQ(result.consecutive_missing, (std::array<int, 2>{{4, 0}}));
+  ranges[7] = 0.2;
+  result = pruning_sil_cpp::sensor_missing_guard(ranges, valid, {{3, 0}}, 4);
+  EXPECT_TRUE(result.reason.empty());
+  EXPECT_EQ(result.consecutive_missing, (std::array<int, 2>{{0, 0}}));
+  // The left sensor is named first when both reach the limit together.
+  const std::vector<double> none(128, kNan);
+  const std::vector<bool> invalid(128, false);
+  EXPECT_EQ(pruning_sil_cpp::sensor_missing_guard(none, invalid, {{1, 1}}, 2).reason, "tof_left_missing");
+  EXPECT_THROW(
+    pruning_sil_cpp::sensor_missing_guard(std::vector<double>(127, 0.3), std::vector<bool>(127, true), {{0, 0}}, 4),
+    std::invalid_argument);
+}
+
+TEST(SafetyGate, PerSensorTofIsOffByDefaultAndADeadSensorIsThenInvisible)
+{
+  SafetyGate gate(demo_config());
+  for (int cycle = 0; cycle < 12; ++cycle) {
+    const auto verdict = gate.step(dead_inputs(true, false));
+    EXPECT_TRUE(verdict.passed);
+    EXPECT_FALSE(verdict.tof_sensor_missing_frames.has_value());
+    EXPECT_EQ(verdict.tof.consecutive_missing, 0);
+  }
+  // With healthy sensors the rule changes nothing but its own count.
+  SafetyGate plain(demo_config());
+  auto checked = per_sensor_gate(4);
+  auto inputs = clear_inputs();
+  inputs.prior_cut_phase = "closing";
+  const auto left = plain.step(inputs);
+  const auto right = checked.step(inputs);
+  EXPECT_EQ(left.passed, right.passed);
+  EXPECT_EQ(left.closure_authorized, right.closure_authorized);
+  EXPECT_EQ(right.tof_sensor_missing_frames, (std::array<int, 2>{{0, 0}}));
+}
+
+TEST(SafetyGate, OneDeadSensorStopsAtTheLimitAndLatches)
+{
+  for (const bool left : {true, false}) {
+    auto gate = per_sensor_gate(4);
+    const std::string expected = left ? "tof_left_missing" : "tof_right_missing";
+    for (int cycle = 1; cycle <= 4; ++cycle) {
+      const auto verdict = gate.step(dead_inputs(left, !left));
+      EXPECT_EQ(verdict.passed, cycle < 4) << cycle;
+      EXPECT_EQ(verdict.reason, cycle < 4 ? "" : expected) << cycle;
+      ASSERT_TRUE(verdict.tof_sensor_missing_frames.has_value());
+      EXPECT_EQ((*verdict.tof_sensor_missing_frames)[left ? 0 : 1], cycle);
+      // The pooled count never moves: the other sensor sees something in every cycle.
+      EXPECT_EQ(verdict.tof.consecutive_missing, 0);
+      EXPECT_FALSE(cycle == 4 && verdict.closure_authorized);
+    }
+    const auto recovered = gate.step(clear_inputs());
+    EXPECT_FALSE(recovered.passed);
+    EXPECT_EQ(recovered.latched_reason, expected);
+  }
+}
+
+TEST(SafetyGate, APerSensorDropoutShorterThanTheLimitIsTolerated)
+{
+  auto gate = per_sensor_gate(4);
+  for (int round = 0; round < 3; ++round) {
+    for (int cycle = 0; cycle < 3; ++cycle) {
+      EXPECT_TRUE(gate.step(dead_inputs(round == 2, round != 2)).passed);
+    }
+    const auto verdict = gate.step(clear_inputs());
+    EXPECT_TRUE(verdict.passed);
+    EXPECT_EQ(verdict.tof_sensor_missing_frames, (std::array<int, 2>{{0, 0}}));
+  }
+  auto quick = per_sensor_gate(2);
+  EXPECT_TRUE(quick.step(dead_inputs(false, true)).passed);
+  EXPECT_EQ(quick.step(dead_inputs(false, true)).reason, "tof_right_missing");
+}
+
+TEST(SafetyGate, PerSensorTofKeepsTheExistingPrecedence)
+{
+  // Both dead, limits coincide: the pooled reason stands.
+  auto gate = per_sensor_gate(4);
+  std::string reason;
+  for (int cycle = 0; cycle < 4; ++cycle) {
+    reason = gate.step(dead_inputs(true, true)).reason;
+  }
+  EXPECT_EQ(reason, "both_tof_missing_4_frames");
+  // A shorter per-sensor limit stops first and names the left sensor.
+  auto quick = per_sensor_gate(2);
+  quick.step(dead_inputs(true, true));
+  EXPECT_EQ(quick.step(dead_inputs(true, true)).reason, "tof_left_missing");
+  // The operator, then clearance, then the missing sensor, then the cut check.
+  auto inputs = dead_inputs(true, false);
+  inputs.tof_ranges[100] = 0.05;
+  EXPECT_EQ(per_sensor_gate(1).step(inputs).reason, "tof_minimum_clearance");
+  inputs = dead_inputs(true, false);
+  inputs.operator_hold = true;
+  EXPECT_EQ(per_sensor_gate(1).step(inputs).reason, "operator_hold");
+  inputs = dead_inputs(true, false);
+  inputs.observation.vision_valid = false;
+  EXPECT_EQ(per_sensor_gate(1).step(inputs).reason, "tof_left_missing");
+  inputs = dead_inputs(false, true);
+  inputs.prior_detached = true;
+  EXPECT_EQ(per_sensor_gate(1).step(inputs).reason, "tof_right_missing");
+  EXPECT_THROW(per_sensor_gate(-1), std::invalid_argument);
+}
+
 TEST(ToolMouthGeometry, RotatesTheOffsetAndAxis)
 {
   // 90 degrees about z: tool x maps to world y.

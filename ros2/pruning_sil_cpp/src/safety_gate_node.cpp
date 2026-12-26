@@ -204,8 +204,16 @@ public:
       reading_config.validate();
       jaw_reading = reading_config;
     }
+    // Per-sensor ToF: 0 (the default) leaves the rule off. With it on, either sensor going
+    // this many consecutive cycles without a usable zone holds the arm.
+    tof_sensor_missing_frames_ =
+      static_cast<int>(declare_parameter<int64_t>("tof_sensor_missing_frames", 0));
+    if (tof_sensor_missing_frames_ < 0) {
+      throw std::invalid_argument("tof_sensor_missing_frames must be non-negative");
+    }
     gate_ = std::make_unique<SafetyGate>(
-      config, clearance, initial_missing, std::string(), jaw_min_beams_, jaw_reading);
+      config, clearance, initial_missing, std::string(), jaw_min_beams_, jaw_reading,
+      tof_sensor_missing_frames_);
 
     // Commands and decisions must not be dropped, so every gate input is reliable;
     // a reliable publisher also serves the best-effort RViz and servo subscribers.
@@ -385,6 +393,7 @@ private:
     gate_->latch(reason);
     last_jaw_blocked_ = -1;
     last_reading_ = {};
+    last_sensor_missing_ = {{-1, -1}};
     SafetyDecision decision;
     decision.header.stamp = rclcpp::Time(stamp);
     decision.header.frame_id = world_frame_;
@@ -501,6 +510,7 @@ private:
     inputs.jaw_ranges = jaw_ranges;
 
     auto verdict = gate_->step(inputs);
+    last_sensor_missing_ = verdict.tof_sensor_missing_frames.value_or(std::array<int, 2>{{-1, -1}});
     last_good_pose_ = pose_message;
 
     // The jaw may advance only on a passing cycle whose certificate is ready to close.
@@ -625,6 +635,9 @@ private:
         << ",\"tof_missing_frames\":" << d.tof_missing_frames
         << ",\"tof_usable_zones\":" << d.tof_usable_zones
         << ",\"tof_min_range_m\":" << json_number(d.tof_min_range_m)
+        << ",\"tof_sensor_missing_limit\":" << tof_sensor_missing_frames_
+        << ",\"tof_sensor_missing_frames\":[" << last_sensor_missing_[0] << ","
+        << last_sensor_missing_[1] << "]"
         << ",\"cut_safe_to_approach\":" << (d.cut_safe_to_approach ? "true" : "false")
         << ",\"cut_ready_to_close\":" << (d.cut_ready_to_close ? "true" : "false")
         << ",\"cut_reasons\":" << json_list(d.cut_reasons)
@@ -668,6 +681,11 @@ private:
   std::string jaw_ranges_frame_;
   /// The last decided cycle's ranged reading; empty when the channel is off or unusable.
   std::optional<JawReadingResult> last_reading_;
+  /// Per-sensor ToF rule: 0 is off.
+  int tof_sensor_missing_frames_{0};
+  /// Each sensor's consecutive cycles without a usable zone in the last decided cycle
+  /// (left, right); -1 when the rule is off or the cycle was an input fault.
+  std::array<int, 2> last_sensor_missing_{{-1, -1}};
 
   std::map<int64_t, Pending> pending_;
   Pending scratch_;

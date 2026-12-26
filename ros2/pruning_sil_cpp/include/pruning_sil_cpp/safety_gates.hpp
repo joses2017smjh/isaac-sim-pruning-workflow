@@ -33,6 +33,9 @@ inline constexpr int kMissingFramesLimit = 4;
 inline constexpr double kHazardContactForceN = 5.0;
 
 inline const char * const kOperatorHold = "operator_hold";
+/// One sensor had no usable zone for the configured number of consecutive cycles.
+inline const char * const kTofLeftMissing = "tof_left_missing";
+inline const char * const kTofRightMissing = "tof_right_missing";
 inline const char * const kGateLostDuringClosure = "gate_lost_during_closure";
 /// The jaw-presence channel is required and this cycle has no usable reading.
 inline const char * const kJawPresenceMissing = "jaw_presence_missing";
@@ -147,6 +150,25 @@ struct CutCertificate
   std::vector<std::string> waived_checks;
 };
 
+/// Result of the per-sensor missing-frames rule. `reason` is empty when neither sensor
+/// has reached the limit.
+struct SensorMissingResult
+{
+  std::string reason;
+  /// Consecutive cycles without a usable zone: left, right.
+  std::array<int, 2> consecutive_missing{{0, 0}};
+};
+
+/// The missing-frames rule for each sensor on its own. `ranges` and `valid` hold the left
+/// sensor's zones and then the right's, in equal halves. A zone counts as in sensor_guard.
+/// The left sensor is named first when both reach the limit in the same cycle.
+/// Throws std::invalid_argument when the zones cannot be split in two.
+SensorMissingResult sensor_missing_guard(
+  const std::vector<double> & ranges,
+  const std::vector<bool> & valid,
+  const std::array<int, 2> & consecutive_missing,
+  int limit);
+
 /// Fails closed on identity, age, contact, radius, or malformed geometry.
 CutCertificate evaluate_cut_gate(const CutObservation & observation, const CutConfig & config);
 
@@ -186,6 +208,9 @@ struct GateVerdict
   /// Empty when the jaw-reading channel is off; otherwise whether the ranges show one
   /// centred spur and nothing else.
   std::optional<bool> jaw_reading_ok;
+  /// Empty when the per-sensor ToF rule is off; otherwise each sensor's consecutive
+  /// cycles without a usable zone (left, right).
+  std::optional<std::array<int, 2>> tof_sensor_missing_frames;
 };
 
 /// Combines the two checks as the Isaac recorder and SimulatedCutController do, and
@@ -200,6 +225,11 @@ struct GateVerdict
 /// closure is authorized only while the ranges show one centred spur of the target's
 /// claimed radius and nothing else between the jaws, and a closure that continues without
 /// that stops. The two jaw channels are independent; with both on, both must agree.
+///
+/// The per-sensor ToF rule is optional and off at `tof_sensor_missing_frames` 0. The
+/// pooled check cannot see one sensor that reports nothing while the other still sees
+/// something. With the rule on, either sensor going that many consecutive cycles without
+/// a usable zone stops the arm. It adds a stop and removes none.
 class SafetyGate
 {
 public:
@@ -209,7 +239,8 @@ public:
     int initial_missing = 0,
     std::string initial_latched_reason = {},
     int jaw_presence_min_beams = 0,
-    std::optional<JawReadingConfig> jaw_reading = std::nullopt);
+    std::optional<JawReadingConfig> jaw_reading = std::nullopt,
+    int tof_sensor_missing_frames = 0);
 
   GateVerdict step(const GateInputs & inputs);
 
@@ -221,6 +252,7 @@ public:
   int consecutive_missing() const {return missing_;}
   int jaw_presence_min_beams() const {return jaw_presence_min_beams_;}
   const std::optional<JawReadingConfig> & jaw_reading() const {return jaw_reading_;}
+  int tof_sensor_missing_frames() const {return tof_sensor_missing_frames_;}
   const CutConfig & config() const {return config_;}
 
 private:
@@ -230,6 +262,8 @@ private:
   std::string latched_reason_;
   int jaw_presence_min_beams_;
   std::optional<JawReadingConfig> jaw_reading_;
+  int tof_sensor_missing_frames_;
+  std::array<int, 2> sensor_missing_{{0, 0}};
 };
 
 }  // namespace pruning_sil_cpp

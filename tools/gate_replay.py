@@ -166,11 +166,23 @@ def cycle_of(record, jaw_key=None, ranges_key=None):
     )
 
 
-def replay(records, *, jaw_min_beams=0, jaw_key=None, node_rules=False, jaw_reading=None, ranges_key=None):
+def replay(
+    records,
+    *,
+    jaw_min_beams=0,
+    jaw_key=None,
+    node_rules=False,
+    jaw_reading=None,
+    ranges_key=None,
+    tof_sensor_missing_frames=0,
+):
     """Verdict dicts, one per record. With ``node_rules`` each also carries the node's ``gated_jaw``."""
     first = records[0]
     reference = SafetyGateReference(
-        demo_config(first["target"]["id"]), jaw_presence_min_beams=int(jaw_min_beams), jaw_reading=jaw_reading
+        demo_config(first["target"]["id"]),
+        jaw_presence_min_beams=int(jaw_min_beams),
+        jaw_reading=jaw_reading,
+        tof_sensor_missing_frames=int(tof_sensor_missing_frames),
     )
     reference.missing = seeded_missing(first)
     gated_jaw = 0.0
@@ -202,6 +214,9 @@ def replay(records, *, jaw_min_beams=0, jaw_key=None, node_rules=False, jaw_read
             "closure_authorized": authorized,
             "jaw_presence_ok": verdict.jaw_presence_ok,
             "jaw_reading_ok": verdict.jaw_reading_ok,
+            "tof_sensor_missing_frames": None
+            if verdict.tof_sensor_missing_frames is None
+            else list(verdict.tof_sensor_missing_frames),
             "certificate": {
                 "safe_to_approach": certificate.safe_to_approach,
                 "ready_to_close": certificate.ready_to_close,

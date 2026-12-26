@@ -1,0 +1,155 @@
+"""The optional per-sensor ToF rule in the Python reference gate: one sensor that reports nothing stops the arm."""
+
+from __future__ import annotations
+
+import dataclasses
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from isaaclab_pruning.sim.vision_demo_controller import demo_cut_config
+from isaaclab_pruning.task.safety_gate import (
+    TOF_SENSOR_MISSING,
+    GateCycle,
+    SafetyGateReference,
+    sensor_missing_guard,
+)
+from isaaclab_pruning.task.simulated_cut import CutObservation
+
+ROOT = Path(__file__).resolve().parents[1]
+TARGET = "tree0_SPUR_component_530"
+LEFT, RIGHT = slice(0, 64), slice(64, 128)
+
+
+def observation(**changes):
+    values = dict(
+        time_s=5.0,
+        vision_timestamp_s=5.0,
+        target_id=TARGET,
+        target_semantic="branch",
+        vision_valid=True,
+        target_position_w=(0.25, 0.63, 0.81),
+        target_axis_w=(0.0, 0.0, 1.0),
+        target_radius_m=0.005,
+        mouth_position_w=(0.252, 0.63, 0.81),
+        cutter_closing_axis_w=(1.0, 0.0, 0.0),
+    )
+    values.update(changes)
+    return CutObservation(**values)
+
+
+def cycle(dead=(), near=None, **changes):
+    """Both sensors see 0.3 m everywhere, except the sides in ``dead`` (no usable zone) and one ``near`` zone."""
+    kwargs = {k: changes.pop(k) for k in ("prior_cut_phase", "prior_detached", "operator_hold") if k in changes}
+    grid = np.full(128, 0.3, dtype=float)
+    for side in dead:
+        grid[side] = np.nan
+    if near is not None:
+        grid[near] = 0.05
+    return GateCycle(tof_ranges=grid, tof_valid=np.isfinite(grid), observation=observation(**changes), **kwargs)
+
+
+def gate(limit=4):
+    return SafetyGateReference(demo_cut_config(TARGET), tof_sensor_missing_frames=limit)
+
+
+def test_the_rule_is_off_by_default_and_a_dead_sensor_is_then_invisible():
+    """The documented fault: with the pooled rule alone, one dead sensor never stops the arm."""
+    plain = SafetyGateReference(demo_cut_config(TARGET))
+    verdicts = [plain.step(cycle(dead=(LEFT,))) for _ in range(12)]
+    assert all(v.passed and v.tof_sensor_missing_frames is None for v in verdicts)
+    assert all(v.tof_missing_frames == 0 for v in verdicts)
+
+
+def test_with_healthy_sensors_the_rule_changes_nothing_but_its_own_count():
+    plain, checked = SafetyGateReference(demo_cut_config(TARGET)), gate()
+    for _ in range(6):
+        left, right = plain.step(cycle(prior_cut_phase="closing")), checked.step(cycle(prior_cut_phase="closing"))
+        assert right.tof_sensor_missing_frames == (0, 0)
+        assert dataclasses.replace(right, tof_sensor_missing_frames=None) == left
+
+
+@pytest.mark.parametrize("side,reason", [(LEFT, "tof_left_missing"), (RIGHT, "tof_right_missing")])
+def test_one_dead_sensor_stops_at_the_limit_and_latches(side, reason):
+    checked = gate()
+    verdicts = [checked.step(cycle(dead=(side,))) for _ in range(4)]
+    assert [v.reason for v in verdicts] == [None, None, None, reason]
+    counts = [v.tof_sensor_missing_frames[0 if side == LEFT else 1] for v in verdicts]
+    assert counts == [1, 2, 3, 4] and not verdicts[-1].closure_authorized
+    # The pooled count never moved: the other sensor saw something in every cycle.
+    assert [v.tof_missing_frames for v in verdicts] == [0, 0, 0, 0]
+    recovered = checked.step(cycle())
+    assert not recovered.passed and recovered.latched_reason == reason
+    assert reason in TOF_SENSOR_MISSING
+
+
+def test_a_dropout_shorter_than_the_limit_is_tolerated():
+    checked = gate()
+    sequence = [(RIGHT,)] * 3 + [()] + [(RIGHT,)] * 3 + [()] + [(LEFT,)] * 3
+    verdicts = [checked.step(cycle(dead=dead)) for dead in sequence]
+    assert all(v.passed for v in verdicts)
+    assert verdicts[2].tof_sensor_missing_frames == (0, 3) and verdicts[3].tof_sensor_missing_frames == (0, 0)
+
+
+def test_the_limit_is_a_parameter():
+    checked = gate(limit=2)
+    assert [checked.step(cycle(dead=(RIGHT,))).reason for _ in range(2)] == [None, "tof_right_missing"]
+
+
+def test_both_sensors_dead_keeps_the_pooled_reason_when_the_limits_coincide():
+    checked = gate()
+    reasons = [checked.step(cycle(dead=(LEFT, RIGHT))).reason for _ in range(4)]
+    assert reasons == [None, None, None, "both_tof_missing_4_frames"]
+
+
+def test_a_shorter_per_sensor_limit_stops_first_and_names_the_left_sensor():
+    checked = gate(limit=2)
+    reasons = [checked.step(cycle(dead=(LEFT, RIGHT))).reason for _ in range(2)]
+    assert reasons == [None, "tof_left_missing"]
+
+
+def test_precedence_operator_then_clearance_then_the_missing_sensor():
+    checked = gate(limit=1)
+    assert checked.step(cycle(dead=(LEFT,), near=100)).reason == "tof_minimum_clearance"
+    assert gate(limit=1).step(cycle(dead=(LEFT,), operator_hold=True)).reason == "operator_hold"
+    # A missing sensor is a ToF stop: it comes before the cut check, and it still stops after detachment.
+    assert gate(limit=1).step(cycle(dead=(LEFT,), vision_valid=False)).reason == "tof_left_missing"
+    assert gate(limit=1).step(cycle(dead=(RIGHT,), prior_detached=True)).reason == "tof_right_missing"
+
+
+def test_zones_count_as_in_the_pooled_rule():
+    """Flagged invalid, non-finite, zero and negative zones are all unusable."""
+    grid = np.full(128, 0.3)
+    valid = np.ones(128, dtype=bool)
+    grid[0:16], grid[16:32], grid[32:48] = np.inf, 0.0, -1.0
+    valid[48:64] = False
+    assert sensor_missing_guard(grid, valid, (0, 0), 4) == (None, (1, 0))
+    assert sensor_missing_guard(grid, valid, (3, 2), 4) == ("tof_left_missing", (4, 0))
+    grid[7] = 0.2
+    assert sensor_missing_guard(grid, valid, (3, 0), 4) == (None, (0, 0))
+
+
+def test_bad_limits_and_unsplittable_grids_are_refused():
+    for bad in (-1, 1.5, True):
+        with pytest.raises(ValueError):
+            SafetyGateReference(demo_cut_config(TARGET), tof_sensor_missing_frames=bad)
+    odd = np.full(127, 0.3)
+    with pytest.raises(ValueError):
+        gate().step(GateCycle(tof_ranges=odd, tof_valid=np.isfinite(odd), observation=observation()))
+    # With the rule off the grid's shape is not looked at, as before.
+    assert (
+        SafetyGateReference(demo_cut_config(TARGET))
+        .step(GateCycle(tof_ranges=odd, tof_valid=np.isfinite(odd), observation=observation()))
+        .passed
+    )
+
+
+def test_the_cpp_gate_names_the_same_reasons_and_parameter():
+    header = (ROOT / "ros2/pruning_sil_cpp/include/pruning_sil_cpp/safety_gates.hpp").read_text()
+    for reason in TOF_SENSOR_MISSING:
+        assert f'"{reason}"' in header
+    node = (ROOT / "ros2/pruning_sil_cpp/src/safety_gate_node.cpp").read_text()
+    # Off by default in the node too, and reported in the decision mirror.
+    assert 'declare_parameter<int64_t>("tof_sensor_missing_frames", 0)' in node
+    assert "tof_sensor_missing_limit" in node and '\\"tof_sensor_missing_frames\\":[' in node

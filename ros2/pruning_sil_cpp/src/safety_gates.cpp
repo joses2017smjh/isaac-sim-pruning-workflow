@@ -88,6 +88,33 @@ SensorGuardResult sensor_guard(
   return result;
 }
 
+SensorMissingResult sensor_missing_guard(
+  const std::vector<double> & ranges,
+  const std::vector<bool> & valid,
+  const std::array<int, 2> & consecutive_missing,
+  int limit)
+{
+  if (ranges.size() != valid.size() || ranges.size() % 2 != 0) {
+    throw std::invalid_argument("The per-sensor rule needs the two sensors' zones in equal halves");
+  }
+  const std::size_t zones = ranges.size() / 2;
+  SensorMissingResult result;
+  for (std::size_t side = 0; side < 2; ++side) {
+    bool usable = false;
+    for (std::size_t index = side * zones; index < (side + 1) * zones && !usable; ++index) {
+      const double range = ranges[index];
+      usable = valid[index] && std::isfinite(range) && range > 0.0;
+    }
+    result.consecutive_missing[side] = usable ? 0 : consecutive_missing[side] + 1;
+  }
+  if (result.consecutive_missing[0] >= limit) {
+    result.reason = kTofLeftMissing;
+  } else if (result.consecutive_missing[1] >= limit) {
+    result.reason = kTofRightMissing;
+  }
+  return result;
+}
+
 void CutConfig::validate() const
 {
   bool blank = true;
@@ -307,14 +334,18 @@ JawReadingResult read_jaw_ranges(
 SafetyGate::SafetyGate(
   CutConfig config, double minimum_clearance_m, int initial_missing,
   std::string initial_latched_reason, int jaw_presence_min_beams,
-  std::optional<JawReadingConfig> jaw_reading)
+  std::optional<JawReadingConfig> jaw_reading, int tof_sensor_missing_frames)
 : config_(std::move(config)),
   minimum_clearance_m_(minimum_clearance_m),
   missing_(initial_missing),
   latched_reason_(std::move(initial_latched_reason)),
   jaw_presence_min_beams_(jaw_presence_min_beams),
-  jaw_reading_(std::move(jaw_reading))
+  jaw_reading_(std::move(jaw_reading)),
+  tof_sensor_missing_frames_(tof_sensor_missing_frames)
 {
+  if (tof_sensor_missing_frames_ < 0) {
+    throw std::invalid_argument("tof_sensor_missing_frames must be non-negative");
+  }
   if (jaw_presence_min_beams_ < 0) {
     throw std::invalid_argument("jaw_presence_min_beams must be non-negative");
   }
@@ -345,6 +376,14 @@ GateVerdict SafetyGate::step(const GateInputs & inputs)
   GateVerdict verdict;
   verdict.tof = sensor_guard(inputs.tof_ranges, inputs.tof_valid, missing_, minimum_clearance_m_);
   missing_ = verdict.tof.consecutive_missing;
+  std::string sensor_reason;
+  if (tof_sensor_missing_frames_ > 0) {
+    const SensorMissingResult per_sensor = sensor_missing_guard(
+      inputs.tof_ranges, inputs.tof_valid, sensor_missing_, tof_sensor_missing_frames_);
+    sensor_missing_ = per_sensor.consecutive_missing;
+    sensor_reason = per_sensor.reason;
+    verdict.tof_sensor_missing_frames = sensor_missing_;
+  }
   verdict.certificate = evaluate_cut_gate(inputs.observation, config_);
   const bool required = jaw_presence_min_beams_ > 0;
   const bool reading = inputs.jaw_beams_blocked && *inputs.jaw_beams_blocked >= 0;
@@ -366,6 +405,8 @@ GateVerdict SafetyGate::step(const GateInputs & inputs)
     reason = kOperatorHold;
   } else if (!verdict.tof.reason.empty()) {
     reason = verdict.tof.reason;
+  } else if (!sensor_reason.empty()) {
+    reason = sensor_reason;
   } else if (inputs.prior_detached) {
     // After detachment the target may leave view; only contact still stops.
     if (inputs.observation.hazard_contact) {

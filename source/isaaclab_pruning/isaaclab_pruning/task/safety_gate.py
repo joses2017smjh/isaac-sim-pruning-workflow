@@ -31,6 +31,13 @@ nothing else between the jaws, and a closure that continues without that stops.
 The claimed radius is the target estimate's. The two jaw channels are
 independent; with both on, both must agree. With it off, every verdict is the
 same as before this rule existed.
+
+Per-sensor ToF (optional, off by default; December 26, 2026). ``sensor_guard``
+pools both sensors, so a sensor that reports nothing is invisible for as long as
+the other one sees anything. ``tof_sensor_missing_frames`` counts each sensor's
+consecutive cycles without a usable zone and stops when either count reaches
+the limit. It adds a stop and removes none: the pooled rule still runs first.
+With it off (0), every verdict is the same as before this rule existed.
 """
 
 from __future__ import annotations
@@ -48,6 +55,8 @@ MINIMUM_CLEARANCE_M = 0.06
 #: Consecutive cycles with no usable zone on either sensor before the arm stops.
 MISSING_FRAMES_LIMIT = 4
 TOF_REASONS = ("tof_minimum_clearance", "both_tof_missing_4_frames")
+#: One sensor had no usable zone for the configured number of consecutive cycles (left, right).
+TOF_SENSOR_MISSING = ("tof_left_missing", "tof_right_missing")
 OPERATOR_HOLD = "operator_hold"
 GATE_LOST_DURING_CLOSURE = "gate_lost_during_closure"
 #: The jaw-presence channel is required and this cycle has no usable reading.
@@ -75,6 +84,25 @@ def sensor_guard(ranges, valid, consecutive_missing, *, minimum_clearance_m=MINI
         return "tof_minimum_clearance", missing
     if missing >= MISSING_FRAMES_LIMIT:
         return "both_tof_missing_4_frames", missing
+    return None, missing
+
+
+def sensor_missing_guard(ranges, valid, consecutive_missing, limit):
+    """The missing-frames rule for each sensor on its own.
+
+    ``ranges`` and ``valid`` hold the left sensor's zones and then the right's, in equal halves, as the gate
+    receives them. A zone counts as in ``sensor_guard``. Returns ``(reason or None, (left, right))``, the
+    counts being each sensor's consecutive cycles without a usable zone. The left sensor is named first when
+    both reach the limit in the same cycle.
+    """
+    ranges, valid = np.asarray(ranges, dtype=float).reshape(-1), np.asarray(valid, dtype=bool).reshape(-1)
+    if ranges.size != valid.size or ranges.size % 2:
+        raise ValueError("the per-sensor rule needs the two sensors' zones in equal halves")
+    usable = (valid & np.isfinite(ranges) & (ranges > 0.0)).reshape(2, -1)
+    missing = tuple(0 if usable[side].any() else int(consecutive_missing[side]) + 1 for side in (0, 1))
+    for side in (0, 1):
+        if missing[side] >= limit:
+            return TOF_SENSOR_MISSING[side], missing
     return None, missing
 
 
@@ -112,6 +140,8 @@ class GateVerdict:
     jaw_presence_ok: bool | None = None
     #: None when the jaw-reading channel is off; otherwise whether the ranges show one centred spur and no more.
     jaw_reading_ok: bool | None = None
+    #: None when the per-sensor ToF rule is off; otherwise (left, right) consecutive cycles without a usable zone.
+    tof_sensor_missing_frames: tuple[int, int] | None = None
 
 
 class SafetyGateReference:
@@ -124,7 +154,12 @@ class SafetyGateReference:
         minimum_clearance_m: float = MINIMUM_CLEARANCE_M,
         jaw_presence_min_beams: int = 0,
         jaw_reading: JawReadingConfig | None = None,
+        tof_sensor_missing_frames: int = 0,
     ):
+        if isinstance(tof_sensor_missing_frames, bool) or not isinstance(tof_sensor_missing_frames, int):
+            raise ValueError("tof_sensor_missing_frames must be an integer")
+        if tof_sensor_missing_frames < 0:
+            raise ValueError("tof_sensor_missing_frames must be non-negative")
         if isinstance(jaw_presence_min_beams, bool) or not isinstance(jaw_presence_min_beams, int):
             raise ValueError("jaw_presence_min_beams must be an integer")
         if jaw_presence_min_beams < 0:
@@ -139,13 +174,22 @@ class SafetyGateReference:
             jaw_reading.validate()
         #: None switches the jaw-reading channel off.
         self.jaw_reading = jaw_reading
+        #: 0 switches the per-sensor ToF rule off.
+        self.tof_sensor_missing_frames = tof_sensor_missing_frames
         self.missing = 0
+        self.sensor_missing = (0, 0)
         self.latched_reason: str | None = None
 
     def step(self, cycle: GateCycle) -> GateVerdict:
         tof_reason, self.missing = sensor_guard(
             cycle.tof_ranges, cycle.tof_valid, self.missing, minimum_clearance_m=self.minimum_clearance_m
         )
+        per_sensor = self.tof_sensor_missing_frames > 0
+        sensor_reason = None
+        if per_sensor:
+            sensor_reason, self.sensor_missing = sensor_missing_guard(
+                cycle.tof_ranges, cycle.tof_valid, self.sensor_missing, self.tof_sensor_missing_frames
+            )
         ranges = np.asarray(cycle.tof_ranges, dtype=float)
         usable = ranges[np.asarray(cycle.tof_valid, dtype=bool) & np.isfinite(ranges) & (ranges > 0.0)]
         certificate = evaluate_cut_gate(cycle.observation, self.config)
@@ -168,6 +212,8 @@ class SafetyGateReference:
             reason = OPERATOR_HOLD
         elif tof_reason is not None:
             reason = tof_reason
+        elif sensor_reason is not None:
+            reason = sensor_reason
         elif cycle.prior_detached:
             # After detachment the target may leave view; only contact still stops.
             if cycle.observation.hazard_contact:
@@ -202,4 +248,5 @@ class SafetyGateReference:
             ),
             jaw_presence_ok=present,
             jaw_reading_ok=accepted,
+            tof_sensor_missing_frames=self.sensor_missing if per_sensor else None,
         )

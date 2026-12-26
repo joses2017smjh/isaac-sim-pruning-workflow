@@ -247,7 +247,16 @@ class Harness(Node):
         return predicate()
 
 
-def start_gate(executable, record, *, input_timeout_s, initial_missing, jaw_min_beams=0, jaw_reading=None):
+def start_gate(
+    executable,
+    record,
+    *,
+    input_timeout_s,
+    initial_missing,
+    jaw_min_beams=0,
+    jaw_reading=None,
+    tof_sensor_missing_frames=0,
+):
     target = record["target"]
     offset, closing = record["mouth_offset_tool_m"], record["closing_axis_tool"]
 
@@ -274,6 +283,8 @@ def start_gate(executable, record, *, input_timeout_s, initial_missing, jaw_min_
             "-p", f"jaw_reading_thickness_slack_m:={float(jaw_reading.thickness_slack_m)!r}",
             "-p", f"jaw_reading_min_spur_beams:={int(jaw_reading.min_spur_beams)}",
         ]  # fmt: skip
+    if tof_sensor_missing_frames:
+        command += ["-p", f"tof_sensor_missing_frames:={int(tof_sensor_missing_frames)}"]
     return subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 
 
@@ -304,6 +315,7 @@ def run_cycles(
     wait_s=8.0,
     jaw_min_beams=0,
     jaw_reading=None,
+    tof_sensor_missing_frames=0,
 ):
     """Publish each cycle in order and collect what the node decided. Returns (rows, gate log)."""
     harness.reset()
@@ -314,6 +326,7 @@ def run_cycles(
         initial_missing=seeded_missing(records[0]),
         jaw_min_beams=jaw_min_beams,
         jaw_reading=jaw_reading,
+        tof_sensor_missing_frames=tof_sensor_missing_frames,
     )
     need = {"need_jaw": bool(jaw_min_beams), "need_ranges": jaw_reading is not None}
     try:
@@ -1013,6 +1026,131 @@ def load_captures(path, only=None):
     return captures, digest.hexdigest()
 
 
+# ----------------------------------------------------------------------------- per-sensor ToF
+
+#: The harness runs the per-sensor rule at the pooled rule's limit.
+TOF_SENSOR_MISSING_FRAMES = 4
+DEAD_SENSOR = [None] * 64
+#: name -> (record mutation, cycles it lasts from FAULT_START, expected reason or None). With the rule on, the
+#: fault the default gate documents as non-stopping stops at its fourth cycle; a dropout one cycle shorter does not.
+TOF_SENSOR_FAULTS = {
+    "tof_left_sensor_dead": (lambda r: _tof(r, left=DEAD_SENSOR), FAULT_CYCLES, "tof_left_missing"),
+    "tof_right_sensor_dead": (lambda r: _tof(r, right=DEAD_SENSOR), FAULT_CYCLES, "tof_right_missing"),
+    "tof_left_sensor_garbage": (lambda r: _tof(r, left=GARBAGE), FAULT_CYCLES, "tof_left_missing"),
+    "tof_right_dropout_3_cycles": (lambda r: _tof(r, right=DEAD_SENSOR), TOF_SENSOR_MISSING_FRAMES - 1, None),
+}
+
+
+def blind_sides(record):
+    """``(left, right)``: whether each sensor has no finite, positive zone in this cycle."""
+
+    def blind(grid):
+        return not any(value is not None and math.isfinite(value) and value > 0.0 for value in grid)
+
+    return blind(record["tof_left"]), blind(record["tof_right"])
+
+
+def run_tof_sensor_scenario(harness, executable, records, limit):
+    """Replay records with the per-sensor rule on; compare the node with the reference and the node's jaw rule."""
+    messages = [cycle_messages(record) for record in records]
+    rows, log = run_cycles(harness, executable, records, messages, tof_sensor_missing_frames=limit)
+    expected = gate_replay.replay(records, node_rules=True, tof_sensor_missing_frames=limit)
+    differ = Counter()
+    for row, verdict in zip(rows, expected):
+        for key in compare_decision(row["decision"], verdict):
+            differ[key] += 1
+    forwarding, moved_while_held = check_outputs(rows)
+    held = [row for row in rows if row["decision"] is not None and not row["decision"].passed]
+    first = held[0] if held else None
+    reference_index, reference_reason = gate_replay.first_hold(expected, records)
+    return {
+        "cycles": len(rows),
+        "mismatched_fields": dict(differ),
+        "first_hold_index": first["record"]["index"] if first else None,
+        "first_hold_reason": first["decision"].reason if first else None,
+        "reference_first_hold_index": reference_index,
+        "reference_first_hold_reason": reference_reason,
+        "held_through_end": bool(first)
+        and all(
+            row["decision"] is not None and not row["decision"].passed
+            for row in rows
+            if row["record"]["index"] >= first["record"]["index"]
+        ),
+        "forwarding_problems": dict(forwarding),
+        "held_cycles_commanding_motion": moved_while_held,
+        "gate_returncode": log["returncode"],
+        "late_commands": log["late_commands"],
+    }
+
+
+def _agrees(outcome):
+    """The node did what the reference did, and nothing moved while it held."""
+    return (
+        not outcome["mismatched_fields"]
+        and not outcome["forwarding_problems"]
+        and outcome["held_cycles_commanding_motion"] == 0
+        and outcome["first_hold_index"] == outcome["reference_first_hold_index"]
+        and outcome["first_hold_reason"] == outcome["reference_first_hold_reason"]
+    )
+
+
+def run_tof_per_sensor(harness, executable, captures, fault_records, limit=TOF_SENSOR_MISSING_FRAMES):
+    """The per-sensor ToF rule on: injected one-sensor faults, then every capture with a one-sensor blind cycle."""
+    faults = {}
+    selected = fault_records[: FAULT_START + FAULT_CYCLES + FAULT_TAIL]
+    for name, (mutation, cycles, reason) in TOF_SENSOR_FAULTS.items():
+        window = range(FAULT_START, FAULT_START + cycles)
+        faulted = [mutation(record) if record["index"] in window else record for record in selected]
+        outcome = run_tof_sensor_scenario(harness, executable, faulted, limit)
+        outcome["expected_reason"] = reason
+        outcome["expected_first_hold_index"] = FAULT_START + limit - 1 if reason else None
+        outcome["ok"] = bool(
+            _agrees(outcome)
+            and outcome["first_hold_index"] == outcome["expected_first_hold_index"]
+            and outcome["first_hold_reason"] == reason
+            and (reason is None or outcome["held_through_end"])
+        )
+        faults[name] = outcome
+        print(
+            f"per-sensor fault {name}: ok={outcome['ok']} first={outcome['first_hold_index']} "
+            f"reason={outcome['first_hold_reason']}",
+            flush=True,
+        )
+    affected = {}
+    for label, records in sorted(captures.items()):
+        blind = [blind_sides(record) for record in records]
+        one_blind = sum(left != right for left, right in blind)
+        if not one_blind:
+            continue
+        outcome = run_tof_sensor_scenario(harness, executable, records, limit)
+        plain = gate_replay.first_hold(gate_replay.replay(records, node_rules=True), records)
+        outcome["cycles_with_one_sensor_blind"] = one_blind
+        outcome["first_hold_without_the_rule"] = {"index": plain[0], "reason": plain[1]}
+        outcome["rule_changes_the_first_hold"] = (
+            outcome["reference_first_hold_index"],
+            outcome["reference_first_hold_reason"],
+        ) != plain
+        outcome["ok"] = bool(_agrees(outcome))
+        affected[label] = outcome
+        print(
+            f"per-sensor {label}: ok={outcome['ok']} blind cycles={one_blind} "
+            f"first={outcome['first_hold_index']} reason={outcome['first_hold_reason']}",
+            flush=True,
+        )
+    return {
+        "limit_frames": limit,
+        "faults": faults,
+        "faults_ok": sum(1 for outcome in faults.values() if outcome["ok"]),
+        "captures_with_a_one_sensor_blind_cycle": affected,
+        "captures_checked": len(affected),
+        "captures_matching": sum(1 for outcome in affected.values() if outcome["ok"]),
+        "captures_whose_first_hold_the_rule_changes": sorted(
+            label for label, outcome in affected.items() if outcome["rule_changes_the_first_hold"]
+        ),
+        "harness_ok": all(outcome["ok"] for outcome in [*faults.values(), *affected.values()]),
+    }
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--cycles", required=True, help="cycles_all.jsonl.gz from export_gate_parity.py")
@@ -1025,6 +1163,11 @@ def main(argv=None):
     parser.add_argument("--jaw-beams", help="jaw_beams.jsonl.gz from cast_jaw_beams.py: also run jaw presence")
     parser.add_argument(
         "--jaw-ranges", nargs="+", help="jaw_beams.jsonl.gz files with ranges (schema 2): also run the jaw reading"
+    )
+    parser.add_argument(
+        "--tof-per-sensor",
+        action="store_true",
+        help="also run the per-sensor ToF rule: one-sensor faults, and captures with a one-sensor blind cycle",
     )
     args = parser.parse_args(argv)
 
@@ -1099,6 +1242,9 @@ def main(argv=None):
                 path: hashlib.sha256(Path(path).read_bytes()).hexdigest() for path in args.jaw_ranges
             }
 
+        if args.tof_per_sensor:
+            evidence["tof_per_sensor"] = run_tof_per_sensor(harness, args.gate, captures, captures[args.fault_capture])
+
         fault_records = captures[args.fault_capture]
         faults = {}
         scenarios = {} if args.skip_faults else {**FAULTS, **NON_STOPPING}
@@ -1131,7 +1277,8 @@ def main(argv=None):
     faults_ok = all(item["ok"] for item in evidence["faults"]["scenarios"].values())
     jaw_ok = "jaw_presence" not in evidence or evidence["jaw_presence"]["harness_ok"]
     ranges_ok = "jaw_reading" not in evidence or evidence["jaw_reading"]["harness_ok"]
-    evidence["passed"] = bool(parity_ok and faults_ok and jaw_ok and ranges_ok)
+    per_sensor_ok = "tof_per_sensor" not in evidence or evidence["tof_per_sensor"]["harness_ok"]
+    evidence["passed"] = bool(parity_ok and faults_ok and jaw_ok and ranges_ok and per_sensor_ok)
     Path(args.output).write_text(json.dumps(evidence, indent=2, sort_keys=True, default=str) + "\n", encoding="utf-8")
     print(
         json.dumps(
