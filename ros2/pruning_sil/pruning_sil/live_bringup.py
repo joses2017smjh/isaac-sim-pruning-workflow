@@ -10,6 +10,11 @@ controller never sees them. Every gate decision (JSON mirror) is appended to
 ``<output>/ros2_loop_decisions.jsonl`` with its receive time, and a summary is
 written to ``<output>/ros2_loop_bringup.json`` when the simulator sends its end
 marker. Runs inside the SIL container on the same node as Isaac Sim.
+
+``--kill-gate-after-decisions N`` is fault injection for the gate-loss test and is
+off at its default of 0. With N > 0 this process kills its own gate child (SIGKILL,
+by the handle it started it with) once N decisions are logged, and the summary
+says when. Nothing restarts the gate.
 """
 
 from __future__ import annotations
@@ -123,15 +128,34 @@ def stop(process, timeout=10):
         return process.wait()
 
 
-def main(argv=None):
+def gate_kill_due(limit, decisions_logged):
+    """Fault injection for the gate-loss test: never at the default limit of 0."""
+    return limit > 0 and decisions_logged >= limit
+
+
+def build_parser():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--gate", required=True, help="installed safety_gate_node executable")
     parser.add_argument("--output-dir", type=Path, help="default: the run directory the simulator publishes")
     parser.add_argument("--input-timeout-s", type=float, default=10.0)
     parser.add_argument("--config-timeout-s", type=float, default=1800.0)
     parser.add_argument("--run-timeout-s", type=float, default=3600.0)
+    parser.add_argument(
+        "--kill-gate-after-decisions",
+        type=int,
+        default=0,
+        help="fault injection, off at 0: SIGKILL the gate child once this many decisions are logged",
+    )
+    # Last: everything after --panel belongs to the panel.
     parser.add_argument("--panel", nargs=argparse.REMAINDER, help="panel executable and its arguments")
+    return parser
+
+
+def main(argv=None):
+    parser = build_parser()
     args = parser.parse_args(argv)
+    if args.kill_gate_after_decisions < 0:
+        parser.error("--kill-gate-after-decisions is a count; 0 turns it off")
 
     rclpy.init()
     waiter = ConfigWaiter()
@@ -167,9 +191,18 @@ def main(argv=None):
     executor.add_node(controller)
     executor.add_node(log)
     loop_started = time.monotonic()
+    gate_kill = None
     try:
         while rclpy.ok() and not controller.finished and time.monotonic() - loop_started < args.run_timeout_s:
             executor.spin_once(timeout_sec=0.05)
+            if gate_kill is None and gate_kill_due(args.kill_gate_after_decisions, log.count):
+                gate.kill()  # this process's own child, by its handle; never by name
+                gate_kill = {
+                    "after_decisions": args.kill_gate_after_decisions,
+                    "decisions_logged_at_kill": log.count,
+                    "signal": "SIGKILL",
+                    "wall_ns": time.time_ns(),
+                }
         # Drain the last decisions after the end marker.
         drain = time.monotonic()
         while time.monotonic() - drain < 2.0:
@@ -193,6 +226,8 @@ def main(argv=None):
             gate_command=gate_command(args.gate, config, args.input_timeout_s),
             jaw_reading=jaw_reading_of(config),
         )
+        if gate_kill is not None:
+            summary["gate_kill"] = gate_kill
         if relay is not None:
             summary["jaw_range_relay_returncode"] = stop(relay)
             relay_log.close()

@@ -31,6 +31,8 @@ export ROS_DOMAIN_ID=$(( (${SLURM_JOB_ID} % 90) + 10 ))
 WS="$PRUNING_BATCH_DIR/ros2_ws/install"
 IMAGE=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["sil_image"])' "$PRUNING_BATCH_DIR/plan.json")
 HOLD_AFTER=$(python3 -c 'import json,sys; r=json.load(open(sys.argv[1]))["runs"][int(sys.argv[2])]; v=r["ros2_loop"].get("operator_hold_after_cycles"); print("" if v is None else int(v))' "$PRUNING_BATCH_DIR/plan.json" "$PRUNING_RUN_INDEX")
+# Fault injection for the gate-loss test: only for a run whose plan names it. No design does today.
+KILL_AFTER=$(python3 -c 'import json,sys; r=json.load(open(sys.argv[1]))["runs"][int(sys.argv[2])]; v=r["ros2_loop"].get("gate_kill_after_decisions"); print("" if v is None else int(v))' "$PRUNING_BATCH_DIR/plan.json" "$PRUNING_RUN_INDEX")
 test -x "$WS/pruning_sil_cpp/lib/pruning_sil_cpp/safety_gate_node" || { echo "ROS 2 workspace not built: $WS" >&2; exit 2; }
 PANEL=()
 if [[ -n "$HOLD_AFTER" ]]; then
@@ -39,16 +41,19 @@ if [[ -n "$HOLD_AFTER" ]]; then
          --screenshot-dir "{output_dir}/panel")
 fi
 
+KILL_GATE=""
+if [[ -n "$KILL_AFTER" ]]; then KILL_GATE="--kill-gate-after-decisions $KILL_AFTER"; fi
+
 ROSLOG=$(mktemp -d -p "${TMPDIR:-/tmp}" ros2-loop.XXXXXX)
 BRINGUP_LOG="$PRUNING_BATCH_DIR/logs/bringup-${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK_ID}.out"
-echo "node $(hostname) domain $ROS_DOMAIN_ID image $IMAGE hold_after=${HOLD_AFTER:-none}"
+echo "node $(hostname) domain $ROS_DOMAIN_ID image $IMAGE hold_after=${HOLD_AFTER:-none} gate_kill_after=${KILL_AFTER:-none}"
 apptainer exec --cleanenv --no-home --bind /nfs/hpc/share/$USER \
   --env PYTHONNOUSERSITE=1,ROS_LOCALHOST_ONLY=1,ROS_DOMAIN_ID=$ROS_DOMAIN_ID,ROS_LOG_DIR=$ROSLOG/log,ROS_HOME=$ROSLOG,HOME=$ROSLOG \
   --env QT_QPA_PLATFORM=offscreen,QT_QUICK_BACKEND=software \
   "$IMAGE" bash -c "source /opt/ros/humble/setup.bash && source $WS/setup.bash && \
     export PYTHONPATH=$PRUNING_ROOT/source/isaaclab_pruning:\$PYTHONPATH && \
     exec python3 -m pruning_sil.live_bringup --gate $WS/pruning_sil_cpp/lib/pruning_sil_cpp/safety_gate_node \
-      --input-timeout-s 30 --config-timeout-s 1800 ${PANEL[*]}" > "$BRINGUP_LOG" 2>&1 &
+      --input-timeout-s 30 --config-timeout-s 1800 $KILL_GATE ${PANEL[*]}" > "$BRINGUP_LOG" 2>&1 &
 BRINGUP=$!
 
 export BHL_FORWARD_VARS="$BHL_FORWARD_VARS PRUNING_ROOT PRUNING_BATCH_DIR PRUNING_RUN_INDEX SLURM_JOB_ID SLURM_ARRAY_JOB_ID SLURM_ARRAY_TASK_ID SLURMD_NODENAME OPENBLAS_NUM_THREADS MKL_NUM_THREADS ROS_DOMAIN_ID ROS_LOCALHOST_ONLY"
