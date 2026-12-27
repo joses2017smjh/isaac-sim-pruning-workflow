@@ -93,3 +93,19 @@ The user approved, on December 26, at most two 35-minute runs for
 reinforcement learning. The ladder is the first and this is the second. With it
 all 105 GPU-minutes approved that evening are reserved. Minutes it leaves
 unused are not approved for anything else.
+
+## Amended before submission — December 26, 2026
+
+One number changed after the speed ladder (job `22525805`) and before this
+job was submitted: **a rung's time limit is 15 minutes, not 9.** The plan had
+copied the ladder's 9 minutes. The ladder then showed that building 256
+copies of the environment takes 476 s, so a rung that builds them and then
+holds and learns would have had about half a minute to spare, and a rung that
+runs out of time stops the job before the next one.
+
+Nothing else changed. The copy counts are read off the ladder by the rule
+above: 1, then 256, then 64, because the ladder finished at 1, 4, 16, 64 and
+256 copies and not at 1,024. The order, the hold's bounds, the stop rule and
+the number of iterations are as first committed (`558bf11`). Three rungs at
+this limit still fit the one 35-minute allocation, and the driver gives no
+rung longer than the time left.

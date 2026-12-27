@@ -46,6 +46,10 @@ RUNNER_REQUIRED = (
 #: The one-copy rung is the check that the runner's action step holds the tool; the others are the timing.
 RUNNER_FIRST_RUNG = {"hold_steps": 120, "iterations": 3}
 RUNNER_LATER_RUNG = {"hold_steps": 60, "iterations": 10}
+#: Longer than the ladder's 540 s. The ladder (job 22525805) took 476 s to build 256 copies, so a rung that builds
+#: them and then holds and learns would have had about half a minute to spare. Changed after that ladder and
+#: before the runner's job was submitted; the copy counts, their order and the stop rule are as first committed.
+RUNNER_RUNG_TIMEOUT_S = 900.0
 
 
 def speed_plan(copies=COPIES):
@@ -134,7 +138,7 @@ def runner_plan(ladder_path):
             ),
             "rungs": rungs,
             "control": None,
-            "rung_timeout_s": 540.0,
+            "rung_timeout_s": RUNNER_RUNG_TIMEOUT_S,
             "stop": "at the first rung that does not finish",
             "copies_rule": runner_copies.__doc__.split("\n\n")[1].strip(),
             "ladder": {
