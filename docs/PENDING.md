@@ -193,6 +193,13 @@ Finished and published:
   **Decided December 26, afternoon:** the user asked for both. The wait is now
   30 s ([what changed](ROS2_SIL.md#december-26-what-the-arm-side-does-when-the-gate-dies)),
   and the live kill is wired as the `gate_kill` design; it is not yet run.
+  **Run December 26, evening:** registered first, then run on tree1 14944
+  ([result](EVAL_PROTOCOL_GATE_KILL_LIVE_2026-12-26.md#result--december-26-2026)).
+  All eight predictions supported: the gate was killed after 40 decisions, the
+  arm side waited 30 s and held in all 160 remaining frames, the tool
+  travelled 2.13 mm and came to rest, and the jaw never closed. Still open:
+  it is lockstep, so not a real-time bound; the hold is the simulator's own;
+  one kill point on one spur; and the rest of the hardening.
 - **Pixel-centre convention (measured November 22).** The jaw self-mask and
   the depth-aware check treat pixel index u as continuous u + 0.5, which the
   renderer's camera and every mask-fidelity check support. The point tracker

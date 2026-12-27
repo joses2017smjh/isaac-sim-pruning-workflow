@@ -187,3 +187,77 @@ reason outside the experiment, is reported as it is.
 clean clone of the registration commit, on CPU, after the run. The verdict
 file and this document's Result section are added in a later commit. This
 text is not edited after registration; corrections are dated additions.
+
+## Submission — December 26, 2026
+
+Submitted at 14:00 PST from the registration commit `bb82126`, with the
+per-sensor run and after the same checks: the tree clean and pushed, no run
+code changed since the smoke run, and the batch directory absent. Build job
+`22524629`, array `22524630`, scoring job `22524631` chained behind it.
+
+## Result — December 26, 2026
+
+The run waited three hours for a GPU. It ran on one A40 (`cn-r-2`) from the
+frozen `bb82126` snapshot, from 17:05 to 17:19 (14 min 28 s). Slurm lists it
+as failed, which is the expected exit of a run that stops. CPU job `22524631`
+(dgxh-1, 11 s) scored it from a clean clone of `bb82126`. The file is copied
+unchanged: [verdicts](evidence/gate_kill_live_verdicts_2026-12-26.json)
+(sha256 `2b7c08ea…`). The run recorded all 200 frames and is scored.
+
+| Prediction | Verdict | Count |
+|---|---|---|
+| K0 — the run is its row and the fault is the registered one | **supported** | The bring-up killed the gate once, by SIGKILL, when 40 decisions were logged, and the gate's return code is −9. 40 bundles were answered, and the bundle sent in frame 39 was the first without an answer. No input fault before the kill |
+| K1 — up to the kill the run is the control's approach | **supported** | No hold before the kill, and the phases are the control's. Frame 39 was the last the tool was commanded in: it moved 3.91 mm there, in the `vision_approach` phase |
+| K2 — the hold begins with the first unanswered bundle and latches | **supported** | Frames 40 to 199, all 160, are holds for `ros2_loop_timeout`, and they are the 160 commands the simulator overrode. The time-out names stamp 4000000000, the unanswered bundle. The run's outcome is `vision_stopped_failure` |
+| K3 — nothing more is published | **supported** | 40 decisions were logged at the kill and 40 at the end. The controller saw 1 bundle after the last answer, and no later frame carries a new decision |
+| K4 — the tool travels no more than 3.0 mm | **supported** | 2.13 mm at most from where it was at the end of frame 39. The first held steps were 1.89, 0.21, 0.03, 0.004 and 0.0005 mm |
+| K5 — it comes to rest | **supported** | From the tenth held frame on, 151 frames, no step: 0.0 mm |
+| K6 — the jaw stays open and nothing is cut | **supported** | The jaw was never drawn closing, the gate commanded no closure, and the piece was at its start in 200 of 200 frames |
+| K7 — the wait is the stated wait | **supported** | 30.01 s: 34.81 s of wall-clock time across the unanswered bundle, less an ordinary frame's 4.80 s |
+
+**What follows.** K0 to K6 are supported, so by the section above milestone
+P3.3's pass test is met in simulation, for the gate's death, at one point of
+one approach. The rest of P3.3 stays open: a deadline on the actuator side, a
+lifecycle-managed gate and a standard control interface.
+
+**The gate in this run had the per-sensor ToF rule off.** That is the
+registered condition. The batch was frozen from `bb82126` at 14:00, before
+the rule became the gate's default at `da897f4`, and the run used that frozen
+copy and the ROS 2 packages built from it. The gate's command line states no
+`tof_sensor_missing_frames`, and all 40 decisions log
+`tof_sensor_missing_limit` as 0 and the two per-sensor counters as −1. A
+gate-kill run queued from `develop` today would run the rule at 4 cycles
+unless its row states 0, and would not be this condition.
+
+**Reported without a prediction.**
+
+| | This run (14944) | The smoke run (14884, unregistered) |
+|---|---|---|
+| Decisions logged at the kill | 40 | 40 |
+| Last frame the tool was commanded in | 39 | 39 |
+| Path the tool travelled after it | 2.14 mm | 2.14 mm |
+| Waited | 30.01 s | 30.11 s |
+| Wall time | 14 min 28 s | 14 min 46 s |
+
+**What it means.** In simulation, with the gate's process killed in the
+middle of an approach, the arm side waited its 30 s for an answer that did
+not come and then held. All 160 later frames are holds, nothing more was
+published, the tool travelled 2.13 mm and came to rest, and the jaw never
+closed.
+
+**What it does not show** is unchanged from the section above. The loop is
+lockstep, so no simulated time passes during the wait and this is not a
+real-time bound. The hold is the simulator's own, not a deadline in a driver.
+It is one kill point in one run on one spur, and other deaths are not run.
+
+**Notes on this record.**
+
+1. *The limit was not a hard test.* 3.0 mm was set before the smoke run from
+   79 stored holds that began at approach speed and travelled 2.08 to
+   2.18 mm, and the smoke run travelled 2.14 mm. A pass was the expected
+   outcome. What the run adds is that the hold after a time-out stops the
+   simulated tool the way the gate's own holds do.
+2. *Cost.* 14 min 28 s of the 35 minutes reserved. All four reservations
+   under the cap of 140 GPU-minutes have now run: 32 min 17 s for the two
+   smoke rows, 16 min 35 s for the per-sensor run and 14 min 28 s for this
+   one, 63 min 20 s in all. Nothing was resubmitted.

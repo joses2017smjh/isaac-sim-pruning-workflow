@@ -1160,8 +1160,8 @@ Registered jobs, from `bb82126`:
 | `22524627_0` | The per-sensor rule on at 4 cycles, tree1 14944, A40 (`cn-r-6`), 35-minute limit | COMPLETED in 16:35. 17 of 17 |
 | `22524628` | CPU scoring, from a clean clone of `bb82126` | COMPLETED in 20 s. S0 to S5 supported. [Result](docs/EVAL_PROTOCOL_TOF_PER_SENSOR_LIVE_2026-12-26.md#result--december-26-2026) |
 | `22524629` | CPU build of the ROS 2 packages for `gate-kill-live-20261226` | COMPLETED in 2:45 |
-| `22524630_0` | The gate killed after 40 decisions, tree1 14944, A40, 35-minute limit | Queued when this was written |
-| `22524631` | CPU scoring of it, chained behind the run | Queued |
+| `22524630_0` | The gate killed after 40 decisions, tree1 14944, A40 (`cn-r-2`), 35-minute limit | 14:28, from 17:05 after three hours in the queue. FAILED is the expected exit: the arm side timed out on the first unanswered bundle and held to the end |
+| `22524631` | CPU scoring of it, from a clean clone of `bb82126` | COMPLETED in 11 s. K0 to K7 supported. [Result](docs/EVAL_PROTOCOL_GATE_KILL_LIVE_2026-12-26.md#result--december-26-2026) |
 
 CPU dry runs of the default change, from a side clone that was never
 committed. Neither is evidence:

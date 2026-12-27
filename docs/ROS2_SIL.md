@@ -850,8 +850,16 @@ gate killed mid-approach (`gate_kill`). The per-sensor limit travels from the
 plan row to the gate's command line like the jaw limits do. The first ran and
 was scored that afternoon: all six predictions supported
 ([result](EVAL_PROTOCOL_TOF_PER_SENSOR_LIVE_2026-12-26.md#result--december-26-2026)).
-The second is registered and queued
-([protocol](EVAL_PROTOCOL_GATE_KILL_LIVE_2026-12-26.md)).
+The second ran that evening, after three hours in the queue: all eight
+predictions supported
+([result](EVAL_PROTOCOL_GATE_KILL_LIVE_2026-12-26.md#result--december-26-2026)).
+The gate was killed after 40 decisions, in the approach. The arm side waited
+its 30 s, then held in all 160 remaining frames and published nothing more.
+The tool travelled 2.13 mm after its last commanded frame and came to rest,
+and the jaw never closed. Its gate ran with the per-sensor rule off, as
+registered: the batch was frozen before the default changed. The loop is
+lockstep, so this is not a real-time bound, and the hold is the simulator's
+own.
 
 ## Running it
 

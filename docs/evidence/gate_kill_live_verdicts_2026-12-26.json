@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "tool": "tools/score_gate_kill_live.py",
+  "protocol": "docs/EVAL_PROTOCOL_GATE_KILL_LIVE_2026-12-26.md",
+  "batch": "gate-kill-live-20261226",
+  "code_revision": "bb82126e4862d36e6e52edc4b44b36c3dcfeaea0",
+  "control": "/nfs/hpc/share/sanchej7/pruning_work/grading/src_bb82126/artifacts/vision_robustness/jaw-reading-live-20261226/run_00_source_tree1_v14944_baseline_ground_ros2_delay0_jaw8mm",
+  "scope": "One run in simulation, one spur, one kill point, the gate's death only. The loop is lockstep: no simulated time passes during the wait, so this is not a real-time bound, and the hold is the simulator's own. A real arm needs a deadline in its driver.",
+  "supported": 8,
+  "refuted": 0,
+  "unscored": 0,
+  "predictions": 8,
+  "run_scored": true,
+  "verdicts": {
+    "K0_the_fault_is_the_registered_one": {
+      "state": "supported",
+      "supported": true,
+      "ok": true,
+      "problems": [],
+      "gate_kill": {
+        "after_decisions": 40,
+        "decisions_logged_at_kill": 40,
+        "signal": "SIGKILL",
+        "wall_ns": 1798333755807330720
+      },
+      "gate_returncode": -9,
+      "first_unanswered_frame": 39,
+      "answered_bundles": 40,
+      "answer_wait_s": 30.0,
+      "input_faults_before_the_kill": [],
+      "gate_command": [
+        "/nfs/hpc/share/sanchej7/isaac-sim-pruning-workflow/artifacts/vision_robustness/gate-kill-live-20261226/ros2_ws/install/pruning_sil_cpp/lib/pruning_sil_cpp/safety_gate_node",
+        "--ros-args",
+        "-p",
+        "selected_target_id:=tree1_SPUR_component_14944",
+        "-p",
+        "mouth_offset_tool:=[0.0, 0.0, 0.07]",
+        "-p",
+        "closing_axis_tool:=[0.6638202019716468, 0.7478921977493294, -1.5600852142419278e-17]",
+        "-p",
+        "input_timeout_s:=30.0",
+        "-p",
+        "jaw_reading_enabled:=true",
+        "-p",
+        "jaw_reading_centre_max_m:=0.008",
+        "-p",
+        "jaw_reading_thickness_slack_m:=0.002",
+        "-p",
+        "jaw_reading_min_spur_beams:=2"
+      ]
+    },
+    "K1_up_to_the_kill_the_run_is_the_controls_approach": {
+      "state": "supported",
+      "supported": true,
+      "ok": true,
+      "holds_before_the_kill": [],
+      "phases_are_the_controls": true,
+      "phase_at_the_last_commanded_frame": "vision_approach",
+      "last_commanded_frame": 39,
+      "step_in_the_last_commanded_frame_mm": 3.9116168286312094,
+      "moving_at_approach_speed": true
+    },
+    "K2_the_hold_begins_with_the_first_unanswered_bundle_and_latches": {
+      "state": "supported",
+      "supported": true,
+      "first_unanswered_frame": 39,
+      "first_held_frame": 40,
+      "held_frames": 160,
+      "frames_after_it_that_are_not_a_time_out_hold": [],
+      "stopped_reason": "ros2_loop_timeout",
+      "task_outcome": "vision_stopped_failure",
+      "time_out": "No command, jaw, decision for stamp 4000000000 within 30.0 s",
+      "the_time_out_names_the_unanswered_stamp": true,
+      "the_last_commanded_frame_is_a_gated_one": true,
+      "commands_not_gated_before_the_hold": [],
+      "commands_the_simulator_overrode": 160,
+      "the_overridden_frames_are_the_held_frames": true,
+      "unanswered_bundle_follows_the_last_logged_decision": true,
+      "ok": true
+    },
+    "K3_nothing_more_is_published": {
+      "state": "supported",
+      "supported": true,
+      "decisions_logged": 40,
+      "decisions_logged_at_the_kill": 40,
+      "decision_log_lines": 40,
+      "controller_cycles": 41,
+      "bundles_the_controller_saw_after_the_last_answer": 1,
+      "later_frames_carry_no_new_decision": true,
+      "ok": true
+    },
+    "K4_the_tool_travels_no_more_than_3_mm": {
+      "state": "supported",
+      "supported": true,
+      "ok": true,
+      "limit_mm": 3.0,
+      "largest_distance_from_the_last_commanded_pose_mm": 2.128769402032211,
+      "distance_at_the_end_mm": 2.128769402032211,
+      "path_length_mm": 2.138368105529002,
+      "first_held_steps_mm": [
+        1.8940406013182676,
+        0.2108142473742207,
+        0.029488942455774818,
+        0.003542843127659221,
+        0.0004814712530792806
+      ]
+    },
+    "K5_it_comes_to_rest": {
+      "state": "supported",
+      "supported": true,
+      "ok": true,
+      "limit_mm": 0.01,
+      "from_held_frame": 10,
+      "largest_late_step_mm": 0.0,
+      "late_frames": 151,
+      "drift_after_that_frame_mm": 0.0
+    },
+    "K6_the_jaw_stays_open_and_nothing_is_cut": {
+      "state": "supported",
+      "supported": true,
+      "largest_jaw_closure_drawn": 0.0,
+      "largest_gated_jaw_command": 0.0,
+      "piece_released_after_frame": null,
+      "frames_with_the_piece_at_its_start": 200,
+      "frames": 200,
+      "ok": true
+    },
+    "K7_the_wait_is_the_stated_wait": {
+      "state": "supported",
+      "supported": true,
+      "ok": true,
+      "range_s": [
+        29.0,
+        33.0
+      ],
+      "waited_s": 30.009520032,
+      "wall_clock_across_the_unanswered_bundle_s": 34.810022576,
+      "an_ordinary_frame_s": 4.800502544,
+      "answer_wait_s": 30.0
+    }
+  },
+  "run": {
+    "run": "run_00_source_tree1_v14944_baseline_ground_ros2_delay0_jaw8mm_gatekill40",
+    "scored": true,
+    "frames_recorded": 200,
+    "frames_planned": 200,
+    "job_id": "22524630",
+    "task_outcome": "vision_stopped_failure",
+    "k0": {
+      "ok": true,
+      "problems": [],
+      "gate_kill": {
+        "after_decisions": 40,
+        "decisions_logged_at_kill": 40,
+        "signal": "SIGKILL",
+        "wall_ns": 1798333755807330720
+      },
+      "gate_returncode": -9,
+      "first_unanswered_frame": 39,
+      "answered_bundles": 40,
+      "answer_wait_s": 30.0,
+      "input_faults_before_the_kill": [],
+      "gate_command": [
+        "/nfs/hpc/share/sanchej7/isaac-sim-pruning-workflow/artifacts/vision_robustness/gate-kill-live-20261226/ros2_ws/install/pruning_sil_cpp/lib/pruning_sil_cpp/safety_gate_node",
+        "--ros-args",
+        "-p",
+        "selected_target_id:=tree1_SPUR_component_14944",
+        "-p",
+        "mouth_offset_tool:=[0.0, 0.0, 0.07]",
+        "-p",
+        "closing_axis_tool:=[0.6638202019716468, 0.7478921977493294, -1.5600852142419278e-17]",
+        "-p",
+        "input_timeout_s:=30.0",
+        "-p",
+        "jaw_reading_enabled:=true",
+        "-p",
+        "jaw_reading_centre_max_m:=0.008",
+        "-p",
+        "jaw_reading_thickness_slack_m:=0.002",
+        "-p",
+        "jaw_reading_min_spur_beams:=2"
+      ]
+    },
+    "k1": {
+      "ok": true,
+      "holds_before_the_kill": [],
+      "phases_are_the_controls": true,
+      "phase_at_the_last_commanded_frame": "vision_approach",
+      "last_commanded_frame": 39,
+      "step_in_the_last_commanded_frame_mm": 3.9116168286312094,
+      "moving_at_approach_speed": true
+    },
+    "k2": {
+      "first_unanswered_frame": 39,
+      "first_held_frame": 40,
+      "held_frames": 160,
+      "frames_after_it_that_are_not_a_time_out_hold": [],
+      "stopped_reason": "ros2_loop_timeout",
+      "task_outcome": "vision_stopped_failure",
+      "time_out": "No command, jaw, decision for stamp 4000000000 within 30.0 s",
+      "the_time_out_names_the_unanswered_stamp": true,
+      "the_last_commanded_frame_is_a_gated_one": true,
+      "commands_not_gated_before_the_hold": [],
+      "commands_the_simulator_overrode": 160,
+      "the_overridden_frames_are_the_held_frames": true,
+      "unanswered_bundle_follows_the_last_logged_decision": true,
+      "ok": true
+    },
+    "k3": {
+      "decisions_logged": 40,
+      "decisions_logged_at_the_kill": 40,
+      "decision_log_lines": 40,
+      "controller_cycles": 41,
+      "bundles_the_controller_saw_after_the_last_answer": 1,
+      "later_frames_carry_no_new_decision": true,
+      "ok": true
+    },
+    "k4": {
+      "ok": true,
+      "limit_mm": 3.0,
+      "largest_distance_from_the_last_commanded_pose_mm": 2.128769402032211,
+      "distance_at_the_end_mm": 2.128769402032211,
+      "path_length_mm": 2.138368105529002,
+      "first_held_steps_mm": [
+        1.8940406013182676,
+        0.2108142473742207,
+        0.029488942455774818,
+        0.003542843127659221,
+        0.0004814712530792806
+      ]
+    },
+    "k5": {
+      "ok": true,
+      "limit_mm": 0.01,
+      "from_held_frame": 10,
+      "largest_late_step_mm": 0.0,
+      "late_frames": 151,
+      "drift_after_that_frame_mm": 0.0
+    },
+    "k6": {
+      "largest_jaw_closure_drawn": 0.0,
+      "largest_gated_jaw_command": 0.0,
+      "piece_released_after_frame": null,
+      "frames_with_the_piece_at_its_start": 200,
+      "frames": 200,
+      "ok": true
+    },
+    "k7": {
+      "ok": true,
+      "range_s": [
+        29.0,
+        33.0
+      ],
+      "waited_s": 30.009520032,
+      "wall_clock_across_the_unanswered_bundle_s": 34.810022576,
+      "an_ordinary_frame_s": 4.800502544,
+      "answer_wait_s": 30.0
+    }
+  }
+}

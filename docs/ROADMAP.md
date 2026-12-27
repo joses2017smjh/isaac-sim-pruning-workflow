@@ -504,10 +504,17 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       published nothing more. Open loop and lockstep: not an arm standing
       still, and not a real-time bound.
       [Section](ROS2_SIL.md#december-26-what-the-arm-side-does-when-the-gate-dies).
-- [ ] Kill the gate in a live simulator run (needs GPU time and a registered
-      protocol). The rest of that hardening is not started: a deadline on
-      the actuator side, a lifecycle-managed gate, a standard control
-      interface.
+- [x] Kill the gate in a live simulator run (registered and scored December
+      26): on tree1 14944 the gate's process was killed after 40 decisions,
+      in the middle of the approach. All eight predictions supported. The arm
+      side waited 30 s, held in all 160 remaining frames and published
+      nothing more; the tool travelled 2.13 mm (limit 3.0 mm) and came to
+      rest; the jaw never closed. That meets this milestone's pass test in
+      simulation, for the gate's death, at one point of one approach. Lockstep,
+      so not a real-time bound, and the hold is the simulator's own.
+      [Protocol and result](EVAL_PROTOCOL_GATE_KILL_LIVE_2026-12-26.md#result--december-26-2026).
+- [ ] The rest of that hardening is not started: a deadline on the actuator
+      side, a lifecycle-managed gate, a standard control interface.
 - [x] A learned seed (registered and scored December 16): a small network
       finds the cut point in the first wrist image, trained on one tree's
       recordings and tested offline on the other's. It hit 1 of 25 and 1 of
