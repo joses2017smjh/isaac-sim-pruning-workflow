@@ -36,13 +36,14 @@ Left open by these, and not approved:
   the start pose. 14 of 23 starts were refused.
 - Why building the environment's copies takes 1.9 s each, and whether 1,024
   copies can be built at all in a useful time.
-- The step's response: that a non-zero policy output moves the tool by the
-  commanded amount in the simulator. The hold shows only that a zero output
-  leaves it in place, which an action that is not applied would also do.
+- The step's response: how closely a non-zero policy output of up to 0.67 mm
+  is tracked in the simulator, through the runner's wrapper. The recorder
+  shows the environment follows absolute tool poses, at one copy. The tool's
+  motion under small steps has not been recorded.
 - An episode's end through the runner: no reset or time-out has passed
   through it on the simulated environment.
-- The PPO numbers on this trainer. The learning rate ended at or near a bound
-  of its schedule in every rung of the timing.
+- The PPO numbers on this trainer. The learning rate reached a bound of its
+  schedule in every rung of the timing.
 
 ## December 16, 2026: run and scored
 

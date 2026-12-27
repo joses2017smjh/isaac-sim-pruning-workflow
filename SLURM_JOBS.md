@@ -1180,9 +1180,9 @@ The default change, from a clean clone of `da897f4` before it was pushed:
 ### Two measurements for the next stage (submitted December 26, evening)
 
 Budget approved by the user that day: 105 GPU-minutes, one 35-minute job for
-the branch finder and at most two for reinforcement learning. Both jobs are
-single allocations, not arrays, run from a frozen copy of the committed code,
-and are not resubmitted. Neither is graded.
+the branch finder and at most two for reinforcement learning. The three GPU
+jobs below are single allocations, not arrays, run from a frozen copy of the
+committed code. None is resubmitted, and none is graded.
 
 | Job | What | Outcome |
 |---|---|---|

@@ -218,3 +218,39 @@ zones, so a step close to wood or in contact was not timed.
 2. *Cost.* 10 min 26 s of the 35 minutes reserved. Not resubmitted. The three
    jobs approved that evening used 64 min 41 s of the 105 minutes reserved,
    and nothing more is approved.
+
+## Correction to the Result — December 26, 2026, later that evening
+
+Two statements in the Result above are corrected here. The text above is left
+as it was.
+
+1. **"It is not yet shown that the arm follows its commands" is too broad.**
+   The recorder (`hpc/inner/render_pruning_workflow.py`) builds a subclass of
+   the same environment class, with the same configuration variant, and steps
+   it with absolute tool poses, in the root frame and in wxyz order, through
+   the same `_apply_action`. Every recorded approach is the tool following
+   such commands, the gate-kill run of this evening among them. So an action
+   that is not applied at all is ruled out for the environment, at one copy.
+   Before writing that sentence I had checked only the environment smoke and
+   the speed ladder, and neither records the tool's response.
+
+   With that, the hold shows more than the Result says. The runner takes the
+   tool's pose from `_control_tool_pose_b()`, which the recorder does not use,
+   and a zero step commands that pose back. An environment that follows its
+   commands would have moved or turned the tool if that method's frame or
+   quaternion order differed from the action's. It did not, so the two agree
+   at the start pose.
+
+   What is still not measured is narrower:
+
+   - how closely a non-zero step of up to 0.67 mm from the measured position
+     is tracked through the controller's joint trust region, by way of the
+     runner's wrapper. No run has recorded the tool's motion under such
+     steps;
+   - that commands are applied in every copy. That is read from the code,
+     which is batched. The recorder runs one copy.
+
+2. **"The learning rate ended at or near a bound in every rung" is loose for
+   256 copies,** where it ended 7.6 times below the ceiling. What the figures
+   support is that the rate reached a bound of its schedule during the run in
+   every rung: the floor at 1 and at 64 copies, and the ceiling at 256.

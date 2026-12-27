@@ -226,11 +226,11 @@ Hard gate: do not report a learned policy without scripted and oracle baselines.
       with PPO updates in it: 6,508 environment
       steps per second at 256 copies, about 1.2 s per iteration at every
       count ([result](MEASUREMENT_RUNNER_SPEED_2026-12-26.md#result--december-26-2026)).
-      Still open, so this box stays unchecked: that a non-zero step moves
-      the tool as commanded was not measured; no episode ended, so a reset
-      and a time-out have not passed through the runner; nothing was learned,
-      kept or evaluated; the learning rate ended at or near a bound of its
-      schedule in every rung; and `tools/train.py` still refuses.
+      Still open, so this box stays unchecked: how closely a non-zero step
+      is tracked was not measured; no episode ended, so a reset and a
+      time-out have not passed through the runner; nothing was learned, kept
+      or evaluated; the learning rate reached a bound of its schedule in
+      every rung; and `tools/train.py` still refuses.
 - [ ] Evaluate a native Lab 3 port before adding further compatibility shims.
       The current pinned-stack smoke passes with the existing surface shims;
       it is not evidence of compatibility with arbitrary future Lab releases.
