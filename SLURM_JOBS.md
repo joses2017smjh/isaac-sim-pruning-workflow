@@ -1176,3 +1176,23 @@ The default change, from a clean clone of `da897f4` before it was pushed:
 | Job | What | Outcome |
 |---|---|---|
 | `22525038` | The container's tests, the node harness with the per-sensor rule on by default, and a rehearsal with no limit stated; the morning's cycles, checked by hash | COMPLETED in 12:13. 51,623 of 51,623 cycles, 24 of 24 stopping faults. [Evidence](docs/evidence/tof_per_sensor_default_harness_2026-12-26.json) |
+
+### Two measurements for the next stage (submitted December 26, evening)
+
+Budget approved by the user that day: 105 GPU-minutes, one 35-minute job for
+the branch finder and at most two for reinforcement learning. Both jobs are
+single allocations, not arrays, run from a frozen copy of the committed code,
+and are not resubmitted. Neither is graded.
+
+| Job | What | Outcome |
+|---|---|---|
+| `22525766` | [Preview sweep](docs/MEASUREMENT_PREVIEW_SWEEP_2026-12-26.md): previews of never-recorded spurs, one recorder process per spur, code `e4da4fd`, batch `artifacts/preview_sweep/preview-sweep-20261226` | Queued when this was written |
+| `22525858` | CPU: the sweep's summary from a clean clone of `e4da4fd`, chained behind it | Queued |
+| `22525805` | [Speed ladder](docs/MEASUREMENT_ENV_SPEED_2026-12-26.md): the training environment at 1, 4, 16, 64, 256 and 1,024 copies, code `9cce66f`, batch `artifacts/env_speed/env-speed-20261226` | Queued when this was written |
+
+On CPU, inside the worker job `22524494` and the simulator's container:
+
+| What | Outcome |
+|---|---|
+| The list of never-recorded spurs (`tools/select_preview_targets.py`), which needs the simulator's USD library | 130 on tree0 and 175 on tree1; 60 listed |
+| The rsl_rl runner's loop against a stand-in environment, from a clean clone of `be4d40a` | 3 iterations, 96 steps, weights changed and finite, no checkpoint. [Evidence](docs/evidence/rsl_rl_runner_cpu_check_2026-12-26.json) |

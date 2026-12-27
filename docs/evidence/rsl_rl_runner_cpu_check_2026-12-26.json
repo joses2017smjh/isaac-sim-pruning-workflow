@@ -1,0 +1,39 @@
+{
+  "label": "The rsl_rl runner on a stand-in environment, CPU. Not the task and not a trained policy.",
+  "rsl_rl": "5.0.1",
+  "torch": "2.11.0+cu130",
+  "copies": 16,
+  "iterations": 3,
+  "steps_per_iteration": 32,
+  "environment_steps": 96,
+  "environment_steps_expected": 96,
+  "policy_outputs_per_copy": 3,
+  "command_width": 7,
+  "largest_commanded_step_m": 0.0006666779518127441,
+  "step_limit_m": 0.0006666666666666666,
+  "orientation_held": true,
+  "actor_parameters": 112774,
+  "actor_changed": true,
+  "parameters_finite": true,
+  "times_s": [
+    {
+      "collect_s": 0.09694099426269531,
+      "learn_s": 0.7988681793212891
+    },
+    {
+      "collect_s": 0.09599018096923828,
+      "learn_s": 0.8189418315887451
+    },
+    {
+      "collect_s": 0.09659910202026367,
+      "learn_s": 0.8041384220123291
+    }
+  ],
+  "checkpoint_written": false,
+  "not_translated_from_skrl": [
+    "value_preprocessor: skrl standardises the value targets; rsl_rl does not",
+    "models.separate=false: skrl shares one network between policy and value; rsl_rl builds two",
+    "value_clip: rsl_rl clips the value loss with the policy's own clip_param, so the two must be equal"
+  ],
+  "ok": true
+}

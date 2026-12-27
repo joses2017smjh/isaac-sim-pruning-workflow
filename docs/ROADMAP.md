@@ -188,6 +188,15 @@ Hard gate: do not report a learned policy without scripted and oracle baselines.
       ground truth, not a learned metric-student prediction.
 - [ ] Validate the actual PPO trainer/dependency integration. The successful
       environment smoke does not make `tools/train.py` a training runner.
+      **December 26:** a runner for rsl_rl 5.0.1 is written
+      (`policies/rsl_rl_runner.py`): the skrl numbers carried over, a policy
+      output defined as a bounded Cartesian step, and rsl_rl's environment
+      interface. Its collect-and-update loop ran on a CPU against a stand-in
+      environment ([evidence](evidence/rsl_rl_runner_cpu_check_2026-12-26.json)).
+      It has not run on the simulated environment, and `tools/train.py` still
+      refuses. How fast that environment steps at 1 to 1,024 copies is being
+      measured first ([plan](MEASUREMENT_ENV_SPEED_2026-12-26.md), job
+      `22525805`).
 - [ ] Evaluate a native Lab 3 port before adding further compatibility shims.
       The current pinned-stack smoke passes with the existing surface shims;
       it is not evidence of compatibility with arbitrary future Lab releases.
@@ -498,6 +507,11 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
 - [ ] A learned seed that generalises: a clean test needs spurs that have not
       been seen, since both trees have now been test folds. Not registered;
       new scenes need GPU time.
+      **Sizing, December 26:** 130 spurs on tree0 and 175 on tree1 have never
+      been in a recording plan. The user approved one 35-minute job that
+      records previews of them, to measure what a preview costs and how many
+      are usable ([plan](MEASUREMENT_PREVIEW_SWEEP_2026-12-26.md)). Submitted
+      as job `22525766`. Nothing is trained on it.
 - [x] A jerk term in the reward, on a toy (registered and run December 16):
       a small policy on a fast cut-approach task with exact positions, cloned
       from a scripted demonstrator and fine-tuned with a group-relative update

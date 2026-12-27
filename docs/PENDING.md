@@ -1,7 +1,23 @@
 # Pending work and stretch goals
 
-Updated December 16, 2026. Job details are in [SLURM_JOBS.md](../SLURM_JOBS.md)
+Updated December 26, 2026. Job details are in [SLURM_JOBS.md](../SLURM_JOBS.md)
 and results in the [roadmap](ROADMAP.md).
+
+## December 26, 2026, evening: two measurements queued
+
+The user approved a first stage of each remaining GPU option that day, at 105
+GPU-minutes in all: one 35-minute job for the branch finder and at most two
+for reinforcement learning. Both are measurements. Nothing is trained, tested
+or graded, and neither job is resubmitted.
+
+- [Previews of never-recorded spurs](MEASUREMENT_PREVIEW_SWEEP_2026-12-26.md):
+  what one preview costs and how many are usable. Job `22525766`, queued when
+  this was written.
+- [Speed of the training environment](MEASUREMENT_ENV_SPEED_2026-12-26.md):
+  environment steps per second at 1 to 1,024 copies. Job `22525805`, queued
+  when this was written.
+- The second 35 minutes for reinforcement learning are not reserved. They are
+  used only if the speed measurement leaves a question a run can answer.
 
 ## December 16, 2026: run and scored
 
