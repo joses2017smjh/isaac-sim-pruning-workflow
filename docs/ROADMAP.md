@@ -197,6 +197,19 @@ Hard gate: do not report a learned policy without scripted and oracle baselines.
       refuses. How fast that environment steps at 1 to 1,024 copies is being
       measured first ([plan](MEASUREMENT_ENV_SPEED_2026-12-26.md), job
       `22525805`).
+      **Corrected the same evening (`558bf11`):** that first version named
+      three skrl settings with no counterpart in rsl_rl, and the list was
+      incomplete. The runner now accounts for all 53 settings of the skrl
+      file: 14 carried over, 25 that must keep their value, 14 not carried
+      (among them the bound on the log standard deviation and the seed), and
+      it refuses a setting in none of the groups. A hold check was added: a
+      zero policy output through the runner's own interface, measuring how
+      far the tool moves and turns
+      ([second check](evidence/rsl_rl_runner_cpu_check_2026-12-26_second.json),
+      against the stand-in, which cannot show the quaternion order is right).
+      The rules of a [timing run in the simulator](MEASUREMENT_RUNNER_SPEED_2026-12-26.md)
+      were committed before the ladder ran. PPO updates run in it for
+      timing; nothing is kept or evaluated.
 - [ ] Evaluate a native Lab 3 port before adding further compatibility shims.
       The current pinned-stack smoke passes with the existing surface shims;
       it is not evidence of compatibility with arbitrary future Lab releases.

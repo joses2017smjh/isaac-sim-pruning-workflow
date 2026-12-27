@@ -18,6 +18,11 @@ or graded, and neither job is resubmitted.
   when this was written.
 - The second 35 minutes for reinforcement learning are not reserved. They are
   used only if the speed measurement leaves a question a run can answer.
+  **Rules fixed before the ladder ran (`558bf11`):**
+  [the runner's loop on the simulated environment](MEASUREMENT_RUNNER_SPEED_2026-12-26.md),
+  after a zero-output hold that checks its action step. It is submitted only
+  if the ladder's one-copy rung on the tree scene finishes. PPO updates run in
+  it for timing; nothing is kept or evaluated.
 
 ## December 16, 2026: run and scored
 

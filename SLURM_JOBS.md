@@ -1195,4 +1195,5 @@ On CPU, inside the worker job `22524494` and the simulator's container:
 | What | Outcome |
 |---|---|
 | The list of never-recorded spurs (`tools/select_preview_targets.py`), which needs the simulator's USD library | 130 on tree0 and 175 on tree1; 60 listed |
-| The rsl_rl runner's loop against a stand-in environment, from a clean clone of `be4d40a` | 3 iterations, 96 steps, weights changed and finite, no checkpoint. [Evidence](docs/evidence/rsl_rl_runner_cpu_check_2026-12-26.json) |
+| The rsl_rl runner's loop against a stand-in environment, from a clean clone of `be4d40a` | 3 iterations, 96 steps, weights changed and finite, no checkpoint. [Evidence](docs/evidence/rsl_rl_runner_cpu_check_2026-12-26.json). Its list of three skrl settings not carried over was incomplete; the next row's has all 14 |
+| The same from a clean clone of `558bf11`, with the hold check first | A zero step left the stand-in's tool where it was (20 steps), then 3 iterations, 96 control steps, weights changed and finite, no checkpoint. The stand-in ignores orientation. [Evidence](docs/evidence/rsl_rl_runner_cpu_check_2026-12-26_second.json) |

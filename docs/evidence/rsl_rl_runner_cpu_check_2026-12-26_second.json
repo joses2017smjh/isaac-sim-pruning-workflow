@@ -1,0 +1,98 @@
+{
+  "label": "The rsl_rl runner on a stand-in environment, CPU. Not the task and not a trained policy.",
+  "rsl_rl": "5.0.1",
+  "torch": "2.11.0+cu130",
+  "copies": 16,
+  "hold": {
+    "what": "largest over the copies, of the tool's distance and turn from its pose after the reset",
+    "steps": 20,
+    "wall_s": 1.901100678020157,
+    "largest_moved_m": 0.0,
+    "largest_turned_deg": 0.0,
+    "position_bound_m": 0.02,
+    "angle_bound_deg": 5.0,
+    "within_bounds": true,
+    "episodes_ended": 0,
+    "reward_finite": true,
+    "start_pose_b_wxyz_copy_0": [
+      0.39434394240379333,
+      0.10716484487056732,
+      0.5058529376983643,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "samples": [
+      {
+        "step": 10,
+        "moved_m": 0.0,
+        "turned_deg": 0.0
+      },
+      {
+        "step": 20,
+        "moved_m": 0.0,
+        "turned_deg": 0.0
+      }
+    ]
+  },
+  "iterations": {
+    "count": 3,
+    "steps_per_copy_per_iteration": 32,
+    "control_steps": 96,
+    "environment_steps": 1536,
+    "wall_s": 2.670660139003303,
+    "environment_steps_per_s": 575.1386998172067,
+    "control_steps_per_s": 35.946168738575416,
+    "per_iteration_s": [
+      {
+        "collect_s": 0.09471440315246582,
+        "learn_s": 0.8415617942810059
+      },
+      {
+        "collect_s": 0.09458041191101074,
+        "learn_s": 0.7728285789489746
+      },
+      {
+        "collect_s": 0.09473204612731934,
+        "learn_s": 0.7711076736450195
+      }
+    ],
+    "per_iteration_note": "the runner's own clock, read without waiting for the GPU: the two parts of one iteration can trade time, so their sum is what to read",
+    "median_later_iteration_s": 0.8666243553161621,
+    "environment_steps_per_s_later_iterations": 590.7980739973689,
+    "episodes_ended": 32,
+    "actor_parameters": 112774,
+    "actor_changed": true,
+    "parameters_finite": true,
+    "learning_rate_after": 1e-05,
+    "checkpoint_written": false
+  },
+  "steps_seen_by_the_stand_in": 116,
+  "steps_expected": 116,
+  "policy_outputs_per_copy": 3,
+  "command_width": 7,
+  "largest_commanded_step_m": 0.0006666779518127441,
+  "step_limit_m": 0.0006666666666666666,
+  "orientation_held": true,
+  "not_carried_from_skrl": {
+    "seed": "the runner sets no seed; a caller that wants one sets it",
+    "models.separate": "skrl shares one network between policy and value; rsl_rl builds two and clips each one's gradient on its own",
+    "models.policy.clip_log_std": "rsl_rl does not bound the log standard deviation",
+    "models.policy.min_log_std": "rsl_rl does not bound the log standard deviation",
+    "models.policy.max_log_std": "rsl_rl does not bound the log standard deviation",
+    "agent.value_preprocessor": "skrl standardises the value targets; rsl_rl does not",
+    "agent.value_preprocessor_kwargs": "skrl standardises the value targets; rsl_rl does not",
+    "agent.experiment.directory": "logging and checkpoints are the caller's; without a log directory none exist",
+    "agent.experiment.experiment_name": "logging and checkpoints are the caller's; without a log directory none exist",
+    "agent.experiment.write_interval": "logging and checkpoints are the caller's; without a log directory none exist",
+    "agent.experiment.checkpoint_interval": "logging and checkpoints are the caller's; without a log directory none exist",
+    "trainer.class": "the number of iterations is given to the runner's learn()",
+    "trainer.timesteps": "the number of iterations is given to the runner's learn()",
+    "trainer.environment_info": "the number of iterations is given to the runner's learn()"
+  },
+  "differences_the_skrl_file_does_not_show": [
+    "the adaptive schedule: rsl_rl changes the learning rate by a factor of 1.5 when the KL divergence is more than twice or less than half the threshold, and keeps it between 1e-5 and 1e-2; skrl's scheduler has its own factors and bounds, which the file does not set"
+  ],
+  "ok": true
+}
