@@ -106,3 +106,97 @@ the recorder rejects a layout that starts in contact.
 
 The user approved this stage on December 26 at 35 GPU-minutes: one job, no
 smoke run before it and no resubmission after it.
+
+## Result — December 26, 2026
+
+Job `22525766` ran on one A40 (`cn-r-6`) from the frozen `e4da4fd` snapshot,
+from 17:48 to 18:18 (30 min 4 s of the 35 reserved). CPU job `22525858`,
+chained behind it, wrote the summary from a clean clone of `e4da4fd`:
+[summary](evidence/preview_sweep_summary_2026-12-26.json) (sha256
+`0a495f08…`). Nothing was trained, and the December 16 finder was not run on
+these previews.
+
+**The job did not measure what a preview-only spur costs.** The first two
+spurs were both refused at start-up: the recorder rejects a layout whose
+start pose puts more than 5 N of contact on the robot. That check comes
+before the only place the recorder uses the preview-only setting, so both
+were refused before the point where the modes differ. By the fallback rule
+above the sweep then used the unmodified recorder at 30 frames, from the
+third spur on. The recorder's return after the preview, which is the new
+mode, has still never run in the simulator.
+
+Two parts of the new path did run, on those two refusals. The wrapper's
+preview-only branch skips the frame validator and exits 0, and it did so for
+both refused layouts. The simulator closes the recorder with exit 0 after an
+error, which is why the ordinary path has the validator: there the same
+refusal exits 1. The driver does not use the exit code. It read each report,
+found the stage `settle_physical_joint_drives` and the error, and counted
+neither spur as complete.
+
+| | Count |
+|---|---|
+| Spurs started | 23 of the 60 listed: 12 on tree0, 11 on tree1 |
+| Refused at start-up, robot contact above 5 N | 14: 7 on each tree |
+| Complete previews | 9: 5 on tree0, 4 on tree1 |
+| Usable by the first finder's test | 9 of 9: the seed visible and at least 8 px inside the image |
+| Timed out | 0 |
+
+| | Seconds |
+|---|---|
+| A refused spur | 25 to 29, median 26; the first of the job took 60 |
+| A complete spur: the preview and 30 frames | 142 to 171, median 156 |
+| From the recorder's launch to the preview files, in the 9 complete spurs | 29.0 to 32.2, median 29.7 |
+| GPU time per usable preview, as run | 200: the loop's 1,800 s over 9 previews |
+
+The third row was read from file times afterwards and is not in the summary.
+The recorder writes its stage clock only in preview-only mode, so the
+summary's stage split is empty.
+
+**What it means for a second finder.**
+
+- **About four in ten of these spurs gave a preview.** 9 of 23, and 14 were
+  refused. With 23 spurs the rate is loose: a 95% interval (Wilson) runs from
+  22% to 59%. Over the 305 never-recorded spurs that is 68 to 181 previews,
+  and 119 at the rate seen. The 23 are the first of the register's seeded
+  order, alternating trees, so the interval covers which spurs were drawn.
+  It does not cover another approach, daylight or camera mount.
+- **Every preview that was written is usable.** No seed was hidden or at the
+  image border in these nine. Nine is few: an unusable rate of up to about
+  30% is not ruled out.
+- **As run, a usable preview cost 200 s of GPU time,** most of it the 30
+  frames that were not wanted. The preview itself is on disk about 30 s after
+  the launch, and a refusal costs about 26 s. At this refusal rate a
+  preview-only mode that works would cost at least 70 s per usable preview:
+  30 s, and 14 refusals for every 9 previews at 26 s each. That is arithmetic
+  on file times. It leaves out the mode's own shutdown, and it is not a
+  measurement of the mode.
+- **The refusals are the larger cost,** in spurs and in time: 14 of 23
+  starts. No check exists that predicts a refusal before the simulator
+  starts, and none was tried. The contacts ran from 20 N to 2 × 10⁸ N.
+  Values that large suggest a start pose with the arm inside wood, which a
+  geometry check on CPU might catch.
+
+**What it does not show** is unchanged from the section above: whether
+previews without approach frames are enough to learn from, and anything
+about a finder. A 30-frame recording stops in the middle of its approach by
+design, so the nine recordings' outcomes are not results and are not graded.
+
+**Notes on this record.**
+
+1. *The fallback rule was too blunt, and it cost the measurement of the new
+   mode.* I made it two spurs instead of one because a single spur can fail
+   for its own reasons. With 14 of 23 refused, two refusals in a row are not
+   rare. Both spurs' reports name the start-up stage and the contact error,
+   so a rule that told a refused layout from a failure of the new mode would
+   have kept the mode. The job is not resubmitted, and measuring the mode
+   needs a new approval.
+2. *The counts under "Which spurs" do not subtract.* 444 less 63 less 88 is
+   293, not 305. Twelve spurs are both beneath the ground and in an earlier
+   register (4 on tree0, 8 on tree1), and both counts were taken over the
+   whole pool: 444 − (63 + 88 − 12) = 305.
+3. *Start-up refusals are a known class,* recorded since September 23 as
+   `rejected_layout_startup_contact`. A text search finds the same error in 57
+   of the 324 earlier run directories under `artifacts/vision_robustness`.
+   Those are runs, with repeats of the same spurs, so that is not a rate to
+   set beside 14 of 23.
+4. *Cost.* 30 min 4 s of the 35 minutes reserved. Not resubmitted.

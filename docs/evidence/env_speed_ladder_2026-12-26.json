@@ -1,0 +1,463 @@
+{
+  "what": "The speed ladder's own files in one document: the driver's results (tools/run_env_speed_ladder.py) and each rung's report (hpc/inner/measure_env_speed.py), unchanged, with the hash of each source file.",
+  "batch": "artifacts/env_speed/env-speed-20261226",
+  "job_id": "22525805",
+  "code_revision": "9cce66f51e9f13c93142e41f65dd9176055f1e1f",
+  "results_sha256": "80e3e060b2fb3714453627bbfc64df5b8b7b39c53d22ca37913f98b1f6ea9f33",
+  "results": {
+    "schema_version": 1,
+    "label": "Speed measurement of the training environment. No policy, no learning, no checkpoint.",
+    "code_revision": "9cce66f51e9f13c93142e41f65dd9176055f1e1f",
+    "job_id": "22525805",
+    "node": "cn-r-2",
+    "gpu": "NVIDIA A40",
+    "started_unix_s": 1798336619.4662182,
+    "allocation_ends_unix_s": 1798338717.0,
+    "stopped": {
+      "reason": "rung_failed",
+      "at": "rung_05_tree_1024"
+    },
+    "rungs": [
+      {
+        "index": 0,
+        "role": "ladder",
+        "scene": "tree",
+        "copies": 1,
+        "output": "rungs/rung_00_tree_1",
+        "wall_s": 69.49635744094849,
+        "exit_code": 0,
+        "timed_out": false,
+        "ok": true,
+        "phase": "done",
+        "error": null,
+        "environment_steps_per_s": 33.897943306540064,
+        "control_steps_per_s": 33.897943306540064,
+        "construct_s": 4.832500219345093
+      },
+      {
+        "index": 1,
+        "role": "ladder",
+        "scene": "tree",
+        "copies": 4,
+        "output": "rungs/rung_01_tree_4",
+        "wall_s": 57.796226263046265,
+        "exit_code": 0,
+        "timed_out": false,
+        "ok": true,
+        "phase": "done",
+        "error": null,
+        "environment_steps_per_s": 133.13424302893438,
+        "control_steps_per_s": 33.283560757233595,
+        "construct_s": 8.958356857299805
+      },
+      {
+        "index": 2,
+        "role": "ladder",
+        "scene": "tree",
+        "copies": 16,
+        "output": "rungs/rung_02_tree_16",
+        "wall_s": 79.91721606254578,
+        "exit_code": 0,
+        "timed_out": false,
+        "ok": true,
+        "phase": "done",
+        "error": null,
+        "environment_steps_per_s": 538.0790422834779,
+        "control_steps_per_s": 33.629940142717366,
+        "construct_s": 31.159879446029663
+      },
+      {
+        "index": 3,
+        "role": "ladder",
+        "scene": "tree",
+        "copies": 64,
+        "output": "rungs/rung_03_tree_64",
+        "wall_s": 169.04477334022522,
+        "exit_code": 0,
+        "timed_out": false,
+        "ok": true,
+        "phase": "done",
+        "error": null,
+        "environment_steps_per_s": 2074.7598300947216,
+        "control_steps_per_s": 32.418122345230024,
+        "construct_s": 119.99143981933594
+      },
+      {
+        "index": 4,
+        "role": "ladder",
+        "scene": "tree",
+        "copies": 256,
+        "output": "rungs/rung_04_tree_256",
+        "wall_s": 525.8724279403687,
+        "exit_code": 0,
+        "timed_out": false,
+        "ok": true,
+        "phase": "done",
+        "error": null,
+        "environment_steps_per_s": 7583.137469897318,
+        "control_steps_per_s": 29.621630741786397,
+        "construct_s": 475.55855083465576
+      },
+      {
+        "index": 5,
+        "role": "ladder",
+        "scene": "tree",
+        "copies": 1024,
+        "output": "rungs/rung_05_tree_1024",
+        "wall_s": 545.1226806640625,
+        "exit_code": 0,
+        "timed_out": true,
+        "ok": false,
+        "phase": "construct",
+        "error": null,
+        "environment_steps_per_s": null,
+        "control_steps_per_s": null,
+        "construct_s": null
+      }
+    ],
+    "ended_unix_s": 1798338068.100169
+  },
+  "rung_reports": {
+    "rung_00_tree_1": {
+      "sha256": "94d059ea17ba1a6f97f38934714fabbc347623aebaa26a85f7c0cd3f1a1048e9",
+      "report": {
+        "ok": true,
+        "label": "Speed measurement of the training environment. No policy, no learning, no checkpoint.",
+        "copies": 1,
+        "scene": "tree",
+        "observation_variant": "B_tof",
+        "window_s": 40.0,
+        "warmup_steps": 30,
+        "robot_base_height_m": 0.7,
+        "command": "hold the start pose, plus up to 0.01 m per axis, redrawn every step",
+        "job_id": "22525805",
+        "node": "cn-r-2",
+        "rsl_rl": "imported",
+        "skrl": null,
+        "phase": "done",
+        "app_launch_s": 16.565860986709595,
+        "lab3_compat": [
+          "AdditiveUniformNoiseCfg -> UniformNoiseCfg",
+          "AdditiveGaussianNoiseCfg -> GaussianNoiseCfg",
+          "SimulationCfg.physx -> .physics (PhysxCfg)",
+          "isaaclab.utils.math: unwrap ProxyArray on 32 scripted fns"
+        ],
+        "tof_noise_enabled": true,
+        "tof_mesh_prim_paths": [
+          "/World/envs/env_.*/Tree"
+        ],
+        "env_spacing_m": 5.0,
+        "construct_s": 4.832500219345093,
+        "reset_s": 1.0713868141174316,
+        "num_envs": 1,
+        "device": "cuda:0",
+        "control_dt_s": 0.016666666666666666,
+        "observation_shape": [
+          1,
+          278
+        ],
+        "contact_bodies_per_copy": 20,
+        "warmup_s": 1.297208309173584,
+        "timed": {
+          "control_steps": 1356,
+          "wall_s": 40.002426924183965,
+          "control_steps_per_s": 33.897943306540064,
+          "environment_steps_per_s": 33.897943306540064,
+          "simulated_seconds_per_wall_second": 0.5649657217756678,
+          "episodes_ended": 0,
+          "reward_finite": true,
+          "observation_finite": true
+        },
+        "gpu": {
+          "name": "NVIDIA A40",
+          "torch_peak_allocated_bytes": 8578560,
+          "device_used_bytes": 2644049920,
+          "device_total_bytes": 47720235008
+        },
+        "tof_valid_fraction": {
+          "tof0": 0.03125,
+          "tof1": 0.015625
+        }
+      }
+    },
+    "rung_01_tree_4": {
+      "sha256": "d9e0cf74fe42130c04f844ce39812a9a2e24632486b33f12df9d0237eb1c87ed",
+      "report": {
+        "ok": true,
+        "label": "Speed measurement of the training environment. No policy, no learning, no checkpoint.",
+        "copies": 4,
+        "scene": "tree",
+        "observation_variant": "B_tof",
+        "window_s": 40.0,
+        "warmup_steps": 30,
+        "robot_base_height_m": 0.7,
+        "command": "hold the start pose, plus up to 0.01 m per axis, redrawn every step",
+        "job_id": "22525805",
+        "node": "cn-r-2",
+        "rsl_rl": "imported",
+        "skrl": null,
+        "phase": "done",
+        "app_launch_s": 4.270744800567627,
+        "lab3_compat": [
+          "AdditiveUniformNoiseCfg -> UniformNoiseCfg",
+          "AdditiveGaussianNoiseCfg -> GaussianNoiseCfg",
+          "SimulationCfg.physx -> .physics (PhysxCfg)",
+          "isaaclab.utils.math: unwrap ProxyArray on 32 scripted fns"
+        ],
+        "tof_noise_enabled": true,
+        "tof_mesh_prim_paths": [
+          "/World/envs/env_.*/Tree"
+        ],
+        "env_spacing_m": 5.0,
+        "construct_s": 8.958356857299805,
+        "reset_s": 0.648681640625,
+        "num_envs": 4,
+        "device": "cuda:0",
+        "control_dt_s": 0.016666666666666666,
+        "observation_shape": [
+          4,
+          278
+        ],
+        "contact_bodies_per_copy": 20,
+        "warmup_s": 1.6134400367736816,
+        "timed": {
+          "control_steps": 1332,
+          "wall_s": 40.01975659141317,
+          "control_steps_per_s": 33.283560757233595,
+          "environment_steps_per_s": 133.13424302893438,
+          "simulated_seconds_per_wall_second": 2.21890405048224,
+          "episodes_ended": 0,
+          "reward_finite": true,
+          "observation_finite": true
+        },
+        "gpu": {
+          "name": "NVIDIA A40",
+          "torch_peak_allocated_bytes": 8601600,
+          "device_used_bytes": 2711158784,
+          "device_total_bytes": 47720235008
+        },
+        "tof_valid_fraction": {
+          "tof0": 0.03515625,
+          "tof1": 0.03125
+        }
+      }
+    },
+    "rung_02_tree_16": {
+      "sha256": "a849c221e07b9d772d75b46241bd67101ae1a9e605ac8bf24866eb3888bc4667",
+      "report": {
+        "ok": true,
+        "label": "Speed measurement of the training environment. No policy, no learning, no checkpoint.",
+        "copies": 16,
+        "scene": "tree",
+        "observation_variant": "B_tof",
+        "window_s": 40.0,
+        "warmup_steps": 30,
+        "robot_base_height_m": 0.7,
+        "command": "hold the start pose, plus up to 0.01 m per axis, redrawn every step",
+        "job_id": "22525805",
+        "node": "cn-r-2",
+        "rsl_rl": "imported",
+        "skrl": null,
+        "phase": "done",
+        "app_launch_s": 4.276982069015503,
+        "lab3_compat": [
+          "AdditiveUniformNoiseCfg -> UniformNoiseCfg",
+          "AdditiveGaussianNoiseCfg -> GaussianNoiseCfg",
+          "SimulationCfg.physx -> .physics (PhysxCfg)",
+          "isaaclab.utils.math: unwrap ProxyArray on 32 scripted fns"
+        ],
+        "tof_noise_enabled": true,
+        "tof_mesh_prim_paths": [
+          "/World/envs/env_.*/Tree"
+        ],
+        "env_spacing_m": 5.0,
+        "construct_s": 31.159879446029663,
+        "reset_s": 0.455031156539917,
+        "num_envs": 16,
+        "device": "cuda:0",
+        "control_dt_s": 0.016666666666666666,
+        "observation_shape": [
+          16,
+          278
+        ],
+        "contact_bodies_per_copy": 20,
+        "warmup_s": 1.6026012897491455,
+        "timed": {
+          "control_steps": 1346,
+          "wall_s": 40.02385952183977,
+          "control_steps_per_s": 33.629940142717366,
+          "environment_steps_per_s": 538.0790422834779,
+          "simulated_seconds_per_wall_second": 8.967984038057965,
+          "episodes_ended": 0,
+          "reward_finite": true,
+          "observation_finite": true
+        },
+        "gpu": {
+          "name": "NVIDIA A40",
+          "torch_peak_allocated_bytes": 8722944,
+          "device_used_bytes": 3113811968,
+          "device_total_bytes": 47720235008
+        },
+        "tof_valid_fraction": {
+          "tof0": 0.03125,
+          "tof1": 0.0400390625
+        }
+      }
+    },
+    "rung_03_tree_64": {
+      "sha256": "1bacb35ba81314c2e825f2030f42fd4e5b214641e3353c847d16c78742e3a59a",
+      "report": {
+        "ok": true,
+        "label": "Speed measurement of the training environment. No policy, no learning, no checkpoint.",
+        "copies": 64,
+        "scene": "tree",
+        "observation_variant": "B_tof",
+        "window_s": 40.0,
+        "warmup_steps": 30,
+        "robot_base_height_m": 0.7,
+        "command": "hold the start pose, plus up to 0.01 m per axis, redrawn every step",
+        "job_id": "22525805",
+        "node": "cn-r-2",
+        "rsl_rl": "imported",
+        "skrl": null,
+        "phase": "done",
+        "app_launch_s": 4.243457555770874,
+        "lab3_compat": [
+          "AdditiveUniformNoiseCfg -> UniformNoiseCfg",
+          "AdditiveGaussianNoiseCfg -> GaussianNoiseCfg",
+          "SimulationCfg.physx -> .physics (PhysxCfg)",
+          "isaaclab.utils.math: unwrap ProxyArray on 32 scripted fns"
+        ],
+        "tof_noise_enabled": true,
+        "tof_mesh_prim_paths": [
+          "/World/envs/env_.*/Tree"
+        ],
+        "env_spacing_m": 5.0,
+        "construct_s": 119.99143981933594,
+        "reset_s": 0.6549038887023926,
+        "num_envs": 64,
+        "device": "cuda:0",
+        "control_dt_s": 0.016666666666666666,
+        "observation_shape": [
+          64,
+          278
+        ],
+        "contact_bodies_per_copy": 20,
+        "warmup_s": 1.619926929473877,
+        "timed": {
+          "control_steps": 1297,
+          "wall_s": 40.008486185222864,
+          "control_steps_per_s": 32.418122345230024,
+          "environment_steps_per_s": 2074.7598300947216,
+          "simulated_seconds_per_wall_second": 34.57933050157869,
+          "episodes_ended": 0,
+          "reward_finite": true,
+          "observation_finite": true
+        },
+        "gpu": {
+          "name": "NVIDIA A40",
+          "torch_peak_allocated_bytes": 9271296,
+          "device_used_bytes": 4726521856,
+          "device_total_bytes": 47720235008
+        },
+        "tof_valid_fraction": {
+          "tof0": 0.03369140625,
+          "tof1": 0.036376953125
+        }
+      }
+    },
+    "rung_04_tree_256": {
+      "sha256": "d289bcf97b69cc5d9ee1fcd24ea1fa649e1a164ba5bfe6059d33e2ac5526b5a2",
+      "report": {
+        "ok": true,
+        "label": "Speed measurement of the training environment. No policy, no learning, no checkpoint.",
+        "copies": 256,
+        "scene": "tree",
+        "observation_variant": "B_tof",
+        "window_s": 40.0,
+        "warmup_steps": 30,
+        "robot_base_height_m": 0.7,
+        "command": "hold the start pose, plus up to 0.01 m per axis, redrawn every step",
+        "job_id": "22525805",
+        "node": "cn-r-2",
+        "rsl_rl": "imported",
+        "skrl": null,
+        "phase": "done",
+        "app_launch_s": 4.354889869689941,
+        "lab3_compat": [
+          "AdditiveUniformNoiseCfg -> UniformNoiseCfg",
+          "AdditiveGaussianNoiseCfg -> GaussianNoiseCfg",
+          "SimulationCfg.physx -> .physics (PhysxCfg)",
+          "isaaclab.utils.math: unwrap ProxyArray on 32 scripted fns"
+        ],
+        "tof_noise_enabled": true,
+        "tof_mesh_prim_paths": [
+          "/World/envs/env_.*/Tree"
+        ],
+        "env_spacing_m": 5.0,
+        "construct_s": 475.55855083465576,
+        "reset_s": 0.7131979465484619,
+        "num_envs": 256,
+        "device": "cuda:0",
+        "control_dt_s": 0.016666666666666666,
+        "observation_shape": [
+          256,
+          278
+        ],
+        "contact_bodies_per_copy": 20,
+        "warmup_s": 1.7461512088775635,
+        "timed": {
+          "control_steps": 1185,
+          "wall_s": 40.004549726843834,
+          "control_steps_per_s": 29.621630741786397,
+          "environment_steps_per_s": 7583.137469897318,
+          "simulated_seconds_per_wall_second": 126.38562449828864,
+          "episodes_ended": 0,
+          "reward_finite": true,
+          "observation_finite": true
+        },
+        "gpu": {
+          "name": "NVIDIA A40",
+          "torch_peak_allocated_bytes": 11476480,
+          "device_used_bytes": 10753736704,
+          "device_total_bytes": 47720235008
+        },
+        "tof_valid_fraction": {
+          "tof0": 0.033447265625,
+          "tof1": 0.03692626953125
+        }
+      }
+    },
+    "rung_05_tree_1024": {
+      "sha256": "97ac27668cb3172eaf7c0c7499d859d1c46bb5860a87db5ea77e63d0cd182213",
+      "report": {
+        "ok": false,
+        "label": "Speed measurement of the training environment. No policy, no learning, no checkpoint.",
+        "copies": 1024,
+        "scene": "tree",
+        "observation_variant": "B_tof",
+        "window_s": 40.0,
+        "warmup_steps": 30,
+        "robot_base_height_m": 0.7,
+        "command": "hold the start pose, plus up to 0.01 m per axis, redrawn every step",
+        "job_id": "22525805",
+        "node": "cn-r-2",
+        "rsl_rl": "imported",
+        "skrl": null,
+        "phase": "construct",
+        "app_launch_s": 5.409313678741455,
+        "lab3_compat": [
+          "AdditiveUniformNoiseCfg -> UniformNoiseCfg",
+          "AdditiveGaussianNoiseCfg -> GaussianNoiseCfg",
+          "SimulationCfg.physx -> .physics (PhysxCfg)",
+          "isaaclab.utils.math: unwrap ProxyArray on 32 scripted fns"
+        ],
+        "tof_noise_enabled": true,
+        "tof_mesh_prim_paths": [
+          "/World/envs/env_.*/Tree"
+        ],
+        "env_spacing_m": 5.0
+      }
+    }
+  }
+}

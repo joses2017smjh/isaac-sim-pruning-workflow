@@ -1,0 +1,520 @@
+{
+  "schema_version": 1,
+  "label": "Preview sweep: a measurement. Never graded, and nothing was trained on it.",
+  "batch": "preview-sweep-20261226",
+  "code_revision": "e4da4fd2f9f58de88ae0c0fdce680e5de0f6c1c3",
+  "job_id": "22525766",
+  "node": "cn-r-6",
+  "gpu": "NVIDIA A40",
+  "usable_definition": {
+    "border_px": 8,
+    "rule": "preview files exist, seed pixel written, recorder found the seed visible, pixel inside the border"
+  },
+  "mode_at_end": "short_recording",
+  "fallback": {
+    "from_index": 2,
+    "reason": "none of the first 2 spurs left a complete preview",
+    "frames": 30
+  },
+  "stopped": {
+    "reason": "time",
+    "before_index": 23,
+    "left_s": 222.7092113494873,
+    "needed_s": 341.9684782028198
+  },
+  "spurs_started": 23,
+  "previews_complete": 9,
+  "previews_usable": 9,
+  "by_tree": {
+    "tree0": {
+      "started": 12,
+      "complete": 5,
+      "usable": 5
+    },
+    "tree1": {
+      "started": 11,
+      "complete": 4,
+      "usable": 4
+    }
+  },
+  "not_visible": 0,
+  "outside_border": 0,
+  "failed_or_timed_out": 14,
+  "loop_seconds": 1799.7220075130463,
+  "seconds_per_spur_started": 78.24878293534984,
+  "seconds_per_usable_preview": 199.96911194589404,
+  "wall_s_of_complete_spurs": {
+    "n": 9,
+    "min": 142.39706468582153,
+    "median": 155.96012926101685,
+    "max": 170.9842391014099
+  },
+  "stages_s_of_complete_spurs": {
+    "launch_to_recorder_start_s": null,
+    "recorder_start_to_scene_ready_s": null,
+    "scene_ready_to_preview_written_s": null,
+    "preview_written_to_exit_s": null
+  },
+  "spurs": [
+    {
+      "index": 0,
+      "tree": 0,
+      "first_vertex": 15834,
+      "mode": "preview_only",
+      "wall_s": 59.544920444488525,
+      "timed_out": false,
+      "preview_complete": false,
+      "oracle_visible": false,
+      "inside_border": false,
+      "usable": false,
+      "stage": "settle_physical_joint_drives",
+      "error": "RuntimeError('Orchard layout rejected: startup robot contact 110.617 N > 5 N')",
+      "stages_s": {
+        "launch_to_recorder_start_s": null,
+        "recorder_start_to_scene_ready_s": null,
+        "scene_ready_to_preview_written_s": null,
+        "preview_written_to_exit_s": null
+      }
+    },
+    {
+      "index": 1,
+      "tree": 1,
+      "first_vertex": 8011,
+      "mode": "preview_only",
+      "wall_s": 25.81907320022583,
+      "timed_out": false,
+      "preview_complete": false,
+      "oracle_visible": false,
+      "inside_border": false,
+      "usable": false,
+      "stage": "settle_physical_joint_drives",
+      "error": "RuntimeError('Orchard layout rejected: startup robot contact 225355344.000 N > 5 N')",
+      "stages_s": {
+        "launch_to_recorder_start_s": null,
+        "recorder_start_to_scene_ready_s": null,
+        "scene_ready_to_preview_written_s": null,
+        "preview_written_to_exit_s": null
+      }
+    },
+    {
+      "index": 2,
+      "tree": 0,
+      "first_vertex": 10300,
+      "mode": "short_recording",
+      "wall_s": 25.654115915298462,
+      "timed_out": false,
+      "preview_complete": false,
+      "oracle_visible": false,
+      "inside_border": false,
+      "usable": false,
+      "stage": "settle_physical_joint_drives",
+      "error": "RuntimeError('Orchard layout rejected: startup robot contact 13016.246 N > 5 N')",
+      "stages_s": {
+        "launch_to_recorder_start_s": null,
+        "recorder_start_to_scene_ready_s": null,
+        "scene_ready_to_preview_written_s": null,
+        "preview_written_to_exit_s": null
+      }
+    },
+    {
+      "index": 3,
+      "tree": 1,
+      "first_vertex": 15419,
+      "mode": "short_recording",
+      "wall_s": 161.16730165481567,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "complete",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": null,
+        "recorder_start_to_scene_ready_s": null,
+        "scene_ready_to_preview_written_s": null,
+        "preview_written_to_exit_s": null
+      }
+    },
+    {
+      "index": 4,
+      "tree": 0,
+      "first_vertex": 14823,
+      "mode": "short_recording",
+      "wall_s": 26.701006650924683,
+      "timed_out": false,
+      "preview_complete": false,
+      "oracle_visible": false,
+      "inside_border": false,
+      "usable": false,
+      "stage": "settle_physical_joint_drives",
+      "error": "RuntimeError('Orchard layout rejected: startup robot contact 178.419 N > 5 N')",
+      "stages_s": {
+        "launch_to_recorder_start_s": null,
+        "recorder_start_to_scene_ready_s": null,
+        "scene_ready_to_preview_written_s": null,
+        "preview_written_to_exit_s": null
+      }
+    },
+    {
+      "index": 5,
+      "tree": 1,
+      "first_vertex": 14414,
+      "mode": "short_recording",
+      "wall_s": 25.900155544281006,
+      "timed_out": false,
+      "preview_complete": false,
+      "oracle_visible": false,
+      "inside_border": false,
+      "usable": false,
+      "stage": "settle_physical_joint_drives",
+      "error": "RuntimeError('Orchard layout rejected: startup robot contact 2229.686 N > 5 N')",
+      "stages_s": {
+        "launch_to_recorder_start_s": null,
+        "recorder_start_to_scene_ready_s": null,
+        "scene_ready_to_preview_written_s": null,
+        "preview_written_to_exit_s": null
+      }
+    },
+    {
+      "index": 6,
+      "tree": 0,
+      "first_vertex": 23405,
+      "mode": "short_recording",
+      "wall_s": 26.24988055229187,
+      "timed_out": false,
+      "preview_complete": false,
+      "oracle_visible": false,
+      "inside_border": false,
+      "usable": false,
+      "stage": "settle_physical_joint_drives",
+      "error": "RuntimeError('Orchard layout rejected: startup robot contact 410.211 N > 5 N')",
+      "stages_s": {
+        "launch_to_recorder_start_s": null,
+        "recorder_start_to_scene_ready_s": null,
+        "scene_ready_to_preview_written_s": null,
+        "preview_written_to_exit_s": null
+      }
+    },
+    {
+      "index": 7,
+      "tree": 1,
+      "first_vertex": 26307,
+      "mode": "short_recording",
+      "wall_s": 148.15318512916565,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "complete",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": null,
+        "recorder_start_to_scene_ready_s": null,
+        "scene_ready_to_preview_written_s": null,
+        "preview_written_to_exit_s": null
+      }
+    },
+    {
+      "index": 8,
+      "tree": 0,
+      "first_vertex": 29434,
+      "mode": "short_recording",
+      "wall_s": 142.39706468582153,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "complete",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": null,
+        "recorder_start_to_scene_ready_s": null,
+        "scene_ready_to_preview_written_s": null,
+        "preview_written_to_exit_s": null
+      }
+    },
+    {
+      "index": 9,
+      "tree": 1,
+      "first_vertex": 28018,
+      "mode": "short_recording",
+      "wall_s": 28.80738377571106,
+      "timed_out": false,
+      "preview_complete": false,
+      "oracle_visible": false,
+      "inside_border": false,
+      "usable": false,
+      "stage": "settle_physical_joint_drives",
+      "error": "RuntimeError('Orchard layout rejected: startup robot contact 157.570 N > 5 N')",
+      "stages_s": {
+        "launch_to_recorder_start_s": null,
+        "recorder_start_to_scene_ready_s": null,
+        "scene_ready_to_preview_written_s": null,
+        "preview_written_to_exit_s": null
+      }
+    },
+    {
+      "index": 10,
+      "tree": 0,
+      "first_vertex": 22337,
+      "mode": "short_recording",
+      "wall_s": 147.35134649276733,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "complete",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": null,
+        "recorder_start_to_scene_ready_s": null,
+        "scene_ready_to_preview_written_s": null,
+        "preview_written_to_exit_s": null
+      }
+    },
+    {
+      "index": 11,
+      "tree": 1,
+      "first_vertex": 22242,
+      "mode": "short_recording",
+      "wall_s": 157.1148931980133,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "complete",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": null,
+        "recorder_start_to_scene_ready_s": null,
+        "scene_ready_to_preview_written_s": null,
+        "preview_written_to_exit_s": null
+      }
+    },
+    {
+      "index": 12,
+      "tree": 0,
+      "first_vertex": 25534,
+      "mode": "short_recording",
+      "wall_s": 25.39935612678528,
+      "timed_out": false,
+      "preview_complete": false,
+      "oracle_visible": false,
+      "inside_border": false,
+      "usable": false,
+      "stage": "settle_physical_joint_drives",
+      "error": "RuntimeError('Orchard layout rejected: startup robot contact 184.914 N > 5 N')",
+      "stages_s": {
+        "launch_to_recorder_start_s": null,
+        "recorder_start_to_scene_ready_s": null,
+        "scene_ready_to_preview_written_s": null,
+        "preview_written_to_exit_s": null
+      }
+    },
+    {
+      "index": 13,
+      "tree": 1,
+      "first_vertex": 892,
+      "mode": "short_recording",
+      "wall_s": 25.84944200515747,
+      "timed_out": false,
+      "preview_complete": false,
+      "oracle_visible": false,
+      "inside_border": false,
+      "usable": false,
+      "stage": "settle_physical_joint_drives",
+      "error": "RuntimeError('Orchard layout rejected: startup robot contact 76.547 N > 5 N')",
+      "stages_s": {
+        "launch_to_recorder_start_s": null,
+        "recorder_start_to_scene_ready_s": null,
+        "scene_ready_to_preview_written_s": null,
+        "preview_written_to_exit_s": null
+      }
+    },
+    {
+      "index": 14,
+      "tree": 0,
+      "first_vertex": 23519,
+      "mode": "short_recording",
+      "wall_s": 25.79944396018982,
+      "timed_out": false,
+      "preview_complete": false,
+      "oracle_visible": false,
+      "inside_border": false,
+      "usable": false,
+      "stage": "settle_physical_joint_drives",
+      "error": "RuntimeError('Orchard layout rejected: startup robot contact 108.596 N > 5 N')",
+      "stages_s": {
+        "launch_to_recorder_start_s": null,
+        "recorder_start_to_scene_ready_s": null,
+        "scene_ready_to_preview_written_s": null,
+        "preview_written_to_exit_s": null
+      }
+    },
+    {
+      "index": 15,
+      "tree": 1,
+      "first_vertex": 12284,
+      "mode": "short_recording",
+      "wall_s": 170.9842391014099,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "complete",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": null,
+        "recorder_start_to_scene_ready_s": null,
+        "scene_ready_to_preview_written_s": null,
+        "preview_written_to_exit_s": null
+      }
+    },
+    {
+      "index": 16,
+      "tree": 0,
+      "first_vertex": 17724,
+      "mode": "short_recording",
+      "wall_s": 165.17402744293213,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "complete",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": null,
+        "recorder_start_to_scene_ready_s": null,
+        "scene_ready_to_preview_written_s": null,
+        "preview_written_to_exit_s": null
+      }
+    },
+    {
+      "index": 17,
+      "tree": 1,
+      "first_vertex": 5275,
+      "mode": "short_recording",
+      "wall_s": 28.855175495147705,
+      "timed_out": false,
+      "preview_complete": false,
+      "oracle_visible": false,
+      "inside_border": false,
+      "usable": false,
+      "stage": "settle_physical_joint_drives",
+      "error": "RuntimeError('Orchard layout rejected: startup robot contact 56421.555 N > 5 N')",
+      "stages_s": {
+        "launch_to_recorder_start_s": null,
+        "recorder_start_to_scene_ready_s": null,
+        "scene_ready_to_preview_written_s": null,
+        "preview_written_to_exit_s": null
+      }
+    },
+    {
+      "index": 18,
+      "tree": 0,
+      "first_vertex": 4852,
+      "mode": "short_recording",
+      "wall_s": 25.301533460617065,
+      "timed_out": false,
+      "preview_complete": false,
+      "oracle_visible": false,
+      "inside_border": false,
+      "usable": false,
+      "stage": "settle_physical_joint_drives",
+      "error": "RuntimeError('Orchard layout rejected: startup robot contact 67.000 N > 5 N')",
+      "stages_s": {
+        "launch_to_recorder_start_s": null,
+        "recorder_start_to_scene_ready_s": null,
+        "scene_ready_to_preview_written_s": null,
+        "preview_written_to_exit_s": null
+      }
+    },
+    {
+      "index": 19,
+      "tree": 1,
+      "first_vertex": 12164,
+      "mode": "short_recording",
+      "wall_s": 25.55232882499695,
+      "timed_out": false,
+      "preview_complete": false,
+      "oracle_visible": false,
+      "inside_border": false,
+      "usable": false,
+      "stage": "settle_physical_joint_drives",
+      "error": "RuntimeError('Orchard layout rejected: startup robot contact 26266460.000 N > 5 N')",
+      "stages_s": {
+        "launch_to_recorder_start_s": null,
+        "recorder_start_to_scene_ready_s": null,
+        "scene_ready_to_preview_written_s": null,
+        "preview_written_to_exit_s": null
+      }
+    },
+    {
+      "index": 20,
+      "tree": 0,
+      "first_vertex": 19736,
+      "mode": "short_recording",
+      "wall_s": 147.99883770942688,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "complete",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": null,
+        "recorder_start_to_scene_ready_s": null,
+        "scene_ready_to_preview_written_s": null,
+        "preview_written_to_exit_s": null
+      }
+    },
+    {
+      "index": 21,
+      "tree": 1,
+      "first_vertex": 25008,
+      "mode": "short_recording",
+      "wall_s": 25.6519935131073,
+      "timed_out": false,
+      "preview_complete": false,
+      "oracle_visible": false,
+      "inside_border": false,
+      "usable": false,
+      "stage": "settle_physical_joint_drives",
+      "error": "RuntimeError('Orchard layout rejected: startup robot contact 19.674 N > 5 N')",
+      "stages_s": {
+        "launch_to_recorder_start_s": null,
+        "recorder_start_to_scene_ready_s": null,
+        "scene_ready_to_preview_written_s": null,
+        "preview_written_to_exit_s": null
+      }
+    },
+    {
+      "index": 22,
+      "tree": 0,
+      "first_vertex": 9649,
+      "mode": "short_recording",
+      "wall_s": 155.96012926101685,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "complete",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": null,
+        "recorder_start_to_scene_ready_s": null,
+        "scene_ready_to_preview_written_s": null,
+        "preview_written_to_exit_s": null
+      }
+    }
+  ]
+}

@@ -109,3 +109,16 @@ above: 1, then 256, then 64, because the ladder finished at 1, 4, 16, 64 and
 the number of iterations are as first committed (`558bf11`). Three rungs at
 this limit still fit the one 35-minute allocation, and the driver gives no
 rung longer than the time left.
+
+## Correction — December 26, 2026
+
+The amendment above says three rungs at the 15-minute limit still fit the
+35-minute allocation. As arithmetic that is wrong: three times 15 minutes is
+45. What holds is narrower. The driver gives no rung longer than the time
+left, less 75 s kept for the exit. And the times the ladder leads me to
+expect fit with room: about 1 minute at one copy, 9 at 256 and 3 at 64. The
+commit message of `85a8f53` carries the same sentence, and so did a comment
+in the test, which is corrected.
+
+Submitted as job `22526655` from `85a8f53`, batch
+`artifacts/env_speed/runner-speed-20261226`.

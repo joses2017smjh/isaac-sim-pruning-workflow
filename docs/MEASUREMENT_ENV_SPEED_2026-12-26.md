@@ -69,3 +69,67 @@ The user approved this stage on December 26: write the runner on CPU, then
 **at most two** 35-minute runs that measure speed. This is the first. The
 second is used only if this one leaves a question that a run can answer, and
 minutes not used are not approved for anything else.
+
+## Result — December 26, 2026
+
+Job `22525805` ran on one A40 (`cn-r-2`) from the frozen `9cce66f` snapshot,
+from 17:56 to 18:21 (24 min 11 s of the 35 reserved). The driver's results
+and every rung's report are in one file, unchanged and with their hashes:
+[evidence](evidence/env_speed_ladder_2026-12-26.json). There was no policy,
+no learning and no checkpoint.
+
+| Copies | Built in | Control steps per second | Environment steps per second | Simulated seconds per wall second | Episodes ended | GPU memory in use |
+|---|---|---|---|---|---|---|
+| 1 | 4.8 s | 33.9 | 34 | 0.56 | 0 | 2.5 GiB |
+| 4 | 9.0 s | 33.3 | 133 | 2.2 | 0 | 2.5 GiB |
+| 16 | 31 s | 33.6 | 538 | 9.0 | 0 | 2.9 GiB |
+| 64 | 120 s | 32.4 | 2,075 | 35 | 0 | 4.4 GiB |
+| 256 | 476 s | 29.6 | 7,583 | 126 | 0 | 10.0 GiB |
+| 1,024 | not built when its 9 minutes ended | | | | | |
+
+The climb stopped at 1,024 by its rule. The first rung finished, so the
+control rung did not run. Observations and rewards were finite in every
+finished rung. The GPU has 44.4 GiB.
+
+**What it means.**
+
+- **Stepping scales.** A control step costs 30 to 34 ms of wall time at every
+  count from 1 to 256 copies, so the environment steps per second grow almost
+  in proportion to the copies: 224 times from 1 copy to 256.
+- **One copy runs slower than real time.** 34 control steps a second against
+  the 60 the simulated clock needs. From 4 copies on, more simulated time
+  passes than wall time.
+- **Building does not scale.** From 16 copies on the build takes about four
+  times as long for four times the copies, and about 1.9 s per copy at 256.
+  If that proportion holds, 1,024 copies take about half an hour to build.
+  The rung was stopped after 9 minutes, still building.
+- **The protocol's 1,024 copies were not reached.** That is the number
+  `config/agents/protocol.yaml` gives for the ray-cast variants. It is a
+  finding about the build, not about stepping: no 1,024-copy step was timed.
+- **No episode ended in any window,** so each figure is a step rate and not a
+  reset rate.
+
+**What it does not show** is unchanged from the section above. Each figure is
+an upper bound on what a trainer would collect, because the loop has no
+policy and no update in it. At 256 copies a 32-step rollout is 8,192 steps
+and takes about 1.1 s to collect at this rate.
+
+**Notes on this record.**
+
+1. *Where the build time goes is not known.* The measuring script times the
+   build as one step. The simulator's log prints nothing after the 21st
+   second of the 256-copy rung, and nothing between the 67th second and the
+   time limit at 1,024 copies. One candidate is the ray-cast sensors, which
+   are given every copy's tree mesh. That was not checked.
+2. *The sensors saw little.* At the hold pose 1.6% to 4.0% of a sensor's ToF
+   zones had a valid range, in every rung. The step cost was measured with
+   most rays missing wood, and a pose close to wood was not timed.
+3. *The first rung's start is slower.* The simulator took 17 s to launch in
+   the first rung and 4 to 5 s in the others.
+4. *Cost.* 24 min 11 s of the 35 minutes reserved. Not resubmitted.
+
+**What follows.** The one-copy rung finished, so by the rule committed before
+this job ran, the [runner's timing](MEASUREMENT_RUNNER_SPEED_2026-12-26.md)
+was submitted as job `22526655`, at 1, 256 and 64 copies. One number of its
+plan was amended after this ladder and before submission: a rung's time
+limit, 15 minutes instead of 9, because of the 476 s build above.

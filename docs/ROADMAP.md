@@ -210,6 +210,16 @@ Hard gate: do not report a learned policy without scripted and oracle baselines.
       The rules of a [timing run in the simulator](MEASUREMENT_RUNNER_SPEED_2026-12-26.md)
       were committed before the ladder ran. PPO updates run in it for
       timing; nothing is kept or evaluated.
+      **Measured the same evening (job `22525805`):** the environment
+      finished at 1, 4, 16, 64 and 256 copies, 34 to 7,583 environment steps
+      per second with a hold command and no policy, 30 to 34 ms per control
+      step at every count. Building 256 copies took 476 s, and 1,024, the
+      protocol's number, were not built in the rung's 9 minutes
+      ([result](MEASUREMENT_ENV_SPEED_2026-12-26.md#result--december-26-2026)).
+      The one-copy rung finished, so the timing run was submitted as job
+      `22526655` at 1, 256 and 64 copies. One number of its rules was amended
+      after the ladder and before submission (`85a8f53`): a rung's time limit,
+      15 minutes instead of 9.
 - [ ] Evaluate a native Lab 3 port before adding further compatibility shims.
       The current pinned-stack smoke passes with the existing surface shims;
       it is not evidence of compatibility with arbitrary future Lab releases.
@@ -532,6 +542,14 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       records previews of them, to measure what a preview costs and how many
       are usable ([plan](MEASUREMENT_PREVIEW_SWEEP_2026-12-26.md)). Submitted
       as job `22525766`. Nothing is trained on it.
+      **Measured the same evening:** 23 spurs started, 14 refused at start-up
+      for robot contact, 9 previews, all 9 usable: 22% to 59% (95% interval),
+      so 68 to 181 of the 305. The preview-only mode did not get a run,
+      because the first two spurs were refused and the fallback took over;
+      as run a usable preview cost 200 s of GPU time
+      ([result](MEASUREMENT_PREVIEW_SWEEP_2026-12-26.md#result--december-26-2026)).
+      Open before a second finder is registered: what the preview-only mode
+      costs, and whether a refusal can be predicted without the simulator.
 - [x] A jerk term in the reward, on a toy (registered and run December 16):
       a small policy on a fast cut-approach task with exact positions, cloned
       from a scripted demonstrator and fine-tuned with a group-relative update

@@ -273,7 +273,7 @@ def test_the_runner_plan_holds_first_then_times_and_has_no_control(tmp_path, too
         {"scene": "tree", "copies": 16, "hold_steps": 60, "iterations": 10},
     ]
     assert rules["inner"] == "hpc/inner/measure_runner_speed.sh" and rules["control"] is None
-    # Three rungs at this limit, with the exit margin, still fit one 35-minute allocation.
+    # A ceiling for one rung, not a budget for three: the driver gives no rung longer than the time left.
     assert rules["rung_timeout_s"] == 900.0 and queue.speed_plan()["env_speed"]["rung_timeout_s"] == 540.0
     assert "window_s" not in rules and plan["maximum_gpu_minutes"] == 35 and rules["array"] is False
     assert "PPO updates ran" in rules["label"] and "nothing is kept" in rules["label"]

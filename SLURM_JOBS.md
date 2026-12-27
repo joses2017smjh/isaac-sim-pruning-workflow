@@ -1186,9 +1186,10 @@ and are not resubmitted. Neither is graded.
 
 | Job | What | Outcome |
 |---|---|---|
-| `22525766` | [Preview sweep](docs/MEASUREMENT_PREVIEW_SWEEP_2026-12-26.md): previews of never-recorded spurs, one recorder process per spur, code `e4da4fd`, batch `artifacts/preview_sweep/preview-sweep-20261226` | Queued when this was written |
-| `22525858` | CPU: the sweep's summary from a clean clone of `e4da4fd`, chained behind it | Queued |
-| `22525805` | [Speed ladder](docs/MEASUREMENT_ENV_SPEED_2026-12-26.md): the training environment at 1, 4, 16, 64, 256 and 1,024 copies, code `9cce66f`, batch `artifacts/env_speed/env-speed-20261226` | Queued when this was written |
+| `22525766` | [Preview sweep](docs/MEASUREMENT_PREVIEW_SWEEP_2026-12-26.md): previews of never-recorded spurs, one recorder process per spur, code `e4da4fd`, batch `artifacts/preview_sweep/preview-sweep-20261226` | Ran 30 min 4 s on `cn-r-6` (A40), 17:48 to 18:18. 23 spurs started, 14 refused at start-up for robot contact above 5 N, **9 previews, all 9 usable**. The first two spurs were both refused, so the fallback ran from the third: the preview-only mode's return after the preview never ran. [Result](docs/MEASUREMENT_PREVIEW_SWEEP_2026-12-26.md#result--december-26-2026) |
+| `22525858` | CPU: the sweep's summary from a clean clone of `e4da4fd`, chained behind it | Ran 14 s on `dgxh-1`. [Summary](docs/evidence/preview_sweep_summary_2026-12-26.json) |
+| `22525805` | [Speed ladder](docs/MEASUREMENT_ENV_SPEED_2026-12-26.md): the training environment at 1, 4, 16, 64, 256 and 1,024 copies, code `9cce66f`, batch `artifacts/env_speed/env-speed-20261226` | Ran 24 min 11 s on `cn-r-2` (A40), 17:56 to 18:21. Finished at 1, 4, 16, 64 and 256 copies: **34, 133, 538, 2,075 and 7,583 environment steps per second**, no episode ended. 1,024 copies were not built when the rung's 9 minutes ended (256 took 476 s to build). [Result](docs/MEASUREMENT_ENV_SPEED_2026-12-26.md#result--december-26-2026) |
+| `22526655` | [Runner timing](docs/MEASUREMENT_RUNNER_SPEED_2026-12-26.md): the rsl_rl runner's loop on the simulated environment at 1, 256 and 64 copies, each after a zero-output hold. Submitted by the rule committed at `558bf11`, with one number amended after the ladder (rung limit 15 minutes, `85a8f53`). Code `85a8f53`, batch `artifacts/env_speed/runner-speed-20261226`. PPO updates run for timing; nothing is kept or evaluated. The third and last 35 minutes of the 105 | Queued when this was written |
 
 On CPU, inside the worker job `22524494` and the simulator's container:
 

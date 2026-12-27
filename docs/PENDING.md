@@ -3,26 +3,39 @@
 Updated December 26, 2026. Job details are in [SLURM_JOBS.md](../SLURM_JOBS.md)
 and results in the [roadmap](ROADMAP.md).
 
-## December 26, 2026, evening: two measurements queued
+## December 26, 2026, evening: two measurements run, the third queued
 
 The user approved a first stage of each remaining GPU option that day, at 105
 GPU-minutes in all: one 35-minute job for the branch finder and at most two
-for reinforcement learning. Both are measurements. Nothing is trained, tested
-or graded, and neither job is resubmitted.
+for reinforcement learning. All three are measurements. Nothing is trained,
+tested or graded, and no job is resubmitted. With the third job all 105
+minutes are reserved.
 
-- [Previews of never-recorded spurs](MEASUREMENT_PREVIEW_SWEEP_2026-12-26.md):
-  what one preview costs and how many are usable. Job `22525766`, queued when
-  this was written.
-- [Speed of the training environment](MEASUREMENT_ENV_SPEED_2026-12-26.md):
-  environment steps per second at 1 to 1,024 copies. Job `22525805`, queued
-  when this was written.
-- The second 35 minutes for reinforcement learning are not reserved. They are
-  used only if the speed measurement leaves a question a run can answer.
-  **Rules fixed before the ladder ran (`558bf11`):**
-  [the runner's loop on the simulated environment](MEASUREMENT_RUNNER_SPEED_2026-12-26.md),
-  after a zero-output hold that checks its action step. It is submitted only
-  if the ladder's one-copy rung on the tree scene finishes. PPO updates run in
-  it for timing; nothing is kept or evaluated.
+- [Previews of never-recorded spurs](MEASUREMENT_PREVIEW_SWEEP_2026-12-26.md#result--december-26-2026),
+  job `22525766`, ran 30 minutes. 23 spurs started, 14 refused at start-up
+  for robot contact, 9 previews, all 9 usable. **The preview-only mode did
+  not get a run:** the first two spurs were refused and the fallback recorded
+  30 frames per spur instead.
+- [Speed of the training environment](MEASUREMENT_ENV_SPEED_2026-12-26.md#result--december-26-2026),
+  job `22525805`, ran 24 minutes. 7,583 environment steps per second at 256
+  copies with a hold command and no policy. 1,024 copies were not built in
+  the rung's 9 minutes.
+- [The runner's loop on the simulated environment](MEASUREMENT_RUNNER_SPEED_2026-12-26.md),
+  job `22526655`, queued when this was written, at 1, 256 and 64 copies. Its
+  rules were committed before the ladder ran (`558bf11`), and one number was
+  amended after it and before submission (`85a8f53`): a rung's time limit, 15
+  minutes instead of 9. Each rung starts with a zero-output hold that checks
+  the action step. PPO updates run in it for timing; nothing is kept or
+  evaluated.
+
+Left open by these, and not approved:
+
+- What a preview-only spur costs. The mode's return after the preview has
+  never run in the simulator.
+- Whether a start-up refusal can be predicted on CPU, from the geometry of
+  the start pose. 14 of 23 starts were refused.
+- Why building the environment's copies takes 1.9 s each, and whether 1,024
+  copies can be built at all in a useful time.
 
 ## December 16, 2026: run and scored
 
