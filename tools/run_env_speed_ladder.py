@@ -31,6 +31,12 @@ EXIT_MARGIN_S = 75.0
 #: A rung does not start with less than this left.
 MIN_START_S = 120.0
 RESULTS_NAME = "env_speed_results.json"
+#: What one rung runs. A plan without an ``inner`` is the plain ladder: the environment alone.
+DEFAULT_INNER = "hpc/inner/measure_env_speed.sh"
+INNER = (DEFAULT_INNER, "hpc/inner/measure_runner_speed.sh")
+DEFAULT_LABEL = "Speed measurement of the training environment. No policy, no learning, no checkpoint."
+#: A rung's own settings, beyond its scene and copy count, and the variable each is handed over in.
+RUNG_SETTINGS = (("hold_steps", "PRUNING_SPEED_HOLD_STEPS"), ("iterations", "PRUNING_SPEED_ITERATIONS"))
 
 
 def rung_label(index, rung):
@@ -44,9 +50,13 @@ def rung_environment(plan, rung, batch, output, inherited):
         PRUNING_ROOT=str(Path(batch) / "code"),
         PRUNING_SPEED_COPIES=str(int(rung["copies"])),
         PRUNING_SPEED_SCENE=str(rung["scene"]),
-        PRUNING_SPEED_WINDOW_S=repr(float(plan["env_speed"]["window_s"])),
         BENCH_OUT=str(Path(output) / "report.json"),
     )
+    if "window_s" in plan["env_speed"]:
+        env["PRUNING_SPEED_WINDOW_S"] = repr(float(plan["env_speed"]["window_s"]))
+    for setting, variable in RUNG_SETTINGS:
+        if setting in rung:
+            env[variable] = str(int(rung[setting]))
     return env
 
 
@@ -68,7 +78,7 @@ def climb(batch, end_unix_s, *, clock=time.time, run=launch, environment=None):
         raise FileExistsError(f"this ladder has been climbed already and is not run twice: {results_path}")
     document = {
         "schema_version": 1,
-        "label": "Speed measurement of the training environment. No policy, no learning, no checkpoint.",
+        "label": rules.get("label", DEFAULT_LABEL),
         "code_revision": plan["code_revision"],
         "job_id": environment.get("SLURM_JOB_ID"),
         "node": environment.get("SLURMD_NODENAME"),
@@ -88,7 +98,10 @@ def climb(batch, end_unix_s, *, clock=time.time, run=launch, environment=None):
     verify_snapshot(batch, plan)
     verify_assets(plan["external_assets_sha256"])
     (batch / "rungs").mkdir()
-    command = ["bash", str(batch / "code/hpc/inner/measure_env_speed.sh")]
+    inner = rules.get("inner", DEFAULT_INNER)
+    if inner not in INNER:
+        raise ValueError(f"a rung runs one of {INNER}, not {inner!r}")
+    command = ["bash", str(batch / "code" / inner)]
 
     def one(index, rung, role):
         left = float(end_unix_s) - EXIT_MARGIN_S - clock()
@@ -104,6 +117,7 @@ def climb(batch, end_unix_s, *, clock=time.time, run=launch, environment=None):
         report = rung_report(output)
         ok = bool(report.get("ok") is True and not timed_out)
         timed = report.get("timed") or {}
+        hold = report.get("hold") or {}
         document["rungs"].append(
             {
                 "index": index,
@@ -120,6 +134,12 @@ def climb(batch, end_unix_s, *, clock=time.time, run=launch, environment=None):
                 "environment_steps_per_s": timed.get("environment_steps_per_s"),
                 "control_steps_per_s": timed.get("control_steps_per_s"),
                 "construct_s": report.get("construct_s"),
+                # How many episodes ended while the clock ran: a rate made mostly of resets is not a step rate.
+                "episodes_ended": timed.get("episodes_ended"),
+                "timed_control_steps": timed.get("control_steps"),
+                "hold_within_bounds": hold.get("within_bounds"),
+                "hold_largest_moved_m": hold.get("largest_moved_m"),
+                "hold_largest_turned_deg": hold.get("largest_turned_deg"),
             }
         )
         print(
@@ -135,7 +155,7 @@ def climb(batch, end_unix_s, *, clock=time.time, run=launch, environment=None):
         if ok is None:
             break
         if not ok:
-            if index == 0:
+            if index == 0 and rules.get("control"):
                 one(len(rules["rungs"]), rules["control"], "control")
             document["stopped"] = {"reason": "rung_failed", "at": rung_label(index, rung)}
             break

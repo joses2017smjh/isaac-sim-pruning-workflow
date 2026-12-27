@@ -233,3 +233,173 @@ def test_the_job_script_and_the_timing_script_keep_their_promises():
     assert 'report["traceback"] = traceback.format_exc()' in source
     # tools/train.py still refuses: the speed ladder does not make it a trainer.
     assert "PPO runner is not implemented" in (ROOT / "tools/train.py").read_text()
+
+
+def _ladder_results(tmp_path, finished, failed=()):
+    rungs = [{"role": "ladder", "scene": "tree", "copies": count, "ok": True} for count in finished]
+    rungs += [{"role": "ladder", "scene": "tree", "copies": count, "ok": False} for count in failed]
+    path = tmp_path / "env_speed_results.json"
+    path.write_text(json.dumps({"job_id": "555", "code_revision": "abc", "rungs": rungs}))
+    return path
+
+
+def test_the_runner_is_timed_at_one_copy_the_largest_that_finished_and_the_one_below(tmp_path, tools):
+    queue = tools["queue_env_speed"]
+
+    def chosen(finished, failed=()):
+        return queue.runner_copies(json.loads(_ladder_results(tmp_path, finished, failed).read_text()))
+
+    assert chosen([1, 4, 16, 64, 256, 1024]) == [1, 1024, 256]
+    assert chosen([1, 4, 16], failed=[64]) == [1, 16, 4]
+    assert chosen([1, 4]) == [1, 4]
+    assert chosen([1], failed=[4]) == [1]
+    # Nothing to time the runner on: no plan, so no job.
+    with pytest.raises(ValueError, match="allocation stays unused"):
+        chosen([], failed=[1])
+    # The control rung is the wall scene. It finishing does not stand in for the task's scene.
+    control = {"rungs": [{"role": "control", "scene": "wall", "copies": 1, "ok": True}]}
+    with pytest.raises(ValueError, match="allocation stays unused"):
+        queue.runner_copies(control)
+
+
+def test_the_runner_plan_holds_first_then_times_and_has_no_control(tmp_path, tools):
+    queue = tools["queue_env_speed"]
+    path = _ladder_results(tmp_path, [1, 4, 16, 64], failed=[256])
+    plan = queue.runner_plan(path)
+    rules = plan["env_speed"]
+    assert rules["rungs"] == [
+        {"scene": "tree", "copies": 1, "hold_steps": 120, "iterations": 3},
+        {"scene": "tree", "copies": 64, "hold_steps": 60, "iterations": 10},
+        {"scene": "tree", "copies": 16, "hold_steps": 60, "iterations": 10},
+    ]
+    assert rules["inner"] == "hpc/inner/measure_runner_speed.sh" and rules["control"] is None
+    assert "window_s" not in rules and plan["maximum_gpu_minutes"] == 35 and rules["array"] is False
+    assert "PPO updates ran" in rules["label"] and "nothing is kept" in rules["label"]
+    assert rules["ladder"]["sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
+    assert rules["ladder"]["finished_copies"] == [1, 4, 16, 64] and rules["ladder"]["job_id"] == "555"
+    assert rules["copies_rule"].startswith("One copy first.")
+    assert set(queue.RUNNER_REQUIRED) > set(queue.REQUIRED)
+
+
+def test_a_runner_rung_is_handed_its_hold_and_its_iterations(tmp_path, monkeypatch, tools):
+    ladder, queue = tools["run_env_speed_ladder"], tools["queue_env_speed"]
+    monkeypatch.setattr(ladder, "verify_assets", lambda inventory: None)
+    batch = tmp_path / "batch"
+    (batch / "code").mkdir(parents=True)
+    (batch / "code/runner.py").write_text("original")
+    digest = hashlib.sha256(b"original").hexdigest()
+    plan = queue.runner_plan(_ladder_results(tmp_path, [1, 4]))
+    plan.update(
+        code_revision="test-revision",
+        source_sha256={"runner.py": digest},
+        external_assets_sha256={str(batch / "code/runner.py"): digest},
+    )
+    (batch / "plan.json").write_text(json.dumps(plan))
+    clock, calls = Clock(), []
+
+    def run(command, env, timeout_s, log_path):
+        calls.append((command, dict(env)))
+        clock.now += 100.0
+        copies = int(env["PRUNING_SPEED_COPIES"])
+        report = {
+            "ok": True,
+            "phase": "done",
+            "construct_s": 3.0,
+            "hold": {"within_bounds": True, "largest_moved_m": 0.0004, "largest_turned_deg": 0.1},
+            "timed": {
+                "environment_steps_per_s": 30.0 * copies,
+                "control_steps_per_s": 30.0,
+                "episodes_ended": 2,
+                "control_steps": 96,
+            },
+        }
+        Path(env["BENCH_OUT"]).write_text(json.dumps(report))
+        return 0, False
+
+    document = ladder.climb(
+        batch, clock.now + 2100.0, clock=clock, run=run, environment={"PRUNING_SPEED_WINDOW_S": "9"}
+    )
+    assert [command[-1] for command, _ in calls] == [str(batch / "code/hpc/inner/measure_runner_speed.sh")] * 2
+    first, second = (env for _, env in calls)
+    assert (first["PRUNING_SPEED_COPIES"], first["PRUNING_SPEED_HOLD_STEPS"], first["PRUNING_SPEED_ITERATIONS"]) == (
+        "1",
+        "120",
+        "3",
+    )
+    assert (second["PRUNING_SPEED_COPIES"], second["PRUNING_SPEED_HOLD_STEPS"], second["PRUNING_SPEED_ITERATIONS"]) == (
+        "4",
+        "60",
+        "10",
+    )
+    assert "PRUNING_SPEED_WINDOW_S" not in first  # the runner's timing has no window, and inherits none
+    assert document["label"].startswith("Timing of rsl_rl's collect-and-update loop")
+    assert document["stopped"] == {"reason": "ladder_complete"}
+    rung = document["rungs"][1]
+    assert (rung["hold_within_bounds"], rung["hold_largest_moved_m"], rung["episodes_ended"]) == (True, 0.0004, 2)
+    assert rung["timed_control_steps"] == 96 and rung["environment_steps_per_s"] == 120.0
+
+
+def test_a_failed_first_runner_rung_stops_the_job_with_no_control_and_no_other_script_runs(
+    tmp_path, monkeypatch, tools
+):
+    ladder, queue = tools["run_env_speed_ladder"], tools["queue_env_speed"]
+    monkeypatch.setattr(ladder, "verify_assets", lambda inventory: None)
+
+    def batch_with(name, change):
+        batch = tmp_path / name
+        (batch / "code").mkdir(parents=True)
+        (batch / "code/runner.py").write_text("original")
+        digest = hashlib.sha256(b"original").hexdigest()
+        plan = queue.runner_plan(_ladder_results(tmp_path, [1, 4]))
+        plan.update(
+            code_revision="test-revision",
+            source_sha256={"runner.py": digest},
+            external_assets_sha256={str(batch / "code/runner.py"): digest},
+        )
+        change(plan)
+        (batch / "plan.json").write_text(json.dumps(plan))
+        return batch
+
+    clock, seen = Clock(), []
+
+    def failing(command, env, timeout_s, log_path):
+        seen.append(int(env["PRUNING_SPEED_COPIES"]))
+        clock.now += 50.0
+        Path(env["BENCH_OUT"]).write_text(json.dumps({"ok": False, "phase": "hold", "error": "RuntimeError('no')"}))
+        return 1, False
+
+    document = ladder.climb(
+        batch_with("a", lambda plan: None), clock.now + 2100.0, clock=clock, run=failing, environment={}
+    )
+    assert seen == [1] and [rung["role"] for rung in document["rungs"]] == ["ladder"]
+    assert document["stopped"] == {"reason": "rung_failed", "at": "rung_00_tree_1"}
+    assert document["rungs"][0]["phase"] == "hold"
+    other = batch_with("b", lambda plan: plan["env_speed"].update(inner="tools/train.py"))
+    with pytest.raises(ValueError, match="a rung runs one of"):
+        ladder.climb(other, clock.now + 2100.0, clock=clock, run=failing, environment={})
+
+
+def test_the_runner_timing_script_keeps_its_promises():
+    source = (ROOT / "hpc/inner/measure_runner_speed.py").read_text()
+    # The hold is measured and written down before any learning step.
+    hold, timing = (
+        source.index('report["hold"] = hold_check('),
+        source.index('report["iterations"] = timed_iterations('),
+    )
+    assert hold < source.index("_flush()", hold) < timing
+    # Nothing is kept: the script saves nothing and gives the runner no log directory.
+    for forbidden in ("torch.save", ".save(", "log_dir", "load("):
+        assert forbidden not in source
+    assert "PPO updates ran; nothing is" in source
+    # A figure that is not a number cannot lose the report.
+    assert "_writable(report)" in source and 'report["traceback"] = traceback.format_exc()' in source
+    assert source.index('report["ok"] = bool(finished)') < source.index("env.close()")
+    module = (ROOT / "source/isaaclab_pruning/isaaclab_pruning/policies/rsl_rl_runner.py").read_text()
+    # The clock of the iterations is read only after queued GPU work, at both ends.
+    start = module.index("clock_start = time.perf_counter()")
+    end = module.index("wall_s = time.perf_counter() - clock_start")
+    assert module.rindex("synchronize()", 0, start) > module.index("def timed_iterations(")
+    assert start < module.rindex("synchronize()", 0, end)
+    wrapper = (ROOT / "hpc/inner/measure_runner_speed.sh").read_text()
+    assert wrapper.rstrip().endswith('exec "$PY" "$PRUNING_ROOT/hpc/inner/measure_runner_speed.py"')
+    assert "PPO runner is not implemented" in (ROOT / "tools/train.py").read_text()

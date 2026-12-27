@@ -35,6 +35,17 @@ REQUIRED = (
     "tools/run_env_speed_ladder.py",
     "tools/run_preview_sweep.py",
 )
+RUNNER_NOTE = "docs/MEASUREMENT_RUNNER_SPEED_2026-12-26.md"
+RUNNER_REQUIRED = (
+    *REQUIRED,
+    "hpc/inner/measure_runner_speed.sh",
+    "hpc/inner/measure_runner_speed.py",
+    "source/isaaclab_pruning/isaaclab_pruning/policies/rsl_rl_runner.py",
+    "source/isaaclab_pruning/isaaclab_pruning/config/agents/skrl_ppo_cfg.yaml",
+)
+#: The one-copy rung is the check that the runner's action step holds the tool; the others are the timing.
+RUNNER_FIRST_RUNG = {"hold_steps": 120, "iterations": 3}
+RUNNER_LATER_RUNG = {"hold_steps": 60, "iterations": 10}
 
 
 def speed_plan(copies=COPIES):
@@ -65,7 +76,81 @@ def speed_plan(copies=COPIES):
     }
 
 
-def queue_ladder(root, batch_id, after=None, placement=None, copies=COPIES):
+def runner_copies(ladder):
+    """The copy counts the runner is timed at, from a finished ladder's results. Written before that ladder ran.
+
+    One copy first. Then the largest count whose rung finished on the task's scene, then the largest below it.
+    If the one-copy rung did not finish there is nothing to time the runner on, and no job is planned.
+    """
+    finished = sorted(
+        {
+            int(rung["copies"])
+            for rung in ladder["rungs"]
+            if rung["role"] == "ladder" and rung["scene"] == "tree" and rung["ok"] is True
+        }
+    )
+    if 1 not in finished:
+        raise ValueError(
+            "the ladder's one-copy rung on the tree scene did not finish: the runner is not timed, and its "
+            "allocation stays unused"
+        )
+    chosen = [1]
+    if finished[-1] > 1:
+        chosen.append(finished[-1])
+    below = [count for count in finished if 1 < count < finished[-1]]
+    if below:
+        chosen.append(below[-1])
+    return chosen
+
+
+def runner_plan(ladder_path):
+    """The frozen plan of the runner's timing, read off a finished ladder by ``runner_copies``."""
+    ladder_path = Path(ladder_path)
+    data = ladder_path.read_bytes()
+    ladder = json.loads(data)
+    copies = runner_copies(ladder)
+    rungs = [
+        {"scene": "tree", "copies": count, **(RUNNER_FIRST_RUNG if count == 1 else RUNNER_LATER_RUNG)}
+        for count in copies
+    ]
+    return {
+        "schema_version": 1,
+        "scope": (
+            "Cost of rsl_rl's collect-and-update loop on the training environment (B_tof, the task's tree scene), "
+            "after a zero-output hold through the runner's own interface. PPO updates run for timing; nothing is "
+            "kept, evaluated or reported about the policy, and it is not a claim that the task can be learned."
+        ),
+        "protocol": RUNNER_NOTE,
+        "maximum_gpu_minutes": JOB_MINUTES,
+        "max_concurrent_gpus": 1,
+        "env_speed": {
+            "one_allocation_minutes": JOB_MINUTES,
+            "array": False,
+            "observation_variant": "B_tof",
+            "inner": "hpc/inner/measure_runner_speed.sh",
+            "label": (
+                "Timing of rsl_rl's collect-and-update loop on the training environment. PPO updates ran; "
+                "nothing is kept, evaluated or reported about the policy."
+            ),
+            "rungs": rungs,
+            "control": None,
+            "rung_timeout_s": 540.0,
+            "stop": "at the first rung that does not finish",
+            "copies_rule": runner_copies.__doc__.split("\n\n")[1].strip(),
+            "ladder": {
+                "results": str(ladder_path),
+                "sha256": hashlib.sha256(data).hexdigest(),
+                "job_id": ladder.get("job_id"),
+                "code_revision": ladder.get("code_revision"),
+                "finished_copies": sorted(
+                    int(rung["copies"]) for rung in ladder["rungs"] if rung["role"] == "ladder" and rung["ok"] is True
+                ),
+            },
+        },
+    }
+
+
+def queue_ladder(root, batch_id, after=None, placement=None, copies=COPIES, plan=None, required=REQUIRED):
     root = Path(root).resolve()
     if placement is not None and placement.get("minutes_per_task") is not None:
         raise ValueError(f"a speed ladder is one {JOB_MINUTES}-minute allocation; its time limit is not an option")
@@ -75,7 +160,7 @@ def queue_ladder(root, batch_id, after=None, placement=None, copies=COPIES):
     if sweep_tool._git(root, "diff", "HEAD", "--name-only").strip():
         raise ValueError("Commit tracked changes before freezing experiments; untracked work is preserved")
     revision = sweep_tool._git(root, "rev-parse", "HEAD").decode().strip()
-    plan = speed_plan(copies)
+    plan = speed_plan(copies) if plan is None else dict(plan)
     plan["code_revision"] = revision
     plan["created_utc"] = datetime.now(timezone.utc).isoformat()
     if placement is not None:
@@ -88,7 +173,7 @@ def queue_ladder(root, batch_id, after=None, placement=None, copies=COPIES):
     batch.mkdir(parents=True, exist_ok=False)
     (batch / "logs").mkdir()
     hashes = sweep_tool.freeze_source(root, batch / "code", revision)
-    for name in REQUIRED:
+    for name in required:
         if name not in hashes:
             raise ValueError(f"Required file is not committed: {name}")
     plan["source_sha256"] = hashes
@@ -136,14 +221,20 @@ def main():
     parser.add_argument("--after", help="Queue behind this Slurm job id; that job is never modified")
     parser.add_argument("--partition", help="Override the script's partition, e.g. gpu,ampere")
     parser.add_argument("--constraint", help="Override the script's feature constraint, e.g. 'a40|rtx8000'")
+    parser.add_argument(
+        "--runner-from",
+        type=Path,
+        help="Plan the runner's timing instead, at the copy counts this finished ladder's results allow",
+    )
     args = parser.parse_args()
+    plan, required = (None, REQUIRED) if args.runner_from is None else (runner_plan(args.runner_from), RUNNER_REQUIRED)
     placement = None
     if args.partition or args.constraint:
         placement = {"partition": args.partition, "constraint": args.constraint, "minutes_per_task": None}
     if args.submit:
-        result = queue_ladder(args.root, args.batch_id, args.after, placement)
+        result = queue_ladder(args.root, args.batch_id, args.after, placement, plan=plan, required=required)
     else:
-        result = speed_plan()
+        result = speed_plan() if plan is None else plan
         if placement is not None:
             result["placement"] = placement
             result["sbatch_placement_options"] = sweep_tool.placement_options(placement)

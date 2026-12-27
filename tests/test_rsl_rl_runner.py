@@ -49,13 +49,31 @@ def test_the_skrl_numbers_arrive_in_the_rsl_rl_configuration_unchanged():
     assert runner.ppo_config() == config and runner.ppo_config()["actor"] is not config["actor"]
 
 
+def test_every_setting_in_the_skrl_file_is_accounted_for_exactly_once():
+    settings = dict(runner._leaves(runner._skrl_ppo()))
+    groups = [set(runner.CARRIED), set(runner.REQUIRED), set(runner.NOT_CARRIED), {runner.VALUE_CLIP}]
+    assert sum(len(group) for group in groups) == len(set().union(*groups))  # no setting is in two groups
+    assert set().union(*groups) == set(settings)
+    assert len(settings) == 53
+    # The ones a reader would most expect to be silently lost.
+    assert "models.policy.max_log_std" in runner.NOT_CARRIED and "seed" in runner.NOT_CARRIED
+    assert runner.REQUIRED["agent.time_limit_bootstrap"][0] is True
+    assert any("1e-5 and 1e-2" in line for line in runner.NOT_IN_THE_FILE)
+
+
 @pytest.mark.parametrize(
     "change,message",
     [
         (lambda source: source["agent"].update(value_clip=0.3), "value_clip must equal ratio_clip"),
-        (lambda source: source["agent"].update(learning_rate_scheduler="StepLR"), "translate it again"),
-        (lambda source: source["agent"].update(state_preprocessor=None), "standardises observations"),
-        (lambda source: source["models"]["policy"]["network"][0].update(activations="relu"), "no longer elu"),
+        (lambda source: source["agent"].update(learning_rate_scheduler="StepLR"), "holds only for 'KLAdaptiveLR'"),
+        (lambda source: source["agent"].update(state_preprocessor=None), "holds only for 'RunningStandardScaler'"),
+        (lambda source: source["models"]["policy"]["network"][0].update(activations="relu"), "holds only for 'elu'"),
+        (lambda source: source["agent"].update(time_limit_bootstrap=False), "time_limit_bootstrap is False"),
+        (lambda source: source["agent"].update(rewards_shaper_scale=0.1), "rewards_shaper_scale is 0.1"),
+        (lambda source: source["agent"].update(state_preprocessor_kwargs={}), "state_preprocessor_kwargs"),
+        # A setting nobody has looked at is refused, not dropped.
+        (lambda source: source["agent"].update(mixed_precision=True), "never looked at: .'agent.mixed_precision'."),
+        (lambda source: source["agent"].pop("lambda"), "no longer has settings this translation reads"),
     ],
 )
 def test_a_skrl_file_that_no_longer_translates_is_refused(monkeypatch, change, message):
@@ -116,14 +134,69 @@ def test_importing_the_runner_needs_neither_the_trainer_nor_the_simulator():
             top_level |= {alias.name.split(".")[0] for alias in node.names}
         elif isinstance(node, ast.ImportFrom):
             top_level.add((node.module or "").split(".")[0])
-    assert top_level == {"__future__", "math", "dataclasses", "importlib", "torch", "yaml"}
+    assert top_level == {"__future__", "math", "statistics", "time", "dataclasses", "importlib", "torch", "yaml"}
     # Nothing in it saves a policy, and the entry point still refuses to train.
     assert "torch.save" not in source and ".save(" not in source
     assert "PPO runner is not implemented" in (ROOT / "tools/train.py").read_text()
 
 
+def _plain_interface(monkeypatch, env):
+    monkeypatch.setattr(runner.PruningVecEnv, "_observations", lambda self, observations: observations)
+    return runner.PruningVecEnv(env)
+
+
+def test_a_zero_step_that_holds_is_inside_the_bounds(monkeypatch, check):
+    env = check.StandInEnv(4, max_episode_length=1000)
+    report = runner.hold_check(_plain_interface(monkeypatch, env), 25)
+    assert report["largest_moved_m"] == 0.0 and report["largest_turned_deg"] == 0.0
+    assert report["within_bounds"] and report["episodes_ended"] == 0 and report["reward_finite"]
+    assert [sample["step"] for sample in report["samples"]] == [10, 20, 25]
+    assert (report["position_bound_m"], report["angle_bound_deg"]) == (0.02, 5.0)
+
+
+def test_the_hold_check_sees_a_tool_that_drifts_and_one_that_turns(monkeypatch, check):
+    class Drifting(check.StandInEnv):
+        def step(self, command):
+            result = super().step(command)
+            self.position[:, 2] -= 0.001  # sags a millimetre after every step, whatever was commanded
+            return result
+
+    report = runner.hold_check(_plain_interface(monkeypatch, Drifting(3, max_episode_length=1000)), 30)
+    assert report["largest_moved_m"] == pytest.approx(0.030, abs=1e-5) and not report["within_bounds"]
+    assert report["samples"][0]["moved_m"] == pytest.approx(0.010, abs=1e-5)
+
+    class Turning(check.StandInEnv):
+        """Reports its orientation in the other quaternion order once it has been stepped."""
+
+        stepped = False
+
+        def step(self, command):
+            self.stepped = True
+            return super().step(command)
+
+        def _control_tool_pose_b(self):
+            pose = super()._control_tool_pose_b().clone()
+            if self.stepped:
+                pose[:, 3:] = torch.tensor([0.0, 0.0, 0.0, 1.0])
+            return pose
+
+    report = runner.hold_check(_plain_interface(monkeypatch, Turning(2, max_episode_length=1000)), 5)
+    assert report["largest_turned_deg"] == pytest.approx(180.0) and report["largest_moved_m"] == 0.0
+    assert not report["within_bounds"]
+
+    class Broken(check.StandInEnv):
+        def _control_tool_pose_b(self):
+            return super()._control_tool_pose_b() * float("nan")
+
+    # A figure that is not a number is outside the bounds, never inside them.
+    assert not runner.hold_check(_plain_interface(monkeypatch, Broken(2, max_episode_length=1000)), 3)["within_bounds"]
+
+
 def test_the_loop_runs_on_the_installed_trainer(check):
     pytest.importorskip("rsl_rl")
-    report = check.check(num_envs=8, iterations=2)
-    assert report["iterations"] == 2 and report["environment_steps"] == 64
-    assert report["actor_changed"] and report["parameters_finite"] and not report["checkpoint_written"]
+    report = check.check(num_envs=8, iterations=2, hold_steps=10)
+    measured = report["iterations"]
+    assert measured["count"] == 2 and measured["control_steps"] == 64 and measured["environment_steps"] == 512
+    assert report["steps_seen_by_the_stand_in"] == report["steps_expected"] == 74
+    assert measured["actor_changed"] and measured["parameters_finite"] and not measured["checkpoint_written"]
+    assert report["hold"]["within_bounds"] and report["hold"]["largest_moved_m"] == 0.0

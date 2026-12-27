@@ -23,10 +23,12 @@ sys.path.insert(0, str(ROOT / "source/isaaclab_pruning"))
 
 from isaaclab_pruning.policies.rsl_rl_runner import (  # noqa: E402
     ACTION_SIZE,
-    NOT_TRANSLATED,
-    build_runner,
+    NOT_CARRIED,
+    NOT_IN_THE_FILE,
+    PruningVecEnv,
+    hold_check,
     ppo_config,
-    time_iterations,
+    timed_iterations,
 )
 
 #: The B_tof observation width (docs/ROADMAP.md, job 21208215).
@@ -39,12 +41,12 @@ class StandInEnv:
     """The few members of the pruning environment the runner touches, with a point for a tool. No physics.
 
     The tool goes where it is commanded. The reward is minus the distance to a fixed point, an episode ends when
-    the tool is within 8 mm of it or after ``max_episode_length`` steps, and the observation is noise with the
-    tool's position in its first three entries. It is not the task.
+    the tool is within ``reach_m`` of it or after ``max_episode_length`` steps, and the observation is noise with
+    the tool's position in its first three entries. It is not the task.
     """
 
-    def __init__(self, num_envs, device="cpu", max_episode_length=40, control_dt_s=1.0 / 60.0):
-        self.num_envs, self.device = num_envs, device
+    def __init__(self, num_envs, device="cpu", max_episode_length=40, control_dt_s=1.0 / 60.0, reach_m=0.002):
+        self.num_envs, self.device, self.reach_m = num_envs, device, reach_m
         self.max_episode_length, self.step_dt = max_episode_length, control_dt_s
         self.cfg = SimpleNamespace(name="stand-in for the pruning environment")
         self.episode_length_buf = torch.zeros(num_envs, dtype=torch.long, device=device)
@@ -78,7 +80,7 @@ class StandInEnv:
         self.position = command[:, :3].detach().clone()
         self.episode_length_buf += 1
         distance = torch.linalg.vector_norm(self.position - self.target, dim=-1)
-        terminated = distance < 0.008
+        terminated = distance < self.reach_m
         truncated = self.episode_length_buf >= self.max_episode_length
         done = terminated | truncated
         if bool(done.any()):
@@ -90,39 +92,31 @@ class StandInEnv:
         return None
 
 
-def check(num_envs=16, iterations=3):
+def check(num_envs=16, iterations=3, hold_steps=20):
     from importlib import metadata
 
     torch.manual_seed(0)
     env = StandInEnv(num_envs)
-    runner = build_runner(env)
-    before = [parameter.detach().clone() for parameter in runner.alg.actor.parameters()]
-    times = time_iterations(runner, iterations)
-    after = list(runner.alg.actor.parameters())
-    config = ppo_config()
-    steps = iterations * config["num_steps_per_env"]
+    vector = PruningVecEnv(env)
+    hold = hold_check(vector, hold_steps)
+    measured = timed_iterations(vector, iterations)
     commands = torch.stack(env.commands)
-    limit = runner.env.actions.max_step_m
     return {
         "label": "The rsl_rl runner on a stand-in environment, CPU. Not the task and not a trained policy.",
         "rsl_rl": metadata.version("rsl-rl-lib"),
         "torch": torch.__version__,
         "copies": num_envs,
-        "iterations": len(times),
-        "steps_per_iteration": config["num_steps_per_env"],
-        "environment_steps": int(commands.shape[0]),
-        "environment_steps_expected": steps,
+        "hold": hold,
+        "iterations": measured,
+        "steps_seen_by_the_stand_in": int(commands.shape[0]),
+        "steps_expected": hold_steps + iterations * ppo_config()["num_steps_per_env"],
         "policy_outputs_per_copy": ACTION_SIZE,
         "command_width": int(commands.shape[-1]),
         "largest_commanded_step_m": float(env_largest_step(env)),
-        "step_limit_m": limit,
+        "step_limit_m": vector.actions.max_step_m,
         "orientation_held": bool((commands[..., 3:] == commands[0, :, 3:]).all().item()),
-        "actor_parameters": int(sum(parameter.numel() for parameter in after)),
-        "actor_changed": bool(any(not torch.equal(a, b) for a, b in zip(before, after, strict=True))),
-        "parameters_finite": bool(all(torch.isfinite(parameter).all().item() for parameter in after)),
-        "times_s": times,
-        "checkpoint_written": runner.logger.writer is not None,
-        "not_translated_from_skrl": list(NOT_TRANSLATED),
+        "not_carried_from_skrl": dict(NOT_CARRIED),
+        "differences_the_skrl_file_does_not_show": list(NOT_IN_THE_FILE),
     }
 
 
@@ -140,15 +134,20 @@ def main(argv=None):
     if args.output is not None and args.output.exists():
         parser.error(f"refusing to overwrite {args.output}")
     report = check(args.copies, args.iterations)
+    hold, measured = report["hold"], report["iterations"]
     ok = (
-        report["iterations"] == args.iterations
-        and report["environment_steps"] == report["environment_steps_expected"]
+        measured["count"] == args.iterations
+        and report["steps_seen_by_the_stand_in"] == report["steps_expected"]
         and report["command_width"] == 7
         and report["orientation_held"]
         and report["largest_commanded_step_m"] <= report["step_limit_m"] + STEP_TOLERANCE_M
-        and report["actor_changed"]
-        and report["parameters_finite"]
-        and not report["checkpoint_written"]
+        # The stand-in's tool goes where it is told, so a zero step must leave it exactly where it was.
+        and hold["within_bounds"]
+        and hold["largest_moved_m"] == 0.0
+        and hold["episodes_ended"] == 0
+        and measured["actor_changed"]
+        and measured["parameters_finite"]
+        and not measured["checkpoint_written"]
     )
     report["ok"] = bool(ok)
     text = json.dumps(report, indent=2, allow_nan=False)
