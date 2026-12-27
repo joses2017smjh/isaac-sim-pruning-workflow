@@ -102,6 +102,12 @@ def run_environment(plan, row, batch, output, inherited):
         if row["ros2_loop"].get("answer_wait_s") is not None:
             # How long the arm side waits for the gate's answer to a bundle; a row that states it pins it.
             env["PRUNING_ROS2_WAIT_S"] = repr(float(row["ros2_loop"]["answer_wait_s"]))
+    # A preview-only row stops the recorder once its preview is written: no frame, no command
+    # (tools/run_preview_sweep.py). Only a row that names it gets the switch, so no other plan changes.
+    if row.get("preview_only"):
+        if "ros2_loop" in row:
+            raise ValueError("a preview-only row cannot run the ROS 2 live loop")
+        env["PRUNING_PREVIEW_ONLY"] = "1"
     return env
 
 
@@ -281,6 +287,9 @@ def execute(batch, index):
     if index < 0 or index >= len(plan["runs"]):
         raise ValueError("experiment index is outside the frozen plan")
     row = plan["runs"][index]
+    if row.get("preview_only"):
+        # A preview has no frames to grade. tools/run_preview_sweep.py records it, and nothing scores it.
+        raise ValueError("a preview-only row is recorded by tools/run_preview_sweep.py and is never graded")
     output = batch / run_label(index, row)
     output.mkdir(exist_ok=False)
     result = {"condition": row, "code_revision": plan["code_revision"], "job_id": os.environ.get("SLURM_JOB_ID")}

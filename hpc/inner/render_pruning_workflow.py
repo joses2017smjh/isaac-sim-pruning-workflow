@@ -235,6 +235,16 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
         raise ValueError(
             "PRUNING_TOF_SENSOR_MISSING_FRAMES needs PRUNING_ROS2_LOOP=1: only the ROS 2 gate has the rule"
         )
+    # Preview only, default off: stop once the preview images, the preview depth and the seed's visibility are
+    # written. No frame is recorded and the arm is never commanded (tools/run_preview_sweep.py sets it).
+    preview_only = os.environ.get("PRUNING_PREVIEW_ONLY", "0")
+    if preview_only not in ("0", "1"):
+        raise ValueError("PRUNING_PREVIEW_ONLY must be 0 or 1")
+    if preview_only == "1" and (not blender_mode or ros2_loop == "1"):
+        raise ValueError(
+            "PRUNING_PREVIEW_ONLY needs PRUNING_RENDER_MODE=blender_vision and runs without the ROS 2 loop"
+        )
+    preview_clock = {"recorder_start_unix_s": time_module.time()}
     planned_quat = os.environ.get("PRUNING_PLANNED_TOOL_QUAT")
     approach = ApproachStrategy(
         mode=os.environ.get("PRUNING_APPROACH_MODE", "straight"),
@@ -991,6 +1001,7 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
 
         update_wrist()
         report["stage"] = "warmup_rtx"
+        preview_clock["scene_ready_unix_s"] = time_module.time()
         flush()
         # Lab owns physical stepping. Replicator's independent orchestrator
         # waited indefinitely for its own timeline schedule in job 21201586.
@@ -1109,6 +1120,18 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
             "preview_wrist.png",
             "preview_depth.npy",
         ]
+        if preview_only == "1":
+            # Stop here: everything below records frames, and a preview has none. ``ok`` stays false, because
+            # no capture ran; whether the preview is complete is the sweep driver's check, on the files.
+            preview_clock["preview_written_unix_s"] = time_module.time()
+            report["stage"] = "preview_only"
+            report["task_outcome"] = "preview_only"
+            report["preview_only"] = {
+                "clock": preview_clock,
+                "scope": "Start pose only: no frame recorded, no command sent, no cut. Not a recording.",
+            }
+            flush()
+            return 0
         report["stage"] = "record"
         flush()
         steps_per_frame = round(1.0 / (fps * env.step_dt))

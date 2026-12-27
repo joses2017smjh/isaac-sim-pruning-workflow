@@ -1,0 +1,1028 @@
+{
+  "schema_version": 1,
+  "scope": "Ordered list of never-recorded spurs for a preview sweep: the start pose only, one preview per spur, as many as fit in one allocation. A measurement of cost and of how many previews are usable. Not graded, not a success rate, and no network is trained or tested on these spurs here.",
+  "export_dir": "artifacts/blender_scene/orchard_two_trees_v1",
+  "export_sha256": {
+    "tree0.usdc": "0009894fd16426c548571ef1fc94f3920b2984e5e4f040782515b63be7ec0df0",
+    "tree1.usdc": "d1d6e7dcd82f076d8a3f2c0621bef3f889960ee1433f9106c0e7187ee2dcac5b"
+  },
+  "enumerator_sha256": "ffb59b013182facb8fb53b60f7f30f98c1b89d2df01a696238be5557bc6bc45e",
+  "selector_sha256": "e956a9d8db0f147d9dbd701a25932f19cbfe0c95b0e1c16c5a353b00cd2b6fe6",
+  "selection_rule": "Measure every connected component of each tree's SPUR mesh; keep those with 0 < max_radius_m <= 0.012; drop every spur that docs/evidence/ground_screen_2026-11-25.json puts beneath the ground and every spur named in an earlier docs/evidence/eval_targets_*.json; shuffle what is left per tree with seed '20261226:preview:tree<N>' over the spurs ordered by component_first_vertex; take the first 30 of each tree and alternate tree0, tree1.",
+  "seed": 20261226,
+  "targets_per_tree": 30,
+  "max_radius_m": 0.012,
+  "populations": {
+    "tree0": {
+      "measured_components": 310,
+      "screened_in": 185,
+      "beneath_the_ground": 29,
+      "in_an_earlier_register": 30,
+      "never_recorded": 130
+    },
+    "tree1": {
+      "measured_components": 399,
+      "screened_in": 259,
+      "beneath_the_ground": 34,
+      "in_an_earlier_register": 58,
+      "never_recorded": 175
+    }
+  },
+  "ground_screen": {
+    "path": "docs/evidence/ground_screen_2026-11-25.json",
+    "sha256": "f3faa40de4194976a3aa445d22dcbac21fd3b9e372f7a668a66bebd5deb3f18d"
+  },
+  "earlier_registers_sha256": {
+    "eval_targets_2026-09-23.json": "d8c21ee06a61e5e68ac9e709acfecb8f7679865816669dfce6b9b6e46fe07ce8",
+    "eval_targets_agreement_12142_2026-10-03.json": "c564b4ed4f52e4a44053ca653ed2202ad5fd44663681866992036564eeee7446",
+    "eval_targets_agreement_14944_2026-10-03.json": "68bfd9d32afaf45a195499d7403cf13679df9b06eb992fd0687371f1f0e5b3b7",
+    "eval_targets_agreement_19444_2026-10-03.json": "ca576da2a3f2e37ffa07e7d60ef2486795e32107aed490a0dc7e869e6f00d78e",
+    "eval_targets_control_rerun_2026-11-25.json": "9a69e5a858d2227974d2ddfee50876d0021cb3cfbf1457b527aeda753e0d1634",
+    "eval_targets_control_rerun_tof_ground_2026-11-25.json": "984c60c580a0e08903a9e6f4e85cc2452b5bcf2b3ee9d2d0d86dc8afd8df2c41",
+    "eval_targets_depth_loop_12142_2026-10-01.json": "217d39e65e321781eeb14e39cd5f5b8d932a6beca19a0639c6b8db882c3f6e7f",
+    "eval_targets_depth_loop_15004_2026-10-01.json": "9c62abb06561c179fa2f03f102b0cdb591945ef8cbd57c8ec5ff254d41554b5e",
+    "eval_targets_depth_loop_19444_2026-10-01.json": "31adee763c5f2fdc90cda1f052ada9a4925e6d25ea3f12a5db829a244800e09b",
+    "eval_targets_depth_loop_tree1_2026-10-01.json": "628e26d0a45011f125ac70a3dba9cedd2753b760e36ef0206f884e6e8396b1fb",
+    "eval_targets_fresh_closures_hold_tree0_2026-12-16.json": "ed8ea15c582685bf2f495faecacbf55c95d2a6f78702ec23c99f700ad6f829bc",
+    "eval_targets_fresh_closures_hold_tree1_2026-12-16.json": "34850eedf049bdffd63c3274553c59f8789445fd1f9e361e0bfb90167abaaebc",
+    "eval_targets_fresh_closures_straight_2026-12-16.json": "85cc1cced2c2eff68f04fcba07963a13e42f18ef8518853fe4800a46c0e9cfa7",
+    "eval_targets_ground_stop_530_2026-12-16.json": "541dfabb4379c853727d2d2a8916b9c9e24af88a7c9d4dcb5aaae18e2c505335",
+    "eval_targets_hold_gen_18143_2026-10-04.json": "65062362be13c5217804920ef237ea8e416ada744aed528a6b6ecb11b9747fd7",
+    "eval_targets_hold_gen_a_2026-10-04.json": "bcd9134703bb472a877fed29a330c364ac09145ae3ef79495f02761089df05e6",
+    "eval_targets_hold_sweep_2026-10-06.json": "06a0a404c0501318a88129fde1dfb315c6b66e42b9adf58524ba17a0762f71d0",
+    "eval_targets_jaw_hold_a_2026-09-30.json": "71ecc9af478670b01d9258920211a292dd5597010d94de930fe4040db116c67b",
+    "eval_targets_jaw_hold_b_2026-09-30.json": "c0f53023a2aa3faa7e4edb12debbe60735f4d0a418659dba07a0fbc0bbc6674b",
+    "eval_targets_jaw_hold_c_2026-09-30.json": "f2689da48287e423c8342c952f5cb375d52b459609e34650267b5b8908a74c69",
+    "eval_targets_jaw_shadow_evening_2026-09-30.json": "24f5cd46970d055b651490043f50d4566cf47d0c73a4b45f5445c7cf84273756",
+    "eval_targets_jaw_shadow_morning_2026-09-30.json": "fd012ee3691a9308f9198c542bfd7f1bbac463647a5f82b0e94f6c45039febf5",
+    "eval_targets_mount_flip_2026-09-26.json": "d4f0d623ec0a557853d4e2971bb89df95478c0f53b48d200634d4bbccbe68f7c",
+    "eval_targets_planned_pose_2026-09-27.json": "9ceb188111cc3a6c827be52571d63758e22929530c4715ac66b0cffb01c5ec3e",
+    "eval_targets_tree0_2026-09-23.json": "3d34ec70c040d6ffa1f441b9e423657de60f29628e59d5422f1d9f4838ba6b02",
+    "eval_targets_tree1_listed_2026-09-23.json": "e428ed18c3d16153388c5b97f01ee4d37bc4b3c5d6a591bfa06dbeadd44b7b11",
+    "eval_targets_tree1_seeded30_2026-09-26.json": "eb6043c108a603e24d93e796f30c8e6dbdfc2046b2bad674e759c7d88f9b2233",
+    "eval_targets_tree1_seeded_2026-09-26.json": "563c0e900816d6a243f975100bcf93a9bc072e579452bcd9c34376e5fd9cba00"
+  },
+  "target_count": 60,
+  "targets": [
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 15834,
+      "max_radius_m": 0.00801251392752589,
+      "length_m": 0.10047178258427938,
+      "axis": [
+        -0.37711292391149576,
+        0.8348535793496473,
+        0.40100541600582534
+      ],
+      "source_center_m": [
+        1.2105898291377697,
+        0.5540244207406286,
+        1.5608246323186539
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 8011,
+      "max_radius_m": 0.007792914490487669,
+      "length_m": 0.10042723992111874,
+      "axis": [
+        -0.009519263854994103,
+        -0.38162893520507235,
+        0.9242665954311565
+      ],
+      "source_center_m": [
+        -1.8458483057507014,
+        -0.2136621430405888,
+        0.6449205641312402
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 10300,
+      "max_radius_m": 0.009931438831536117,
+      "length_m": 0.10026149242432209,
+      "axis": [
+        0.2599839505382266,
+        -0.07215881228349164,
+        0.9629130029615203
+      ],
+      "source_center_m": [
+        -1.355403363203802,
+        0.22228491056400435,
+        1.1278636531316122
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 15419,
+      "max_radius_m": 0.005114123081335553,
+      "length_m": 0.0498451941441906,
+      "axis": [
+        0.9227106416773148,
+        -0.35094936961102086,
+        -0.15949799906288653
+      ],
+      "source_center_m": [
+        0.034893333135793604,
+        -0.32654557591635486,
+        1.4879443320706611
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 14823,
+      "max_radius_m": 0.00759951215210277,
+      "length_m": 0.09995739139121933,
+      "axis": [
+        0.14306787675804788,
+        0.59573517479041,
+        0.7903361210000363
+      ],
+      "source_center_m": [
+        0.6116865552773997,
+        0.7844862110295461,
+        1.479264513962489
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 14414,
+      "max_radius_m": 0.00669625335467511,
+      "length_m": 0.04990130302794205,
+      "axis": [
+        -0.5484740434276802,
+        -0.2604122480784483,
+        0.7945827110734415
+      ],
+      "source_center_m": [
+        -1.6311766584714253,
+        -0.3017097223646095,
+        0.9906914355403553
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 23405,
+      "max_radius_m": 0.006696911087734709,
+      "length_m": 0.100181896502545,
+      "axis": [
+        -0.34468407060846556,
+        0.8616960126350027,
+        -0.3723880681194222
+      ],
+      "source_center_m": [
+        -0.24240877230962118,
+        0.4920366937843701,
+        2.2138752941548177
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 26307,
+      "max_radius_m": 0.007542854087990924,
+      "length_m": 0.10037406640195717,
+      "axis": [
+        -0.1002947789485146,
+        0.9757659511457453,
+        0.19447818875212608
+      ],
+      "source_center_m": [
+        1.5140635643975209,
+        -0.7155974473611673,
+        2.310074565982138
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 29434,
+      "max_radius_m": 0.006676060374724694,
+      "length_m": 0.050035931172227474,
+      "axis": [
+        -0.14407609243913153,
+        0.5307013878745371,
+        0.8352233931682653
+      ],
+      "source_center_m": [
+        -0.822530002395312,
+        0.9358664354405645,
+        3.133296577887457
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 28018,
+      "max_radius_m": 0.0067523480396774384,
+      "length_m": 0.04993182959008583,
+      "axis": [
+        -0.6005643514613809,
+        -0.2906196778901319,
+        0.7448910407414004
+      ],
+      "source_center_m": [
+        -1.0280833303928376,
+        -1.1184809209595188,
+        3.2407791966158697
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 22337,
+      "max_radius_m": 0.006462860813194491,
+      "length_m": 0.04974764749440768,
+      "axis": [
+        -0.06471078031243709,
+        0.8817523580922391,
+        0.46725292284814135
+      ],
+      "source_center_m": [
+        1.7632700045903524,
+        0.9681748031397627,
+        2.337565342733102
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 22242,
+      "max_radius_m": 0.006683346344671212,
+      "length_m": 0.049188893087468266,
+      "axis": [
+        0.4538730205318541,
+        -0.5315949878609905,
+        0.7151265972639841
+      ],
+      "source_center_m": [
+        1.0714199900627137,
+        -0.5398304215141126,
+        1.8228525304774428
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 25534,
+      "max_radius_m": 0.006513554624783452,
+      "length_m": 0.050039078629297545,
+      "axis": [
+        0.23961106570868598,
+        0.06138409324989502,
+        0.9689264834268059
+      ],
+      "source_center_m": [
+        0.05268833314379056,
+        1.2126049509504384,
+        2.837039553210897
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 892,
+      "max_radius_m": 0.006764039190617502,
+      "length_m": 0.04950963355867499,
+      "axis": [
+        0.45404825264202303,
+        0.8739090412045506,
+        0.1735602833993686
+      ],
+      "source_center_m": [
+        0.6181483318408331,
+        0.05638958224766972,
+        0.7510958314363015
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 23519,
+      "max_radius_m": 0.0064676935067013224,
+      "length_m": 0.049107197070583,
+      "axis": [
+        -0.16076508037185425,
+        0.7821319403532055,
+        -0.6020167911382217
+      ],
+      "source_center_m": [
+        -0.22104500085115433,
+        0.42977766526375094,
+        2.2470567859283435
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 12284,
+      "max_radius_m": 0.008718674677281298,
+      "length_m": 0.1500784173727076,
+      "axis": [
+        -0.49640326177036387,
+        0.173959280346482,
+        0.8504833746082741
+      ],
+      "source_center_m": [
+        -0.559555112299594,
+        -0.37235998381533225,
+        1.196046204184311
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 17724,
+      "max_radius_m": 0.006454097800601264,
+      "length_m": 0.04891595180576835,
+      "axis": [
+        0.8137967988304694,
+        -0.5811467771411372,
+        0.00178707351541763
+      ],
+      "source_center_m": [
+        -0.007156666616598765,
+        0.7604331908393146,
+        1.7812362297098128
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 5275,
+      "max_radius_m": 0.0067648543471609205,
+      "length_m": 0.04908031551105341,
+      "axis": [
+        -0.425181335790472,
+        0.6364375818203943,
+        0.6435588831972091
+      ],
+      "source_center_m": [
+        -0.5940166642268498,
+        -0.19351368369540817,
+        0.7662669711209837
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 4852,
+      "max_radius_m": 0.0065359110289255505,
+      "length_m": 0.10028215687998523,
+      "axis": [
+        0.30780235207477497,
+        0.9427388665386907,
+        0.12845676928282868
+      ],
+      "source_center_m": [
+        0.3219176480750076,
+        0.46063162117676887,
+        0.6769924267398036
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 12164,
+      "max_radius_m": 0.004726361871376004,
+      "length_m": 0.04962989102875945,
+      "axis": [
+        -0.2163291230942247,
+        -0.1903158085878498,
+        0.9575915640307386
+      ],
+      "source_center_m": [
+        -0.17085833375652631,
+        -0.17445677941274804,
+        0.9000680219265617
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 19736,
+      "max_radius_m": 0.004602540988516128,
+      "length_m": 0.04800776582097811,
+      "axis": [
+        0.1860958675026087,
+        0.9788501614872965,
+        -0.08497464006834864
+      ],
+      "source_center_m": [
+        -1.8388416667779286,
+        0.7121744221620435,
+        1.8833047419606463
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 25008,
+      "max_radius_m": 0.00675284606065023,
+      "length_m": 0.05002938176940339,
+      "axis": [
+        0.02600504048981154,
+        -0.006245523713456547,
+        0.999642301677289
+      ],
+      "source_center_m": [
+        0.4177266672253609,
+        -0.8610026873096392,
+        2.4871983258596853
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 9649,
+      "max_radius_m": 0.008143911596310319,
+      "length_m": 0.14987520489996042,
+      "axis": [
+        -0.5437182583956857,
+        -0.23518839228637434,
+        0.8056406615985272
+      ],
+      "source_center_m": [
+        -1.2183482797666527,
+        0.20106113538178014,
+        1.0770293817668586
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 29333,
+      "max_radius_m": 0.011392624250166595,
+      "length_m": 0.14915131220077915,
+      "axis": [
+        0.2813040063159698,
+        -0.13561919307448167,
+        0.9499871001757926
+      ],
+      "source_center_m": [
+        -1.3931395482208768,
+        -1.04535100690178,
+        3.0614382336283734
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 16897,
+      "max_radius_m": 0.01142689094268278,
+      "length_m": 0.1495793154291729,
+      "axis": [
+        0.9177089346602988,
+        0.24154301706230674,
+        -0.3153843403739283
+      ],
+      "source_center_m": [
+        1.7116499996998094,
+        0.4687643598938646,
+        1.5143381319959817
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 20518,
+      "max_radius_m": 0.0049321357336593995,
+      "length_m": 0.04988340188125766,
+      "axis": [
+        0.343289540343661,
+        -0.20975505938629568,
+        0.9155081138649123
+      ],
+      "source_center_m": [
+        0.5649566690127055,
+        -0.7098867899091291,
+        2.156279469567395
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 26958,
+      "max_radius_m": 0.006656139300815846,
+      "length_m": 0.049965598357589916,
+      "axis": [
+        0.997285697089247,
+        -0.024950012085586976,
+        -0.0692729043576473
+      ],
+      "source_center_m": [
+        0.8875366667906444,
+        1.1333434328848946,
+        3.221926674627462
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 14474,
+      "max_radius_m": 0.006717052790019523,
+      "length_m": 0.05005011620367232,
+      "axis": [
+        -0.5620546660996605,
+        -0.1477329512803499,
+        0.8137994393102007
+      ],
+      "source_center_m": [
+        -1.6034733295440673,
+        -0.2915403283820749,
+        0.9505976366985213
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 22810,
+      "max_radius_m": 0.006647085997847804,
+      "length_m": 0.049435388399088925,
+      "axis": [
+        -0.5096278512202019,
+        -0.09034221895645445,
+        0.8556387887039155
+      ],
+      "source_center_m": [
+        0.08713833279907704,
+        1.1691205255311066,
+        2.187403396691845
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 37736,
+      "max_radius_m": 0.006617487335296302,
+      "length_m": 0.050087842210536214,
+      "axis": [
+        -0.5640668886074736,
+        -0.27066173198629917,
+        0.7801094615596329
+      ],
+      "source_center_m": [
+        1.5409899969895682,
+        -0.9931154074384314,
+        3.1958767342799983
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 5978,
+      "max_radius_m": 0.006854495262726695,
+      "length_m": 0.0482056297022364,
+      "axis": [
+        -0.2166001740980394,
+        0.38787289807142133,
+        0.895901210805285
+      ],
+      "source_center_m": [
+        1.0463900009791056,
+        0.33125131212683284,
+        0.8433540370093564
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 32360,
+      "max_radius_m": 0.01020325656478559,
+      "length_m": 0.1501909823400854,
+      "axis": [
+        -0.4028044593844436,
+        0.9137276125917686,
+        -0.053389301244279326
+      ],
+      "source_center_m": [
+        0.7873715914108537,
+        -0.6603891282097148,
+        2.956122464987161
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 12974,
+      "max_radius_m": 0.004692529404840723,
+      "length_m": 0.048582957238228856,
+      "axis": [
+        -0.15177933847915737,
+        0.21427967859034447,
+        0.9649078980680222
+      ],
+      "source_center_m": [
+        -0.9403799990812938,
+        0.40090405215034686,
+        1.2717854849546801
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 21115,
+      "max_radius_m": 0.010358840545471164,
+      "length_m": 0.09835527430301494,
+      "axis": [
+        0.0612239637879427,
+        0.9954156463464846,
+        -0.07348004672496719
+      ],
+      "source_center_m": [
+        0.8472596662385123,
+        -0.41528278952718034,
+        1.96081370557373
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 10956,
+      "max_radius_m": 0.007552953814198296,
+      "length_m": 0.10020742205564116,
+      "axis": [
+        0.9013723826725981,
+        -0.23653357314936557,
+        0.3627391576991888
+      ],
+      "source_center_m": [
+        -0.05918728810403559,
+        0.7803105099405765,
+        1.2232631365630247
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 2781,
+      "max_radius_m": 0.004700525832807893,
+      "length_m": 0.04953429396423559,
+      "axis": [
+        0.05409974486322361,
+        -0.2030390961504076,
+        0.9776749679930237
+      ],
+      "source_center_m": [
+        1.354200001557668,
+        -0.194069121501972,
+        0.7411946724794815
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 19796,
+      "max_radius_m": 0.005078369799194637,
+      "length_m": 0.09971999649332469,
+      "axis": [
+        0.8186089750749017,
+        0.5465713240842319,
+        -0.17646283919179218
+      ],
+      "source_center_m": [
+        -1.7940812483429909,
+        0.7630490813009461,
+        1.872025519614133
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 33710,
+      "max_radius_m": 0.006591433469910445,
+      "length_m": 0.04944666193752813,
+      "axis": [
+        0.9421498968458862,
+        0.1210597116912197,
+        0.3125669817471525
+      ],
+      "source_center_m": [
+        1.4436850011348725,
+        -0.7359365232544843,
+        2.8692412567744427
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 14644,
+      "max_radius_m": 0.008312159593924161,
+      "length_m": 0.10059879735997049,
+      "axis": [
+        0.7383790476051023,
+        -0.6736526254657268,
+        0.031440773859989994
+      ],
+      "source_center_m": [
+        0.5327126068227431,
+        0.8175593993166989,
+        1.4548445811317134
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 37856,
+      "max_radius_m": 0.006630050010589031,
+      "length_m": 0.049846431187138676,
+      "axis": [
+        0.28222682870903765,
+        0.6959233391614307,
+        -0.6603322823906494
+      ],
+      "source_center_m": [
+        1.4954199989636738,
+        -1.0411021989334226,
+        3.2679706263677213
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 30866,
+      "max_radius_m": 0.0067146027628744755,
+      "length_m": 0.04997015229458807,
+      "axis": [
+        -0.09064914337082765,
+        0.9801329364971177,
+        0.17641473747868094
+      ],
+      "source_center_m": [
+        -1.6477200051148733,
+        1.0318812742582217,
+        3.2407166986284124
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 26845,
+      "max_radius_m": 0.006585804579057428,
+      "length_m": 0.05005422359645381,
+      "axis": [
+        -0.21118314077734623,
+        0.5270688812994051,
+        0.8231646708995772
+      ],
+      "source_center_m": [
+        -0.5555916676918665,
+        -0.4711750224378552,
+        2.807684292099787
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 15599,
+      "max_radius_m": 0.00947101353928759,
+      "length_m": 0.15057830112999337,
+      "axis": [
+        0.542461141954306,
+        0.38779450462704246,
+        0.7452189823472675
+      ],
+      "source_center_m": [
+        1.1246411452974592,
+        0.5353035637745762,
+        1.6604083613315899
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 11748,
+      "max_radius_m": 0.008776852017326444,
+      "length_m": 0.04982754146005412,
+      "axis": [
+        0.6643529208343693,
+        0.4530908276144836,
+        -0.5944273702568421
+      ],
+      "source_center_m": [
+        -0.2436716675758362,
+        -0.2767042471970724,
+        0.9570153039539928
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 5210,
+      "max_radius_m": 0.006648677626455908,
+      "length_m": 0.05008008924339179,
+      "axis": [
+        0.48938099493735,
+        -0.17630752959014462,
+        0.8540619982202401
+      ],
+      "source_center_m": [
+        0.5216000020503998,
+        0.30223160940569327,
+        0.8248152646870799
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 28317,
+      "max_radius_m": 0.008597176441134015,
+      "length_m": 0.04968104567875209,
+      "axis": [
+        -0.5851883443650321,
+        0.5868569164971118,
+        0.5596012519453606
+      ],
+      "source_center_m": [
+        -0.8878333340088527,
+        -1.1606919509260367,
+        3.0128446357768524
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 6098,
+      "max_radius_m": 0.00763138058124036,
+      "length_m": 0.10036724631815369,
+      "axis": [
+        -0.6145192694702436,
+        0.7205131242930414,
+        0.3212894414250775
+      ],
+      "source_center_m": [
+        1.2396440647416196,
+        0.371291731046874,
+        1.0012023301794637
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 22182,
+      "max_radius_m": 0.006675288437865873,
+      "length_m": 0.0499107243094054,
+      "axis": [
+        -0.025859445349786184,
+        -0.466127134392354,
+        0.8843397444813694
+      ],
+      "source_center_m": [
+        1.0819233338038126,
+        -0.5644829123345697,
+        1.8624316349948793
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 21566,
+      "max_radius_m": 0.00669815115436423,
+      "length_m": 0.05007800252075793,
+      "axis": [
+        0.9871987851451364,
+        -0.15558448123344967,
+        0.0351002536641159
+      ],
+      "source_center_m": [
+        1.3037050008773803,
+        0.7705211948167877,
+        2.31046384204184
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 21766,
+      "max_radius_m": 0.009501608347601139,
+      "length_m": 0.147920392114712,
+      "axis": [
+        0.12819572659368206,
+        -0.1789809812928298,
+        0.9754648450962106
+      ],
+      "source_center_m": [
+        1.089319074084993,
+        -0.6173640436286678,
+        1.9996862224579495
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 14942,
+      "max_radius_m": 0.0046257675368284925,
+      "length_m": 0.049853599824336715,
+      "axis": [
+        0.24332169035071943,
+        0.20893323928740837,
+        0.9471755151637626
+      ],
+      "source_center_m": [
+        0.6241766671339671,
+        0.8168896325235752,
+        1.5436717425884687
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 17066,
+      "max_radius_m": 0.006683558396919709,
+      "length_m": 0.05005560035023856,
+      "axis": [
+        0.27898590745907265,
+        -0.35251739500808765,
+        0.8932515601195162
+      ],
+      "source_center_m": [
+        0.6036883374055226,
+        -0.3871537472358318,
+        1.0812925657589498
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 20088,
+      "max_radius_m": 0.007891574125107359,
+      "length_m": 0.10041309339700782,
+      "axis": [
+        0.7301691229254437,
+        0.3081484977038771,
+        0.609834039136167
+      ],
+      "source_center_m": [
+        0.0045134452287916745,
+        1.0524356472616927,
+        2.1695853101065645
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 28973,
+      "max_radius_m": 0.00484208418211672,
+      "length_m": 0.04921649999904966,
+      "axis": [
+        -0.466364982718126,
+        0.8809644963756352,
+        -0.080032862125162
+      ],
+      "source_center_m": [
+        -1.2926833351453146,
+        -1.0493582503507075,
+        3.205811218512071
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 13568,
+      "max_radius_m": 0.006561832520301996,
+      "length_m": 0.049878411782615435,
+      "axis": [
+        0.9824511369486864,
+        0.06178136781594834,
+        0.1759909830048809
+      ],
+      "source_center_m": [
+        -1.7091416637102763,
+        0.5048941091335627,
+        1.4979646149917802
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 35662,
+      "max_radius_m": 0.00817846151621792,
+      "length_m": 0.1502603515632242,
+      "axis": [
+        0.7886698377060046,
+        0.34705047890348795,
+        0.5074996080645224
+      ],
+      "source_center_m": [
+        0.22019428585256848,
+        -1.150141767621976,
+        3.2574187832701447
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 29792,
+      "max_radius_m": 0.006684206168588168,
+      "length_m": 0.049984039473497194,
+      "axis": [
+        0.7761249633717149,
+        0.33507475351256644,
+        -0.5341862510302442
+      ],
+      "source_center_m": [
+        -0.7599083334207535,
+        0.8949804225878223,
+        3.2489235379698562
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 37083,
+      "max_radius_m": 0.007570251512369632,
+      "length_m": 0.10009806209317972,
+      "axis": [
+        -0.14388223963338712,
+        -0.6136177722918662,
+        0.7763833657708334
+      ],
+      "source_center_m": [
+        0.9460428562484869,
+        -1.0313762391452481,
+        3.2498328947800093
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 14404,
+      "max_radius_m": 0.006735299247949781,
+      "length_m": 0.04955168838323301,
+      "axis": [
+        -0.1444903051486138,
+        -0.3718805361834281,
+        0.916966421700373
+      ],
+      "source_center_m": [
+        0.38328666786352794,
+        0.6859232879640409,
+        1.5280994383464168
+      ]
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 21588,
+      "max_radius_m": 0.006642784043796746,
+      "length_m": 0.05004351489198078,
+      "axis": [
+        -0.40041495488305023,
+        -0.0921897010489372,
+        0.9116846620002513
+      ],
+      "source_center_m": [
+        0.8781550000111262,
+        -0.6148944684313667,
+        2.0245863809875235
+      ]
+    }
+  ]
+}

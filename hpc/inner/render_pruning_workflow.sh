@@ -30,6 +30,12 @@ if [[ "${PRUNING_ROS2_LOOP:-0}" == 1 ]]; then
 fi
 "$PY" hpc/inner/render_pruning_workflow.py
 
+# A preview-only run records no frames, so the validator below has nothing to read. Its driver
+# (tools/run_preview_sweep.py) checks the preview files itself, in its own process.
+if [[ "${PRUNING_PREVIEW_ONLY:-0}" == 1 ]]; then
+    exit 0
+fi
+
 # Kit can close the interpreter with exit 0 after an application error.
 # This independent process validates fresh output instead of trusting that exit.
 "$PY" tools/validate_isaac_render.py "$PRUNING_RENDER_DIR"
