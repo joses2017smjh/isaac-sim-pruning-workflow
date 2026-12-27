@@ -1,0 +1,594 @@
+{
+  "what": "The runner timing job's own files in one document: the driver's results (tools/run_env_speed_ladder.py) and each rung's report (hpc/inner/measure_runner_speed.py), unchanged, with the hash of each source file. PPO updates ran; nothing is kept, evaluated or reported about the policy.",
+  "batch": "artifacts/env_speed/runner-speed-20261226",
+  "job_id": "22526655",
+  "code_revision": "85a8f53eb65ae9a42ed7492c9e5d6afd2c3c5a38",
+  "results_sha256": "23a3389a5fc0069e282f992b6c9a17841f18bc14d79f94083bc25e55f308af09",
+  "results": {
+    "schema_version": 1,
+    "label": "Timing of rsl_rl's collect-and-update loop on the training environment. PPO updates ran; nothing is kept, evaluated or reported about the policy.",
+    "code_revision": "85a8f53eb65ae9a42ed7492c9e5d6afd2c3c5a38",
+    "job_id": "22526655",
+    "node": "cn-s-2",
+    "gpu": "NVIDIA A40",
+    "started_unix_s": 1798340062.1143224,
+    "allocation_ends_unix_s": 1798342160.0,
+    "stopped": {
+      "reason": "ladder_complete"
+    },
+    "rungs": [
+      {
+        "index": 0,
+        "role": "ladder",
+        "scene": "tree",
+        "copies": 1,
+        "output": "rungs/rung_00_tree_1",
+        "wall_s": 40.26313900947571,
+        "exit_code": 0,
+        "timed_out": false,
+        "ok": true,
+        "phase": "done",
+        "error": null,
+        "environment_steps_per_s": 26.001931062189833,
+        "control_steps_per_s": 26.001931062189833,
+        "construct_s": 5.219205617904663,
+        "episodes_ended": 0,
+        "timed_control_steps": 96,
+        "hold_within_bounds": true,
+        "hold_largest_moved_m": 4.951133405484143e-07,
+        "hold_largest_turned_deg": 0.0
+      },
+      {
+        "index": 1,
+        "role": "ladder",
+        "scene": "tree",
+        "copies": 256,
+        "output": "rungs/rung_01_tree_256",
+        "wall_s": 450.32453989982605,
+        "exit_code": 0,
+        "timed_out": false,
+        "ok": true,
+        "phase": "done",
+        "error": null,
+        "environment_steps_per_s": 6508.158230424175,
+        "control_steps_per_s": 25.422493087594432,
+        "construct_s": 425.62971210479736,
+        "episodes_ended": 0,
+        "timed_control_steps": 320,
+        "hold_within_bounds": true,
+        "hold_largest_moved_m": 1.908475132950116e-05,
+        "hold_largest_turned_deg": 0.0
+      },
+      {
+        "index": 2,
+        "role": "ladder",
+        "scene": "tree",
+        "copies": 64,
+        "output": "rungs/rung_02_tree_64",
+        "wall_s": 130.42072010040283,
+        "exit_code": 0,
+        "timed_out": false,
+        "ok": true,
+        "phase": "done",
+        "error": null,
+        "environment_steps_per_s": 1766.3318760571667,
+        "control_steps_per_s": 27.59893556339323,
+        "construct_s": 107.5916678905487,
+        "episodes_ended": 0,
+        "timed_control_steps": 320,
+        "hold_within_bounds": true,
+        "hold_largest_moved_m": 1.1496282240841538e-05,
+        "hold_largest_turned_deg": 0.0
+      }
+    ],
+    "ended_unix_s": 1798340684.623011
+  },
+  "rung_reports": {
+    "rung_00_tree_1": {
+      "sha256": "da23c435a3295edeeac79f407a8fe525651aac4307fd5cfd6e22375162f02a8b",
+      "report": {
+        "ok": true,
+        "label": "Timing of rsl_rl's collect-and-update loop on the training environment. PPO updates ran; nothing is kept, evaluated or reported about the policy.",
+        "copies": 1,
+        "scene": "tree",
+        "observation_variant": "B_tof",
+        "hold_steps": 120,
+        "iterations_requested": 3,
+        "robot_base_height_m": 0.7,
+        "job_id": "22526655",
+        "node": "cn-s-2",
+        "phase": "done",
+        "app_launch_s": 17.80096125602722,
+        "rsl_rl": "5.0.1",
+        "lab3_compat": [
+          "AdditiveUniformNoiseCfg -> UniformNoiseCfg",
+          "AdditiveGaussianNoiseCfg -> GaussianNoiseCfg",
+          "SimulationCfg.physx -> .physics (PhysxCfg)",
+          "isaaclab.utils.math: unwrap ProxyArray on 32 scripted fns"
+        ],
+        "tof_noise_enabled": true,
+        "construct_s": 5.219205617904663,
+        "reset_s": 1.175110101699829,
+        "num_envs": 1,
+        "device": "cuda:0",
+        "control_dt_s": 0.016666666666666666,
+        "observation_shape": [
+          1,
+          278
+        ],
+        "policy_outputs_per_copy": 3,
+        "step_limit_m": 0.0006666666666666666,
+        "max_episode_length_steps": 3600,
+        "hold": {
+          "what": "largest over the copies, of the tool's distance and turn from its pose after the reset",
+          "steps": 120,
+          "wall_s": 3.6856579738669097,
+          "largest_moved_m": 4.951133405484143e-07,
+          "largest_turned_deg": 0.0,
+          "position_bound_m": 0.02,
+          "angle_bound_deg": 5.0,
+          "within_bounds": true,
+          "episodes_ended": 0,
+          "reward_finite": true,
+          "start_pose_b_wxyz_copy_0": [
+            0.8174232244491577,
+            0.43792617321014404,
+            0.06428372859954834,
+            0.00019919875194318593,
+            0.0002006292634177953,
+            0.7059919238090515,
+            0.7082198262214661
+          ],
+          "samples": [
+            {
+              "step": 10,
+              "moved_m": 0.0,
+              "turned_deg": 0.0
+            },
+            {
+              "step": 20,
+              "moved_m": 0.0,
+              "turned_deg": 0.0
+            },
+            {
+              "step": 30,
+              "moved_m": 0.0,
+              "turned_deg": 0.0
+            },
+            {
+              "step": 40,
+              "moved_m": 0.0,
+              "turned_deg": 0.0
+            },
+            {
+              "step": 50,
+              "moved_m": 2.980232238769531e-07,
+              "turned_deg": 0.0
+            },
+            {
+              "step": 60,
+              "moved_m": 1.884864389012364e-07,
+              "turned_deg": 0.0
+            },
+            {
+              "step": 70,
+              "moved_m": 2.384185791015625e-07,
+              "turned_deg": 0.0
+            },
+            {
+              "step": 80,
+              "moved_m": 4.951133405484143e-07,
+              "turned_deg": 0.0
+            },
+            {
+              "step": 90,
+              "moved_m": 3.6256091107134125e-07,
+              "turned_deg": 0.0
+            },
+            {
+              "step": 100,
+              "moved_m": 3.6256091107134125e-07,
+              "turned_deg": 0.0
+            },
+            {
+              "step": 110,
+              "moved_m": 4.349505786649388e-07,
+              "turned_deg": 0.0
+            },
+            {
+              "step": 120,
+              "moved_m": 3.039252476355614e-07,
+              "turned_deg": 0.0
+            }
+          ]
+        },
+        "iterations": {
+          "count": 3,
+          "steps_per_copy_per_iteration": 32,
+          "control_steps": 96,
+          "environment_steps": 96,
+          "wall_s": 3.692033478990197,
+          "environment_steps_per_s": 26.001931062189833,
+          "control_steps_per_s": 26.001931062189833,
+          "per_iteration_s": [
+            {
+              "collect_s": 0.9444394111633301,
+              "learn_s": 0.464862585067749
+            },
+            {
+              "collect_s": 0.8694274425506592,
+              "learn_s": 0.26732587814331055
+            },
+            {
+              "collect_s": 0.8743805885314941,
+              "learn_s": 0.26931095123291016
+            }
+          ],
+          "per_iteration_note": "the runner's own clock, read without waiting for the GPU: the two parts of one iteration can trade time, so their sum is what to read",
+          "median_later_iteration_s": 1.140222430229187,
+          "environment_steps_per_s_later_iterations": 28.064699616168692,
+          "episodes_ended": 0,
+          "actor_parameters": 112774,
+          "actor_changed": true,
+          "parameters_finite": true,
+          "learning_rate_after": 1e-05,
+          "checkpoint_written": false
+        },
+        "timed": {
+          "control_steps": 96,
+          "wall_s": 3.692033478990197,
+          "control_steps_per_s": 26.001931062189833,
+          "environment_steps_per_s": 26.001931062189833,
+          "episodes_ended": 0,
+          "includes": "the policy's forward pass and the PPO update"
+        },
+        "gpu": {
+          "name": "NVIDIA A40",
+          "torch_peak_allocated_bytes": 23175168,
+          "device_used_bytes": 2666070016,
+          "device_total_bytes": 47720235008
+        },
+        "tof_valid_fraction": {
+          "tof0": 0.03125,
+          "tof1": 0.0625
+        }
+      }
+    },
+    "rung_01_tree_256": {
+      "sha256": "531e6a85b610845db5cc9e47c7be7047d54ed4d288cd80f9718a1dd6f27f4058",
+      "report": {
+        "ok": true,
+        "label": "Timing of rsl_rl's collect-and-update loop on the training environment. PPO updates ran; nothing is kept, evaluated or reported about the policy.",
+        "copies": 256,
+        "scene": "tree",
+        "observation_variant": "B_tof",
+        "hold_steps": 60,
+        "iterations_requested": 10,
+        "robot_base_height_m": 0.7,
+        "job_id": "22526655",
+        "node": "cn-s-2",
+        "phase": "done",
+        "app_launch_s": 4.495239496231079,
+        "rsl_rl": "5.0.1",
+        "lab3_compat": [
+          "AdditiveUniformNoiseCfg -> UniformNoiseCfg",
+          "AdditiveGaussianNoiseCfg -> GaussianNoiseCfg",
+          "SimulationCfg.physx -> .physics (PhysxCfg)",
+          "isaaclab.utils.math: unwrap ProxyArray on 32 scripted fns"
+        ],
+        "tof_noise_enabled": true,
+        "construct_s": 425.62971210479736,
+        "reset_s": 0.4730234146118164,
+        "num_envs": 256,
+        "device": "cuda:0",
+        "control_dt_s": 0.016666666666666666,
+        "observation_shape": [
+          256,
+          278
+        ],
+        "policy_outputs_per_copy": 3,
+        "step_limit_m": 0.0006666666666666666,
+        "max_episode_length_steps": 3600,
+        "hold": {
+          "what": "largest over the copies, of the tool's distance and turn from its pose after the reset",
+          "steps": 60,
+          "wall_s": 2.4818676989525557,
+          "largest_moved_m": 1.908475132950116e-05,
+          "largest_turned_deg": 0.0,
+          "position_bound_m": 0.02,
+          "angle_bound_deg": 5.0,
+          "within_bounds": true,
+          "episodes_ended": 0,
+          "reward_finite": true,
+          "start_pose_b_wxyz_copy_0": [
+            0.8174209594726562,
+            0.4379234313964844,
+            0.06428372859954834,
+            0.00019919875194318593,
+            0.0002006292634177953,
+            0.7059919238090515,
+            0.7082198262214661
+          ],
+          "samples": [
+            {
+              "step": 10,
+              "moved_m": 5.72328735870542e-06,
+              "turned_deg": 0.0
+            },
+            {
+              "step": 20,
+              "moved_m": 8.537415851606056e-06,
+              "turned_deg": 0.0
+            },
+            {
+              "step": 30,
+              "moved_m": 8.540120688849129e-06,
+              "turned_deg": 0.0
+            },
+            {
+              "step": 40,
+              "moved_m": 1.207034529215889e-05,
+              "turned_deg": 0.0
+            },
+            {
+              "step": 50,
+              "moved_m": 1.6191412214539014e-05,
+              "turned_deg": 0.0
+            },
+            {
+              "step": 60,
+              "moved_m": 1.908475132950116e-05,
+              "turned_deg": 0.0
+            }
+          ]
+        },
+        "iterations": {
+          "count": 10,
+          "steps_per_copy_per_iteration": 32,
+          "control_steps": 320,
+          "environment_steps": 81920,
+          "wall_s": 12.587278474122286,
+          "environment_steps_per_s": 6508.158230424175,
+          "control_steps_per_s": 25.422493087594432,
+          "per_iteration_s": [
+            {
+              "collect_s": 0.9793977737426758,
+              "learn_s": 0.3601682186126709
+            },
+            {
+              "collect_s": 0.9415102005004883,
+              "learn_s": 0.28775620460510254
+            },
+            {
+              "collect_s": 0.9434590339660645,
+              "learn_s": 0.28789615631103516
+            },
+            {
+              "collect_s": 0.943152666091919,
+              "learn_s": 0.2929666042327881
+            },
+            {
+              "collect_s": 0.9441828727722168,
+              "learn_s": 0.2886044979095459
+            },
+            {
+              "collect_s": 0.9522123336791992,
+              "learn_s": 0.2885315418243408
+            },
+            {
+              "collect_s": 0.9746527671813965,
+              "learn_s": 0.29492783546447754
+            },
+            {
+              "collect_s": 0.9467494487762451,
+              "learn_s": 0.30289125442504883
+            },
+            {
+              "collect_s": 0.9922490119934082,
+              "learn_s": 0.29704880714416504
+            },
+            {
+              "collect_s": 0.9807906150817871,
+              "learn_s": 0.2857329845428467
+            }
+          ],
+          "per_iteration_note": "the runner's own clock, read without waiting for the GPU: the two parts of one iteration can trade time, so their sum is what to read",
+          "median_later_iteration_s": 1.24074387550354,
+          "environment_steps_per_s_later_iterations": 6602.490781326953,
+          "episodes_ended": 0,
+          "actor_parameters": 112774,
+          "actor_changed": true,
+          "parameters_finite": true,
+          "learning_rate_after": 0.0013168724279835388,
+          "checkpoint_written": false
+        },
+        "timed": {
+          "control_steps": 320,
+          "wall_s": 12.587278474122286,
+          "control_steps_per_s": 25.422493087594432,
+          "environment_steps_per_s": 6508.158230424175,
+          "episodes_ended": 0,
+          "includes": "the policy's forward pass and the PPO update"
+        },
+        "gpu": {
+          "name": "NVIDIA A40",
+          "torch_peak_allocated_bytes": 45407744,
+          "device_used_bytes": 10876420096,
+          "device_total_bytes": 47720235008
+        },
+        "tof_valid_fraction": {
+          "tof0": 0.0401611328125,
+          "tof1": 0.04449462890625
+        }
+      }
+    },
+    "rung_02_tree_64": {
+      "sha256": "366711b846bf69728d229d98ee2d08fc35bb697356a7de059f3657fd31d0115c",
+      "report": {
+        "ok": true,
+        "label": "Timing of rsl_rl's collect-and-update loop on the training environment. PPO updates ran; nothing is kept, evaluated or reported about the policy.",
+        "copies": 64,
+        "scene": "tree",
+        "observation_variant": "B_tof",
+        "hold_steps": 60,
+        "iterations_requested": 10,
+        "robot_base_height_m": 0.7,
+        "job_id": "22526655",
+        "node": "cn-s-2",
+        "phase": "done",
+        "app_launch_s": 4.509208917617798,
+        "rsl_rl": "5.0.1",
+        "lab3_compat": [
+          "AdditiveUniformNoiseCfg -> UniformNoiseCfg",
+          "AdditiveGaussianNoiseCfg -> GaussianNoiseCfg",
+          "SimulationCfg.physx -> .physics (PhysxCfg)",
+          "isaaclab.utils.math: unwrap ProxyArray on 32 scripted fns"
+        ],
+        "tof_noise_enabled": true,
+        "construct_s": 107.5916678905487,
+        "reset_s": 0.6433041095733643,
+        "num_envs": 64,
+        "device": "cuda:0",
+        "control_dt_s": 0.016666666666666666,
+        "observation_shape": [
+          64,
+          278
+        ],
+        "policy_outputs_per_copy": 3,
+        "step_limit_m": 0.0006666666666666666,
+        "max_episode_length_steps": 3600,
+        "hold": {
+          "what": "largest over the copies, of the tool's distance and turn from its pose after the reset",
+          "steps": 60,
+          "wall_s": 2.3083126163110137,
+          "largest_moved_m": 1.1496282240841538e-05,
+          "largest_turned_deg": 0.0,
+          "position_bound_m": 0.02,
+          "angle_bound_deg": 5.0,
+          "within_bounds": true,
+          "episodes_ended": 0,
+          "reward_finite": true,
+          "start_pose_b_wxyz_copy_0": [
+            0.8174209594726562,
+            0.4379291534423828,
+            0.06428372859954834,
+            0.00019919875194318593,
+            0.0002006292634177953,
+            0.7059919238090515,
+            0.7082198262214661
+          ],
+          "samples": [
+            {
+              "step": 10,
+              "moved_m": 5.72328735870542e-06,
+              "turned_deg": 0.0
+            },
+            {
+              "step": 20,
+              "moved_m": 5.727010830014478e-06,
+              "turned_deg": 0.0
+            },
+            {
+              "step": 30,
+              "moved_m": 5.727010830014478e-06,
+              "turned_deg": 0.0
+            },
+            {
+              "step": 40,
+              "moved_m": 7.644513971172273e-06,
+              "turned_deg": 0.0
+            },
+            {
+              "step": 50,
+              "moved_m": 7.866232408559881e-06,
+              "turned_deg": 0.0
+            },
+            {
+              "step": 60,
+              "moved_m": 1.1496282240841538e-05,
+              "turned_deg": 0.0
+            }
+          ]
+        },
+        "iterations": {
+          "count": 10,
+          "steps_per_copy_per_iteration": 32,
+          "control_steps": 320,
+          "environment_steps": 20480,
+          "wall_s": 11.594650064129382,
+          "environment_steps_per_s": 1766.3318760571667,
+          "control_steps_per_s": 27.59893556339323,
+          "per_iteration_s": [
+            {
+              "collect_s": 0.9204816818237305,
+              "learn_s": 0.3291313648223877
+            },
+            {
+              "collect_s": 0.8863224983215332,
+              "learn_s": 0.263946533203125
+            },
+            {
+              "collect_s": 0.8839728832244873,
+              "learn_s": 0.26339101791381836
+            },
+            {
+              "collect_s": 0.8847959041595459,
+              "learn_s": 0.2639946937561035
+            },
+            {
+              "collect_s": 0.8842875957489014,
+              "learn_s": 0.25740838050842285
+            },
+            {
+              "collect_s": 0.8857831954956055,
+              "learn_s": 0.26515817642211914
+            },
+            {
+              "collect_s": 0.8877847194671631,
+              "learn_s": 0.26373720169067383
+            },
+            {
+              "collect_s": 0.887284517288208,
+              "learn_s": 0.2625293731689453
+            },
+            {
+              "collect_s": 0.8869194984436035,
+              "learn_s": 0.26344752311706543
+            },
+            {
+              "collect_s": 0.8871099948883057,
+              "learn_s": 0.26522397994995117
+            }
+          ],
+          "per_iteration_note": "the runner's own clock, read without waiting for the GPU: the two parts of one iteration can trade time, so their sum is what to read",
+          "median_later_iteration_s": 1.1502690315246582,
+          "environment_steps_per_s_later_iterations": 1780.4530452197062,
+          "episodes_ended": 0,
+          "actor_parameters": 112774,
+          "actor_changed": true,
+          "parameters_finite": true,
+          "learning_rate_after": 1e-05,
+          "checkpoint_written": false
+        },
+        "timed": {
+          "control_steps": 320,
+          "wall_s": 11.594650064129382,
+          "control_steps_per_s": 27.59893556339323,
+          "environment_steps_per_s": 1766.3318760571667,
+          "episodes_ended": 0,
+          "includes": "the policy's forward pass and the PPO update"
+        },
+        "gpu": {
+          "name": "NVIDIA A40",
+          "torch_peak_allocated_bytes": 27924480,
+          "device_used_bytes": 4788387840,
+          "device_total_bytes": 47720235008
+        },
+        "tof_valid_fraction": {
+          "tof0": 0.0361328125,
+          "tof1": 0.0478515625
+        }
+      }
+    }
+  }
+}

@@ -3,13 +3,13 @@
 Updated December 26, 2026. Job details are in [SLURM_JOBS.md](../SLURM_JOBS.md)
 and results in the [roadmap](ROADMAP.md).
 
-## December 26, 2026, evening: two measurements run, the third queued
+## December 26, 2026, evening: three measurements run
 
 The user approved a first stage of each remaining GPU option that day, at 105
 GPU-minutes in all: one 35-minute job for the branch finder and at most two
 for reinforcement learning. All three are measurements. Nothing is trained,
-tested or graded, and no job is resubmitted. With the third job all 105
-minutes are reserved.
+tested or graded, and no job is resubmitted. The three jobs used 64 min 41 s
+of the 105 minutes reserved, and nothing more is approved.
 
 - [Previews of never-recorded spurs](MEASUREMENT_PREVIEW_SWEEP_2026-12-26.md#result--december-26-2026),
   job `22525766`, ran 30 minutes. 23 spurs started, 14 refused at start-up
@@ -21,12 +21,12 @@ minutes are reserved.
   copies with a hold command and no policy. 1,024 copies were not built in
   the rung's 9 minutes.
 - [The runner's loop on the simulated environment](MEASUREMENT_RUNNER_SPEED_2026-12-26.md),
-  job `22526655`, queued when this was written, at 1, 256 and 64 copies. Its
-  rules were committed before the ladder ran (`558bf11`), and one number was
-  amended after it and before submission (`85a8f53`): a rung's time limit, 15
-  minutes instead of 9. Each rung starts with a zero-output hold that checks
-  the action step. PPO updates run in it for timing; nothing is kept or
-  evaluated.
+  job `22526655`, ran 10 minutes at 1, 256 and 64 copies. Its rules were
+  committed before the ladder ran (`558bf11`), and one number was amended
+  after it and before submission (`85a8f53`): a rung's time limit, 15 minutes
+  instead of 9. With a zero policy output the tool moved at most 19 µm and
+  did not turn. The loop then ran with PPO updates in it: 6,508 environment
+  steps per second at 256 copies. Nothing was learned, kept or evaluated.
 
 Left open by these, and not approved:
 
@@ -36,6 +36,13 @@ Left open by these, and not approved:
   the start pose. 14 of 23 starts were refused.
 - Why building the environment's copies takes 1.9 s each, and whether 1,024
   copies can be built at all in a useful time.
+- The step's response: that a non-zero policy output moves the tool by the
+  commanded amount in the simulator. The hold shows only that a zero output
+  leaves it in place, which an action that is not applied would also do.
+- An episode's end through the runner: no reset or time-out has passed
+  through it on the simulated environment.
+- The PPO numbers on this trainer. The learning rate ended at or near a bound
+  of its schedule in every rung of the timing.
 
 ## December 16, 2026: run and scored
 

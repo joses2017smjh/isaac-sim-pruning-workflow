@@ -122,3 +122,99 @@ in the test, which is corrected.
 
 Submitted as job `22526655` from `85a8f53`, batch
 `artifacts/env_speed/runner-speed-20261226`.
+
+## Result — December 26, 2026
+
+Job `22526655` ran on one A40 (`cn-s-2`) from the frozen `85a8f53` snapshot,
+from 18:54 to 19:04 (10 min 26 s of the 35 reserved). All three rungs
+finished. The driver's results and every rung's report are in one file,
+unchanged and with their hashes:
+[evidence](evidence/runner_speed_2026-12-26.json). **PPO updates ran. Nothing
+was kept, evaluated or reported about the policy,** and no checkpoint was
+written.
+
+**The hold.** A zero policy output through the runner's own interface, before
+any learning step.
+
+| Copies | Steps | Largest distance from the start pose | Largest turn | Within the bounds |
+|---|---|---|---|---|
+| 1 | 120 | 0.5 µm | none measured | yes |
+| 256 | 60 | 19 µm | none measured | yes |
+| 64 | 60 | 11 µm | none measured | yes |
+
+The bounds were 20 mm and 5 degrees. "None measured" is 0.0 at every sample.
+The calculation is in single precision, and the smallest turn it can report
+is about 0.04 degrees. So a zero step holds the tool, in position and in
+orientation. That is what an action step in the right frame and quaternion
+order does. Read in the other order, the start orientation is a quarter turn
+about one axis instead of a half turn about another, and an arm that follows
+its commands would have turned towards it.
+
+**It is not yet shown that the arm follows its commands.** A command that is
+not applied at all would also leave the tool where it is. Neither this job
+nor an earlier one measured that a non-zero step moves the tool by the
+commanded amount: the iterations below sent non-zero steps, and the tool's
+motion in them was not recorded. So the first question under "Why" is
+answered in part. Nothing in the hold contradicts the frame and the order,
+and a check of the step's response is still owed.
+
+At 64 and 256 copies the distance was still growing when the hold ended: at
+256 copies, 5.7 µm after 10 steps and 19 µm after 60. That is the drift a
+step from the measured position cannot push back against. Sixty steps are one
+simulated second and an episode is 3,600 steps, so how far it goes was not
+measured. Which copy moved most is not recorded. Copies stand 5 m apart, and
+positions that far from the origin are coarser in single precision, which is
+a candidate cause nobody has checked.
+
+**The loop.** rsl_rl 5.0.1's own collect-and-update loop: 32 steps per copy,
+then the update.
+
+| Copies | Built in | Iterations | Environment steps | Wall time | Environment steps per second | One later iteration, median | Against the ladder's figure |
+|---|---|---|---|---|---|---|---|
+| 1 | 5.2 s | 3 | 96 | 3.7 s | 26 | 1.14 s | 77% of 34 |
+| 256 | 426 s | 10 | 81,920 | 12.6 s | 6,508 | 1.24 s | 86% of 7,583 |
+| 64 | 108 s | 10 | 20,480 | 11.6 s | 1,766 | 1.15 s | 85% of 2,075 |
+
+The last column sets each figure beside the
+[ladder's](MEASUREMENT_ENV_SPEED_2026-12-26.md#result--december-26-2026) at
+the same count, which had no policy and no update in its loop. The two jobs
+ran on different nodes with the same GPU model. No episode ended in any rung,
+the weights changed and stayed finite in every rung, and GPU memory in use was
+2.5, 10.1 and 4.5 GiB.
+
+**What it means.**
+
+- **The trainer's loop runs on the simulated environment.** rsl_rl accepted
+  the configuration and the interface, collected and updated. Until this job
+  the loop had run only against a stand-in. Whether its commands move the
+  tool as intended is the part still owed, as said above.
+- **An iteration costs about 1.2 s at every count:** about 0.9 s to collect
+  32 steps and about 0.3 s for the update. The update's cost did not grow with
+  the copies, up to 256. The two parts come from the runner's own clock, read
+  without waiting for the GPU, so their sum is the figure to rely on.
+- **With learning in the loop, 256 copies collect about 6,500 environment
+  steps per second:** a million steps in about 2.6 minutes, after a 7-minute
+  build. That is arithmetic on a run in which no episode ended.
+- **The learning rate ended at or near a bound in every rung.** It starts at
+  3e-4, and rsl_rl's adaptive schedule multiplies or divides it by 1.5
+  between 1e-5 and 1e-2. It ended at 1e-5, the floor, at 1 and at 64 copies.
+  At 256 it ended at 1.3e-3, which is the ceiling divided by 1.5 five times
+  and cannot be reached from 3e-4 without touching the ceiling. The numbers
+  were carried over from the skrl file untuned, and this schedule is not
+  skrl's. It is a note for whoever sets them, not a finding about learning.
+
+**What it does not show** is unchanged from the section above, with two
+things this run adds. No episode ended, so a reset and a time-out have not
+passed through the runner on the simulated environment. And the tool stayed
+near its start pose, where the ToF sensors saw wood in 3% to 6% of their
+zones, so a step close to wood or in contact was not timed.
+`tools/train.py` still refuses to start.
+
+**Notes on this record.**
+
+1. *The amended time limit was not needed in the event.* The 256-copy rung
+   took 450 s in all, under the 9 minutes first committed. Its build took
+   426 s on this node, against 476 s in the ladder's job.
+2. *Cost.* 10 min 26 s of the 35 minutes reserved. Not resubmitted. The three
+   jobs approved that evening used 64 min 41 s of the 105 minutes reserved,
+   and nothing more is approved.

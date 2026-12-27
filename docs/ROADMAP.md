@@ -220,6 +220,17 @@ Hard gate: do not report a learned policy without scripted and oracle baselines.
       `22526655` at 1, 256 and 64 copies. One number of its rules was amended
       after the ladder and before submission (`85a8f53`): a rung's time limit,
       15 minutes instead of 9.
+      **Run the same evening:** all three rungs finished. With a zero policy
+      output the tool moved at most 19 µm and no turn was measured, which is
+      what a correct frame and quaternion order give. rsl_rl's loop then ran
+      with PPO updates in it: 6,508 environment
+      steps per second at 256 copies, about 1.2 s per iteration at every
+      count ([result](MEASUREMENT_RUNNER_SPEED_2026-12-26.md#result--december-26-2026)).
+      Still open, so this box stays unchecked: that a non-zero step moves
+      the tool as commanded was not measured; no episode ended, so a reset
+      and a time-out have not passed through the runner; nothing was learned,
+      kept or evaluated; the learning rate ended at or near a bound of its
+      schedule in every rung; and `tools/train.py` still refuses.
 - [ ] Evaluate a native Lab 3 port before adding further compatibility shims.
       The current pinned-stack smoke passes with the existing surface shims;
       it is not evidence of compatibility with arbitrary future Lab releases.
