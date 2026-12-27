@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""Time the training environment at a ladder of copy counts inside one allocation. A speed measurement.
+
+One process per rung (hpc/inner/measure_env_speed.py), in the frozen plan's order. There is no policy, no
+learning and no checkpoint, and nothing here is graded. The rules, fixed in the plan before the job:
+
+  * the climb stops at the first rung that does not finish: its report and traceback are kept, and a failure
+    above one copy is itself the finding;
+  * if the very first rung fails, one control rung runs: the one-copy wall scene of the environment smoke
+    (job 21208215), which is known to construct. It tells a broken task scene from a broken environment;
+  * no rung starts with less than two minutes left, and a rung never gets longer than the time left.
+
+Standard library only. Rewrites ``env_speed_results.json`` in the batch directory after every rung.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+from run_preview_sweep import launch
+from run_vision_experiment import verify_snapshot
+from vision_experiment_assets import verify_assets
+
+#: Kept back at the end of the allocation for the last write and the job script's own exit.
+EXIT_MARGIN_S = 75.0
+#: A rung does not start with less than this left.
+MIN_START_S = 120.0
+RESULTS_NAME = "env_speed_results.json"
+
+
+def rung_label(index, rung):
+    return f"rung_{index:02d}_{rung['scene']}_{int(rung['copies'])}"
+
+
+def rung_environment(plan, rung, batch, output, inherited):
+    """The environment of one rung: nothing inherited that could steer it, then the rung's own settings."""
+    env = {key: value for key, value in inherited.items() if not key.startswith(("PRUNING_", "BENCH_"))}
+    env.update(
+        PRUNING_ROOT=str(Path(batch) / "code"),
+        PRUNING_SPEED_COPIES=str(int(rung["copies"])),
+        PRUNING_SPEED_SCENE=str(rung["scene"]),
+        PRUNING_SPEED_WINDOW_S=repr(float(plan["env_speed"]["window_s"])),
+        BENCH_OUT=str(Path(output) / "report.json"),
+    )
+    return env
+
+
+def rung_report(output):
+    try:
+        return json.loads((Path(output) / "report.json").read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def climb(batch, end_unix_s, *, clock=time.time, run=launch, environment=None):
+    """Run the ladder. Returns the results document."""
+    batch = Path(batch).resolve()
+    environment = dict(os.environ if environment is None else environment)
+    plan = json.loads((batch / "plan.json").read_text())
+    rules = plan["env_speed"]
+    results_path = batch / RESULTS_NAME
+    if results_path.exists():
+        raise FileExistsError(f"this ladder has been climbed already and is not run twice: {results_path}")
+    document = {
+        "schema_version": 1,
+        "label": "Speed measurement of the training environment. No policy, no learning, no checkpoint.",
+        "code_revision": plan["code_revision"],
+        "job_id": environment.get("SLURM_JOB_ID"),
+        "node": environment.get("SLURMD_NODENAME"),
+        "gpu": environment.get("ENV_SPEED_GPU"),
+        "started_unix_s": clock(),
+        "allocation_ends_unix_s": float(end_unix_s),
+        "stopped": None,
+        "rungs": [],
+    }
+
+    def write():
+        partial = results_path.with_suffix(".json.partial")
+        partial.write_text(json.dumps(document, indent=2, allow_nan=False) + "\n")
+        os.replace(partial, results_path)
+
+    write()
+    verify_snapshot(batch, plan)
+    verify_assets(plan["external_assets_sha256"])
+    (batch / "rungs").mkdir()
+    command = ["bash", str(batch / "code/hpc/inner/measure_env_speed.sh")]
+
+    def one(index, rung, role):
+        left = float(end_unix_s) - EXIT_MARGIN_S - clock()
+        if left < MIN_START_S:
+            document["stopped"] = {"reason": "time", "before": rung_label(index, rung), "left_s": left}
+            return None
+        output = batch / "rungs" / rung_label(index, rung)
+        output.mkdir()
+        env = rung_environment(plan, rung, batch, output, environment)
+        started = clock()
+        code, timed_out = run(command, env, min(float(rules["rung_timeout_s"]), left), output / "log.txt")
+        ended = clock()
+        report = rung_report(output)
+        ok = bool(report.get("ok") is True and not timed_out)
+        timed = report.get("timed") or {}
+        document["rungs"].append(
+            {
+                "index": index,
+                "role": role,
+                "scene": rung["scene"],
+                "copies": int(rung["copies"]),
+                "output": str(output.relative_to(batch)),
+                "wall_s": ended - started,
+                "exit_code": code,
+                "timed_out": timed_out,
+                "ok": ok,
+                "phase": report.get("phase"),
+                "error": report.get("error"),
+                "environment_steps_per_s": timed.get("environment_steps_per_s"),
+                "control_steps_per_s": timed.get("control_steps_per_s"),
+                "construct_s": report.get("construct_s"),
+            }
+        )
+        print(
+            f"RUNG {rung_label(index, rung)} {role} wall={ended - started:.1f}s exit={code} timed_out={timed_out} "
+            f"ok={ok} phase={report.get('phase')} env_steps_per_s={timed.get('environment_steps_per_s')}",
+            flush=True,
+        )
+        write()
+        return ok
+
+    for index, rung in enumerate(rules["rungs"]):
+        ok = one(index, rung, "ladder")
+        if ok is None:
+            break
+        if not ok:
+            if index == 0:
+                one(len(rules["rungs"]), rules["control"], "control")
+            document["stopped"] = {"reason": "rung_failed", "at": rung_label(index, rung)}
+            break
+    else:
+        document["stopped"] = {"reason": "ladder_complete"}
+    document["ended_unix_s"] = clock()
+    write()
+    return document
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--batch-dir", required=True, type=Path)
+    args = parser.parse_args(argv)
+    end = os.environ.get("ENV_SPEED_END_UNIX")
+    if not end:
+        parser.error("ENV_SPEED_END_UNIX is required: when the allocation ends (hpc/slurm/env_speed.sbatch)")
+    document = climb(args.batch_dir, float(end))
+    passed = sum(rung["ok"] for rung in document["rungs"])
+    print(f"ENV SPEED: {len(document['rungs'])} rungs run, {passed} finished, stopped {document['stopped']}")
+    return 0 if passed else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
