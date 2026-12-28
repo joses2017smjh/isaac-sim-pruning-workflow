@@ -1,0 +1,393 @@
+{
+ "schema_version": 1,
+ "kind": "arm_repeats_jaw_counts",
+ "needed": 140,
+ "runs_with_a_count": 42,
+ "whole_approaches": 20,
+ "recorded_minus_planner_on_whole_approaches": {
+  "least": -25,
+  "most": 2
+ },
+ "runs_short_of_the_count": 9,
+ "of_those_the_jaw_started_to_close": 0,
+ "rows": [
+  {
+   "layout": "tree0_530/planned/60mm",
+   "run": "ground-stop-530-20261216/run_00_source_tree0_v530_planned_pose_jaw_hold_ground",
+   "recorded_least": 169,
+   "jaw_started_to_close": false,
+   "checks_passed": 8,
+   "planner_old_pose": 152,
+   "planner_new_pose": 165
+  },
+  {
+   "layout": "tree0_530/planned/60mm",
+   "run": "hold-gen-ctl-20261004/run_00_source_tree0_v530_planned_pose_jaw_hold_gen",
+   "recorded_least": 148,
+   "jaw_started_to_close": true,
+   "checks_passed": 17,
+   "planner_old_pose": 152,
+   "planner_new_pose": 165
+  },
+  {
+   "layout": "tree0_530/planned/60mm",
+   "run": "hold-sweep-ctl-20261006/run_00_source_tree0_v530_planned_pose_jaw_hold_sweep",
+   "recorded_least": 150,
+   "jaw_started_to_close": true,
+   "checks_passed": 9,
+   "planner_old_pose": 152,
+   "planner_new_pose": 165
+  },
+  {
+   "layout": "tree0_530/planned/60mm",
+   "run": "jaw-hold-a-20261001/run_00_source_tree0_v530_planned_pose_jaw_hold",
+   "recorded_least": 154,
+   "jaw_started_to_close": true,
+   "checks_passed": 17,
+   "planner_old_pose": 152,
+   "planner_new_pose": 165
+  },
+  {
+   "layout": "tree0_530/planned/60mm",
+   "run": "jaw-hold-b-20261001/run_00_source_tree0_v530_planned_pose_jaw_hold",
+   "recorded_least": 152,
+   "jaw_started_to_close": true,
+   "checks_passed": 17,
+   "planner_old_pose": 152,
+   "planner_new_pose": 165
+  },
+  {
+   "layout": "tree0_530/planned/60mm",
+   "run": "jaw-hold-c-20261001/run_00_source_tree0_v530_planned_pose_jaw_hold",
+   "recorded_least": 151,
+   "jaw_started_to_close": true,
+   "checks_passed": 17,
+   "planner_old_pose": 152,
+   "planner_new_pose": 165
+  },
+  {
+   "layout": "tree0_7049/planned/60mm",
+   "run": "hold-sweep-20261006/run_01_source_tree0_v7049_planned_pose_jaw_hold_sweep",
+   "recorded_least": 120,
+   "jaw_started_to_close": false,
+   "checks_passed": 9,
+   "planner_old_pose": 143,
+   "planner_new_pose": 101
+  },
+  {
+   "layout": "tree0_7760/planned/60mm",
+   "run": "hold-sweep-20261006/run_03_source_tree0_v7760_planned_pose_jaw_hold_sweep",
+   "recorded_least": 169,
+   "jaw_started_to_close": false,
+   "checks_passed": 9,
+   "planner_old_pose": 159,
+   "planner_new_pose": 134
+  },
+  {
+   "layout": "tree0_8175/planned/60mm",
+   "run": "fresh-hold-tree0-20261216/run_00_source_tree0_v8175_planned_pose_jaw_hold_ground",
+   "recorded_least": 145,
+   "jaw_started_to_close": true,
+   "checks_passed": 17,
+   "planner_old_pose": 162,
+   "planner_new_pose": 138
+  },
+  {
+   "layout": "tree0_8175/planned/60mm",
+   "run": "hold-sweep-20261006/run_04_source_tree0_v8175_planned_pose_jaw_hold_sweep",
+   "recorded_least": 141,
+   "jaw_started_to_close": true,
+   "checks_passed": 17,
+   "planner_old_pose": 162,
+   "planner_new_pose": 138
+  },
+  {
+   "layout": "tree0_11607/planned/60mm",
+   "run": "hold-sweep-20261006/run_06_source_tree0_v11607_planned_pose_jaw_hold_sweep",
+   "recorded_least": 169,
+   "jaw_started_to_close": false,
+   "checks_passed": 9,
+   "planner_old_pose": 157,
+   "planner_new_pose": 131
+  },
+  {
+   "layout": "tree0_11727/planned/60mm",
+   "run": "hold-sweep-20261006/run_07_source_tree0_v11727_planned_pose_jaw_hold_sweep",
+   "recorded_least": 169,
+   "jaw_started_to_close": false,
+   "checks_passed": 9,
+   "planner_old_pose": 164,
+   "planner_new_pose": 146
+  },
+  {
+   "layout": "tree0_12261/planned/60mm",
+   "run": "fresh-hold-tree0-20261216/run_01_source_tree0_v12261_planned_pose_jaw_hold_ground",
+   "recorded_least": 157,
+   "jaw_started_to_close": true,
+   "checks_passed": 16,
+   "planner_old_pose": 160,
+   "planner_new_pose": 134
+  },
+  {
+   "layout": "tree0_12261/planned/60mm",
+   "run": "hold-sweep-20261006/run_08_source_tree0_v12261_planned_pose_jaw_hold_sweep",
+   "recorded_least": 157,
+   "jaw_started_to_close": true,
+   "checks_passed": 16,
+   "planner_old_pose": 160,
+   "planner_new_pose": 134
+  },
+  {
+   "layout": "tree0_12321/planned/60mm",
+   "run": "fresh-hold-tree0-20261216/run_02_source_tree0_v12321_planned_pose_jaw_hold_ground",
+   "recorded_least": 150,
+   "jaw_started_to_close": true,
+   "checks_passed": 16,
+   "planner_old_pose": 160,
+   "planner_new_pose": 130
+  },
+  {
+   "layout": "tree0_12321/planned/60mm",
+   "run": "hold-sweep-20261006/run_09_source_tree0_v12321_planned_pose_jaw_hold_sweep",
+   "recorded_least": 150,
+   "jaw_started_to_close": true,
+   "checks_passed": 16,
+   "planner_old_pose": 160,
+   "planner_new_pose": 130
+  },
+  {
+   "layout": "tree0_12381/planned/60mm",
+   "run": "hold-sweep-20261006/run_10_source_tree0_v12381_planned_pose_jaw_hold_sweep",
+   "recorded_least": 169,
+   "jaw_started_to_close": false,
+   "checks_passed": 9,
+   "planner_old_pose": 157,
+   "planner_new_pose": 129
+  },
+  {
+   "layout": "tree0_13213/planned/60mm",
+   "run": "hold-sweep-20261006/run_11_source_tree0_v13213_planned_pose_jaw_hold_sweep",
+   "recorded_least": 169,
+   "jaw_started_to_close": false,
+   "checks_passed": 9,
+   "planner_old_pose": 159,
+   "planner_new_pose": 140
+  },
+  {
+   "layout": "tree0_16660/planned/60mm",
+   "run": "hold-sweep-20261006/run_12_source_tree0_v16660_planned_pose_jaw_hold_sweep",
+   "recorded_least": 134,
+   "jaw_started_to_close": false,
+   "checks_passed": 9,
+   "planner_old_pose": 161,
+   "planner_new_pose": 110
+  },
+  {
+   "layout": "tree0_21268/planned/60mm",
+   "run": "hold-sweep-20261006/run_13_source_tree0_v21268_planned_pose_jaw_hold_sweep",
+   "recorded_least": 138,
+   "jaw_started_to_close": false,
+   "checks_passed": 9,
+   "planner_old_pose": 159,
+   "planner_new_pose": 127
+  },
+  {
+   "layout": "tree0_21386/planned/60mm",
+   "run": "control-rerun-a-20261125/run_00_source_tree0_v21386_planned_pose_jaw_hold_ctl",
+   "recorded_least": 140,
+   "jaw_started_to_close": true,
+   "checks_passed": 17,
+   "planner_old_pose": 165,
+   "planner_new_pose": 143
+  },
+  {
+   "layout": "tree0_21386/planned/60mm",
+   "run": "control-rerun-b-20261125/run_00_source_tree0_v21386_planned_pose_jaw_hold_ctl",
+   "recorded_least": 151,
+   "jaw_started_to_close": true,
+   "checks_passed": 17,
+   "planner_old_pose": 165,
+   "planner_new_pose": 143
+  },
+  {
+   "layout": "tree0_21386/planned/60mm",
+   "run": "control-rerun-c-20261125/run_00_source_tree0_v21386_planned_pose_jaw_hold_ctl",
+   "recorded_least": 143,
+   "jaw_started_to_close": true,
+   "checks_passed": 17,
+   "planner_old_pose": 165,
+   "planner_new_pose": 143
+  },
+  {
+   "layout": "tree0_21386/planned/60mm",
+   "run": "fresh-hold-tree0-20261216/run_03_source_tree0_v21386_planned_pose_jaw_hold_ground",
+   "recorded_least": 148,
+   "jaw_started_to_close": true,
+   "checks_passed": 17,
+   "planner_old_pose": 165,
+   "planner_new_pose": 143
+  },
+  {
+   "layout": "tree0_21386/planned/60mm",
+   "run": "hold-sweep-20261006/run_14_source_tree0_v21386_planned_pose_jaw_hold_sweep",
+   "recorded_least": 148,
+   "jaw_started_to_close": true,
+   "checks_passed": 17,
+   "planner_old_pose": 165,
+   "planner_new_pose": 143
+  },
+  {
+   "layout": "tree0_28493/planned/60mm",
+   "run": "hold-sweep-20261006/run_15_source_tree0_v28493_planned_pose_jaw_hold_sweep",
+   "recorded_least": 169,
+   "jaw_started_to_close": false,
+   "checks_passed": 9,
+   "planner_old_pose": 149,
+   "planner_new_pose": 116
+  },
+  {
+   "layout": "tree0_28610/planned/60mm",
+   "run": "fresh-hold-tree0-20261216/run_04_source_tree0_v28610_planned_pose_jaw_hold_ground",
+   "recorded_least": 150,
+   "jaw_started_to_close": true,
+   "checks_passed": 17,
+   "planner_old_pose": 157,
+   "planner_new_pose": 136
+  },
+  {
+   "layout": "tree0_28610/planned/60mm",
+   "run": "hold-sweep-20261006/run_16_source_tree0_v28610_planned_pose_jaw_hold_sweep",
+   "recorded_least": 150,
+   "jaw_started_to_close": true,
+   "checks_passed": 17,
+   "planner_old_pose": 157,
+   "planner_new_pose": 136
+  },
+  {
+   "layout": "tree0_29554/planned/60mm",
+   "run": "hold-sweep-20261006/run_17_source_tree0_v29554_planned_pose_jaw_hold_sweep",
+   "recorded_least": 132,
+   "jaw_started_to_close": false,
+   "checks_passed": 9,
+   "planner_old_pose": 151,
+   "planner_new_pose": 121
+  },
+  {
+   "layout": "tree1_18143/planned/60mm",
+   "run": "smoke-ground-default-20261216/run_00_source_tree1_v18143_planned_pose_jaw_hold_ground",
+   "recorded_least": 169,
+   "jaw_started_to_close": false,
+   "checks_passed": 9,
+   "planner_old_pose": 163,
+   "planner_new_pose": 146
+  },
+  {
+   "layout": "tree1_18143/planned/100mm",
+   "run": "hold-gen-18143-r1-20261004/run_00_source_tree1_v18143_planned_pose_jaw_hold_gen_s100",
+   "recorded_least": 169,
+   "jaw_started_to_close": false,
+   "checks_passed": 9,
+   "planner_old_pose": 163,
+   "planner_new_pose": 146
+  },
+  {
+   "layout": "tree1_19444/planned/60mm",
+   "run": "jaw-hold-a-20261001/run_01_source_tree1_v19444_planned_pose_jaw_hold",
+   "recorded_least": 97,
+   "jaw_started_to_close": false,
+   "checks_passed": 9,
+   "planner_old_pose": 0,
+   "planner_new_pose": 0
+  },
+  {
+   "layout": "tree1_20698/planned/60mm",
+   "run": "hold-sweep-20261006/run_20_source_tree1_v20698_planned_pose_jaw_hold_sweep",
+   "recorded_least": 169,
+   "jaw_started_to_close": false,
+   "checks_passed": 9,
+   "planner_old_pose": 158,
+   "planner_new_pose": 129
+  },
+  {
+   "layout": "tree1_20995/planned/60mm",
+   "run": "hold-sweep-20261006/run_21_source_tree1_v20995_planned_pose_jaw_hold_sweep",
+   "recorded_least": 144,
+   "jaw_started_to_close": false,
+   "checks_passed": 9,
+   "planner_old_pose": 151,
+   "planner_new_pose": 100
+  },
+  {
+   "layout": "tree1_21648/planned/60mm",
+   "run": "hold-sweep-20261006/run_22_source_tree1_v21648_planned_pose_jaw_hold_sweep",
+   "recorded_least": 169,
+   "jaw_started_to_close": false,
+   "checks_passed": 9,
+   "planner_old_pose": 165,
+   "planner_new_pose": 139
+  },
+  {
+   "layout": "tree1_27362/planned/60mm",
+   "run": "hold-sweep-20261006/run_24_source_tree1_v27362_planned_pose_jaw_hold_sweep",
+   "recorded_least": 169,
+   "jaw_started_to_close": false,
+   "checks_passed": 9,
+   "planner_old_pose": 158,
+   "planner_new_pose": 114
+  },
+  {
+   "layout": "tree1_34125/planned/60mm",
+   "run": "hold-sweep-20261006/run_26_source_tree1_v34125_planned_pose_jaw_hold_sweep",
+   "recorded_least": 132,
+   "jaw_started_to_close": false,
+   "checks_passed": 9,
+   "planner_old_pose": 151,
+   "planner_new_pose": 110
+  },
+  {
+   "layout": "tree1_36196/planned/60mm",
+   "run": "hold-gen-a-r1-20261004/run_01_source_tree1_v36196_planned_pose_jaw_hold_gen",
+   "recorded_least": 129,
+   "jaw_started_to_close": false,
+   "checks_passed": 9,
+   "planner_old_pose": 148,
+   "planner_new_pose": 94
+  },
+  {
+   "layout": "tree1_36196/planned/60mm",
+   "run": "hold-gen-a-r2-20261004/run_01_source_tree1_v36196_planned_pose_jaw_hold_gen",
+   "recorded_least": 129,
+   "jaw_started_to_close": false,
+   "checks_passed": 9,
+   "planner_old_pose": 148,
+   "planner_new_pose": 94
+  },
+  {
+   "layout": "tree1_36196/planned/60mm",
+   "run": "hold-gen-a-r3-20261004/run_01_source_tree1_v36196_planned_pose_jaw_hold_gen",
+   "recorded_least": 129,
+   "jaw_started_to_close": false,
+   "checks_passed": 9,
+   "planner_old_pose": 148,
+   "planner_new_pose": 94
+  },
+  {
+   "layout": "tree1_36786/planned/60mm",
+   "run": "fresh-hold-tree1-20261216/run_02_source_tree1_v36786_planned_pose_jaw_hold_ground",
+   "recorded_least": 165,
+   "jaw_started_to_close": true,
+   "checks_passed": 17,
+   "planner_old_pose": 164,
+   "planner_new_pose": 138
+  },
+  {
+   "layout": "tree1_36786/planned/60mm",
+   "run": "hold-sweep-20261006/run_27_source_tree1_v36786_planned_pose_jaw_hold_sweep",
+   "recorded_least": 140,
+   "jaw_started_to_close": true,
+   "checks_passed": 17,
+   "planner_old_pose": 164,
+   "planner_new_pose": 138
+  }
+ ]
+}

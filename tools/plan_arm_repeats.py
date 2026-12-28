@@ -14,8 +14,14 @@ at a slightly different tool angle. Two things follow for a repeat, and this too
   forecast        put the parts together: the old rest pose against what is on file (the control), then the new one
                   against the old
 
-The registered final orientation of a planned approach is kept. A repeat then differs from its original in the arm
-alone. Nothing here runs a simulator or grades a run.
+  jaw-counts      how many patch elements the open jaw left the tracker on each recorded planned approach, beside what
+                  the planner expects from both rest poses
+  replan-part     the planner's own search for a planned approach, from the corrected arm's rest pose, over a share of
+                  the pool; with --old it searches from the old rest pose, to check this tool against the stored search
+  replan          put those parts together with the planner's own rule
+
+The registered final orientation of a planned approach is kept in a repeat, which then differs from its original in
+the arm alone. The search is for later runs. Nothing here runs a simulator or grades a run.
 """
 
 from __future__ import annotations
@@ -62,6 +68,8 @@ STOP_OF = {
 GEOMETRY_STOPS = ("hazard_contact", "tof_minimum_clearance", "startup_contact")
 #: How closely the control must reproduce what is on file, in metres.
 CONTROL_TOLERANCE_M = 1e-5
+#: The tracker refuses a view in which the jaw leaves fewer of the 169 patch elements than this.
+JAW_COUNT_NEEDED = 140
 #: Two starts are the same pose when no joint differs by more than this.
 SAME_START_RAD = 1e-4
 #: Fields of a strategy that name it or its length and do not change what a run does.
@@ -557,6 +565,124 @@ def forecast_part(args):
     )
 
 
+def approach_counts(frames):
+    """The patch elements the jaw left the tracker, for each frame before the jaw moves, and whether it moved."""
+    counts, closed = [], False
+    for frame in frames:
+        if frame.get("visual_jaw_closure_progress") or 0:
+            closed = True
+            break
+        kept = ((frame.get("live_vision") or {}).get("measurement") or {}).get("jaw_mask_patch_unmasked")
+        if kept is not None:
+            counts.append(kept)
+    return counts, closed
+
+
+def jaw_counts(forecast, runs_root=RUNS):
+    """The planner's jaw count against the tracker's own, on every recorded planned approach that kept one."""
+    rows = []
+    for unit in forecast["units"]:
+        if unit["kind"] != "planned":
+            continue
+        for run in unit["runs"]:
+            counts, closed = approach_counts(json.loads((Path(runs_root) / run / "frames.json").read_text())["frames"])
+            if not counts:
+                continue
+            grade = json.loads((Path(runs_root) / run / "sequence_grade.json").read_text())["checks"]
+            rows.append(
+                {
+                    "layout": unit["layout"],
+                    "run": run,
+                    "recorded_least": min(counts),
+                    "jaw_started_to_close": closed,
+                    "checks_passed": sum(map(bool, grade.values())),
+                    "planner_old_pose": unit["old"]["search_conditions"]["approach_min_kept"],
+                    "planner_new_pose": unit["new"]["search_conditions"]["approach_min_kept"],
+                }
+            )
+    whole = [row["recorded_least"] - row["planner_old_pose"] for row in rows if row["jaw_started_to_close"]]
+    short = [row for row in rows if row["recorded_least"] < JAW_COUNT_NEEDED]
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "kind": "arm_repeats_jaw_counts",
+        "needed": JAW_COUNT_NEEDED,
+        "runs_with_a_count": len(rows),
+        "whole_approaches": len(whole),
+        "recorded_minus_planner_on_whole_approaches": {
+            "least": min(whole, default=None),
+            "most": max(whole, default=None),
+        },
+        "runs_short_of_the_count": len(short),
+        "of_those_the_jaw_started_to_close": sum(row["jaw_started_to_close"] for row in short),
+        "rows": rows,
+    }
+
+
+def replan_part(args):
+    k, n = (int(v) for v in args.shard.split("/"))
+    if not 1 <= k <= n:
+        raise SystemExit("--shard must be K/N with 1 <= K <= N")
+    import known_map_planner as kmp
+    import numpy as np
+
+    kmp.require_passing_acceptance(ROOT / ACCEPTANCE)
+    ctx = kmp.Context(args, lambda message: print(message, file=sys.stderr, flush=True))
+    rest = [float(v) for v in ctx.q_home_ref] if args.old else rest_joints(ROBOT)
+    ctx.q_home_ref = np.asarray(rest, float)
+    pool, report = kmp.measure_pool(ctx)
+    entries = pool[k - 1 :: n]
+    if args.spurs:
+        entries = [e for e in pool if name_of((e["tree"], e["first_vertex"])) in args.spurs.split(",")]
+    settings, units = {"ik_frame_updates": args.ik_frame_updates}, {}
+    for entry in entries:
+        started, name = time.time(), name_of((entry["tree"], entry["first_vertex"]))
+        units[name] = kmp.search_target(ctx, entry, settings)
+        units[name]["seconds"] = round(time.time() - started, 1)
+        print(f"{name}: {units[name].get('excluded') or units[name].get('qualifies')}", file=sys.stderr, flush=True)
+    # The planner's own document, so that its own rule can put the parts together.
+    document = {
+        "schema_version": kmp.SCHEMA_VERSION,
+        "kind": "search_part",
+        "shard": args.shard,
+        "pool": {**report, "targets_after_exclusion": len(pool)},
+        "provenance": kmp.provenance(ctx.inputs, settings),
+        "units": units,
+        "rest_joints_rad": rest,
+        "arm": "default" if args.old else ROBOT,
+    }
+    kmp.write_json(args.output, document)
+    print(f"wrote {args.output}")
+
+
+def replan(parts, acceptance, before):
+    """The planner's search from the new rest pose, and how its answers differ from the stored search."""
+    import known_map_planner as kmp
+
+    if {part["arm"] for part in parts} != {ROBOT} or len({str(part["rest_joints_rad"]) for part in parts}) != 1:
+        raise ValueError("the parts are not all searches from the corrected arm's rest pose")
+    found = kmp.assemble_search(acceptance, parts)
+    old = {c["target"] for c in before["candidates"]}
+    new = {c["target"] for c in found["candidates"]}
+    return {
+        **found,
+        "kind": "arm_repeats_replan",
+        "robot": ROBOT,
+        "rest_joints_rad": parts[0]["rest_joints_rad"],
+        "against_the_stored_search": {
+            "stored": SEARCH,
+            "stored_outcome_counts": before["outcome_counts"],
+            "qualify_from_both": sorted(old & new),
+            "qualify_only_from_the_old_pose": sorted(old - new),
+            "qualify_only_from_the_new_pose": sorted(new - old),
+        },
+        # Every path of every spur is 9 MB of numbers. The rule's inputs stay in the parts; this keeps the answers.
+        "units": {
+            name: {key: unit.get(key) for key in ("excluded", "qualifies", "home_min_clear_m")}
+            for name, unit in found["units"].items()
+        },
+    }
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -565,6 +691,7 @@ def main(argv=None):
     p.add_argument("--output", type=Path, required=True)
     helps = {
         "own-start": "the control for runs that started from a pose of their own",
+        "replan-part": "search a share of the pool from the corrected arm's rest pose",
         "forecast-part": "follow a share of the recorded layouts from both rest poses",
     }
     for name, text in helps.items():
@@ -574,10 +701,22 @@ def main(argv=None):
         p.add_argument("--urdf", type=Path)
         p.add_argument("--isaac-python")
         p.add_argument("--ik-frame-updates", type=int, default=80)
-        if name == "own-start":
+        if name != "forecast-part":
             p.add_argument("--output", type=Path, required=True)
+        if name == "replan-part":
+            p.add_argument("--shard", default="1/1")
+            p.add_argument(
+                "--old", action="store_true", help="from the old rest pose, to compare with the stored search"
+            )
+            p.add_argument("--spurs", help="only these spurs, as tree0_123,tree1_456")
     p.add_argument("--shard", default="1/1")
     p.add_argument("--old-only", action="store_true", help="the control alone; the new rest pose is not read")
+    p.add_argument("--output", type=Path, required=True)
+    p = sub.add_parser("jaw-counts", help="the planner's jaw count against the recorded one")
+    p.add_argument("--forecast", type=Path, required=True)
+    p.add_argument("--output", type=Path, required=True)
+    p = sub.add_parser("replan", help="put the searches from the new rest pose together")
+    p.add_argument("--parts", type=Path, nargs="+", required=True)
     p.add_argument("--output", type=Path, required=True)
     p = sub.add_parser("forecast", help="check the control and compare the two rest poses")
     p.add_argument("--parts", type=Path, nargs="+", required=True)
@@ -606,12 +745,24 @@ def main(argv=None):
                 "groups": groups,
             },
         )
-    elif args.command in ("forecast-part", "own-start"):
+    elif args.command == "jaw-counts":
+        document = jaw_counts(json.loads(args.forecast.read_text()))
+        print({key: value for key, value in document.items() if key != "rows"})
+        write_new(args.output, document)
+    elif args.command == "replan":
+        document = replan(
+            [json.loads(path.read_text()) for path in args.parts],
+            json.loads((ROOT / ACCEPTANCE).read_text()),
+            json.loads((ROOT / SEARCH).read_text()),
+        )
+        print(document["outcome_counts"], {k: len(v) for k, v in document["against_the_stored_search"].items()})
+        write_new(args.output, document)
+    elif args.command in ("forecast-part", "own-start", "replan-part"):
         import known_map_planner as kmp
 
         args.urdf = args.urdf or kmp.URDF_DEFAULT
         args.isaac_python = args.isaac_python or kmp.ISAAC_PYTHON_DEFAULT
-        (own_start if args.command == "own-start" else forecast_part)(args)
+        {"own-start": own_start, "replan-part": replan_part, "forecast-part": forecast_part}[args.command](args)
     else:
         acceptance = json.loads((ROOT / ACCEPTANCE).read_text())
         document = assemble(

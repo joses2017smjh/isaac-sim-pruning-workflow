@@ -1231,3 +1231,12 @@ step version on it, and then the last job, with 10 GPU-minutes.
 | `22545441` | Smoke run of the final script, the old arm at a pose used nowhere else. Never scored | Ran 70 s, every part finished |
 | `22545520` | [The corrected arm's step test](docs/MEASUREMENT_CORRECTED_ARM_2026-12-27.md), four tasks, code `013096a`, batch `artifacts/corrected_arm/corrected_arm_step_test_20261227` | Ran 47 to 114 s a task on `dgxh-1`, `cn-d21` and `cn-e02`. The control passed, and **`HeldSteps` is the choice**. [Result](docs/MEASUREMENT_CORRECTED_ARM_2026-12-27.md#result--december-27-2026), [evidence](docs/evidence/corrected_arm_step_test_2026-12-27.json) |
 | `22547182` | [GPU check of the corrected arm](docs/MEASUREMENT_CORRECTED_ARM_2026-12-27.md#gpu-check-result--december-27-2026), 1 and 16 copies, approved with a 10-minute limit, code `35133cd`, batch `artifacts/env_speed/corrected-arm-gpu-20261227` | Ran 2 min 46 s on `cn-s-1` (A40), 22:24 to 22:27. Both rungs finished. **Confirmed.** Not resubmitted. [Evidence](docs/evidence/corrected_arm_gpu_check_2026-12-27.json) |
+
+### Repeats on the corrected arm: preparation (December 28, 2026)
+
+No GPU. The user approved the preparation only.
+
+| Job | What | Outcome |
+|---|---|---|
+| `22563215` | [Forecast](docs/EVAL_PROTOCOL_ARM_REPEATS_2026-12-28.md#the-forecast--december-28-2026-before-any-run) of 91 recorded layouts from the old and the corrected arm's rest pose, 23 tasks, code `65a31a9` | 12 tasks finished on `dgxh-1`. 11 failed at once on `cn-a12` and `cn-b04`, where the simulator's Python does not start without its container |
+| `22563387` | The 11 failed tasks again, same code, newer nodes only | All finished. [Forecast](docs/evidence/arm_repeats_forecast_2026-12-28.json) |

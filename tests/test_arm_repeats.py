@@ -334,15 +334,82 @@ def test_a_named_robot_runs_only_on_paths_the_forecast_followed(tools, tmp_path)
         ask({**_forecast(), "outcome": "control_failed"})
 
 
-def test_a_smoke_run_is_short_labelled_and_of_one_target(tools):
-    queue = tools["queue_vision_robustness"]
-    target = [{"target_tree_index": 0, "component_first_vertex": 1}]
-    plan = queue.experiment_plan(target, strategy="baseline_ground", robot=ROBOT, smoke_frames=30)
-    assert plan["smoke"] is True and plan["frames"] == 30 and plan["maximum_gpu_minutes"] == 17
-    assert "smoke" not in queue.experiment_plan(target, strategy="baseline_ground")
-    for frames, targets in ((29, target), (200, target), (30, [*target, {**target[0], "component_first_vertex": 2}])):
-        with pytest.raises(ValueError, match="smoke run"):
-            queue.experiment_plan(targets, strategy="baseline_ground", smoke_frames=frames)
+def test_a_preview_register_can_be_for_the_corrected_arm(tools):
+    spec = importlib.util.spec_from_file_location("queue_preview_sweep", ROOT / "tools/queue_preview_sweep.py")
+    preview = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(preview)
+    register = json.loads((ROOT / "docs/evidence/eval_targets_arm_repeats_start_2026-12-28.json").read_text())
+    note, minutes = preview.rules_for(register)
+    assert note == tools["plan_arm_repeats"].PROTOCOL and minutes == 10
+    plan = preview.preview_plan(register["targets"], note, minutes, ROBOT)
+    assert [(r["component_first_vertex"], r["list_part"]) for r in plan["runs"]] == [
+        (15004, "smoke"),
+        (19145, "repeat"),
+    ]
+    assert all(r["robot"] == ROBOT and r["preview_only"] for r in plan["runs"])
+    assert "robot" not in preview.preview_plan(register["targets"])["runs"][0]
+
+
+# ------------------------------------------------------------------------------------------- the forecast on file
+def test_the_forecast_on_file_covers_every_registered_repeat(tools):
+    plan, queue = tools["plan_arm_repeats"], tools["queue_vision_robustness"]
+    evidence = ROOT / "docs/evidence"
+    forecast = json.loads((evidence / "arm_repeats_forecast_2026-12-28.json").read_text())
+    assert forecast["outcome"] == "forecast" and len(forecast["control"]["rows"]) == 42
+    assert all(row["ok"] for row in forecast["control"]["rows"])
+    assert forecast["chosen_by_part_2"] == "tree1_19145/straight"
+    registers = {
+        "eval_targets_fresh_closures_straight_2026-12-16.json": "baseline_ground",
+        "eval_targets_arm_repeats_hold_2026-12-28.json": "planned_pose_jaw_hold_ground",
+        "eval_targets_arm_repeats_start_2026-12-28.json": "baseline_ground",
+    }
+    for name, strategy in registers.items():
+        targets = json.loads((evidence / name).read_text())["targets"]
+        assert queue.forecast_for_robot(targets, queue.STRATEGIES[strategy], plan.ROBOT)
+
+
+def test_the_jaw_count_stops_at_the_first_closing_frame(tools):
+    plan = tools["plan_arm_repeats"]
+
+    def frame(kept, closing=0.0):
+        return {
+            "visual_jaw_closure_progress": closing,
+            "live_vision": {"measurement": {"jaw_mask_patch_unmasked": kept}},
+        }
+
+    assert plan.approach_counts([frame(None), frame(169), frame(150), frame(100, 0.2)]) == ([169, 150], True)
+    assert plan.approach_counts([frame(139)]) == ([139], False)
+    counts = json.loads((ROOT / "docs/evidence/arm_repeats_jaw_counts_2026-12-28.json").read_text())
+    assert (counts["runs_short_of_the_count"], counts["of_those_the_jaw_started_to_close"]) == (9, 0)
+
+
+# ------------------------------------------------------------------------------------------- the re-plan
+def _search_part(names, **changes):
+    units = {n: {"excluded": None, "qualifies": q, "home_min_clear_m": 0.01, "variants": v} for n, q, v in names}
+    part = {
+        "kind": "search_part",
+        "pool": {"targets_after_exclusion": len(names)},
+        "provenance": {"slurm_job_id": "1", "code_sha256": {}, "inputs_sha256": {}},
+        "units": units,
+        "rest_joints_rad": [1.0],
+        "arm": "light_frames_v1",
+    }
+    return {**part, **changes}
+
+
+def test_the_replan_uses_the_planners_rule_and_only_the_new_pose(tools):
+    plan = tools["plan_arm_repeats"]
+    good = [{"conditions": {"qualifies": True}, "standoff_m": 0.06}]
+    part = _search_part([("tree0_1", True, good), ("tree0_2", False, []), ("tree1_3", True, good)])
+    before = {"candidates": [{"target": "tree0_1"}, {"target": "tree0_2"}], "outcome_counts": {}}
+    found = plan.replan([part], {"code_revision": "c"}, before)
+    against = found["against_the_stored_search"]
+    assert against["qualify_from_both"] == ["tree0_1"]
+    assert against["qualify_only_from_the_old_pose"] == ["tree0_2"]
+    assert against["qualify_only_from_the_new_pose"] == ["tree1_3"]
+    assert "variants" not in found["units"]["tree0_1"] and len(found["candidates"]) == 2
+    with pytest.raises(ValueError, match="corrected arm's rest pose"):
+        plan.replan([{**part, "arm": "default"}], {"code_revision": "c"}, before)
 
 
 # ------------------------------------------------------------------------------------------- the scorer
@@ -426,9 +493,40 @@ def test_only_registered_repeats_are_scored(tools, tmp_path, monkeypatch):
     assert found["registered_but_not_run"] == ["tree0_2/planned/60mm"]
     with pytest.raises(ValueError, match="not registered"):
         ask({"chosen": []})
-    with pytest.raises(ValueError, match="smoke"):
-        ask(chosen, smoke=True)
+    with pytest.raises(ValueError, match="recorded runs"):
+        ask(chosen, preview_sweep={"array": False})
     with pytest.raises(ValueError, match="protocol"):
         ask(chosen, protocol="another")
     with pytest.raises(ValueError, match="does not name the corrected arm"):
         ask(chosen, runs=[{k: v for k, v in row.items() if k != "robot"}])
+
+
+@pytest.mark.parametrize(
+    "contact,visible,rest_z,start,verdict,fits",
+    [
+        (60.0, None, 0.0301, "refused_at_start", "unchanged", False),
+        (0.0, False, 0.0301, "not_visible_at_start", "changed", True),
+        (0.0, True, 0.0301, "clear", "changed", False),
+        (0.0, False, 0.0, None, "not_measured", None),
+        (None, None, 0.0301, None, "not_measured", None),
+    ],
+)
+def test_a_start_decides_a_spur_that_was_always_refused(
+    tools, tmp_path, contact, visible, rest_z, start, verdict, fits
+):
+    queue, score = tools["queue_vision_robustness"], tools["score_arm_repeats"]
+    target = [{"target_tree_index": 0, "component_first_vertex": 1}]
+    row = queue.experiment_plan(target, strategy="baseline_ground", robot=ROBOT)["runs"][0]
+    originals = [_run(tools, _strategy(tools, "baseline"), 0, 1, outcome="refused_at_start", reason="startup_contact")]
+    report = {
+        "startup_contact_force_n": contact,
+        "initial_tool_pose_wxyz": [[0.0, 0.0, rest_z, 1.0, 0.0, 0.0, 0.0]],
+        "provenance": {"robot_name": ROBOT["name"], "asset_id": ROBOT["asset_id"]},
+        "vision_initialization": {"visibility": {"visible": visible}} if visible is not None else {},
+    }
+    (tmp_path / "report.json").write_text(json.dumps(report))
+    unit = _forecast("not_visible_at_start")["units"][0]
+    found = score.score_preview({}, row, tmp_path, originals, unit)
+    assert (found["verdict"], found.get("start"), found.get("forecast_fits")) == (verdict, start, fits)
+    with pytest.raises(ValueError, match="always refused"):
+        score.score_preview({}, row, tmp_path, [_run(tools, _strategy(tools, "baseline"), 0, 1)], unit)

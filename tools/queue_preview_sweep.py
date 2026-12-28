@@ -18,7 +18,7 @@ from pathlib import Path
 
 import queue_vision_robustness as sweep_tool
 from research_storage import assess
-from vision_experiment_assets import inventory_assets
+from vision_experiment_assets import inventory_assets, named_robot
 
 #: The allocation of the first two sweeps, in minutes. It is a sweep's whole budget and is not an option: a register
 #: is run under the note and the minutes its own sweep was approved for (``rules_for``).
@@ -31,6 +31,8 @@ SECOND_NOTE = "docs/MEASUREMENT_PREVIEW_SWEEP_2_2026-12-27.md"
 #: The third sweep: the spurs left that are clear and visible in the model. Approved at 30 minutes.
 THIRD_NOTE = "docs/MEASUREMENT_PREVIEW_SWEEP_3_2026-12-27.md"
 THIRD_MINUTES = 30
+#: The start of a repeat on the corrected arm, where the start alone decides the result.
+ARM_REPEATS_MINUTES = 10
 #: Worst case per spur: the fallback's 30 frames at the 2.2 MB a frame of a 200-frame run, rounded up.
 BYTES_PER_SPUR = 80 * 1024 * 1024
 REQUIRED = (
@@ -43,14 +45,16 @@ REQUIRED = (
 
 def rules_for(register):
     """``(note, minutes)`` a register's sweep runs under."""
+    if register.get("robot"):
+        return sweep_tool.ARM_REPEATS_PROTOCOL, ARM_REPEATS_MINUTES
     if register.get("sweep") == 3:
         return THIRD_NOTE, THIRD_MINUTES
     return (SECOND_NOTE if "continues" in register else NOTE), JOB_MINUTES
 
 
-def preview_plan(targets, note=NOTE, minutes=JOB_MINUTES):
+def preview_plan(targets, note=NOTE, minutes=JOB_MINUTES, robot=None):
     """The frozen plan: the straight approach's rows, each marked preview-only, and the sweep's own rules."""
-    plan = sweep_tool.experiment_plan(targets, "source", "raw", STRATEGY)
+    plan = sweep_tool.experiment_plan(targets, "source", "raw", STRATEGY, robot)
     for run, target in zip(plan["runs"], targets, strict=True):
         run["preview_only"] = True
         # A register that says where a spur is in its list, and what the known-map planner's home-pose
@@ -90,6 +94,7 @@ def queue_sweep(
     placement=None,
     note=NOTE,
     minutes=JOB_MINUTES,
+    robot=None,
 ):
     root = Path(root).resolve()
     if placement is not None and placement.get("minutes_per_task") is not None:
@@ -100,7 +105,7 @@ def queue_sweep(
     if sweep_tool._git(root, "diff", "HEAD", "--name-only").strip():
         raise ValueError("Commit tracked changes before freezing experiments; untracked work is preserved")
     revision = sweep_tool._git(root, "rev-parse", "HEAD").decode().strip()
-    plan = preview_plan(targets, note, minutes)
+    plan = preview_plan(targets, note, minutes, robot)
     plan["target_register"] = provenance
     plan["code_revision"] = revision
     plan["created_utc"] = datetime.now(timezone.utc).isoformat()
@@ -118,7 +123,7 @@ def queue_sweep(
         if name not in hashes:
             raise ValueError(f"Required file is not committed: {name}")
     plan["source_sha256"] = hashes
-    plan["external_assets_sha256"] = inventory_assets(batch / "code")
+    plan["external_assets_sha256"] = inventory_assets(batch / "code", *([robot["name"]] if robot else []))
     (batch / "plan.json").write_text(json.dumps(plan, indent=2) + "\n")
     (batch / "queue_before.txt").write_text(queue_before)
     storage = {
@@ -178,17 +183,37 @@ def main():
     if args.partition or args.constraint:
         placement = {"partition": args.partition, "constraint": args.constraint, "minutes_per_task": None}
     targets, provenance = sweep_tool.load_targets(args.targets_file)
-    note, minutes = rules_for(json.loads(args.targets_file.read_text()))
-    provenance["ground_screen"] = sweep_tool.refuse_beneath_ground(targets, False)
-    provenance["path_ground"] = sweep_tool.refuse_path_beneath_ground(targets, sweep_tool.STRATEGIES[STRATEGY], False)
+    register = json.loads(args.targets_file.read_text())
+    note, minutes = rules_for(register)
+    # A register names the robot its previews are for; one that names none is for the default robot.
+    robot = register.get("robot")
+    if robot is not None:
+        robot = {"name": robot, "asset_id": named_robot(args.root, robot)["asset_id"]}
+        provenance["robot_forecast"] = sweep_tool.forecast_for_robot(
+            targets, sweep_tool.STRATEGIES[STRATEGY], robot["name"]
+        )
+    else:
+        provenance["ground_screen"] = sweep_tool.refuse_beneath_ground(targets, False)
+        provenance["path_ground"] = sweep_tool.refuse_path_beneath_ground(
+            targets, sweep_tool.STRATEGIES[STRATEGY], False
+        )
     if args.submit:
         if args.share_used_bytes is None:
             parser.error("--submit needs --share-used-bytes")
         result = queue_sweep(
-            args.root, args.batch_id, targets, provenance, args.share_used_bytes, args.after, placement, note, minutes
+            args.root,
+            args.batch_id,
+            targets,
+            provenance,
+            args.share_used_bytes,
+            args.after,
+            placement,
+            note,
+            minutes,
+            robot,
         )
     else:
-        result = preview_plan(targets, note, minutes)
+        result = preview_plan(targets, note, minutes, robot)
         result["target_register"] = provenance
         if placement is not None:
             result["placement"] = placement

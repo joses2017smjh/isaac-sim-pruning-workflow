@@ -8,6 +8,9 @@ Each repeat is compared with the recorded runs of the same setting on the same s
   not_measured  no finished run, another configuration than the plan's, or an arm that did not rest where the
                 corrected one does
 
+A spur whose recorded runs were all refused at the start, for touching wood before the arm moved, is repeated as a
+preview (--preview-dir): the recorder stops after the start, and the start decides. Refused again is unchanged.
+
 The numbers beside it (frames, contact, how far the piece fell) are reported and decide nothing. The grader is the
 one that graded the originals, and these runs are never pooled with theirs.
 """
@@ -100,11 +103,47 @@ def score_run(plan, index, output, originals, forecast_unit):
     else:
         configured = configuration_matches(report, row, plan)
     out = {**base, "end": end, "arm": arm, "configuration_matches": configured, "numbers": grade_numbers(grade)}
+    # What the tracker said last. A planned approach whose jaw hides too much of the spur ends as jaw_mask_occluded.
+    out["last_tracker_state"] = ((report.get("final_live_vision") or {}).get("measurement") or {}).get("state")
     if end["outcome"] == "runtime_failure" or not configured or not arm["ok"]:
         return {**out, "verdict": "not_measured", "why": "the run, its configuration or its arm is not the planned one"}
     same = plan_tool.end_of(end) == plan_tool.end_of(originals[0])
     fits = plan_tool.agrees_with_record(forecast_unit["new"]["expected"], [end["stopped_reason"]])
     return {**out, "verdict": "unchanged" if same else "changed", "forecast_fits": fits}
+
+
+def score_preview(plan, row, output, originals, forecast_unit):
+    """A repeat that is decided at the start: whether the arm touches wood before it moves, as it did before."""
+    base = {
+        "layout": forecast_unit["layout"],
+        "strategy": row["strategy"]["name"],
+        "run": output.name,
+        "preview_only": True,
+        "original_runs": [other["run"] for other in originals],
+        "original_end": {key: originals[0][key] for key in ("outcome", "stopped_reason")},
+        "originals_all_the_same": plan_tool.the_same(originals),
+        "forecast": forecast_unit["new"]["expected"],
+    }
+    if originals[0]["outcome"] != "refused_at_start" or not base["originals_all_the_same"]:
+        raise ValueError(f"{base['layout']}: a preview decides only a spur that was always refused at the start")
+    path = output / "report.json"
+    if not path.is_file():
+        return {**base, "verdict": "not_measured", "why": "missing: report"}
+    report = json.loads(path.read_text())
+    force, arm = report.get("startup_contact_force_n"), arm_at_rest(report, forecast_unit)
+    configured = robot_matches(report.get("provenance") or {}, row["robot"])
+    seen = ((report.get("vision_initialization") or {}).get("visibility") or {}).get("visible")
+    out = {**base, "arm": arm, "configuration_matches": configured, "startup_contact_n": force, "spur_visible": seen}
+    if force is None or not configured or not arm["ok"]:
+        return {**out, "verdict": "not_measured", "why": "no start was recorded, or not with the planned arm"}
+    refused = force > plan_tool.START_CONTACT_LIMIT_N
+    if not refused and seen is None:
+        return {**out, "verdict": "changed", "why": "the arm starts; the camera's view of the spur was not recorded"}
+    now = "refused_at_start" if refused else "clear" if seen else "not_visible_at_start"
+    expected = forecast_unit["new"]["expected"]
+    # A start the camera can see says nothing about the path after it, so only what the start shows is compared.
+    fits = now == expected or (now == "clear" and expected not in ("refused_at_start", "not_visible_at_start"))
+    return {**out, "start": now, "verdict": "unchanged" if refused else "changed", "forecast_fits": fits}
 
 
 def originals_of(row, recorded):
@@ -139,14 +178,27 @@ def expected_runs(selection, forecast):
     return names
 
 
-def score(batches, selection, forecast, recorded, runs_root=plan_tool.RUNS):
+def score(batches, selection, forecast, recorded, runs_root=plan_tool.RUNS, previews=()):
     rows = []
+    for batch in map(Path, previews):
+        plan = json.loads((batch / "plan.json").read_text())
+        verify_snapshot(batch, plan)
+        if plan["protocol"] != plan_tool.PROTOCOL or not plan.get("preview_sweep"):
+            raise ValueError(f"{batch.name} is not a preview batch of this protocol")
+        for index, row in enumerate(plan["runs"]):
+            unit = forecast_of(row, forecast)
+            if row.get("list_part") == "smoke":
+                continue
+            scored = score_preview(
+                plan, row, batch / "previews" / run_label(index, row), originals_of(row, recorded), unit
+            )
+            rows.append({**scored, "batch": batch.name, "code_revision": plan["code_revision"]})
     for batch in batches:
         batch = Path(batch)
         plan = json.loads((batch / "plan.json").read_text())
         verify_snapshot(batch, plan)
-        if plan["protocol"] != plan_tool.PROTOCOL or plan.get("smoke"):
-            raise ValueError(f"{batch.name} is not a batch of this protocol, or is a smoke run")
+        if plan["protocol"] != plan_tool.PROTOCOL or plan.get("preview_sweep"):
+            raise ValueError(f"{batch.name} is not a batch of this protocol's recorded runs")
         for index, row in enumerate(plan["runs"]):
             if (row.get("robot") or {}).get("name") != plan_tool.ROBOT:
                 raise ValueError(f"{batch.name} run {index} does not name the corrected arm")
@@ -183,6 +235,7 @@ def score(batches, selection, forecast, recorded, runs_root=plan_tool.RUNS):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--batch-dir", type=Path, action="append", required=True)
+    parser.add_argument("--preview-dir", type=Path, action="append", default=[])
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     document = score(
@@ -190,6 +243,7 @@ def main(argv=None):
         json.loads(SELECTION.read_text()),
         json.loads(FORECAST.read_text()),
         plan_tool.recorded_runs(),
+        previews=args.preview_dir,
     )
     for row in document["rows"]:
         print(row["layout"], row["verdict"], row.get("end", {}).get("stopped_reason"), "forecast:", row["forecast"])

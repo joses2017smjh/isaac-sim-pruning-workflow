@@ -146,3 +146,63 @@ in the way of both.
 **Eleven of the 23 shares ran twice.** They failed at once on two older nodes, where the
 simulator's Python does not start. The job script now asks for newer nodes, and the
 eleven were run again with the same code. No share ran to the end twice.
+
+## The forecast — December 28, 2026, before any run
+
+The control passed on all 42 rows, so the new pose was read
+([forecast](evidence/arm_repeats_forecast_2026-12-28.json)). It covers 91 recorded
+layouts on 88 spurs. From the old pose, the planner's answer fits how the runs ended
+on 76 of them. From the new pose it expects a different stop on 9, and 3 of those 9
+can be used by the rule.
+
+**Part 2 chose tree1 19145, straight.** All five of its recorded runs were refused at
+the start, because the arm rested 22 mm deep in wood. The corrected arm should rest
+4 mm clear of that wood and start, but its camera should not see the spur.
+
+**What I expect of each repeat**
+
+| spur | approach | recorded | expected on the corrected arm |
+|---|---|---|---|
+| tree1 14884 | straight | piece did not fall | **the same.** The path stays 18 mm clear |
+| tree0 8235 | straight | 17 of 17 | **too close to call.** The path cleared a branch by 0.6 mm and now touches it by 0.5 mm. The planner says contact |
+| tree0 12261 | planned with hold | piece did not fall | **stops before the cut** (see below) |
+| tree0 21386 | planned with hold | 17 of 17 | **stops before the cut,** less surely |
+| tree1 19145 | straight | refused at the start | **starts,** and does not see the spur |
+
+**Why the planned approaches should stop.** Their paths stay clear. But the open jaw
+hides part of the spur from the camera, and the tracker needs 140 of 169 patch
+elements. These orientations were chosen for the old rest pose. From the new one, the
+planner expects 134 elements on 12261 and 143 on 21386. It tends to count too many:
+over the 20 recorded approaches that reached the cut, the recorded count was between
+25 lower and 2 higher. On 21386 it was 14 to 25 lower in all five runs. And all 9
+recorded runs that fell short of 140 stopped before the jaw moved
+([counts](evidence/arm_repeats_jaw_counts_2026-12-28.json)).
+
+I looked at these counts after the forecast. They do not change which runs are
+repeated or how a repeat is judged. The scorer now also reports the tracker's last
+state.
+
+**The registered plans mostly do not suit the new arm.** The planner accepts a plan
+when the path is clear, the jaw leaves the 140 elements on the way in, and it hides
+more than that while closing. Of the 34 recorded planned approaches, 32 pass from the
+old rest pose and **10 from the new one**. In 21 of the 23 that no longer pass, the
+only failure is the count on the way in. So planned approaches need a new search from
+the new rest pose. It runs on a CPU
+(`hpc/slurm/arm_repeats_replan.sbatch`), and its plans are for later runs, not for
+these repeats. From the old rest pose the same code gives the stored search's answers
+on the four spurs I tried, within 0.00002 mm.
+
+## Change to two runs — December 28, 2026, before any run
+
+- **tree1 19145 is run as a preview.** The recorder stops after the start and nothing
+  is commanded. That is enough for the registered verdict: refused again is
+  *unchanged*, and any start is *changed*. It takes about 1 minute instead of 27. It
+  will not show how a full run would end.
+- **The smoke run on tree1 15004 is a preview too,** in the same job, instead of 30
+  frames. It shows whether the recorder loads this arm, where the arm rests, and what
+  the cameras see. It does not show the arm moving. The first full repeat does that,
+  and the others wait for it.
+
+The job is limited to 10 minutes
+([register](evidence/eval_targets_arm_repeats_start_2026-12-28.json)). The other four
+repeats are full runs, as registered.

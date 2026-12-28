@@ -553,14 +553,10 @@ def _strategy_row(strategy, target):
     return row
 
 
-def experiment_plan(
-    targets=None, daylight="source", photometric_normalization="raw", strategy=None, robot=None, smoke_frames=None
-):
+def experiment_plan(targets=None, daylight="source", photometric_normalization="raw", strategy=None, robot=None):
     """Build the frozen plan. Without targets this is the original lighting pilot.
 
-    ``robot`` is ``{"name", "asset_id"}`` of a robot other than the default; a plan without one says nothing.
-    ``smoke_frames`` makes a short run that only shows the pieces work together. The plan says so and no scorer of
-    a robot's repeats takes it."""
+    ``robot`` is ``{"name", "asset_id"}`` of a robot other than the default; a plan without one says nothing."""
     base = {
         "schema_version": 1,
         "max_concurrent_gpus": 1,
@@ -590,10 +586,6 @@ def experiment_plan(
             ],
         }
 
-    if smoke_frames is not None:
-        if not 30 <= smoke_frames < base["frames"] or len(targets) != 1:
-            raise ValueError("A smoke run is one target and at least 30 frames, fewer than the strategy's own")
-        base.update(frames=int(smoke_frames), smoke=True)
     runs = [
         {
             "index": index,
@@ -624,7 +616,7 @@ def experiment_plan(
         if strategy is None
         else STRATEGY_PROTOCOLS.get(strategy, "docs/EVAL_PROTOCOL_STRATEGIES_2026-09-23.md"),
         "strategy": None if strategy is None else STRATEGIES[strategy],
-        "maximum_gpu_minutes": MINUTES_PER_TRIAL * len(runs) * max(1, base["frames"] // 200),
+        "maximum_gpu_minutes": MINUTES_PER_TRIAL * len(runs) * (base["frames"] // 200),
         "runs": runs,
     }
 
@@ -744,7 +736,6 @@ def queue_batch(
     share_du_file=None,
     placement=None,
     robot=None,
-    smoke_frames=None,
 ):
     root = root.resolve()
     extra_options = placement_options(placement)
@@ -753,7 +744,7 @@ def queue_batch(
     if _git(root, "diff", "HEAD", "--name-only").strip():
         raise ValueError("Commit tracked changes before freezing experiments; untracked work is preserved")
     revision = _git(root, "rev-parse", "HEAD").decode().strip()
-    plan = experiment_plan(targets, daylight, normalization, strategy, robot, smoke_frames)
+    plan = experiment_plan(targets, daylight, normalization, strategy, robot)
     if target_provenance:
         plan["target_register"] = target_provenance
     plan["code_revision"] = revision
@@ -830,7 +821,6 @@ def main():
     parser.add_argument("--after", help="Queue behind this Slurm job id; that job is never modified")
     parser.add_argument("--strategy", choices=sorted(STRATEGIES), help="Labelled approach strategy for a target sweep")
     parser.add_argument("--robot", help="A robot of the configuration's other_robots; omit for the default robot")
-    parser.add_argument("--smoke-frames", type=int, help="A short, labelled and never scored run of one target")
     parser.add_argument("--share-used-bytes", type=int, help="Measured du of the user's share, in bytes")
     parser.add_argument("--share-du-file", type=Path, help="File holding 'du -sx -B1' output for the share")
     parser.add_argument("--partition", help="Override the script's partition, e.g. gpu,ampere")
@@ -877,12 +867,9 @@ def main():
             share_du_file=args.share_du_file,
             placement=placement,
             robot=robot,
-            smoke_frames=args.smoke_frames,
         )
     else:
-        result = experiment_plan(
-            targets, args.daylight, args.photometric_normalization, args.strategy, robot, args.smoke_frames
-        )
+        result = experiment_plan(targets, args.daylight, args.photometric_normalization, args.strategy, robot)
         if placement is not None:
             result["placement"] = placement
             result["sbatch_placement_options"] = placement_options(placement)

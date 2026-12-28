@@ -1,7 +1,24 @@
 # Pending work and stretch goals
 
-Updated December 27, 2026. Job details are in [SLURM_JOBS.md](../SLURM_JOBS.md)
+Updated December 28, 2026. Job details are in [SLURM_JOBS.md](../SLURM_JOBS.md)
 and results in the [roadmap](ROADMAP.md).
+
+## December 28, 2026: repeats on the corrected arm
+
+[Protocol](EVAL_PROTOCOL_ARM_REPEATS_2026-12-28.md). The preparation is done
+and used no GPU. **The runs are not approved.**
+
+- **Chosen by a rule registered first:** tree1 14884 and tree0 8235 straight,
+  tree0 12261 and 21386 planned with the hold, and tree1 19145 as a preview.
+- **The forecast:** 14884 should end as before and 8235 is too close to call.
+  Both planned approaches should stop before the cut, because the jaw hides
+  more of the spur from the new rest pose. 19145 should start this time.
+- **Registered plans mostly do not suit the new arm:** 10 of 34 still pass the
+  planner's own rule. A new search from the new rest pose is the next CPU
+  step.
+- **Cost:** one job of up to 10 GPU-minutes for the previews, then four full
+  runs. The runs of December 16 took 20 to 33 minutes each, 27 on average,
+  not the "about 20" said before.
 
 ## December 27, 2026: follow-ups to the three measurements
 
@@ -101,7 +118,8 @@ Open, for the user to decide:
 
   The 10 GPU-minutes for the check are closed, and nothing more is approved. The
   training protocol now names the corrected arm and `HeldSteps`.
-- **Repeats of finished closed-loop runs on the corrected arm.** A finished run
+- (Prepared on December 28, above. The runs still need approval.)
+  **Repeats of finished closed-loop runs on the corrected arm.** A finished run
   took 20 minutes of GPU time on average. The recorder's launcher always picks
   the default arm, and the planned paths start where the old arm sagged to, so
   both need work first.

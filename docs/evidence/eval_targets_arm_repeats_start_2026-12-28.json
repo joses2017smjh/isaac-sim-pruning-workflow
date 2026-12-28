@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "robot": "light_frames_v1",
+  "scope": "Repeats of finished runs on the corrected arm (docs/EVAL_PROTOCOL_ARM_REPEATS_2026-12-28.md). Same spurs, same settings, another arm: not new geometry, not a success rate, never pooled with runs of the old arm. Previews: the recorder stops after the start, and nothing is commanded.",
+  "selection_rule": "First tree1 15004, a smoke run that is never scored: the recorder has not run this arm with its cameras. Then tree1 19145, the spur part 2 of the rule chose. Its five recorded runs were refused at the start, so the start decides its result. Entries copied from docs/evidence/eval_targets_fresh_closures_hold_tree1_2026-12-16.json (without the planned orientation, which a preview does not use) and docs/evidence/eval_targets_tree1_listed_2026-09-23.json.",
+  "seed": null,
+  "derived_from": [
+    "docs/evidence/eval_targets_fresh_closures_hold_tree1_2026-12-16.json",
+    "docs/evidence/eval_targets_tree1_listed_2026-09-23.json"
+  ],
+  "targets": [
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 15004,
+      "max_radius_m": 0.006705059199213658,
+      "length_m": 0.04906715878566724,
+      "axis": [
+        -0.6428618632212191,
+        -0.24785591628383538,
+        0.7247731159327327
+      ],
+      "source_center_m": [
+        -2.1508416732152305,
+        -0.4228489409416873,
+        1.1354093040215787
+      ],
+      "list_part": "smoke"
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 19145,
+      "max_radius_m": 0.008723751864361673,
+      "length_m": 0.100631027014637,
+      "axis": [
+        0.9018868341060617,
+        -0.3187122548701885,
+        0.2915864143983824
+      ],
+      "source_center_m": [
+        2.0084596641925203,
+        -0.5731301644935585,
+        1.6648020016272083
+      ],
+      "list_part": "repeat"
+    }
+  ],
+  "target_count": 2
+}
