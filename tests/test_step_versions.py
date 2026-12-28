@@ -153,3 +153,23 @@ def test_an_expectation_holds_only_where_it_was_measured(tmp_path):
     assert document["expectations"]["E2_held"]["measured_at_copies"] == [16]
     with pytest.raises(SystemExit):
         scorer.main(["--batch-dir", str(batch), "--output", str(tmp_path / "out.json")])
+
+
+def test_the_committed_job_says_what_the_result_quotes():
+    document = json.loads((ROOT / "docs/evidence/step_versions_2026-12-27.json").read_text())
+    found = {int(count): report for count, report in document["rung_reports"].items()}
+    assert document["copies_with_a_report"] == [1, 16, 64, 256]
+    assert all(report["ok"] and not report["soft_failures"] for report in found.values())
+    # The committed outcomes are what the scorer says of the committed reports, against the committed predictions.
+    outcomes = scorer.compare(found, PREDICTIONS)
+    assert {name: entry["outcome"] for name, entry in outcomes.items()} == dict.fromkeys(outcomes, "held")
+    assert outcomes == document["expectations"]
+    for key in scorer.VERSIONS.values():
+        response = found[256][key]
+        assert (response["commanded_and_followed_their_own_command"], response["commanded"]) == (224, 224)
+        assert (response["uncommanded_and_left_alone"], response["uncommanded"]) == (32, 32)
+    # The simulator's own masses agree with the torques that earlier runs recorded.
+    for report in found.values():
+        masses = report["body_mass"]["kg_first_copy"]
+        assert {masses[name] for name in PREDICTIONS["massless_frames"]} == {1.0}
+        assert report["body_mass"]["same_in_every_copy"]

@@ -38,7 +38,7 @@ minutes each, no resubmission, nothing scored.
 The two jobs used 33 min 28 s of the 70 minutes reserved, and nothing more is
 approved. Left open:
 
-- Whether each copy gets its own command, and whether the shares hold at 16,
+- (Answered that evening, below.) Whether each copy gets its own command, and whether the shares hold at 16,
   64 and 256 copies. The profiler is replaced and off by default, and the
   check now waits for rest between patterns. It needs a new protocol and a
   new approval.
@@ -58,14 +58,25 @@ one of up to 35, no resubmission, nothing scored.
   ran as job `22543879`, 27 minutes. 40 of the 57 spurs started, none was
   refused, 36 previews are usable. That makes 81 usable previews of
   never-recorded spurs. 17 of the list were not reached.
-- [Two step versions through the runner](MEASUREMENT_STEP_VERSIONS_2026-12-27.md),
-  job `22543978`.
+- [Two step versions through the runner](MEASUREMENT_STEP_VERSIONS_2026-12-27.md#result--december-27-2026)
+  ran as job `22543978`, 21 minutes, at 1, 16, 64 and 256 copies. Every copy
+  follows its own command. The new version covers a whole step where the old one
+  covers a fifth to a quarter, and swings up to 3.5 mm after a stop. All eight
+  expectations held. The old version is still the default.
 - **The simulated arm is about 8 kg too heavy at the wrist**, in every recorded
   run ([finding](FINDING_EXTRA_ARM_MASS_2026-12-27.md)). Eight frames without a
   mass were imported as bodies and got 1 kg each.
 
-Open, for the user to decide: whether to import a corrected robot, and which
-runs should use it.
+The two jobs used 48 min 21 s of the 65 minutes reserved, and nothing more is
+approved.
+
+Open, for the user to decide:
+
+- Whether to import a corrected robot, and which runs should use it.
+- Which step version to train with. The swing after a stop depends on the
+  mass, so the robot comes first.
+- A one-mesh tree for the training environment, and its build time.
+- The 17 clear and visible spurs the third sweep did not reach.
 
 ## December 26, 2026, evening: three measurements run
 

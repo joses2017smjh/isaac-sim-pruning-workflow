@@ -242,6 +242,15 @@ Hard gate: do not report a learned policy without scripted and oracle baselines.
       each copy gets its own command. Most of the build time is the ToF
       sensors loading each copy's identical tree again; a one-mesh tree is
       the thing to try.
+      **Answered the same evening (job `22543978`), at 1 to 256 copies:** every
+      copy follows its own command. A second step version, which adds each
+      step to the last target, covers a whole step and swings up to 3.5 mm
+      after a stop; the first is still the default
+      ([result](MEASUREMENT_STEP_VERSIONS_2026-12-27.md#result--december-27-2026)).
+      Before training: decide whether to correct the simulated arm, which is
+      about 8 kg too heavy at the wrist
+      ([finding](FINDING_EXTRA_ARM_MASS_2026-12-27.md)), and then which step
+      version to use.
 - [ ] Evaluate a native Lab 3 port before adding further compatibility shims.
       The current pinned-stack smoke passes with the existing surface shims;
       it is not evidence of compatibility with arbitrary future Lab releases.

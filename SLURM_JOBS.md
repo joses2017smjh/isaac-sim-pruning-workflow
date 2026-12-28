@@ -1213,8 +1213,9 @@ minutes each, no resubmission, nothing scored.
 ### A third preview sweep and a second step-response job (December 27, evening)
 
 The user approved both on December 27: one job of up to 30 GPU-minutes and one
-of up to 35, no resubmission, nothing scored.
+of up to 35, no resubmission, nothing scored. They used 48 min 21 s.
 
 | Job | What | Outcome |
 |---|---|---|
 | `22543879` | [Third preview sweep](docs/MEASUREMENT_PREVIEW_SWEEP_3_2026-12-27.md): the 57 spurs left that are clear and visible in the model, code `2fef302`, batch `artifacts/preview_sweep/preview-sweep-3-20261227` | Ran 27 min 5 s on `cn-gpu6` (RTX 8000), 18:56 to 19:23. 40 of the 57 started, none refused, **40 previews at about 40 s each, 36 usable**. The time stopped it. [Result](docs/MEASUREMENT_PREVIEW_SWEEP_3_2026-12-27.md#result--december-27-2026), [summary](docs/evidence/preview_sweep_summary_3_2026-12-27.json) |
+| `22543978` | [Two step versions](docs/MEASUREMENT_STEP_VERSIONS_2026-12-27.md) through the runner's interface at 1, 16, 64 and 256 copies, no profiler, code `c4b5553`, batch `artifacts/env_speed/step-versions-20261227` | Ran 21 min 16 s on `cn-gpu6` (RTX 8000), 19:23 to 19:44. All four counts finished. **Every copy follows its own command**, all 8 expectations held. [Result](docs/MEASUREMENT_STEP_VERSIONS_2026-12-27.md#result--december-27-2026), [evidence](docs/evidence/step_versions_2026-12-27.json) |

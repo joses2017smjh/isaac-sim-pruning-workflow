@@ -34,8 +34,12 @@ angles. The torque depends on what the arm weighs.
 Fitted freely, the mass comes out at **1.0000 kg per frame** in all 996 recorded
 torques ([evidence](evidence/arm_mass_from_records_2026-12-27.json)). The frames
 sit close together, so the torque fixes what they weigh together. That they
-share it equally is the simulator's default. The job that is waiting now
-([protocol](MEASUREMENT_STEP_VERSIONS_2026-12-27.md)) reads each one.
+share it equally is the simulator's default.
+
+**Read directly the same evening:** job `22543978`
+([result](MEASUREMENT_STEP_VERSIONS_2026-12-27.md#result--december-27-2026))
+asked the simulator for each link's mass. All eight frames weigh 1 kg. This
+finding was committed before that job read them.
 
 A second check gives the same answer. When only the joint drives hold the arm,
 it sags from its commanded start pose. The tool was recorded 63 mm lower. The
@@ -44,7 +48,7 @@ model says 63 mm with the extra mass and 33 mm without.
 ## What it changes, and what it does not
 
 - **The arm is slower to follow.** The model puts the inertia at the shoulder
-  and elbow at about twice what it should be. This is part of why the tool
+  and elbow at more than twice what it should be. This is part of why the tool
   covered so little of each step, but not the main part. Without the extra mass
   the default step version would still settle at 0.19 to 0.26 of a step.
 - **The arm starts about 30 mm lower than it should.** By the planner's own

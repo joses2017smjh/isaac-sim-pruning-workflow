@@ -117,3 +117,68 @@ A40 and may take longer on another card.
 The user approved this on December 27: one job of up to 35 GPU-minutes, both
 versions, 1 to 256 copies, no profiler. It is not resubmitted, nothing is
 scored as a policy, and minutes it does not use are approved for nothing else.
+
+## Result — December 27, 2026
+
+Job `22543978` ran on one RTX 8000 (`cn-gpu6`) from the frozen `c4b5553`
+snapshot, from 19:23 to 19:44 (21 min 16 s of the 35 reserved). All four
+copy counts finished and no part failed. The
+[evidence](evidence/step_versions_2026-12-27.json) (sha256 `a5c9a48b…`) was
+written by `tools/score_step_versions.py`. The job is not resubmitted.
+
+**Every copy follows its own command, with both versions.**
+
+| Copies | `StepActions`: commanded copies on their own line | Left alone and still | `HeldSteps`: commanded | Left alone and still |
+|---|---|---|---|---|
+| 1 | 7 of 7 | 1 of 1 | 7 of 7 | 1 of 1 |
+| 16 | 14 of 14 | 2 of 2 | 14 of 14 | 2 of 2 |
+| 64 | 56 of 56 | 8 of 8 | 56 of 56 | 8 of 8 |
+| 256 | 224 of 224 | 32 of 32 | 224 of 224 | 32 of 32 |
+
+A copy without a command moved at most 0.03 mm at 16 copies and more. This
+is the question the first job's crash left open. The 16-copy build that crashed
+then finished here, without a profiler.
+
+**All eight expectations held.** They were committed before the job.
+
+| Share of a step, last third of the out leg | `StepActions` expected | measured | `HeldSteps` expected | measured |
+|---|---|---|---|---|
+| x | 0.18 to 0.19 | 0.19 to 0.20 | 0.99 to 1.00 | 0.99 to 1.00 |
+| y | 0.23 | 0.24 | 1.15 | 1.15 |
+| z | 0.22 | 0.22 | 1.21 | 1.22 to 1.23 |
+
+The largest miss of a share was 0.012 for `StepActions` and 0.016 for
+`HeldSteps`. The measured figures are medians over the copies of each pattern at
+16, 64 and 256 copies, both directions.
+
+| mm after the command is zero | `StepActions` expected | measured | `HeldSteps` expected | measured | `HeldSteps` swing back, expected | measured |
+|---|---|---|---|---|---|---|
+| x | 0.4 | 0.4 | 2.7 to 2.8 | 2.5 to 2.6 | 0.0 | 0.0 |
+| y | 1.8 | 2.0 | 4.1 | 4.0 to 4.1 | 2.3 | 2.6 |
+| z | 1.9 | 2.1 | 4.8 | 5.0 | 3.0 | 3.5 |
+
+- **`HeldSteps` reaches the speed the step size was chosen for:** 4 cm/s, about
+  five times what `StepActions` gives. On y and z it runs 15 to 22% faster than
+  commanded for a while.
+- **It pays for that at the stop.** The tool goes on for up to 5 mm, swings
+  back by about 2.6 mm on y and 3.5 mm on z, and the slowest copy needed 56
+  of the 60 steps, 0.9 s, to come to rest. The model had the swing smaller
+  and the stop on y sooner (0.6 s, and it took 0.8). Neither had a tolerance.
+- **The eight frames weigh 1 kg each** in all four processes, as
+  [the recorded torques](FINDING_EXTRA_ARM_MASS_2026-12-27.md) had already said.
+  A ninth, `ur5e__base_link`, does too, and is fixed to the world.
+- **Under the noise of an untrained policy** `StepActions` moved the tool
+  0.04 to 0.05 of each step along its command and `HeldSteps` 0.17 to 0.21. The furthest
+  any copy got from its start in ten iterations was 21 mm and 95 mm. So
+  an untrained policy covers more ground with `HeldSteps`. Near wood that would be
+  a risk as well as a gain, and it was not tried.
+- **No episode ended,** so what either version does at a reset is still tested on
+  a CPU only.
+- **Building took longer on this card:** 47, 178 and 768 s for 16, 64 and 256
+  copies, against 31, 120 and 476 s on an A40.
+
+### What follows from it
+
+`StepActions` stays the default. The choice between them should wait for the
+arm's mass. The swing of `HeldSteps` is mostly the extra 8 kg by the model: 0.6 mm
+on z without it, not 3 mm. That is a prediction for an arm nobody has run.
