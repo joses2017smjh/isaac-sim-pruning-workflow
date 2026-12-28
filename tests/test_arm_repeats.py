@@ -505,6 +505,7 @@ def test_only_registered_repeats_are_scored(tools, tmp_path, monkeypatch):
     "contact,visible,rest_z,start,verdict,fits",
     [
         (60.0, None, 0.0301, "refused_at_start", "unchanged", False),
+        (60.0, None, 0.0102, "refused_at_start", "unchanged", False),  # held off its rest pose by the wood
         (0.0, False, 0.0301, "not_visible_at_start", "changed", True),
         (0.0, True, 0.0301, "clear", "changed", False),
         (0.0, False, 0.0, None, "not_measured", None),

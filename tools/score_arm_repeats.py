@@ -6,7 +6,7 @@ Each repeat is compared with the recorded runs of the same setting on the same s
   unchanged     same outcome, same reason for stopping, same grader checks failed
   changed       anything else
   not_measured  no finished run, another configuration than the plan's, or an arm that did not rest where the
-                corrected one does
+                corrected one does. An arm refused at the start leans on wood, so it is told by its file instead
 
 A spur whose recorded runs were all refused at the start, for touching wood before the arm moved, is repeated as a
 preview (--preview-dir): the recorder stops after the start, and the start decides. Refused again is unchanged.
@@ -105,7 +105,9 @@ def score_run(plan, index, output, originals, forecast_unit):
     out = {**base, "end": end, "arm": arm, "configuration_matches": configured, "numbers": grade_numbers(grade)}
     # What the tracker said last. A planned approach whose jaw hides too much of the spur ends as jaw_mask_occluded.
     out["last_tracker_state"] = ((report.get("final_live_vision") or {}).get("measurement") or {}).get("state")
-    if end["outcome"] == "runtime_failure" or not configured or not arm["ok"]:
+    # Wood that stops an arm at the start also moves it off its rest pose. The robot's file then says which arm it was.
+    arm_known = arm["ok"] or end["outcome"] == "refused_at_start"
+    if end["outcome"] == "runtime_failure" or not configured or not arm_known:
         return {**out, "verdict": "not_measured", "why": "the run, its configuration or its arm is not the planned one"}
     same = plan_tool.end_of(end) == plan_tool.end_of(originals[0])
     fits = plan_tool.agrees_with_record(forecast_unit["new"]["expected"], [end["stopped_reason"]])
@@ -134,9 +136,9 @@ def score_preview(plan, row, output, originals, forecast_unit):
     configured = robot_matches(report.get("provenance") or {}, row["robot"])
     seen = ((report.get("vision_initialization") or {}).get("visibility") or {}).get("visible")
     out = {**base, "arm": arm, "configuration_matches": configured, "startup_contact_n": force, "spur_visible": seen}
-    if force is None or not configured or not arm["ok"]:
+    refused = force is not None and force > plan_tool.START_CONTACT_LIMIT_N
+    if force is None or not configured or not (arm["ok"] or refused):
         return {**out, "verdict": "not_measured", "why": "no start was recorded, or not with the planned arm"}
-    refused = force > plan_tool.START_CONTACT_LIMIT_N
     if not refused and seen is None:
         return {**out, "verdict": "changed", "why": "the arm starts; the camera's view of the spur was not recorded"}
     now = "refused_at_start" if refused else "clear" if seen else "not_visible_at_start"

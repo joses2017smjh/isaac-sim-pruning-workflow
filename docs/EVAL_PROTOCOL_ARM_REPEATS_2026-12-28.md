@@ -206,3 +206,20 @@ on the four spurs I tried, within 0.00002 mm.
 The job is limited to 10 minutes
 ([register](evidence/eval_targets_arm_repeats_start_2026-12-28.json)). The other four
 repeats are full runs, as registered.
+
+## Correction to the scorer — December 28, 2026, before any run
+
+I ran the scorer on five recordings of the old arm. It counts none of them, as it
+should. But it would also have thrown out a valid result. Wood that stops an arm at
+the start also holds it off its rest pose. On tree1 19145 the old arm sat 21 mm from
+where it usually rests. So a corrected arm that is refused again could not have
+passed the 3 mm check, and the verdict would have been *not measured* instead of
+*unchanged*.
+
+**The change:** for a start refused by contact, the robot's file says which arm it
+was: its name and asset id, with the file hashes frozen in the plan. Every other run
+still has to rest within 3 mm of the corrected arm's pose.
+
+One of the five recorded runs on tree1 19145 used another tracker. The scorer compares
+with the four that share the repeat's setting. All five were refused before any
+tracker ran.
