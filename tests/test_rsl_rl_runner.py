@@ -478,3 +478,115 @@ def test_each_round_starts_from_rest_even_when_a_zero_output_lets_the_tool_coast
     # The first step covers little and the last ones more: the response has a lag, and the series shows it.
     series = rested["patterns"]["+x"]["ratio_per_step_median_copy"]
     assert series[0] < 0.1 < series[29]
+
+
+def _held(copies, **settings):
+    actions = runner.HeldSteps(control_dt_s=1.0 / 60.0, **settings)
+    return actions, torch.tensor([[1.0, 0.0, 0.0, 0.0]]).expand(copies, 4)
+
+
+def _pose(position):
+    return torch.cat((position, torch.tensor([[1.0, 0.0, 0.0, 0.0]]).expand(len(position), 4)), dim=-1)
+
+
+def test_a_held_step_is_added_to_the_last_target_and_a_zero_output_holds_it():
+    actions, held = _held(1, brake_s=0.0)
+    still = torch.zeros((1, 3))
+    out = torch.tensor([[1.0, 0.0, 0.0]])
+    ahead = [float(actions.command(out, _pose(still), held)[0, 0]) for _ in range(12)]
+    step = actions.max_step_m
+    # Two steps from the measured position, then the target moves on although the tool does not.
+    assert ahead[:4] == pytest.approx([step, step, 2 * step, 3 * step])
+    # It never gets further ahead than the reach, however long the tool is held up.
+    assert ahead[-1] == pytest.approx(0.005) and max(ahead) <= 0.005 + 1e-9
+    # A zero output keeps the target where it is, so a tool that is short of it is still pulled there.
+    after = actions.command(torch.zeros((1, 3)), _pose(still + torch.tensor([[0.002, 0.0, 0.0]])), held)
+    assert float(after[0, 0]) == pytest.approx(0.005)
+    assert torch.equal(after[:, 3:], held)
+    with pytest.raises(ValueError, match="3 policy outputs"):
+        actions.command(torch.zeros((1, 7)), _pose(still), held)
+    with pytest.raises(ValueError, match="at least one step"):
+        runner.HeldSteps(control_dt_s=1.0 / 60.0, reach_m=0.0001)
+
+
+def test_the_brake_pulls_back_on_a_tool_that_is_faster_than_commanded_and_stays_inside_the_reach():
+    actions, held = _held(1)
+    zero = torch.zeros((1, 3))
+    for index in range(3):  # the tool moves 0.5 mm a step, 30 mm/s, and nothing is commanded
+        command = actions.command(zero, _pose(torch.tensor([[0.0005 * index, 0.0, 0.0]])), held)
+    # Target where the second command found the tool, 0.5 mm back; braking 0.05 s * 30 mm/s = 1.5 mm more.
+    assert float(command[0, 0]) - 0.001 == pytest.approx(-0.0005 - 0.0015, abs=1e-7)
+    fast = actions.command(zero, _pose(torch.tensor([[0.5, 0.0, 0.0]])), held)
+    assert float((fast[0, :3] - torch.tensor([0.5, 0.0, 0.0])).norm()) == pytest.approx(0.005, abs=1e-6)
+
+
+def test_a_copy_whose_episode_ended_forgets_its_target_even_if_the_first_pose_read_is_the_old_one(monkeypatch, check):
+    class Stale(check.StandInEnv):
+        """The first pose read after a reset is the old episode's, as it could be in a simulator."""
+
+        old = None
+
+        def _control_tool_pose_b(self):
+            pose = super()._control_tool_pose_b()
+            if self.old is not None:
+                pose = torch.where(self.old[0].unsqueeze(-1), self.old[1], pose)
+            return pose
+
+        def step(self, command):
+            before = super()._control_tool_pose_b()
+            result = super().step(command)
+            ended = result[2] | result[3]
+            self.old = (ended, before) if bool(ended.any()) else None
+            return result
+
+    env = Stale(3, max_episode_length=6, reach_m=0.0)
+    vector = _plain_interface(monkeypatch, env)
+    vector.actions = runner.HeldSteps(control_dt_s=env.step_dt, brake_s=0.0)
+    for _ in range(6):
+        vector.step(torch.ones((3, 3)))
+    assert vector.actions.age.tolist() == [0, 0, 0]  # every copy ran out of time and was put back
+    vector.step(torch.ones((3, 3)))  # built on the old pose, whatever the version
+    fresh = env.position.clone()
+    vector.step(torch.ones((3, 3)))
+    # From the second command on the target is the new episode's: one step from the tool, none of the old one left.
+    torch.testing.assert_close(env.commands[-1][:, :3], fresh + vector.actions.max_step_m)
+    # Only the copies that ended forget theirs.
+    vector.actions.restart(torch.tensor([True, False, False]))
+    assert vector.actions.age.tolist() == [0, 2, 2]
+
+
+def test_the_default_step_version_is_the_old_one(monkeypatch, check):
+    assert type(_plain_interface(monkeypatch, _still(check, 2)).actions) is runner.StepActions
+
+
+def test_the_stop_leg_says_how_far_the_tool_goes_after_its_command_is_zero(monkeypatch, check):
+    class Coasting(check.StandInEnv):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            self.speed = torch.zeros_like(self.position)
+
+        def step(self, command):
+            self.speed = 0.9 * self.speed + 0.03 * (command[:, :3] - self.position)
+            moved = command.clone()
+            moved[:, :3] = self.position + self.speed
+            return super().step(moved)
+
+    env = Coasting(8, max_episode_length=10**9, reach_m=0.0)
+    report = runner.step_response(_plain_interface(monkeypatch, env), leg_steps=60, stop_steps=80)
+    assert (report["actions"], report["stop_steps"]) == ("StepActions", 80)
+    entry = report["patterns"]["+x"]
+    series = entry["ratio_per_step_median_copy"]
+    assert len(series) == 200
+    # The speed left at the end of the back leg, 0.9 of it kept each step, is run out after the zero.
+    speed_m = series[119] * runner.StepActions(env.step_dt).max_step_m
+    assert entry["after_zero_m"]["median"] == pytest.approx(speed_m * 0.9 / 0.1, rel=0.01)
+    assert entry["swing_back_m"]["max"] < 1e-6
+    # 0.3 of the limit falls below 0.05 of it after 17 steps at 0.9 a step.
+    assert 15 <= entry["steps_to_stop"]["median"] <= 19
+    # The two legs are read as before: the stop leg is in none of their figures.
+    plain = runner.step_response(
+        _plain_interface(monkeypatch, Coasting(8, max_episode_length=10**9, reach_m=0.0)), leg_steps=60
+    )
+    for key in ("ratio_net_out", "ratio_net_back", "return_error_m"):
+        assert plain["patterns"]["+x"][key]["median"] == pytest.approx(entry[key]["median"], abs=1e-5)
+    assert "after_zero_m" not in plain["patterns"]["+x"]

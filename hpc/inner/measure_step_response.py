@@ -1,15 +1,19 @@
 """Command known steps through the runner's interface and record how the tool follows. Nothing is kept.
 
-One process, one number of copies, the task's tree scene. Three parts, each written to the report as it ends:
+One process, one number of copies, the task's tree scene. Each part is written to the report as it ends:
 
   construct      Building the copies. With PRUNING_SPEED_PROFILE_BUILD=1 a second thread samples the main
                  thread's stack while it runs (sim.build_profile), and the samples say where the seconds
                  went. Off by default: in job 22542736 an earlier profiler crashed the build it was watching.
-  step_response  policies.rsl_rl_runner.step_response: a different known step per copy, out and back, through
-                 the interface the runner uses (PruningVecEnv). The first steps whose result is recorded.
+  step_response  policies.rsl_rl_runner.step_response: a different known step per copy, out, back, and then
+                 nothing, through the interface the runner uses (PruningVecEnv). StepActions, the default: each
+                 step is added to the measured position.
+  step_response_held   the same with HeldSteps: each step is added to the last target.
   iterations     PRUNING_SPEED_ITERATIONS iterations of rsl_rl's PPO with the tool's position read before and
-                 after every control step (MotionRecorder). The timing here includes that reading, so it is
-                 not set beside the timing of job 22526655.
+                 after every control step (MotionRecorder), with StepActions. The timing here includes that
+                 reading, so it is not set beside the timing of job 22526655.
+  iterations_held      the same with HeldSteps, and a new, untrained policy.
+  body_mass      The mass the simulator gives each link of the first copy, read after everything else is written.
 
 A part that raises is written down with its traceback, under ``errors``, and the next part still runs. The
 job is not repeated, and one part's fault should not cost the others. ``ok`` says the process got to its end;
@@ -21,6 +25,7 @@ by every copy. tools/run_env_speed_ladder.py starts one of these per rung.
 
   PRUNING_SPEED_COPIES       how many copies of the environment
   PRUNING_SPEED_LEG_STEPS    control steps of each leg of the step response
+  PRUNING_SPEED_STOP_STEPS   control steps with a zero output after the two legs
   PRUNING_SPEED_ITERATIONS   PPO iterations
   PRUNING_SPEED_PROFILE_BUILD  1 to sample the build's stack; build_stacks.jsonl is written beside the report
   BENCH_OUT                  where the JSON report goes
@@ -44,10 +49,11 @@ STACK_INTERVAL_S = 0.25
 
 copies = int(os.environ["PRUNING_SPEED_COPIES"])
 leg_steps = int(os.environ["PRUNING_SPEED_LEG_STEPS"])
+stop_steps = int(os.environ["PRUNING_SPEED_STOP_STEPS"])
 iterations = int(os.environ["PRUNING_SPEED_ITERATIONS"])
 profile_build = os.environ.get("PRUNING_SPEED_PROFILE_BUILD") == "1"
-if copies < 1 or leg_steps < 3 or iterations < 1:
-    raise SystemExit("PRUNING_SPEED_COPIES and PRUNING_SPEED_ITERATIONS must be >= 1, PRUNING_SPEED_LEG_STEPS >= 3")
+if copies < 1 or leg_steps < 3 or stop_steps < 1 or iterations < 1:
+    raise SystemExit("PRUNING_SPEED_LEG_STEPS must be >= 3; COPIES, STOP_STEPS and ITERATIONS must be >= 1")
 
 report: dict = {
     "ok": False,
@@ -59,6 +65,7 @@ report: dict = {
     "scene": "tree",
     "observation_variant": "B_tof",
     "leg_steps": leg_steps,
+    "stop_steps": stop_steps,
     "iterations_requested": iterations,
     "robot_base_height_m": BASE_HEIGHT_M,
     "job_id": os.environ.get("SLURM_JOB_ID"),
@@ -114,7 +121,13 @@ try:
 
     import torch
 
-    from isaaclab_pruning.policies.rsl_rl_runner import PruningVecEnv, step_response, timed_iterations
+    from isaaclab_pruning.policies.rsl_rl_runner import (
+        HeldSteps,
+        PruningVecEnv,
+        StepActions,
+        step_response,
+        timed_iterations,
+    )
     from isaaclab_pruning.sim import build_profile
     from isaaclab_pruning.sim.lab3_compat import apply as apply_lab3
     from isaaclab_pruning.sim.lab3_compat import as_torch
@@ -180,24 +193,44 @@ try:
             "first_quaternion_xyzw": [float(value) for value in root[0, 3:7]],
         }
 
+    # The version the runner has now, then the new one. Every part starts with a version that remembers nothing.
+    versions = (("", StepActions), ("_held", HeldSteps))
+
     # ---- step response: known steps, and what the tool did with each
-    report["phase"] = "step_response"
-    _flush()
-    try:
-        report["step_response"] = step_response(vector, leg_steps)
-        _synchronize()
-    except Exception as error:  # noqa: BLE001 - written down; the iterations still run
-        _soft("step_response", error)
-    _flush()
+    for suffix, version in versions:
+        part = "step_response" + suffix
+        report["phase"] = part
+        _flush()
+        try:
+            vector.actions = version(control_dt_s=float(env.step_dt))
+            report[part] = step_response(vector, leg_steps, stop_steps=stop_steps)
+            _synchronize()
+        except Exception as error:  # noqa: BLE001 - written down; the parts after it still run
+            _soft(part, error)
+        _flush()
 
     # ---- iterations: rsl_rl's own loop, with the tool's motion recorded
-    report["phase"] = "iterations"
-    _flush()
-    try:
-        if torch.cuda.is_available():
-            torch.cuda.reset_peak_memory_stats()
-        report["iterations"] = timed_iterations(vector, iterations, _synchronize, motion=True)
+    if torch.cuda.is_available():
+        torch.cuda.reset_peak_memory_stats()
+    for suffix, version in versions:
+        part = "iterations" + suffix
+        report["phase"] = part
         _flush()
+        try:
+            vector.actions = version(control_dt_s=float(env.step_dt))
+            measured = report[part] = timed_iterations(vector, iterations, _synchronize, motion=True)
+            _flush()
+            if not (
+                measured.get("count") == iterations
+                and measured.get("control_steps") == measured.get("steps_per_copy_per_iteration", 0) * iterations
+                and measured.get("parameters_finite")
+                and not measured.get("checkpoint_written")
+                and "motion" in measured
+            ):
+                report["soft_failures"].append(part)
+        except Exception as error:  # noqa: BLE001 - written down beside what the earlier parts measured
+            _soft(part, error)
+    if "iterations" in report:
         measured = report["iterations"]
         # The ladder's driver reads these names from every rung.
         report["timed"] = {
@@ -208,16 +241,6 @@ try:
             "episodes_ended": measured.get("episodes_ended"),
             "includes": "the policy's forward pass, the PPO update, and reading the tool's pose twice a step",
         }
-        if not (
-            measured.get("count") == iterations
-            and measured.get("control_steps") == measured.get("steps_per_copy_per_iteration", 0) * iterations
-            and measured.get("parameters_finite")
-            and not measured.get("checkpoint_written")
-            and "motion" in measured
-        ):
-            report["soft_failures"].append("iterations")
-    except Exception as error:  # noqa: BLE001 - written down beside what the earlier parts measured
-        _soft("iterations", error)
     if torch.cuda.is_available():
         free_bytes, total_bytes = torch.cuda.mem_get_info()
         report["gpu"] = {
@@ -228,8 +251,15 @@ try:
         }
     report["phase"] = "done"
     report["ok"] = True
-    # Kit's close path may end the interpreter: write the result before any cleanup.
+    # Kit's close path may end the interpreter: write the result before any cleanup, and before the last reading.
     _flush()
+    with contextlib.suppress(Exception):
+        masses = as_torch(env.robot.data.body_mass)
+        report["body_mass"] = {
+            "kg_first_copy": dict(zip(env.robot.body_names, [float(value) for value in masses[0]], strict=True)),
+            "same_in_every_copy": bool((masses - masses[0]).abs().max() < 1e-6),
+        }
+        _flush()
     print(_text(), flush=True)
     env.close()
 except Exception as error:  # noqa: BLE001 - the failure is the result; keep it beside the phase it happened in.

@@ -40,6 +40,7 @@ RUNG_SETTINGS = (
     ("hold_steps", "PRUNING_SPEED_HOLD_STEPS"),
     ("iterations", "PRUNING_SPEED_ITERATIONS"),
     ("leg_steps", "PRUNING_SPEED_LEG_STEPS"),
+    ("stop_steps", "PRUNING_SPEED_STOP_STEPS"),
     ("profile_build", "PRUNING_SPEED_PROFILE_BUILD"),
 )
 
@@ -125,6 +126,8 @@ def climb(batch, end_unix_s, *, clock=time.time, run=launch, environment=None):
         hold = report.get("hold") or {}
         response = report.get("step_response") or {}
         motion = (report.get("iterations") or {}).get("motion") or {}
+        held = report.get("step_response_held") or {}
+        held_motion = (report.get("iterations_held") or {}).get("motion") or {}
         document["rungs"].append(
             {
                 "index": index,
@@ -153,6 +156,10 @@ def climb(batch, end_unix_s, *, clock=time.time, run=launch, environment=None):
                 "step_orientation_held": response.get("orientation_held"),
                 "step_ratio_net_out": (response.get("ratio_net_out_all_commanded") or {}).get("median"),
                 "motion_along_ratio": motion.get("along_ratio_median_iteration"),
+                "held_applied_in_every_copy": held.get("applied_in_every_copy"),
+                "held_orientation_held": held.get("orientation_held"),
+                "held_ratio_net_out": (held.get("ratio_net_out_all_commanded") or {}).get("median"),
+                "held_motion_along_ratio": held_motion.get("along_ratio_median_iteration"),
                 "build_profile_samples": (report.get("build_profile") or {}).get("samples"),
             }
         )

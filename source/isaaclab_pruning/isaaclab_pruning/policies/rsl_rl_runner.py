@@ -9,6 +9,8 @@ to check on a CPU:
   StepActions     what a policy's output means. The environment's own action is an absolute tool pose with a
                   unit quaternion, which a Gaussian policy cannot emit. The policy gives a Cartesian step
                   instead, bounded to the scripted approach's speed, and the orientation is held.
+  HeldSteps       the same policy output, added to the last target instead of the measured position, so the tool
+                  can reach the commanded speed and a zero output holds it. Not the default.
   PruningVecEnv   rsl_rl's vectorised-environment interface over the environment.
 
 ``build_runner`` puts them together. ``hold_check``, ``step_response`` and ``timed_iterations`` are the
@@ -64,6 +66,9 @@ STEP_ZERO_COPY_BOUND_M = 0.001
 #: Before each round ``step_response`` commands nothing until no copy moves more than this in a control step. In
 #: job 22542736 it did not wait, and at one copy each pattern began while the tool still coasted from the last.
 SETTLED_M_PER_STEP = 2.0e-6
+#: A copy counts as stopped, after its command goes to zero, once it moves less than this share of the step limit in
+#: a control step and never more again within the leg: 2 mm/s at a limit of 40 mm/s.
+STOPPED_SHARE_OF_LIMIT = 0.05
 #: Settings of the skrl file whose numbers are carried over, and where each goes.
 CARRIED = {
     "agent.rollouts": "num_steps_per_env",
@@ -247,6 +252,67 @@ class StepActions:
         return torch.cat((tool_pose_b_wxyz[:, :3] + step, held_quaternion_wxyz), dim=-1)
 
 
+def _within(vector, length):
+    """``vector`` scaled down, per copy, to at most ``length``."""
+    size = torch.linalg.vector_norm(vector, dim=-1, keepdim=True)
+    return vector * (length / size.clamp(min=1e-12)).clamp(max=1.0)
+
+
+class HeldSteps:
+    """A policy output as a step of a target the tool is held to, with the orientation held.
+
+    ``StepActions`` aims one step ahead of the measured position, every step. The joint drives then never have more
+    than one step of error to push with: at one copy the tool settled at a fifth to a quarter of each step, and a zero
+    output let it coast (job 22542736). Here the step is added to the last target. The pose sent is
+
+        measured + within(reach, target - measured + brake_s * (commanded speed - measured speed))
+
+    and the target itself is kept within ``reach_m`` of the tool, so a tool that is stopped by something is never
+    commanded further ahead than that. The second term is there because the arm is lightly damped: a held target
+    alone made a model of it swing past the stopping point. ``brake_s`` is the drives' own damping over their
+    stiffness (40 / 800 s), which adds that damping once more, against the commanded speed. The model, and what it says
+    about other values, is tools/model_step_response.py.
+
+    It is for an arm that lags its target. A tool that jumped straight to every command would be thrown about by the
+    second term, inside the reach.
+
+    The target is a state the policy does not see: at most ``reach_m`` of it. The first two commands of an episode are
+    ``StepActions``'s, because the pose read right after a reset may still be the old episode's.
+    """
+
+    def __init__(self, control_dt_s, max_speed_m_s=SCRIPTED_APPROACH_SPEED_M_S, reach_m=0.005, brake_s=0.05):
+        self.control_dt_s, self.max_speed_m_s = float(control_dt_s), float(max_speed_m_s)
+        self.reach_m, self.brake_s = float(reach_m), float(brake_s)
+        if self.reach_m < self.max_step_m:
+            raise ValueError("the reach must be at least one step")
+        self.target = self.previous = self.age = None
+
+    @property
+    def max_step_m(self) -> float:
+        return self.max_speed_m_s * self.control_dt_s
+
+    def restart(self, ended):
+        """Forget the target of every copy whose episode ended."""
+        if self.age is not None:
+            self.age = torch.where(ended, torch.zeros_like(self.age), self.age)
+
+    def command(self, policy_output, tool_pose_b_wxyz, held_quaternion_wxyz):
+        """The environment's action: the held target's pose and the held orientation, as xyz + wxyz."""
+        if policy_output.shape[-1] != ACTION_SIZE:
+            raise ValueError(f"expected {ACTION_SIZE} policy outputs per copy, got {policy_output.shape[-1]}")
+        measured = tool_pose_b_wxyz[:, :3]
+        step = torch.clamp(policy_output, -1.0, 1.0) * self.max_step_m
+        if self.age is None:
+            self.age = torch.zeros(len(measured), dtype=torch.long, device=measured.device)
+            self.target, self.previous = measured.clone(), measured.clone()
+        new = (self.age < 2).unsqueeze(-1)
+        ahead = _within(torch.where(new, step, self.target - measured + step), self.reach_m)
+        speed = torch.where(new, step, measured - self.previous) / self.control_dt_s
+        lead = _within(ahead + self.brake_s * (step / self.control_dt_s - speed), self.reach_m)
+        self.target, self.previous, self.age = measured + ahead, measured.clone(), self.age + 1
+        return torch.cat((measured + lead, held_quaternion_wxyz), dim=-1)
+
+
 class PruningVecEnv:
     """rsl_rl's ``VecEnv`` interface over the pruning environment.
 
@@ -287,6 +353,9 @@ class PruningVecEnv:
     def step(self, actions):
         command = self.actions.command(actions, self.env._control_tool_pose_b(), self._held_quaternion)
         observations, rewards, terminated, truncated, extras = self.env.step(command)
+        restart = getattr(self.actions, "restart", None)
+        if restart is not None:
+            restart(terminated | truncated)
         extras = dict(extras)
         extras["time_outs"] = truncated
         return self._observations(observations), rewards, (terminated | truncated).to(dtype=torch.long), extras
@@ -392,7 +461,7 @@ def _spread(values):
     }
 
 
-def step_response(vector_env, leg_steps=30, settle_steps=240):
+def step_response(vector_env, leg_steps=30, settle_steps=240, stop_steps=0):
     """Command known steps, a different one per copy, out and back, and record how the tool follows.
 
     Each copy is dealt one of ``STEP_PATTERNS`` and given it for ``leg_steps`` control steps, then its negative
@@ -401,8 +470,9 @@ def step_response(vector_env, leg_steps=30, settle_steps=240):
     commanded until every copy is at rest (``SETTLED_M_PER_STEP``), for at most ``settle_steps`` steps: a zero
     output sets no target to stop at, so a moving tool coasts. ``settling`` says how that went for each round.
 
-    The command is ``measured position + step`` every control step, so the target is always one step ahead of
-    the tool, never further. What is reported, per pattern, over the copies that were dealt it:
+    With ``stop_steps`` each round ends with that many zero outputs, sent while the tool still moves from the back
+    leg. What a step means is the interface's own (``vector_env.actions``), and the report names it. What is
+    reported, per pattern, over the copies that were dealt it:
 
       ratio_net_out     distance covered along the commanded line in the out leg, over the distance commanded
       ratio_first       the same for the first step alone
@@ -413,6 +483,10 @@ def step_response(vector_env, leg_steps=30, settle_steps=240):
       return_error_m    distance from the start after the back leg
       turned_deg        largest turn from the held orientation at any step
       moved_m           for a copy that was commanded nothing: its largest distance from where it started
+      after_zero_m      largest distance from where the tool was when its command went to zero, in the stop leg
+      swing_back_m      the furthest it then came back from the furthest point it had reached
+      steps_to_stop     steps of the stop leg after which it stayed below ``STOPPED_SHARE_OF_LIMIT`` of the limit;
+                        one more than the leg has when it never did
 
     ``applied_in_every_copy`` is true when every commanded copy moved along its own command (cosine at least
     ``STEP_DIRECTION_COSINE_BOUND``) and every uncommanded copy stayed within ``STEP_ZERO_COPY_BOUND_M``. A
@@ -435,7 +509,8 @@ def step_response(vector_env, leg_steps=30, settle_steps=240):
     index = torch.arange(copies, device=device)
     tail = max(1, leg_steps // 3)
     kept = {key: [] for key in ("pattern", "size", "along", "first", "steady", "back", "off", "cosine")}
-    kept.update({key: [] for key in ("returned", "far", "turned", "ended")})
+    kept.update({key: [] for key in ("returned", "far", "turned", "ended", "after_zero", "swing", "stop")})
+    stop_steps, stopped_m = int(stop_steps), STOPPED_SHARE_OF_LIMIT * max_step
     series, reward_finite, settling = {}, True, []
     nothing = torch.zeros((copies, vector_env.num_actions), device=device)
     started = time.perf_counter()
@@ -473,7 +548,26 @@ def step_response(vector_env, leg_steps=30, settle_steps=240):
                 turned = torch.maximum(turned, _turned_deg(pose[:, 3:7], held))
             if sign > 0:
                 out_end = previous.clone()
-        along = torch.stack(along)  # (2 * leg_steps, copies)
+        back_end = previous.clone()
+        after_zero, last_fast = torch.zeros(copies, device=device), torch.zeros(copies, device=device)
+        furthest, swing = torch.zeros(copies, device=device), torch.zeros(copies, device=device)
+        for step_index in range(1, stop_steps + 1):
+            _, rewards, dones, _ = vector_env.step(nothing)
+            reward_finite = reward_finite and bool(torch.isfinite(rewards).all().item())
+            ended |= dones.to(dtype=torch.bool)
+            pose = env._control_tool_pose_b()
+            # Along the back leg's direction: positive is still going the way it went before the zero.
+            along.append(-((pose[:, :3] - previous) * line).sum(dim=-1))
+            moved = torch.linalg.vector_norm(pose[:, :3] - previous, dim=-1)
+            last_fast = torch.where(moved > stopped_m, torch.full_like(last_fast, step_index), last_fast)
+            previous = pose[:, :3].clone()
+            carried = -((previous - back_end) * line).sum(dim=-1)
+            furthest = torch.maximum(furthest, carried)
+            swing = torch.maximum(swing, furthest - carried)
+            after_zero = torch.maximum(after_zero, torch.linalg.vector_norm(previous - back_end, dim=-1))
+            far = torch.maximum(far, torch.linalg.vector_norm(previous - start[:, :3], dim=-1))
+            turned = torch.maximum(turned, _turned_deg(pose[:, 3:7], held))
+        along = torch.stack(along)  # (2 * leg_steps + stop_steps, copies)
         net = out_end - start[:, :3]
         net_along = (net * line).sum(dim=-1)
         kept["pattern"].append(which)
@@ -481,10 +575,13 @@ def step_response(vector_env, leg_steps=30, settle_steps=240):
         kept["along"].append(net_along)
         kept["first"].append(along[0])
         kept["steady"].append(along[leg_steps - tail : leg_steps].mean(dim=0))
-        kept["back"].append(along[leg_steps:].sum(dim=0))
+        kept["back"].append(along[leg_steps : 2 * leg_steps].sum(dim=0))
         kept["off"].append(torch.linalg.vector_norm(net - net_along.unsqueeze(-1) * line, dim=-1))
         kept["cosine"].append(net_along / torch.linalg.vector_norm(net, dim=-1).clamp(min=1e-12))
-        kept["returned"].append(torch.linalg.vector_norm(previous - start[:, :3], dim=-1))
+        kept["returned"].append(torch.linalg.vector_norm(back_end - start[:, :3], dim=-1))
+        kept["after_zero"].append(after_zero)
+        kept["swing"].append(swing)
+        kept["stop"].append(last_fast + 1.0)
         kept["far"].append(far)
         kept["turned"].append(turned)
         kept["ended"].append(ended)
@@ -516,6 +613,10 @@ def step_response(vector_env, leg_steps=30, settle_steps=240):
             entry["direction_cosine"] = _spread(data["cosine"][members])
             entry["return_error_m"] = _spread(data["returned"][members])
             entry["ratio_per_step_median_copy"] = series.get(name)
+            if stop_steps:
+                entry["after_zero_m"] = _spread(data["after_zero"][members])
+                entry["swing_back_m"] = _spread(data["swing"][members])
+                entry["steps_to_stop"] = _spread(data["stop"][members])
         by_pattern[name] = entry
     # A figure that is not a number fails its bound.
     followed = moving & (data["along"] > 0) & (data["cosine"] >= STEP_DIRECTION_COSINE_BOUND)
@@ -524,7 +625,9 @@ def step_response(vector_env, leg_steps=30, settle_steps=240):
     commanded_n, uncommanded_n = int(moving.sum()), int(still.sum())
     return {
         "what": "known steps commanded through the runner's interface, a different one per copy, out and back",
+        "actions": type(vector_env.actions).__name__,
         "leg_steps": leg_steps,
+        "stop_steps": stop_steps,
         "rounds": rounds,
         "settling": settling,
         "at_rest_before_every_round": all(

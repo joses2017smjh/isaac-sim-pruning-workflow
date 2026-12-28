@@ -412,15 +412,17 @@ def test_the_step_response_plan_climbs_from_one_copy_and_runs_its_own_script(too
     plan = queue.step_response_plan()
     rules = plan["env_speed"]
     assert rules["rungs"] == [
-        {"scene": "tree", "copies": 1, "leg_steps": 30, "iterations": 3},
-        {"scene": "tree", "copies": 16, "leg_steps": 30, "iterations": 10},
-        {"scene": "tree", "copies": 64, "leg_steps": 30, "iterations": 10},
-        {"scene": "tree", "copies": 256, "leg_steps": 30, "iterations": 10},
+        {"scene": "tree", "copies": 1, "leg_steps": 30, "stop_steps": 60, "iterations": 3},
+        {"scene": "tree", "copies": 16, "leg_steps": 30, "stop_steps": 60, "iterations": 10},
+        {"scene": "tree", "copies": 64, "leg_steps": 30, "stop_steps": 60, "iterations": 10},
+        {"scene": "tree", "copies": 256, "leg_steps": 30, "stop_steps": 60, "iterations": 10},
     ]
+    # No rung samples its own build: an earlier profiler most likely crashed the first of these jobs.
+    assert not any("profile_build" in rung for rung in rules["rungs"])
     assert rules["inner"] == "hpc/inner/measure_step_response.sh" and rules["control"] is None
     assert rules["inner"] in tools["run_env_speed_ladder"].INNER
     assert rules["rung_timeout_s"] == 900.0 and plan["maximum_gpu_minutes"] == 35 and rules["array"] is False
-    assert plan["protocol"] == "docs/MEASUREMENT_STEP_RESPONSE_2026-12-27.md" and (ROOT / plan["protocol"]).is_file()
+    assert plan["protocol"] == "docs/MEASUREMENT_STEP_VERSIONS_2026-12-27.md" and (ROOT / plan["protocol"]).is_file()
     assert "Nothing is kept" in plan["scope"]
     for name in queue.STEP_REQUIRED:
         assert (ROOT / name).is_file(), name
@@ -460,6 +462,12 @@ def test_a_step_response_rung_is_handed_its_legs_and_a_part_that_raised_does_not
                 "orientation_held": True,
                 "ratio_net_out_all_commanded": {"median": 0.8},
             }
+            report["step_response_held"] = {
+                "applied_in_every_copy": False,
+                "orientation_held": True,
+                "ratio_net_out_all_commanded": {"median": 0.9},
+            }
+            report["iterations_held"] = {"motion": {"along_ratio_median_iteration": 0.2}}
         if copies == 64:
             # The iterations raised: no timing and no motion in the report. The rung still finished.
             report["soft_failures"] = ["iterations"]
@@ -480,13 +488,18 @@ def test_a_step_response_rung_is_handed_its_legs_and_a_part_that_raised_does_not
     assert [command[-1] for command, _ in calls] == [str(batch / "code/hpc/inner/measure_step_response.sh")] * 4
     assert [env["PRUNING_SPEED_COPIES"] for _, env in calls] == ["1", "16", "64", "256"]
     assert {env["PRUNING_SPEED_LEG_STEPS"] for _, env in calls} == {"30"}  # the plan's, never an inherited one
+    assert {env["PRUNING_SPEED_STOP_STEPS"] for _, env in calls} == {"60"}
+    assert all("PRUNING_SPEED_PROFILE_BUILD" not in env for _, env in calls)
     assert [env["PRUNING_SPEED_ITERATIONS"] for _, env in calls] == ["3", "10", "10", "10"]
     assert all("PRUNING_SPEED_HOLD_STEPS" not in env for _, env in calls)
     assert document["stopped"] == {"reason": "ladder_complete"} and all(rung["ok"] for rung in document["rungs"])
     first, second = document["rungs"][:2]
     assert (first["step_applied_in_every_copy"], first["step_orientation_held"]) == (True, True)
     assert (first["step_ratio_net_out"], first["motion_along_ratio"], first["build_profile_samples"]) == (0.8, 0.4, 3)
+    assert (first["held_applied_in_every_copy"], first["held_orientation_held"]) == (False, True)
+    assert (first["held_ratio_net_out"], first["held_motion_along_ratio"]) == (0.9, 0.2)
     assert second["soft_failures"] == ["step_response"] and second["step_applied_in_every_copy"] is None
+    assert second["held_applied_in_every_copy"] is None
     third = document["rungs"][2]
     assert third["ok"] and third["soft_failures"] == ["iterations"] and third["step_applied_in_every_copy"] is True
     assert (third["environment_steps_per_s"], third["motion_along_ratio"], third["episodes_ended"]) == (None,) * 3
@@ -503,16 +516,22 @@ def test_the_step_response_script_keeps_its_promises():
     assert 'profile_build = os.environ.get("PRUNING_SPEED_PROFILE_BUILD") == "1"' in source
     assert "env = Env(cfg=cfg)" in (ROOT / "hpc/inner/measure_runner_speed.py").read_text()
     # Known steps come before any learning step, and each part is written down as it ends.
-    response = source.index('report["step_response"] = step_response(vector, leg_steps)')
-    learning = source.index('report["iterations"] = timed_iterations(vector, iterations, _synchronize, motion=True)')
+    response = source.index("report[part] = step_response(vector, leg_steps, stop_steps=stop_steps)")
+    learning = source.index("report[part] = timed_iterations(vector, iterations, _synchronize, motion=True)")
     assert watched < response < source.index("_flush()", response) < learning
+    # The old version is measured first in both parts, and each part starts with a version that remembers nothing.
+    assert 'versions = (("", StepActions), ("_held", HeldSteps))' in source
+    assert source.count("vector.actions = version(control_dt_s=float(env.step_dt))") == 2
     # A part that raises is recorded and the next still runs.
     assert source.count("_soft(") == 4 and 'report["soft_failures"].append(part)' in source
     # Its error goes under "errors", so it never replaces what the part had measured.
-    assert 'report["errors"][part] = ' in source and "report[part] = " not in source
+    assert 'report["errors"][part] = ' in source and source.count(" _soft(part, error)\n") == 2
     assert source.index("_flush()", learning) < source.index('report["timed"] = {')
-    for part in ('_soft("build_profile", error)', '_soft("step_response", error)', '_soft("iterations", error)'):
-        assert part in source
+    assert '_soft("build_profile", error)' in source
+    # The one reading that is new to the simulator comes after everything measured is on disk, and cannot raise.
+    masses = source.index("env.robot.data.body_mass")
+    assert source.index("_flush()", source.index('report["ok"] = True')) < masses < source.index("env.close()")
+    assert "with contextlib.suppress(Exception):" in source[masses - 100 : masses]
     # Nothing is kept: the script saves nothing and gives the runner no log directory.
     for forbidden in ("torch.save", ".save(", "log_dir", "load("):
         assert forbidden not in source

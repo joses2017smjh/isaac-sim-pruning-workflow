@@ -25,6 +25,7 @@ from isaaclab_pruning.policies.rsl_rl_runner import (  # noqa: E402
     ACTION_SIZE,
     NOT_CARRIED,
     NOT_IN_THE_FILE,
+    HeldSteps,
     PruningVecEnv,
     hold_check,
     ppo_config,
@@ -105,6 +106,12 @@ def check(num_envs=16, iterations=3, hold_steps=20, leg_steps=10):
     # Known steps, on a stand-in of its own in which no episode ends: its tool goes exactly where it is told,
     # so every figure of the step response has a known answer.
     response = step_response(PruningVecEnv(StandInEnv(num_envs, max_episode_length=10**9, reach_m=0.0)), leg_steps)
+    # The other step version keeps a target between steps, so it is run inside the trainer's own loop too, with
+    # episodes that end. Whether it follows well is not asked here: the stand-in has no lag.
+    held_env = StandInEnv(num_envs)
+    held_vector = PruningVecEnv(held_env)
+    held_vector.actions = HeldSteps(control_dt_s=held_env.step_dt)
+    held = timed_iterations(held_vector, iterations, motion=True)
     return {
         "label": "The rsl_rl runner on a stand-in environment, CPU. Not the task and not a trained policy.",
         "rsl_rl": metadata.version("rsl-rl-lib"),
@@ -113,6 +120,9 @@ def check(num_envs=16, iterations=3, hold_steps=20, leg_steps=10):
         "hold": hold,
         "iterations": measured,
         "step_response": response,
+        "iterations_held": held,
+        "held_reach_m": held_vector.actions.reach_m,
+        "held_largest_command_ahead_m": max(held_env.largest_steps),
         "steps_seen_by_the_stand_in": int(commands.shape[0]),
         "steps_expected": hold_steps + iterations * ppo_config()["num_steps_per_env"],
         "policy_outputs_per_copy": ACTION_SIZE,
@@ -161,6 +171,10 @@ def main(argv=None):
         and abs(response["ratio_net_out_all_commanded"]["median"] - 1.0) < 1.0e-2
         and motion["steps"] == args.iterations * ppo_config()["num_steps_per_env"]
         and abs(motion["along_ratio_median_iteration"] - 1.0) < 1.0e-2
+        and report["iterations_held"]["count"] == args.iterations
+        and report["iterations_held"]["parameters_finite"]
+        and "motion" in report["iterations_held"]
+        and report["held_largest_command_ahead_m"] <= report["held_reach_m"] + STEP_TOLERANCE_M
     )
     report["ok"] = bool(ok)
     text = json.dumps(report, indent=2, allow_nan=False)

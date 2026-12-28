@@ -52,27 +52,37 @@ RUNNER_LATER_RUNG = {"hold_steps": 60, "iterations": 10}
 RUNNER_RUNG_TIMEOUT_S = 900.0
 
 
-STEP_NOTE = "docs/MEASUREMENT_STEP_RESPONSE_2026-12-27.md"
+#: The second step-response job. The first (22542736, docs/MEASUREMENT_STEP_RESPONSE_2026-12-27.md, code 37111bf)
+#: finished at one copy only and ran one step version.
+STEP_NOTE = "docs/MEASUREMENT_STEP_VERSIONS_2026-12-27.md"
 STEP_REQUIRED = (
     *RUNNER_REQUIRED,
     "hpc/inner/measure_step_response.sh",
     "hpc/inner/measure_step_response.py",
     "source/isaaclab_pruning/isaaclab_pruning/sim/build_profile.py",
+    "docs/evidence/step_version_predictions_2026-12-27.json",
+    "tools/score_step_versions.py",
 )
 #: Smallest first. 256 is the largest count the ladder built, and the one the runner's timing was made at.
 STEP_COPIES = (1, 16, 64, 256)
 #: Each leg of the step response: 30 control steps, 20 mm if every commanded step were covered in full.
 STEP_LEG_STEPS = 30
+#: Then nothing is commanded for a second, while the tool still moves from the second leg.
+STEP_STOP_STEPS = 60
 STEP_FIRST_ITERATIONS, STEP_LATER_ITERATIONS = 3, 10
 
 
 def step_response_plan():
-    """The frozen plan of the step-response job: known steps through the runner, at a ladder of copy counts."""
+    """The frozen plan of the step-response job: known steps through the runner, both step versions, by copy count.
+
+    No rung asks for the build's stack to be sampled: an earlier profiler most likely crashed the first job.
+    """
     rungs = [
         {
             "scene": "tree",
             "copies": count,
             "leg_steps": STEP_LEG_STEPS,
+            "stop_steps": STEP_STOP_STEPS,
             "iterations": STEP_FIRST_ITERATIONS if count == 1 else STEP_LATER_ITERATIONS,
         }
         for count in STEP_COPIES
@@ -81,8 +91,9 @@ def step_response_plan():
         "schema_version": 1,
         "scope": (
             "Known steps commanded through the PPO runner's interface on the training environment (B_tof, the "
-            "task's tree scene), a different one per copy, and the tool's motion recorded during PPO "
-            "iterations. A measurement of how commands are followed. Nothing is kept, evaluated or reported "
+            "task's tree scene), a different one per copy, with each of two step versions (StepActions, "
+            "HeldSteps), and the tool's motion recorded during PPO iterations. "
+            "A measurement of how commands are followed. Nothing is kept, evaluated or reported "
             "about the policy, and it is not a claim that the task can be learned."
         ),
         "protocol": STEP_NOTE,

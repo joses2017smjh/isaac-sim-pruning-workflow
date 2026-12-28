@@ -1217,3 +1217,4 @@ of up to 35, no resubmission, nothing scored.
 
 | Job | What | Outcome |
 |---|---|---|
+| `22543879` | [Third preview sweep](docs/MEASUREMENT_PREVIEW_SWEEP_3_2026-12-27.md): the 57 spurs left that are clear and visible in the model, code `2fef302`, batch `artifacts/preview_sweep/preview-sweep-3-20261227` | Submitted December 27, 18:55, with a 30-minute limit |
