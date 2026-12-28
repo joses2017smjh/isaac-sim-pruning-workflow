@@ -1217,4 +1217,4 @@ of up to 35, no resubmission, nothing scored.
 
 | Job | What | Outcome |
 |---|---|---|
-| `22543879` | [Third preview sweep](docs/MEASUREMENT_PREVIEW_SWEEP_3_2026-12-27.md): the 57 spurs left that are clear and visible in the model, code `2fef302`, batch `artifacts/preview_sweep/preview-sweep-3-20261227` | Submitted December 27, 18:55, with a 30-minute limit |
+| `22543879` | [Third preview sweep](docs/MEASUREMENT_PREVIEW_SWEEP_3_2026-12-27.md): the 57 spurs left that are clear and visible in the model, code `2fef302`, batch `artifacts/preview_sweep/preview-sweep-3-20261227` | Ran 27 min 5 s on `cn-gpu6` (RTX 8000), 18:56 to 19:23. 40 of the 57 started, none refused, **40 previews at about 40 s each, 36 usable**. The time stopped it. [Result](docs/MEASUREMENT_PREVIEW_SWEEP_3_2026-12-27.md#result--december-27-2026), [summary](docs/evidence/preview_sweep_summary_3_2026-12-27.json) |

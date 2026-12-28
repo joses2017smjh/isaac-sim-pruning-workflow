@@ -585,8 +585,11 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       54 s of GPU time per usable preview. The check agreed on 60 of 66
       ([result](MEASUREMENT_PREVIEW_SWEEP_2_2026-12-27.md#result--december-27-2026)).
       With the first sweep's 9 that is 45 usable previews. Of the 216 spurs
-      left, 57 are clear and visible in the model: about half an hour of GPU
-      time, not approved. No second finder is registered.
+      left, 57 are clear and visible in the model.
+      **A third sweep** ran on those the same evening (job `22543879`): 40
+      started, none refused, 36 usable, so 81 usable previews in all
+      ([result](MEASUREMENT_PREVIEW_SWEEP_3_2026-12-27.md#result--december-27-2026)).
+      17 of the 57 are left. No second finder is registered.
 - [x] A jerk term in the reward, on a toy (registered and run December 16):
       a small policy on a fast cut-approach task with exact positions, cloned
       from a scripted demonstrator and fine-tuned with a group-relative update

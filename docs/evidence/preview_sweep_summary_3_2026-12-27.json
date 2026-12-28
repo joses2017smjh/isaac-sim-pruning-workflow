@@ -1,0 +1,1472 @@
+{
+  "schema_version": 1,
+  "label": "Preview sweep: a measurement. Never graded, and nothing was trained on it.",
+  "batch": "preview-sweep-3-20261227",
+  "code_revision": "2fef302a6cc40baa651dac1d708e13810783ffec",
+  "job_id": "22543879",
+  "node": "cn-gpu6",
+  "gpu": "Quadro RTX 8000",
+  "usable_definition": {
+    "border_px": 8,
+    "rule": "preview files exist, seed pixel written, recorder found the seed visible, pixel inside the border"
+  },
+  "mode_at_end": "preview_only",
+  "fallback": null,
+  "stopped": {
+    "reason": "time",
+    "before_index": 40,
+    "left_s": 101.23898983001709,
+    "needed_s": 120.6907091140747
+  },
+  "spurs_started": 40,
+  "previews_complete": 40,
+  "previews_usable": 36,
+  "by_tree": {
+    "tree0": {
+      "started": 20,
+      "complete": 20,
+      "usable": 18
+    },
+    "tree1": {
+      "started": 20,
+      "complete": 20,
+      "usable": 18
+    }
+  },
+  "not_visible": 4,
+  "outside_border": 0,
+  "failed_or_timed_out": 0,
+  "layouts_refused": 0,
+  "failed_for_another_reason": 0,
+  "wall_s_of_refused_spurs": null,
+  "by_list_part": {
+    "clear_and_visible": {
+      "started": 40,
+      "refused": 0,
+      "complete": 40,
+      "usable": 36
+    }
+  },
+  "by_mode": {
+    "preview_only": {
+      "started": 40,
+      "complete": 40,
+      "usable": 36,
+      "timed_out": 0,
+      "wall_s_of_complete_spurs": {
+        "n": 40,
+        "min": 37.96608757972717,
+        "median": 40.14304053783417,
+        "max": 60.34535455703735
+      },
+      "stages_s_of_complete_spurs": {
+        "launch_to_recorder_start_s": {
+          "n": 40,
+          "min": 6.429944038391113,
+          "median": 6.503642559051514,
+          "max": 12.462185382843018
+        },
+        "recorder_start_to_scene_ready_s": {
+          "n": 40,
+          "min": 17.06191325187683,
+          "median": 17.41235387325287,
+          "max": 33.33263087272644
+        },
+        "scene_ready_to_preview_written_s": {
+          "n": 40,
+          "min": 9.941184520721436,
+          "median": 11.297592520713806,
+          "max": 13.45757269859314
+        },
+        "preview_written_to_exit_s": {
+          "n": 40,
+          "min": 4.035111904144287,
+          "median": 4.652527570724487,
+          "max": 5.575924873352051
+        }
+      },
+      "exit_codes_of_complete_spurs": {
+        "0": 40
+      }
+    }
+  },
+  "home_check": {
+    "spurs_with_a_prediction_that_reached_the_check": 40,
+    "start_up": {
+      "predicted_refused_observed_refused": 0,
+      "predicted_refused_observed_started": 0,
+      "predicted_starts_observed_refused": 0,
+      "predicted_starts_observed_started": 40
+    },
+    "start_up_agree": 40,
+    "by_clearance_class": {
+      "clear": {
+        "refused": 0,
+        "started": 40
+      }
+    },
+    "seed_visible": {
+      "model_visible_recorder_visible": 36,
+      "model_visible_recorder_not_visible": 4,
+      "model_not_visible_recorder_visible": 0,
+      "model_not_visible_recorder_not_visible": 0
+    }
+  },
+  "loop_seconds": 1621.8682296276093,
+  "seconds_per_spur_started": 40.54670574069023,
+  "seconds_per_usable_preview": 45.05189526743359,
+  "wall_s_of_complete_spurs": {
+    "n": 40,
+    "min": 37.96608757972717,
+    "median": 40.14304053783417,
+    "max": 60.34535455703735
+  },
+  "stages_s_of_complete_spurs": {
+    "launch_to_recorder_start_s": {
+      "n": 40,
+      "min": 6.429944038391113,
+      "median": 6.503642559051514,
+      "max": 12.462185382843018
+    },
+    "recorder_start_to_scene_ready_s": {
+      "n": 40,
+      "min": 17.06191325187683,
+      "median": 17.41235387325287,
+      "max": 33.33263087272644
+    },
+    "scene_ready_to_preview_written_s": {
+      "n": 40,
+      "min": 9.941184520721436,
+      "median": 11.297592520713806,
+      "max": 13.45757269859314
+    },
+    "preview_written_to_exit_s": {
+      "n": 40,
+      "min": 4.035111904144287,
+      "median": 4.652527570724487,
+      "max": 5.575924873352051
+    }
+  },
+  "spurs": [
+    {
+      "index": 0,
+      "tree": 0,
+      "first_vertex": 27018,
+      "mode": "preview_only",
+      "wall_s": 60.34535455703735,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 12.462185382843018,
+        "recorder_start_to_scene_ready_s": 33.33263087272644,
+        "scene_ready_to_preview_written_s": 10.439544916152954,
+        "preview_written_to_exit_s": 4.110993385314941
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.11163856834173203,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_BRANCH:10703",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 1,
+      "tree": 1,
+      "first_vertex": 30106,
+      "mode": "preview_only",
+      "wall_s": 38.865697383880615,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.639976978302002,
+        "recorder_start_to_scene_ready_s": 17.822298765182495,
+        "scene_ready_to_preview_written_s": 10.181071519851685,
+        "preview_written_to_exit_s": 4.222350120544434
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.06317107379436493,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "post3:0",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 2,
+      "tree": 0,
+      "first_vertex": 9529,
+      "mode": "preview_only",
+      "wall_s": 41.322532415390015,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.607357978820801,
+        "recorder_start_to_scene_ready_s": 17.184273719787598,
+        "scene_ready_to_preview_written_s": 12.260848999023438,
+        "preview_written_to_exit_s": 5.270051717758179
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.0238332562148571,
+        "home_min_link": "ur5e__upper_arm_link",
+        "home_min_obj": "tree0_SPUR(non-target):13213",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 3,
+      "tree": 1,
+      "first_vertex": 27778,
+      "mode": "preview_only",
+      "wall_s": 38.56368160247803,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.652611970901489,
+        "recorder_start_to_scene_ready_s": 17.65014886856079,
+        "scene_ready_to_preview_written_s": 10.131513118743896,
+        "preview_written_to_exit_s": 4.129407644271851
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.021934840828180313,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree1_SPUR(non-target):29213",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 4,
+      "tree": 0,
+      "first_vertex": 11787,
+      "mode": "preview_only",
+      "wall_s": 41.271682024002075,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.482852220535278,
+        "recorder_start_to_scene_ready_s": 17.3224995136261,
+        "scene_ready_to_preview_written_s": 12.302624225616455,
+        "preview_written_to_exit_s": 5.163706064224243
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.20924650132656097,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_SPUR(non-target):12321",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 5,
+      "tree": 1,
+      "first_vertex": 18203,
+      "mode": "preview_only",
+      "wall_s": 40.47298455238342,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.449634790420532,
+        "recorder_start_to_scene_ready_s": 17.605785846710205,
+        "scene_ready_to_preview_written_s": 11.589520692825317,
+        "preview_written_to_exit_s": 4.828043222427368
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.07286544144153595,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree1_BRANCH:6168",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 6,
+      "tree": 0,
+      "first_vertex": 21506,
+      "mode": "preview_only",
+      "wall_s": 39.164422273635864,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": false,
+      "inside_border": true,
+      "usable": false,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.474155426025391,
+        "recorder_start_to_scene_ready_s": 17.28020453453064,
+        "scene_ready_to_preview_written_s": 10.992050647735596,
+        "preview_written_to_exit_s": 4.418011665344238
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.10230476409196854,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_BRANCH:8406",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 7,
+      "tree": 1,
+      "first_vertex": 26905,
+      "mode": "preview_only",
+      "wall_s": 38.214686155319214,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.475665807723999,
+        "recorder_start_to_scene_ready_s": 17.39020800590515,
+        "scene_ready_to_preview_written_s": 10.180624723434448,
+        "preview_written_to_exit_s": 4.168187618255615
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.2563832998275757,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree1_SPUR(non-target):27183",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 8,
+      "tree": 0,
+      "first_vertex": 11906,
+      "mode": "preview_only",
+      "wall_s": 40.631335496902466,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.553394794464111,
+        "recorder_start_to_scene_ready_s": 17.294095277786255,
+        "scene_ready_to_preview_written_s": 11.783693790435791,
+        "preview_written_to_exit_s": 5.000151634216309
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.30885565280914307,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_SPUR(non-target):11430",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 9,
+      "tree": 1,
+      "first_vertex": 28495,
+      "mode": "preview_only",
+      "wall_s": 38.61778473854065,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.533068418502808,
+        "recorder_start_to_scene_ready_s": 17.606618404388428,
+        "scene_ready_to_preview_written_s": 10.276564598083496,
+        "preview_written_to_exit_s": 4.201533317565918
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.05060770735144615,
+        "home_min_link": "ur5e__wrist_1_link",
+        "home_min_obj": "tree1_SPUR(non-target):30106",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 10,
+      "tree": 0,
+      "first_vertex": 11667,
+      "mode": "preview_only",
+      "wall_s": 40.620195388793945,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.478643417358398,
+        "recorder_start_to_scene_ready_s": 17.209615230560303,
+        "scene_ready_to_preview_written_s": 11.997877836227417,
+        "preview_written_to_exit_s": 4.934058904647827
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.206136554479599,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_SPUR(non-target):11906",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 11,
+      "tree": 1,
+      "first_vertex": 18442,
+      "mode": "preview_only",
+      "wall_s": 40.16905975341797,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.499029874801636,
+        "recorder_start_to_scene_ready_s": 17.38955807685852,
+        "scene_ready_to_preview_written_s": 11.581547975540161,
+        "preview_written_to_exit_s": 4.698923826217651
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.13145391643047333,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree1_SPUR(non-target):18023",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 12,
+      "tree": 0,
+      "first_vertex": 8056,
+      "mode": "preview_only",
+      "wall_s": 41.732874155044556,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.462740421295166,
+        "recorder_start_to_scene_ready_s": 17.239734172821045,
+        "scene_ready_to_preview_written_s": 12.672863960266113,
+        "preview_written_to_exit_s": 5.3575356006622314
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.22217777371406555,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_SPUR(non-target):8353",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 13,
+      "tree": 1,
+      "first_vertex": 17963,
+      "mode": "preview_only",
+      "wall_s": 40.117021322250366,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": false,
+      "inside_border": true,
+      "usable": false,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.474512577056885,
+        "recorder_start_to_scene_ready_s": 17.349931001663208,
+        "scene_ready_to_preview_written_s": 11.520073413848877,
+        "preview_written_to_exit_s": 4.7725043296813965
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.012472509406507015,
+        "home_min_link": "ur5e__base_link_inertia",
+        "home_min_obj": "wire0_2:0",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 14,
+      "tree": 0,
+      "first_vertex": 24703,
+      "mode": "preview_only",
+      "wall_s": 39.1666533946991,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.470460653305054,
+        "recorder_start_to_scene_ready_s": 17.17405104637146,
+        "scene_ready_to_preview_written_s": 11.020203113555908,
+        "preview_written_to_exit_s": 4.501938581466675
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.008229860104620457,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_BRANCH:10228",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 15,
+      "tree": 1,
+      "first_vertex": 27183,
+      "mode": "preview_only",
+      "wall_s": 41.41936731338501,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 7.0115966796875,
+        "recorder_start_to_scene_ready_s": 19.883904457092285,
+        "scene_ready_to_preview_written_s": 10.33795166015625,
+        "preview_written_to_exit_s": 4.185914516448975
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.30691802501678467,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree1_SPUR(non-target):27123",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 16,
+      "tree": 0,
+      "first_vertex": 17844,
+      "mode": "preview_only",
+      "wall_s": 39.974682092666626,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.526731491088867,
+        "recorder_start_to_scene_ready_s": 17.086165189743042,
+        "scene_ready_to_preview_written_s": 11.574736833572388,
+        "preview_written_to_exit_s": 4.787048578262329
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.24459297955036163,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_SPUR(non-target):18021",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 17,
+      "tree": 1,
+      "first_vertex": 34185,
+      "mode": "preview_only",
+      "wall_s": 38.573988914489746,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.517699480056763,
+        "recorder_start_to_scene_ready_s": 17.36754608154297,
+        "scene_ready_to_preview_written_s": 10.458120346069336,
+        "preview_written_to_exit_s": 4.230623006820679
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.10125136375427246,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree1_SPUR(non-target):25772",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 18,
+      "tree": 0,
+      "first_vertex": 21148,
+      "mode": "preview_only",
+      "wall_s": 38.67438268661499,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.455630302429199,
+        "recorder_start_to_scene_ready_s": 17.109485626220703,
+        "scene_ready_to_preview_written_s": 10.697495222091675,
+        "preview_written_to_exit_s": 4.411771535873413
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.02865133248269558,
+        "home_min_link": "ur5e__upper_arm_link",
+        "home_min_obj": "tree0_SPUR(non-target):26602",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 19,
+      "tree": 1,
+      "first_vertex": 32068,
+      "mode": "preview_only",
+      "wall_s": 38.36440706253052,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.449025869369507,
+        "recorder_start_to_scene_ready_s": 17.50422215461731,
+        "scene_ready_to_preview_written_s": 10.25110149383545,
+        "preview_written_to_exit_s": 4.160057544708252
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.0690808817744255,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree1_SPUR(non-target):31470",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 20,
+      "tree": 0,
+      "first_vertex": 29494,
+      "mode": "preview_only",
+      "wall_s": 38.46770763397217,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.429944038391113,
+        "recorder_start_to_scene_ready_s": 17.49951410293579,
+        "scene_ready_to_preview_written_s": 10.339826345443726,
+        "preview_written_to_exit_s": 4.198423147201538
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.059462595731019974,
+        "home_min_link": "ur5e__wrist_1_link",
+        "home_min_obj": "tree0_SPUR(non-target):30506",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 21,
+      "tree": 1,
+      "first_vertex": 18083,
+      "mode": "preview_only",
+      "wall_s": 40.721187353134155,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.539684057235718,
+        "recorder_start_to_scene_ready_s": 17.706026554107666,
+        "scene_ready_to_preview_written_s": 11.688634872436523,
+        "preview_written_to_exit_s": 4.786841869354248
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.018927045166492462,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree1_SPUR(non-target):17903",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 22,
+      "tree": 0,
+      "first_vertex": 18196,
+      "mode": "preview_only",
+      "wall_s": 39.87224769592285,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.558565855026245,
+        "recorder_start_to_scene_ready_s": 17.29148292541504,
+        "scene_ready_to_preview_written_s": 11.320958852767944,
+        "preview_written_to_exit_s": 4.701240062713623
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.1152336522936821,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_BRANCH:7105",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 23,
+      "tree": 1,
+      "first_vertex": 15359,
+      "mode": "preview_only",
+      "wall_s": 40.821547985076904,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.458251953125,
+        "recorder_start_to_scene_ready_s": 17.66318368911743,
+        "scene_ready_to_preview_written_s": 11.777475118637085,
+        "preview_written_to_exit_s": 4.922637224197388
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.055115774273872375,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "wire1_2:0",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 24,
+      "tree": 0,
+      "first_vertex": 13094,
+      "mode": "preview_only",
+      "wall_s": 40.917633056640625,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.484146356582642,
+        "recorder_start_to_scene_ready_s": 17.15002965927124,
+        "scene_ready_to_preview_written_s": 12.307510614395142,
+        "preview_written_to_exit_s": 4.975946426391602
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.15788725018501282,
+        "home_min_link": "ur5e__wrist_1_link",
+        "home_min_obj": "post1:0",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 25,
+      "tree": 1,
+      "first_vertex": 28377,
+      "mode": "preview_only",
+      "wall_s": 38.56452178955078,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.508255243301392,
+        "recorder_start_to_scene_ready_s": 17.474639177322388,
+        "scene_ready_to_preview_written_s": 10.285555601119995,
+        "preview_written_to_exit_s": 4.296071767807007
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.0677458718419075,
+        "home_min_link": "ur5e__wrist_1_link",
+        "home_min_obj": "wire1_6:0",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 26,
+      "tree": 0,
+      "first_vertex": 20915,
+      "mode": "preview_only",
+      "wall_s": 38.76738142967224,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.473358869552612,
+        "recorder_start_to_scene_ready_s": 17.40833878517151,
+        "scene_ready_to_preview_written_s": 10.49561333656311,
+        "preview_written_to_exit_s": 4.39007043838501
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.008608401753008366,
+        "home_min_link": "ur5e__forearm_link",
+        "home_min_obj": "tree0_SPUR(non-target):25357",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 27,
+      "tree": 1,
+      "first_vertex": 17903,
+      "mode": "preview_only",
+      "wall_s": 40.8698616027832,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": false,
+      "inside_border": true,
+      "usable": false,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.481859445571899,
+        "recorder_start_to_scene_ready_s": 17.75506854057312,
+        "scene_ready_to_preview_written_s": 11.655664205551147,
+        "preview_written_to_exit_s": 4.977269411087036
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.022146714851260185,
+        "home_min_link": "ur5e__base_link_inertia",
+        "home_min_obj": "wire0_2:0",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 28,
+      "tree": 0,
+      "first_vertex": 7287,
+      "mode": "preview_only",
+      "wall_s": 42.77045226097107,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.675041437149048,
+        "recorder_start_to_scene_ready_s": 17.06191325187683,
+        "scene_ready_to_preview_written_s": 13.45757269859314,
+        "preview_written_to_exit_s": 5.575924873352051
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.10113350301980972,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_SPUR(non-target):7049",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 29,
+      "tree": 1,
+      "first_vertex": 27658,
+      "mode": "preview_only",
+      "wall_s": 38.26457405090332,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.599145889282227,
+        "recorder_start_to_scene_ready_s": 17.52447247505188,
+        "scene_ready_to_preview_written_s": 10.005818367004395,
+        "preview_written_to_exit_s": 4.135137319564819
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.04449041187763214,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree1_SPUR(non-target):29213",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 30,
+      "tree": 0,
+      "first_vertex": 4554,
+      "mode": "preview_only",
+      "wall_s": 42.56905198097229,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.903754234313965,
+        "recorder_start_to_scene_ready_s": 17.474191427230835,
+        "scene_ready_to_preview_written_s": 12.796559810638428,
+        "preview_written_to_exit_s": 5.3945465087890625
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.044443439692258835,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_SPUR(non-target):8353",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 31,
+      "tree": 1,
+      "first_vertex": 22474,
+      "mode": "preview_only",
+      "wall_s": 41.32281851768494,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.466293811798096,
+        "recorder_start_to_scene_ready_s": 19.437868356704712,
+        "scene_ready_to_preview_written_s": 11.007429599761963,
+        "preview_written_to_exit_s": 4.411226749420166
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.06987009942531586,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree1_SPUR(non-target):20995",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 32,
+      "tree": 0,
+      "first_vertex": 6454,
+      "mode": "preview_only",
+      "wall_s": 41.22432065010071,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": false,
+      "inside_border": true,
+      "usable": false,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.5898520946502686,
+        "recorder_start_to_scene_ready_s": 17.398422479629517,
+        "scene_ready_to_preview_written_s": 12.114065647125244,
+        "preview_written_to_exit_s": 5.121980428695679
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.019249429926276207,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_SPUR(non-target):6038",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 33,
+      "tree": 1,
+      "first_vertex": 22004,
+      "mode": "preview_only",
+      "wall_s": 40.11385488510132,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.529609203338623,
+        "recorder_start_to_scene_ready_s": 17.703888177871704,
+        "scene_ready_to_preview_written_s": 11.274226188659668,
+        "preview_written_to_exit_s": 4.606131315231323
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.046004220843315125,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "wire1_3:0",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 34,
+      "tree": 0,
+      "first_vertex": 5858,
+      "mode": "preview_only",
+      "wall_s": 40.96816968917847,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.523916006088257,
+        "recorder_start_to_scene_ready_s": 17.380201816558838,
+        "scene_ready_to_preview_written_s": 11.793402194976807,
+        "preview_written_to_exit_s": 5.270649671554565
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.06232660263776779,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_BRANCH:1462",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 35,
+      "tree": 1,
+      "first_vertex": 33188,
+      "mode": "preview_only",
+      "wall_s": 38.163832902908325,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.559702634811401,
+        "recorder_start_to_scene_ready_s": 17.467442989349365,
+        "scene_ready_to_preview_written_s": 9.941184520721436,
+        "preview_written_to_exit_s": 4.195502758026123
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.09262826293706894,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree1_SPUR(non-target):32536",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 36,
+      "tree": 0,
+      "first_vertex": 27551,
+      "mode": "preview_only",
+      "wall_s": 37.96608757972717,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.490583181381226,
+        "recorder_start_to_scene_ready_s": 17.48428988456726,
+        "scene_ready_to_preview_written_s": 9.9561026096344,
+        "preview_written_to_exit_s": 4.035111904144287
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.15892700850963593,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_BRANCH:10703",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 37,
+      "tree": 1,
+      "first_vertex": 15479,
+      "mode": "preview_only",
+      "wall_s": 40.731948137283325,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.508363723754883,
+        "recorder_start_to_scene_ready_s": 17.41636896133423,
+        "scene_ready_to_preview_written_s": 11.90001630783081,
+        "preview_written_to_exit_s": 4.907199144363403
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.10600680857896805,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree1_SPUR(non-target):15659",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 38,
+      "tree": 0,
+      "first_vertex": 5918,
+      "mode": "preview_only",
+      "wall_s": 41.51785707473755,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.477571725845337,
+        "recorder_start_to_scene_ready_s": 17.129547595977783,
+        "scene_ready_to_preview_written_s": 12.641900300979614,
+        "preview_written_to_exit_s": 5.2688374519348145
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.03405437991023064,
+        "home_min_link": "ur5e__wrist_2_link",
+        "home_min_obj": "tree0_SPUR(non-target):4971",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    },
+    {
+      "index": 39,
+      "tree": 1,
+      "first_vertex": 32008,
+      "mode": "preview_only",
+      "wall_s": 38.42031121253967,
+      "timed_out": false,
+      "preview_complete": true,
+      "oracle_visible": true,
+      "inside_border": true,
+      "usable": true,
+      "stage": "preview_only",
+      "error": null,
+      "stages_s": {
+        "launch_to_recorder_start_s": 6.479363679885864,
+        "recorder_start_to_scene_ready_s": 17.50693964958191,
+        "scene_ready_to_preview_written_s": 10.26696252822876,
+        "preview_written_to_exit_s": 4.16704535484314
+      },
+      "exit_code": 0,
+      "layout_refused": false,
+      "startup_contact_force_n": 0.0,
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.09493785351514816,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree1_SPUR(non-target):31470",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      },
+      "agrees_with_home_check": true
+    }
+  ]
+}

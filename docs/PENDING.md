@@ -47,6 +47,25 @@ approved. Left open:
   choice to make before anything is trained.
 - A one-mesh tree for the training environment, and its build time.
 - Previews of the 57 spurs left that are clear and visible in the model.
+  **Run the same evening**, see below.
+
+## December 27, 2026, evening: two more jobs, and what the arm weighs
+
+The user approved two of the open points: one job of up to 30 GPU-minutes and
+one of up to 35, no resubmission, nothing scored.
+
+- [The third preview sweep](MEASUREMENT_PREVIEW_SWEEP_3_2026-12-27.md#result--december-27-2026)
+  ran as job `22543879`, 27 minutes. 40 of the 57 spurs started, none was
+  refused, 36 previews are usable. That makes 81 usable previews of
+  never-recorded spurs. 17 of the list were not reached.
+- [Two step versions through the runner](MEASUREMENT_STEP_VERSIONS_2026-12-27.md),
+  job `22543978`.
+- **The simulated arm is about 8 kg too heavy at the wrist**, in every recorded
+  run ([finding](FINDING_EXTRA_ARM_MASS_2026-12-27.md)). Eight frames without a
+  mass were imported as bodies and got 1 kg each.
+
+Open, for the user to decide: whether to import a corrected robot, and which
+runs should use it.
 
 ## December 26, 2026, evening: three measurements run
 
