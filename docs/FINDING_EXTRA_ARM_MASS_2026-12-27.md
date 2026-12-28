@@ -75,3 +75,17 @@ expected start-up outcomes used the heavier arm.
 in place for everything already recorded, and use the corrected one for new
 training and new experiments. The first use should be a few repeats of finished
 runs, to see what changes.
+
+## Addendum — December 27, 2026, later that evening
+
+- **A corrected start pose cuts both ways.** The count above looks only at the
+  refused spurs. By the same clearances, 4 of the 112 spurs that started are
+  clear where the heavy arm rests and overlap half way down, about where a
+  corrected arm would rest: tree0 13688, tree0 6216, tree1 18562 and tree1 33366.
+  So a corrected arm might start 1 spur that is refused now and be refused at 4
+  that start now. The clearance model is not the simulator: it is wrong on 15 of
+  215 spurs.
+- **This page was edited after it was first pushed** (`a0590b2`). The commit that
+  recorded job `22543978` (`b04c7dc`) replaced the sentence that said the job was
+  waiting with its reading of the masses, and changed "about twice" to "more than
+  twice" for the inertia.

@@ -182,3 +182,23 @@ The largest miss of a share was 0.012 for `StepActions` and 0.016 for
 `StepActions` stays the default. The choice between them should wait for the
 arm's mass. The swing of `HeldSteps` is mostly the extra 8 kg by the model: 0.6 mm
 on z without it, not 3 mm. That is a prediction for an arm nobody has run.
+
+## Addendum — December 27, 2026, later that evening
+
+Three things the Result should have said, found in a review of it.
+
+1. **`HeldSteps` goes over the speed its step was sized from.** 4 cm/s is the
+   scripted approach's speed. Nothing enforces it: not the environment, the
+   runner or the gate. At 1.15 and 1.22 of a step the tool ran at about 4.6 cm/s
+   on y and 4.9 on z. A policy trained on this version could go faster than the
+   approach it is meant to replace, so a real limit has to be on the measured
+   speed.
+2. **The 256-copy rung finished 60 s inside its time limit:** 840 of 900 s. I had
+   planned with the build time of an A40, and the job script also allows an RTX
+   8000, where the build took 768 s and not 476. The third preview sweep fell
+   short of its expected count for the same reason. The next plan should use the
+   slower card's times.
+3. **The 0.6 mm of swing for a corrected arm is a rough figure.** On the arm as
+   it is, the model put the swing on z at 3.0 mm and 3.5 was measured, and it put
+   the stop on y at 34 steps and 48 were needed. What stands is that the swing
+   depends on the mass.

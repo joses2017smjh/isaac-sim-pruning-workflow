@@ -74,7 +74,8 @@ Open, for the user to decide:
 
 - Whether to import a corrected robot, and which runs should use it.
 - Which step version to train with. The swing after a stop depends on the
-  mass, so the robot comes first.
+  mass, so the robot comes first. The new version also runs up to 22% over
+  4 cm/s, which nothing enforces.
 - A one-mesh tree for the training environment, and its build time.
 - The 17 clear and visible spurs the third sweep did not reach.
 
