@@ -6,7 +6,8 @@ and results in the [roadmap](ROADMAP.md).
 ## December 28, 2026: repeats on the corrected arm
 
 [Protocol](EVAL_PROTOCOL_ARM_REPEATS_2026-12-28.md). The preparation is done
-and used no GPU. **The runs are not approved.**
+and used no GPU. **The user approved the runs the same day, at most 190
+GPU-minutes.**
 
 - **Chosen by a rule registered first:** tree1 14884 and tree0 8235 straight,
   tree0 12261 and 21386 planned with the hold, and tree1 19145 as a preview.
@@ -118,7 +119,7 @@ Open, for the user to decide:
 
   The 10 GPU-minutes for the check are closed, and nothing more is approved. The
   training protocol now names the corrected arm and `HeldSteps`.
-- (Prepared on December 28, above. The runs still need approval.)
+- (Prepared and approved on December 28, above.)
   **Repeats of finished closed-loop runs on the corrected arm.** A finished run
   took 20 minutes of GPU time on average. The recorder's launcher always picks
   the default arm, and the planned paths start where the old arm sagged to, so

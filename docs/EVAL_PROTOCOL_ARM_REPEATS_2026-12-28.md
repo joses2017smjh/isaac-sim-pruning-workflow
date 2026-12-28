@@ -248,3 +248,13 @@ tracker, so a clear path also fits a run the tracker stopped.
 
 **The time limit** is 45 minutes for each full run, as on December 16. The queue tool's
 printed estimate of 17 minutes a run is from September and is too low.
+
+## Approval — December 28, 2026, before any run
+
+The user approved the runs: at most **190 GPU-minutes**. That is 10 for the preview
+job, 90 for the two straight repeats and 90 for the two planned ones. They go in that
+order, with the two stops described above. There is no separate 30-frame test of the
+moving arm: the first full run is that test, and it counts. The second straight run is
+held in the queue until the first has been looked at. Looking means checking that the
+run finished and that it used the planned arm and settings. How it ended does not
+decide whether the others run. A failed job is not repeated without asking.
