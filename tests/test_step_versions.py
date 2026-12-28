@@ -21,6 +21,8 @@ import score_step_versions as scorer  # noqa: E402
 from isaaclab_pruning.policies import rsl_rl_runner as runner  # noqa: E402
 
 PREDICTIONS = json.loads((ROOT / scorer.PREDICTIONS).read_text())
+#: The generated robot description is an artifact of the machine that runs the simulator, not a file of the repository.
+needs_robot = pytest.mark.skipif(not Path(model.planner.URDF_DEFAULT).is_file(), reason="needs the generated URDF")
 
 
 @pytest.fixture(scope="module")
@@ -28,6 +30,7 @@ def held():
     return model.respond("held")
 
 
+@needs_robot
 def test_the_mass_matrix_is_that_of_a_pendulum_where_the_arm_is_one():
     env = model.ArmModel(1, frame_mass_kg=0.0)
     assert np.allclose(env.mass, env.mass.T) and np.linalg.eigvalsh(env.mass).min() > 0
@@ -41,6 +44,7 @@ def test_the_mass_matrix_is_that_of_a_pendulum_where_the_arm_is_one():
     assert heavier[0, 0] - env.mass[0, 0] == pytest.approx(((flange - base)[:2] ** 2).sum() + 0.004, abs=1e-6)
 
 
+@needs_robot
 def test_the_model_settles_where_the_formula_says_and_matches_the_recorded_job():
     steady = predict_step_ratio.predict()["along"]
     env = model.ArmModel(8)
@@ -54,11 +58,15 @@ def test_the_model_settles_where_the_formula_says_and_matches_the_recorded_job()
     assert record["0_kg"]["largest_miss_of_one_step"] > 4 * record["1_kg"]["largest_miss_of_one_step"]
 
 
+@needs_robot
 def test_the_committed_predictions_are_what_the_model_and_the_runner_say_today(held):
     said = PREDICTIONS["predicted"]["held"]
     for name, figures in model.summary(held).items():
         for key, value in figures.items():
             assert value == pytest.approx(said["patterns"][name][key], abs=1e-2), (name, key)
+
+
+def test_the_predictions_were_made_for_the_runners_own_settings():
     actions = runner.HeldSteps(1.0 / 60.0)
     assert PREDICTIONS["held_settings"] == {
         "reach_m": actions.reach_m,
@@ -70,6 +78,7 @@ def test_the_committed_predictions_are_what_the_model_and_the_runner_say_today(h
     assert "chosen after seeing" in PREDICTIONS["frame_mass_note"]
 
 
+@needs_robot
 def test_the_held_version_stays_stable_when_the_frames_weigh_nothing(held):
     light = model.respond("held", frame_mass_kg=0.0)
     for report in (held, light):
