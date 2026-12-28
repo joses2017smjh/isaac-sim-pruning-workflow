@@ -1,0 +1,611 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-28T04:55:10.359494+00:00",
+  "asset_id": "ur5e_mock_pruner_light_frames_v1",
+  "label": "The imported robot with a mass of 1 g on eight frames that had none. Everything else is unchanged.",
+  "status": "complete",
+  "ok": true,
+  "imported": true,
+  "derived_from": {
+    "asset_id": "ur5e_mock_pruner_bdsdfede4c0_ur18e6f603_calib_3941312424972580002_urdf6b02ce9330be",
+    "import_evidence": {
+      "path": "docs/evidence/urdf_import_21136450.json",
+      "sha256": "432e0a1f9620d13b3a5f56bc6091e150ff674c7ebbd208c7695f724858f6e632"
+    },
+    "tool": {
+      "path": "tools/make_corrected_arm.py",
+      "sha256": "32d49908b7b8ecd157920dc9266625d24488a88f542d25a20221b73fb6490047"
+    }
+  },
+  "frame_mass_kg": 0.001,
+  "frame_inertia_kg_m2": 1e-06,
+  "frames": {
+    "ur5e__flange": "/pruning_robot/Geometry/world/ur5e__base_link/ur5e__base_link_inertia/ur5e__shoulder_link/ur5e__upper_arm_link/ur5e__forearm_link/ur5e__wrist_1_link/ur5e__wrist_2_link/ur5e__wrist_3_link/ur5e__flange",
+    "ur5e__tool0": "/pruning_robot/Geometry/world/ur5e__base_link/ur5e__base_link_inertia/ur5e__shoulder_link/ur5e__upper_arm_link/ur5e__forearm_link/ur5e__wrist_1_link/ur5e__wrist_2_link/ur5e__wrist_3_link/ur5e__flange/ur5e__tool0",
+    "rotation_correction_plate__base": "/pruning_robot/Geometry/world/ur5e__base_link/ur5e__base_link_inertia/ur5e__shoulder_link/ur5e__upper_arm_link/ur5e__forearm_link/ur5e__wrist_1_link/ur5e__wrist_2_link/ur5e__wrist_3_link/ur5e__flange/ur5e__tool0/rotation_correction_plate__base",
+    "rotation_correction_plate__tool0": "/pruning_robot/Geometry/world/ur5e__base_link/ur5e__base_link_inertia/ur5e__shoulder_link/ur5e__upper_arm_link/ur5e__forearm_link/ur5e__wrist_1_link/ur5e__wrist_2_link/ur5e__wrist_3_link/ur5e__flange/ur5e__tool0/rotation_correction_plate__base/rotation_correction_plate__body/rotation_correction_plate__tool0",
+    "dovetail_male_mount__base": "/pruning_robot/Geometry/world/ur5e__base_link/ur5e__base_link_inertia/ur5e__shoulder_link/ur5e__upper_arm_link/ur5e__forearm_link/ur5e__wrist_1_link/ur5e__wrist_2_link/ur5e__wrist_3_link/ur5e__flange/ur5e__tool0/rotation_correction_plate__base/rotation_correction_plate__body/rotation_correction_plate__tool0/dovetail_male_mount__base",
+    "dovetail_male_mount__tool0": "/pruning_robot/Geometry/world/ur5e__base_link/ur5e__base_link_inertia/ur5e__shoulder_link/ur5e__upper_arm_link/ur5e__forearm_link/ur5e__wrist_1_link/ur5e__wrist_2_link/ur5e__wrist_3_link/ur5e__flange/ur5e__tool0/rotation_correction_plate__base/rotation_correction_plate__body/rotation_correction_plate__tool0/dovetail_male_mount__base/dovetail_male_mount__body/dovetail_male_mount__tool0",
+    "dovetail_female_mount__base": "/pruning_robot/Geometry/world/ur5e__base_link/ur5e__base_link_inertia/ur5e__shoulder_link/ur5e__upper_arm_link/ur5e__forearm_link/ur5e__wrist_1_link/ur5e__wrist_2_link/ur5e__wrist_3_link/ur5e__flange/ur5e__tool0/rotation_correction_plate__base/rotation_correction_plate__body/rotation_correction_plate__tool0/dovetail_male_mount__base/dovetail_male_mount__body/dovetail_male_mount__tool0/dovetail_female_mount__base",
+    "dovetail_female_mount__tool0": "/pruning_robot/Geometry/world/ur5e__base_link/ur5e__base_link_inertia/ur5e__shoulder_link/ur5e__upper_arm_link/ur5e__forearm_link/ur5e__wrist_1_link/ur5e__wrist_2_link/ur5e__wrist_3_link/ur5e__flange/ur5e__tool0/rotation_correction_plate__base/rotation_correction_plate__body/rotation_correction_plate__tool0/dovetail_male_mount__base/dovetail_male_mount__body/dovetail_male_mount__tool0/dovetail_female_mount__base/dovetail_female_mount__body/dovetail_female_mount__tool0"
+  },
+  "changed_attributes_per_frame": [
+    "physics:centerOfMass",
+    "physics:diagonalInertia",
+    "physics:mass",
+    "physics:principalAxes"
+  ],
+  "prims_compared": 235,
+  "masses_kg": {
+    "before": {
+      "ur5e__base_link": null,
+      "ur5e__base_link_inertia": 4.0,
+      "ur5e__shoulder_link": 3.760999917984009,
+      "ur5e__upper_arm_link": 8.057999610900879,
+      "ur5e__forearm_link": 2.8459999561309814,
+      "ur5e__wrist_1_link": 1.3700000047683716,
+      "ur5e__wrist_2_link": 1.2999999523162842,
+      "ur5e__wrist_3_link": 0.36500000953674316,
+      "ur5e__flange": null,
+      "ur5e__tool0": null,
+      "rotation_correction_plate__base": null,
+      "rotation_correction_plate__body": 0.04699999839067459,
+      "rotation_correction_plate__tool0": null,
+      "dovetail_male_mount__base": null,
+      "dovetail_male_mount__body": 0.032999999821186066,
+      "dovetail_male_mount__tool0": null,
+      "dovetail_female_mount__base": null,
+      "dovetail_female_mount__body": 0.03799999877810478,
+      "dovetail_female_mount__tool0": null,
+      "mock_pruner__base": 0.25600001215934753
+    },
+    "after": {
+      "ur5e__base_link": null,
+      "ur5e__base_link_inertia": 4.0,
+      "ur5e__shoulder_link": 3.760999917984009,
+      "ur5e__upper_arm_link": 8.057999610900879,
+      "ur5e__forearm_link": 2.8459999561309814,
+      "ur5e__wrist_1_link": 1.3700000047683716,
+      "ur5e__wrist_2_link": 1.2999999523162842,
+      "ur5e__wrist_3_link": 0.36500000953674316,
+      "ur5e__flange": 0.0010000000474974513,
+      "ur5e__tool0": 0.0010000000474974513,
+      "rotation_correction_plate__base": 0.0010000000474974513,
+      "rotation_correction_plate__body": 0.04699999839067459,
+      "rotation_correction_plate__tool0": 0.0010000000474974513,
+      "dovetail_male_mount__base": 0.0010000000474974513,
+      "dovetail_male_mount__body": 0.032999999821186066,
+      "dovetail_male_mount__tool0": 0.0010000000474974513,
+      "dovetail_female_mount__base": 0.0010000000474974513,
+      "dovetail_female_mount__body": 0.03799999877810478,
+      "dovetail_female_mount__tool0": 0.0010000000474974513,
+      "mock_pruner__base": 0.25600001215934753
+    }
+  },
+  "output": {
+    "directory": "artifacts/usd/ur5e_mock_pruner_light_frames_v1",
+    "root_layer": "artifacts/usd/ur5e_mock_pruner_light_frames_v1/ur5e_mock_pruner_light_frames_v1.usda",
+    "files": [
+      {
+        "path": "artifacts/usd/ur5e_mock_pruner_light_frames_v1/payloads/Physics/mujoco.usda",
+        "bytes": 17780,
+        "sha256": "7989236097f1bdee28af7bce22686deb44eb6633b616e6a7f802a9f01e175fd4",
+        "unchanged_copy_of": "artifacts/usd/ur5e_mock_pruner_bdsdfede4c0_ur18e6f603_calib_3941312424972580002_urdf6b02ce9330be/ur5e_mock_pruner_bdsdfede4c0_ur18e6f603_calib_3941312424972580002_urdf6b02ce9330be_abs/payloads/Physics/mujoco.usda"
+      },
+      {
+        "path": "artifacts/usd/ur5e_mock_pruner_light_frames_v1/payloads/Physics/physics.usda",
+        "bytes": 35458,
+        "sha256": "c48a03b1d88b921392f5716cf90cda500cfa083456eb5fb11809b4e1d86f3539",
+        "unchanged_copy_of": "artifacts/usd/ur5e_mock_pruner_bdsdfede4c0_ur18e6f603_calib_3941312424972580002_urdf6b02ce9330be/ur5e_mock_pruner_bdsdfede4c0_ur18e6f603_calib_3941312424972580002_urdf6b02ce9330be_abs/payloads/Physics/physics.usda"
+      },
+      {
+        "path": "artifacts/usd/ur5e_mock_pruner_light_frames_v1/payloads/Physics/physx.usda",
+        "bytes": 2381,
+        "sha256": "0eb7ed1dcf9250c64db5cd386c64f33a982f10a5fdf04b40c3bde770cbaef0fc",
+        "unchanged_copy_of": "artifacts/usd/ur5e_mock_pruner_bdsdfede4c0_ur18e6f603_calib_3941312424972580002_urdf6b02ce9330be/ur5e_mock_pruner_bdsdfede4c0_ur18e6f603_calib_3941312424972580002_urdf6b02ce9330be_abs/payloads/Physics/physx.usda"
+      },
+      {
+        "path": "artifacts/usd/ur5e_mock_pruner_light_frames_v1/payloads/base.usda",
+        "bytes": 59588,
+        "sha256": "92df5bd73bd721cb0579bebe17a1a1759444df7acb216f5f4bfdb02e84455a26",
+        "unchanged_copy_of": "artifacts/usd/ur5e_mock_pruner_bdsdfede4c0_ur18e6f603_calib_3941312424972580002_urdf6b02ce9330be/ur5e_mock_pruner_bdsdfede4c0_ur18e6f603_calib_3941312424972580002_urdf6b02ce9330be_abs/payloads/base.usda"
+      },
+      {
+        "path": "artifacts/usd/ur5e_mock_pruner_light_frames_v1/payloads/geometries.usd",
+        "bytes": 3018135,
+        "sha256": "983049fdb823aea7aaa2ca111c1d53c10892fd8fe25adb1836367c155aa33afa",
+        "unchanged_copy_of": "artifacts/usd/ur5e_mock_pruner_bdsdfede4c0_ur18e6f603_calib_3941312424972580002_urdf6b02ce9330be/ur5e_mock_pruner_bdsdfede4c0_ur18e6f603_calib_3941312424972580002_urdf6b02ce9330be_abs/payloads/geometries.usd"
+      },
+      {
+        "path": "artifacts/usd/ur5e_mock_pruner_light_frames_v1/payloads/instances.usda",
+        "bytes": 25796,
+        "sha256": "b2a968821c36617b32fcf4ff9862f28c0310ce04759095122c62824bc7a5c947",
+        "unchanged_copy_of": "artifacts/usd/ur5e_mock_pruner_bdsdfede4c0_ur18e6f603_calib_3941312424972580002_urdf6b02ce9330be/ur5e_mock_pruner_bdsdfede4c0_ur18e6f603_calib_3941312424972580002_urdf6b02ce9330be_abs/payloads/instances.usda"
+      },
+      {
+        "path": "artifacts/usd/ur5e_mock_pruner_light_frames_v1/payloads/materials.usda",
+        "bytes": 11658,
+        "sha256": "bdd1cb212c5529797c073cf35306d42505416a903522624842d0031b53e727bc",
+        "unchanged_copy_of": "artifacts/usd/ur5e_mock_pruner_bdsdfede4c0_ur18e6f603_calib_3941312424972580002_urdf6b02ce9330be/ur5e_mock_pruner_bdsdfede4c0_ur18e6f603_calib_3941312424972580002_urdf6b02ce9330be_abs/payloads/materials.usda"
+      },
+      {
+        "path": "artifacts/usd/ur5e_mock_pruner_light_frames_v1/payloads/robot.usda",
+        "bytes": 19859,
+        "sha256": "a9583aad39f9167b18c8a39622becf2016205ea07db02b9650db85ee1984d313",
+        "unchanged_copy_of": "artifacts/usd/ur5e_mock_pruner_bdsdfede4c0_ur18e6f603_calib_3941312424972580002_urdf6b02ce9330be/ur5e_mock_pruner_bdsdfede4c0_ur18e6f603_calib_3941312424972580002_urdf6b02ce9330be_abs/payloads/robot.usda"
+      },
+      {
+        "path": "artifacts/usd/ur5e_mock_pruner_light_frames_v1/ur5e_mock_pruner_light_frames_v1.usda",
+        "bytes": 10137,
+        "sha256": "29f055ad28fc0e17c1ef8a750f02b6e0040832d0d3b58179a5669e393ed47eb1",
+        "unchanged_copy_of": null
+      }
+    ]
+  },
+  "stage_validation": {
+    "ok": true,
+    "meters_per_unit": 1.0,
+    "up_axis": "Z",
+    "active_ur_joint_count": 6,
+    "active_ur_joints": [
+      {
+        "name": "ur5e__shoulder_pan_joint",
+        "path": "/pruning_robot/Physics/ur5e__shoulder_pan_joint",
+        "type": "PhysicsRevoluteJoint"
+      },
+      {
+        "name": "ur5e__shoulder_lift_joint",
+        "path": "/pruning_robot/Physics/ur5e__shoulder_lift_joint",
+        "type": "PhysicsRevoluteJoint"
+      },
+      {
+        "name": "ur5e__elbow_joint",
+        "path": "/pruning_robot/Physics/ur5e__elbow_joint",
+        "type": "PhysicsRevoluteJoint"
+      },
+      {
+        "name": "ur5e__wrist_1_joint",
+        "path": "/pruning_robot/Physics/ur5e__wrist_1_joint",
+        "type": "PhysicsRevoluteJoint"
+      },
+      {
+        "name": "ur5e__wrist_2_joint",
+        "path": "/pruning_robot/Physics/ur5e__wrist_2_joint",
+        "type": "PhysicsRevoluteJoint"
+      },
+      {
+        "name": "ur5e__wrist_3_joint",
+        "path": "/pruning_robot/Physics/ur5e__wrist_3_joint",
+        "type": "PhysicsRevoluteJoint"
+      }
+    ],
+    "linear_slider_prim_paths": [],
+    "frames": {
+      "ur5e__base_link": {
+        "path": "/pruning_robot/Geometry/world/ur5e__base_link",
+        "type": "Xform",
+        "world_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world_translation_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mock_pruner__base": {
+        "path": "/pruning_robot/Geometry/world/ur5e__base_link/ur5e__base_link_inertia/ur5e__shoulder_link/ur5e__upper_arm_link/ur5e__forearm_link/ur5e__wrist_1_link/ur5e__wrist_2_link/ur5e__wrist_3_link/ur5e__flange/ur5e__tool0/rotation_correction_plate__base/rotation_correction_plate__body/rotation_correction_plate__tool0/dovetail_male_mount__base/dovetail_male_mount__body/dovetail_male_mount__tool0/dovetail_female_mount__base/dovetail_female_mount__body/dovetail_female_mount__tool0/mock_pruner__base",
+        "type": "Xform",
+        "world_matrix": [
+          [
+            -0.9999998399284102,
+            0.0005658029756025293,
+            3.185496615236136e-06,
+            0.0
+          ],
+          [
+            1.402530144328797e-06,
+            -0.0031511868207468787,
+            0.9999950349975019,
+            0.0
+          ],
+          [
+            0.000565810204484737,
+            0.9999948749311741,
+            0.003151185522775218,
+            0.0
+          ],
+          [
+            0.8173327016283037,
+            0.277774563105584,
+            0.06377919516371314,
+            1.0
+          ]
+        ],
+        "world_translation_m": [
+          0.8173327016283037,
+          0.277774563105584,
+          0.06377919516371314
+        ]
+      },
+      "mock_pruner__camera0": {
+        "path": "/pruning_robot/Geometry/world/ur5e__base_link/ur5e__base_link_inertia/ur5e__shoulder_link/ur5e__upper_arm_link/ur5e__forearm_link/ur5e__wrist_1_link/ur5e__wrist_2_link/ur5e__wrist_3_link/ur5e__flange/ur5e__tool0/rotation_correction_plate__base/rotation_correction_plate__body/rotation_correction_plate__tool0/dovetail_male_mount__base/dovetail_male_mount__body/dovetail_male_mount__tool0/dovetail_female_mount__base/dovetail_female_mount__body/dovetail_female_mount__tool0/mock_pruner__base/mock_pruner__camera0",
+        "type": "Xform",
+        "world_matrix": [
+          [
+            -0.9999998399284102,
+            0.0005658029756025293,
+            3.185496615236136e-06,
+            0.0
+          ],
+          [
+            1.402530144328797e-06,
+            -0.0031511868207468787,
+            0.9999950349975019,
+            0.0
+          ],
+          [
+            0.000565810204484737,
+            0.9999948749311741,
+            0.003151185522775218,
+            0.0
+          ],
+          [
+            0.8191705666117468,
+            0.3491633264894407,
+            -0.007570902337035737,
+            1.0
+          ]
+        ],
+        "world_translation_m": [
+          0.8191705666117468,
+          0.3491633264894407,
+          -0.007570902337035737
+        ],
+        "relative_to_mock_pruner_base": {
+          "matrix": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              -0.0017977,
+              -0.0715747,
+              0.0711646,
+              1.0
+            ]
+          ],
+          "translation_m": [
+            -0.0017977,
+            -0.0715747,
+            0.0711646
+          ],
+          "rotation_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "provenance_transform_verified": true
+      },
+      "mock_pruner__tof0": {
+        "path": "/pruning_robot/Geometry/world/ur5e__base_link/ur5e__base_link_inertia/ur5e__shoulder_link/ur5e__upper_arm_link/ur5e__forearm_link/ur5e__wrist_1_link/ur5e__wrist_2_link/ur5e__wrist_3_link/ur5e__flange/ur5e__tool0/rotation_correction_plate__base/rotation_correction_plate__body/rotation_correction_plate__tool0/dovetail_male_mount__base/dovetail_male_mount__body/dovetail_male_mount__tool0/dovetail_female_mount__base/dovetail_female_mount__body/dovetail_female_mount__tool0/mock_pruner__base/mock_pruner__tof0",
+        "type": "Xform",
+        "world_matrix": [
+          [
+            -0.9999998399284102,
+            0.0005658029756025293,
+            3.185496615236136e-06,
+            0.0
+          ],
+          [
+            1.402530144328797e-06,
+            -0.0031511868207468787,
+            0.9999950349975019,
+            0.0
+          ],
+          [
+            0.000565810204484737,
+            0.9999948749311741,
+            0.003151185522775218,
+            0.0
+          ],
+          [
+            0.7705621694601552,
+            0.4222427995899031,
+            0.06423450942425665,
+            1.0
+          ]
+        ],
+        "world_translation_m": [
+          0.7705621694601552,
+          0.4222427995899031,
+          0.06423450942425665
+        ],
+        "relative_to_mock_pruner_base": {
+          "matrix": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.04685226669,
+              0.0,
+              0.14444246761,
+              1.0
+            ]
+          ],
+          "translation_m": [
+            0.04685226669,
+            0.0,
+            0.14444246761
+          ],
+          "rotation_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "provenance_transform_verified": true
+      },
+      "mock_pruner__tof1": {
+        "path": "/pruning_robot/Geometry/world/ur5e__base_link/ur5e__base_link_inertia/ur5e__shoulder_link/ur5e__upper_arm_link/ur5e__forearm_link/ur5e__wrist_1_link/ur5e__wrist_2_link/ur5e__wrist_3_link/ur5e__flange/ur5e__tool0/rotation_correction_plate__base/rotation_correction_plate__body/rotation_correction_plate__tool0/dovetail_male_mount__base/dovetail_male_mount__body/dovetail_male_mount__tool0/dovetail_female_mount__base/dovetail_female_mount__body/dovetail_female_mount__tool0/mock_pruner__base/mock_pruner__tof1",
+        "type": "Xform",
+        "world_matrix": [
+          [
+            -0.9999998399284102,
+            0.0005658029756025293,
+            3.185496615236136e-06,
+            0.0
+          ],
+          [
+            1.402530144328797e-06,
+            -0.0031511868207468787,
+            0.9999950349975019,
+            0.0
+          ],
+          [
+            0.000565810204484737,
+            0.9999948749311741,
+            0.003151185522775218,
+            0.0
+          ],
+          [
+            0.8642666878407216,
+            0.42218978128608925,
+            0.06423421092878275,
+            1.0
+          ]
+        ],
+        "world_translation_m": [
+          0.8642666878407216,
+          0.42218978128608925,
+          0.06423421092878275
+        ],
+        "relative_to_mock_pruner_base": {
+          "matrix": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              -0.04685226669,
+              0.0,
+              0.14444246761,
+              1.0
+            ]
+          ],
+          "translation_m": [
+            -0.04685226669,
+            0.0,
+            0.14444246761
+          ],
+          "rotation_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "provenance_transform_verified": true
+      },
+      "mock_pruner__tool0": {
+        "path": "/pruning_robot/Geometry/world/ur5e__base_link/ur5e__base_link_inertia/ur5e__shoulder_link/ur5e__upper_arm_link/ur5e__forearm_link/ur5e__wrist_1_link/ur5e__wrist_2_link/ur5e__wrist_3_link/ur5e__flange/ur5e__tool0/rotation_correction_plate__base/rotation_correction_plate__body/rotation_correction_plate__tool0/dovetail_male_mount__base/dovetail_male_mount__body/dovetail_male_mount__tool0/dovetail_female_mount__base/dovetail_female_mount__body/dovetail_female_mount__tool0/mock_pruner__base/mock_pruner__tool0",
+        "type": "Xform",
+        "world_matrix": [
+          [
+            -0.9999998399284102,
+            0.0005658029756025293,
+            3.185496615236136e-06,
+            0.0
+          ],
+          [
+            1.402530144328797e-06,
+            -0.0031511868207468787,
+            0.9999950349975019,
+            0.0
+          ],
+          [
+            0.000565810204484737,
+            0.9999948749311741,
+            0.003151185522775218,
+            0.0
+          ],
+          [
+            0.8174233175470775,
+            0.43792624231299887,
+            0.0642838654031494,
+            1.0
+          ]
+        ],
+        "world_translation_m": [
+          0.8174233175470775,
+          0.43792624231299887,
+          0.0642838654031494
+        ],
+        "relative_to_mock_pruner_base": {
+          "matrix": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.1601525,
+              1.0
+            ]
+          ],
+          "translation_m": [
+            0.0,
+            0.0,
+            0.1601525
+          ],
+          "rotation_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "provenance_transform_verified": true
+      }
+    },
+    "used_layers": [
+      "/nfs/hpc/share/sanchej7/isaac-sim-pruning-workflow/artifacts/usd/ur5e_mock_pruner_light_frames_v1/payloads/Physics/physics.usda",
+      "/nfs/hpc/share/sanchej7/isaac-sim-pruning-workflow/artifacts/usd/ur5e_mock_pruner_light_frames_v1/payloads/Physics/physx.usda",
+      "/nfs/hpc/share/sanchej7/isaac-sim-pruning-workflow/artifacts/usd/ur5e_mock_pruner_light_frames_v1/payloads/base.usda",
+      "/nfs/hpc/share/sanchej7/isaac-sim-pruning-workflow/artifacts/usd/ur5e_mock_pruner_light_frames_v1/payloads/geometries.usd",
+      "/nfs/hpc/share/sanchej7/isaac-sim-pruning-workflow/artifacts/usd/ur5e_mock_pruner_light_frames_v1/payloads/instances.usda",
+      "/nfs/hpc/share/sanchej7/isaac-sim-pruning-workflow/artifacts/usd/ur5e_mock_pruner_light_frames_v1/payloads/materials.usda",
+      "/nfs/hpc/share/sanchej7/isaac-sim-pruning-workflow/artifacts/usd/ur5e_mock_pruner_light_frames_v1/payloads/robot.usda",
+      "/nfs/hpc/share/sanchej7/isaac-sim-pruning-workflow/artifacts/usd/ur5e_mock_pruner_light_frames_v1/ur5e_mock_pruner_light_frames_v1.usda",
+      "anon:0x336ded0:ur5e_mock_pruner_light_frames_v1-session.usda"
+    ]
+  }
+}

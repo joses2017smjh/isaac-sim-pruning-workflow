@@ -22,6 +22,7 @@ from .ur5e_pruner import (
     load_ur5e_pruner_config,
     load_ur5e_pruner_spec,
     repository_root,
+    robot_environment,
 )
 
 __all__ = [
@@ -41,6 +42,7 @@ __all__ = [
     "point_offset_in_jacobian_frame",
     "quaternion_multiply_wxyz",
     "repository_root",
+    "robot_environment",
     "rotate_vector_wxyz",
     "shift_spatial_jacobian_to_point",
     "skew_symmetric_matrix",

@@ -72,12 +72,24 @@ approved.
 
 Open, for the user to decide:
 
-- Whether to import a corrected robot, and which runs should use it.
-- Which step version to train with. The swing after a stop depends on the
+- (Decided that night, below.) Whether to import a corrected robot, and which runs should use it.
+- (Decided that night, below.) Which step version to train with. The swing after a stop depends on the
   mass, so the robot comes first. The new version also runs up to 22% over
   4 cm/s, which nothing enforces.
 - A one-mesh tree for the training environment, and its build time.
 - The 17 clear and visible spurs the third sweep did not reach.
+
+## December 27, 2026, night: a corrected arm
+
+The user decided two of the open points: make a corrected arm under a new name
+and keep the old one for everything already recorded, and choose the step
+version on the corrected arm.
+
+- **The arm exists.** `light_frames_v1` is a copy of the imported robot whose
+  eight empty frames weigh 1 g each. The old arm stays the default.
+- **The choice** follows a rule committed before the runs, on four short runs of
+  the simulator on a CPU ([note](MEASUREMENT_CORRECTED_ARM_2026-12-27.md)). It
+  uses no GPU time.
 
 ## December 26, 2026, evening: three measurements run
 

@@ -70,6 +70,21 @@ def imported_usd_path(cfg: dict[str, Any] | None = None) -> Path:
     return repository_root() / str(payload["usd"]["relative_path"])
 
 
+def robot_environment(name: str | None, root: str | Path | None = None) -> dict[str, str]:
+    """The environment variables that make a run use the named robot. ``None`` is the default robot: none are set."""
+    if name is None:
+        return {}
+    robots = load_ur5e_pruner_config().get("other_robots", {})
+    if name not in robots:
+        raise ValueError(f"no robot is called {name!r}; there are {sorted(robots)}")
+    base = Path(root) if root is not None else repository_root()
+    return {
+        RUNTIME_USD_ENV: str(base / robots[name]["relative_path"]),
+        RUNTIME_ASSET_ID_ENV: robots[name]["asset_id"],
+        RUNTIME_USD_EVIDENCE_ENV: str(base / robots[name]["evidence"]),
+    }
+
+
 def load_ur5e_pruner_config(path: str | Path | None = None) -> dict[str, Any]:
     if path is None:
         source = resources.files(_CONFIG_PACKAGE).joinpath("ur5e_pruner.yaml").read_text(encoding="utf-8")

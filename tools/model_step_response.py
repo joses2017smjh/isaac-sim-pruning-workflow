@@ -113,12 +113,16 @@ def mass_matrix(kinematics, links, joints, eps=1e-5):
 
 
 class ArmModel:
-    """The members of the pruning environment ``step_response`` touches, over modelled arms at the training start."""
+    """The members of the pruning environment ``step_response`` touches, over modelled arms at one start pose.
 
-    def __init__(self, copies=1, frame_mass_kg=FRAME_MASS_KG):
+    Without ``start_joints`` that is the training environment's start, every joint at zero.
+    """
+
+    def __init__(self, copies=1, frame_mass_kg=FRAME_MASS_KG, start_joints=None):
         text = Path(planner.URDF_DEFAULT).read_text()
         self.kinematics = planner.Kinematics(planner.parse_urdf(text))
-        self.mass = mass_matrix(self.kinematics, link_inertials(text, frame_mass_kg), np.zeros(6))
+        self.start_joints = np.zeros(6) if start_joints is None else np.asarray(start_joints, float)
+        self.mass = mass_matrix(self.kinematics, link_inertials(text, frame_mass_kg), self.start_joints)
         h = PHYSICS_DT_S
         # The drives are implicit: their force is taken at the end of the physics step.
         self.answer = np.linalg.inv(self.mass + (h * DRIVE_DAMPING + h * h * STIFFNESS) * np.eye(6))
@@ -128,9 +132,9 @@ class ArmModel:
         self.reset()
 
     def reset(self):
-        self.joints = np.zeros((self.num_envs, 6))
+        self.joints = np.tile(self.start_joints, (self.num_envs, 1))
         self.speeds = np.zeros((self.num_envs, 6))
-        self.start, self.held = self.kinematics.tool_pose(np.zeros(6))
+        self.start, self.held = self.kinematics.tool_pose(self.start_joints)
         self._pose = [self.kinematics.tool_pose(q) for q in self.joints]
         self.largest_joint_delta_rad = 0.0
         return {}, {}
@@ -179,9 +183,9 @@ class _Interface(runner.PruningVecEnv):
         return observations
 
 
-def respond(version, frame_mass_kg=FRAME_MASS_KG, copies=8, leg_steps=30, stop_steps=60, **settings):
+def respond(version, frame_mass_kg=FRAME_MASS_KG, copies=8, leg_steps=30, stop_steps=60, start_joints=None, **settings):
     """``step_response`` of ``version`` ("measured" or "held") on the modelled arm. Eight copies: one per pattern."""
-    env = ArmModel(copies, frame_mass_kg)
+    env = ArmModel(copies, frame_mass_kg, start_joints)
     make = {"measured": runner.StepActions, "held": runner.HeldSteps}[version]
     vector = _Interface(env, make(control_dt_s=env.step_dt, **settings))
     report = runner.step_response(vector, leg_steps, stop_steps=stop_steps)

@@ -1,0 +1,245 @@
+"""The corrected arm: what it changes, that nothing uses it by accident, and the rule that reads its runs."""
+
+from __future__ import annotations
+
+import ast
+import copy
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "source/isaaclab_pruning"))
+
+import make_corrected_arm as asset  # noqa: E402
+import queue_corrected_arm as submit  # noqa: E402
+import score_corrected_arm as rule  # noqa: E402
+
+from isaaclab_pruning.robot import (  # noqa: E402
+    assert_runtime_usd_ready,
+    imported_usd_path,
+    load_ur5e_pruner_config,
+    robot_environment,
+)
+
+EVIDENCE = json.loads((ROOT / asset.EVIDENCE).read_text())
+IMPORTED = json.loads((ROOT / asset.IMPORT_EVIDENCE).read_text())
+GPU = json.loads((ROOT / rule.GPU_RECORD).read_text())["rung_reports"]["1"]
+REST = json.loads((ROOT / rule.REST_RECORD).read_text())["start_pose"]
+PREDICTIONS = json.loads((ROOT / rule.PREDICTIONS).read_text())
+#: The robot files are artifacts of the machine that runs the simulator, not files of the repository.
+needs_robot = pytest.mark.skipif(not (ROOT / EVIDENCE["output"]["root_layer"]).is_file(), reason="needs the robot")
+
+
+def constant(path, name):
+    tree = ast.parse((ROOT / path).read_text())
+    return next(
+        ast.literal_eval(node.value)
+        for node in tree.body
+        if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", None) == name
+    )
+
+
+# ---- the robot
+
+
+def test_only_the_eight_empty_frames_weigh_something_else():
+    before, after = EVIDENCE["masses_kg"]["before"], EVIDENCE["masses_kg"]["after"]
+    changed = {name for name in before if before[name] != after[name]}
+    assert changed == set(asset.FRAMES) == set(EVIDENCE["frames"]) and len(changed) == 8
+    assert all(before[name] is None and after[name] == pytest.approx(0.001) for name in changed)
+    assert after["ur5e__base_link"] is None  # fixed to the world; left as it was
+
+
+def test_the_model_and_the_asset_name_the_same_frames():
+    assert constant("tools/model_step_response.py", "MASSLESS_FRAMES") == asset.FRAMES
+
+
+def test_every_file_but_the_top_layer_is_the_imported_one():
+    imported = {item["path"]: item["sha256"] for item in IMPORTED["output"]["files"]}
+    own = [item for item in EVIDENCE["output"]["files"] if item["unchanged_copy_of"] is None]
+    assert [item["path"] for item in own] == [EVIDENCE["output"]["root_layer"]]
+    for item in EVIDENCE["output"]["files"]:
+        if item["unchanged_copy_of"] is not None:
+            assert imported[item["unchanged_copy_of"]] == item["sha256"]
+
+
+def test_the_evidence_names_the_import_it_comes_from():
+    source = EVIDENCE["derived_from"]
+    assert source["asset_id"] == IMPORTED["asset_id"] == load_ur5e_pruner_config()["usd"]["asset_id"]
+    assert source["import_evidence"]["sha256"] == asset.sha256(ROOT / asset.IMPORT_EVIDENCE)
+    assert EVIDENCE["asset_id"] != source["asset_id"]
+
+
+# ---- choosing it by name
+
+
+def test_no_name_is_the_default_robot():
+    assert robot_environment(None) == {}
+    assert submit.robot_environment("default", ROOT) == {}
+
+
+def test_an_unknown_name_is_refused():
+    with pytest.raises(ValueError, match="light_frames_v1"):
+        robot_environment("light_frames_v2")
+
+
+@needs_robot
+def test_the_loader_takes_the_corrected_robot_only_when_it_is_named(monkeypatch):
+    default = imported_usd_path()
+    for name, value in robot_environment("light_frames_v1").items():
+        monkeypatch.setenv(name, value)
+    assert_runtime_usd_ready()
+    assert imported_usd_path() == ROOT / EVIDENCE["output"]["root_layer"] != default
+
+
+@needs_robot
+def test_the_files_on_disk_are_the_ones_in_the_evidence():
+    assert len(submit.corrected_files(ROOT)) == len(EVIDENCE["output"]["files"])
+
+
+def test_a_changed_robot_file_is_refused(tmp_path):
+    evidence = {"output": {"files": [{"path": "robot.usda", "sha256": hashlib.sha256(b"as made").hexdigest()}]}}
+    (tmp_path / "docs/evidence").mkdir(parents=True)
+    (tmp_path / submit.ASSET_EVIDENCE).write_text(json.dumps(evidence))
+    (tmp_path / "robot.usda").write_bytes(b"as made")
+    assert len(submit.corrected_files(tmp_path)) == 1
+    (tmp_path / "robot.usda").write_bytes(b"edited")
+    with pytest.raises(ValueError, match=r"robot\.usda"):
+        submit.corrected_files(tmp_path)
+
+
+# ---- the runs
+
+
+def test_the_poses_are_the_training_start_and_the_recorders():
+    poses = constant("hpc/inner/measure_corrected_arm.py", "POSES")
+    recorder = constant("hpc/inner/render_pruning_workflow.py", "INITIAL_JOINT_POSITION_RAD")
+    assert poses["working"]["joints_rad"] == recorder == tuple(REST["commanded_joints_rad"])
+    assert set(poses["zero"]["joints_rad"]) == {0.0} and set(poses) == set(rule.POSES)
+
+
+def test_rest_is_measured_before_any_torque_is_sent():
+    """A reset does not clear the last torque sent, so an arm that has been controlled would be held up."""
+    text = (ROOT / "hpc/inner/measure_corrected_arm.py").read_text()
+    assert text.index('report["rest"] = {') < text.index("vector = PruningVecEnv(env)") < text.index("step_response(v")
+
+
+def test_the_job_asks_for_no_gpu():
+    text = (ROOT / "hpc/slurm/corrected_arm.sbatch").read_text()
+    assert (
+        "gres" not in text and "--nv" not in text and "gpu" not in text.split("set -euo")[0].lower().split("#sbatch")[1]
+    )
+    assert "--array=0-3" in text
+    assert [run["name"] for run in submit.plan_runs(ROOT)] == [
+        "default__zero",
+        "default__working",
+        "light_frames_v1__zero",
+        "light_frames_v1__working",
+    ]
+
+
+# ---- the rule
+
+
+def steps(patterns, share=None, after_mm=None):
+    """A step report in the runner's shape, from the GPU record, with some figures replaced."""
+    report = copy.deepcopy(patterns)
+    for entry in rule.moving(report["patterns"]).values():
+        if share is not None:
+            entry["ratio_steady_out"]["median"] = share
+        if after_mm is not None:
+            entry["after_zero_m"]["median"] = after_mm / 1e3
+    return report
+
+
+def run(held=(None, None), measured=(None, None), rest=None):
+    return {
+        "ok": True,
+        "body_mass": dict(GPU["body_mass"]["kg_first_copy"]),
+        "rest": rest or {"tool_drop_mm": 63.4, "joints_rad": list(REST["recorded_rest_joints_rad"])},
+        "gravity": {"torque_nm": [0.0] * 6},
+        "step_response": steps(GPU["step_response"], *measured),
+        "step_response_held": steps(GPU["step_response_held"], *held),
+    }
+
+
+def runs(**light):
+    light = {"held": (1.0, 2.0), **light}
+    return {
+        "default__zero": run(),
+        "default__working": run(),
+        "light_frames_v1__zero": run(**light),
+        "light_frames_v1__working": run(**light),
+    }
+
+
+def control_ok(found):
+    return all(row["ok"] for row in rule.control(found, GPU, REST))
+
+
+def test_the_record_passes_its_own_control():
+    rows = rule.control(runs(), GPU, REST)
+    assert all(row["ok"] for row in rows) and len(rows) == 2 * 7 * 4 + len(GPU["body_mass"]["kg_first_copy"]) + 7
+
+
+@pytest.mark.parametrize(
+    "break_it",
+    [
+        lambda found: found.pop("default__zero"),
+        lambda found: found["default__working"].update(ok=False),
+        lambda found: found["default__working"]["rest"].update(tool_drop_mm=61.0),
+        lambda found: found["default__zero"]["body_mass"].update(ur5e__flange=0.001),
+        lambda found: found["default__zero"]["step_response_held"]["patterns"]["+z"]["after_zero_m"].update(
+            median=0.004
+        ),
+        lambda found: found["default__zero"]["step_response"]["patterns"]["+x"].update(ratio_steady_out=None),
+    ],
+)
+def test_a_control_that_fails_leaves_the_choice_undecided(break_it):
+    found = runs()
+    break_it(found)
+    assert not control_ok(found)
+    assert rule.choose(found, control_ok(found))[0] == "undecided"
+
+
+def test_the_choice():
+    assert rule.choose(runs(), True)[0] == "held"
+    assert rule.choose(runs(held=(1.06, 2.0)), True)[0] == "neither"
+    assert rule.choose(runs(held=(0.89, 2.0)), True)[0] == "neither"
+    assert rule.choose(runs(held=(1.0, 3.1)), True)[0] == "neither"
+    # The default wins when both do, and when only it does.
+    assert rule.choose(runs(measured=(1.0, 2.0)), True)[0] == "measured"
+    assert rule.choose(runs(measured=(1.0, 2.0), held=(1.2, 5.0)), True)[0] == "measured"
+
+
+def test_one_pose_is_not_enough_and_a_missing_run_decides_nothing():
+    found = runs()
+    found["light_frames_v1__working"] = run(held=(1.0, 3.5))
+    assert rule.choose(found, True)[0] == "neither"
+    del found["light_frames_v1__working"]
+    assert rule.choose(found, True)[0] == "undecided"
+
+
+def test_a_pattern_that_ended_early_does_not_pass():
+    found = runs()
+    found["light_frames_v1__zero"]["step_response_held"]["patterns"]["-y"]["after_zero_m"] = None
+    assert rule.choose(found, True)[0] == "neither"
+
+
+def test_the_old_arm_would_not_have_passed():
+    """The rule can say no: on the arm every recorded run had, neither version meets the limits."""
+    assert rule.choose(runs(), True, "default")[0] == "neither"
+
+
+def test_the_models_figures_are_expectations_and_do_not_choose():
+    found = runs()
+    outcomes = {key: value["outcome"] for key, value in rule.against_the_model(found, PREDICTIONS).items()}
+    assert outcomes["masses"] == outcomes["rest"] == outcomes["torque"] == "not_held"
+    assert rule.choose(found, True)[0] == "held"
+    empty = rule.against_the_model({}, PREDICTIONS)
+    assert {value["outcome"] for value in empty.values()} == {"not_measured"}

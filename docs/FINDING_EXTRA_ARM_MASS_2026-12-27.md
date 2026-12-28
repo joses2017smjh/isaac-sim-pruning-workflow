@@ -89,3 +89,7 @@ runs, to see what changes.
   recorded job `22543978` (`b04c7dc`) replaced the sentence that said the job was
   waiting with its reading of the masses, and changed "about twice" to "more than
   twice" for the inertia.
+- **Decided.** The user approved the recommendation: a corrected arm under a new
+  name, with this one kept as the default for everything already recorded. It is
+  `light_frames_v1`. How it was made, and the test that chooses the step version
+  on it, are in [the corrected arm's note](MEASUREMENT_CORRECTED_ARM_2026-12-27.md).

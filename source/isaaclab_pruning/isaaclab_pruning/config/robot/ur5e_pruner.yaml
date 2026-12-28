@@ -15,6 +15,14 @@ usd:
   prim_path: /pruning_robot
   physics_eef_body: mock_pruner__base
   control_tool_frame: mock_pruner__tool0
+# Robots a run can choose by name (robot_environment in robot/ur5e_pruner.py). The one above stays the default: every
+# recorded run used it. light_frames_v1 is the same robot without the 8 kg that eight empty frames got from the
+# simulator (docs/FINDING_EXTRA_ARM_MASS_2026-12-27.md).
+other_robots:
+  light_frames_v1:
+    relative_path: artifacts/usd/ur5e_mock_pruner_light_frames_v1/ur5e_mock_pruner_light_frames_v1.usda
+    asset_id: ur5e_mock_pruner_light_frames_v1
+    evidence: docs/evidence/corrected_arm_asset_2026-12-27.json
 prefixes:
   slider: linear_slider__
   arm: ur5e__
