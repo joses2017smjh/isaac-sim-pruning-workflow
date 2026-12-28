@@ -94,9 +94,10 @@ version on the corrected arm.
 
 Open, for the user to decide:
 
-- **A GPU check of the corrected arm**, 1 and 16 copies: about 4 minutes, 10
-  reserved. Its rule is written. Not approved.
-- **Whether the policy is shown the target** that `HeldSteps` adds each step to.
+- (Approved and done.) **A GPU check of the corrected arm**: job `22547182`, 2 min
+  46 s of 10, [confirmed](MEASUREMENT_CORRECTED_ARM_2026-12-27.md#gpu-check-result--december-27-2026).
+- (Approved and done.) **The policy is shown the target** that `HeldSteps` adds
+  each step to: three numbers, as a group of their own.
 - **Repeats of finished closed-loop runs on the corrected arm.** A finished run
   took 20 minutes of GPU time on average. The recorder's launcher always picks
   the default arm, and the planned paths start where the old arm sagged to, so

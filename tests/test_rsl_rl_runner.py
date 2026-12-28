@@ -624,6 +624,24 @@ def test_a_copy_that_starts_again_is_not_shown_the_old_episodes_target(monkeypat
     )
 
 
+def test_training_uses_the_protocols_step_version_and_refuses_another_arm(monkeypatch, check):
+    from isaaclab_pruning.policies.protocol import load_training_protocol
+    from isaaclab_pruning.robot import robot_environment
+
+    built = []
+    monkeypatch.setattr(runner, "build_runner_on", lambda vector, log_dir=None: built.append(vector) or vector)
+    for name in robot_environment("light_frames_v1"):
+        monkeypatch.delenv(name, raising=False)
+    with pytest.raises(RuntimeError, match="light_frames_v1.*the default robot"):
+        runner.build_runner(_still(check, 2))
+    assert built == []
+    for name, value in robot_environment("light_frames_v1").items():
+        monkeypatch.setenv(name, value)
+    vector = runner.build_runner(_still(check, 2))
+    assert type(vector.actions) is runner.HeldSteps and vector.observation_groups == ("policy", "step_target")
+    assert load_training_protocol().step_version in runner.STEP_VERSIONS
+
+
 def test_the_default_step_version_is_the_old_one(monkeypatch, check):
     assert type(_plain_interface(monkeypatch, _still(check, 2)).actions) is runner.StepActions
 

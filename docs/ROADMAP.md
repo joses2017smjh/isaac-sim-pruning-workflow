@@ -255,8 +255,9 @@ Hard gate: do not report a learned policy without scripted and oracle baselines.
       on it the second version, `HeldSteps`, is the one to train with. It
       covers a whole step and stops within 2.6 mm, on a CPU with one copy
       ([result](MEASUREMENT_CORRECTED_ARM_2026-12-27.md#result--december-27-2026)).
-      Before training: confirm that on a GPU with 16 copies, and decide
-      whether the policy is shown the target the steps are added to.
+      **Confirmed on a GPU** with 16 copies ([result](MEASUREMENT_CORRECTED_ARM_2026-12-27.md#gpu-check-result--december-27-2026)),
+      and the policy is shown the target the steps are added to. The training
+      protocol names both choices.
 - [ ] Evaluate a native Lab 3 port before adding further compatibility shims.
       The current pinned-stack smoke passes with the existing surface shims;
       it is not evidence of compatibility with arbitrary future Lab releases.

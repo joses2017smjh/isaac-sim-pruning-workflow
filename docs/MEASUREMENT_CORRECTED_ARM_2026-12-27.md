@@ -217,3 +217,53 @@ recorded the result (`4c813a8`) also added `confirm` to it. Scoring the runs aga
 with that version gave the same evidence file, byte for byte. `confirm` was then
 tried on the old arm's own GPU job, `22543978`, against the old arm's CPU run. It
 found every figure the same and the limits exceeded, as it should.
+
+## GPU check, result — December 27, 2026
+
+**Confirmed.** The user approved the check, and job `22547182` ran once, from code
+`35133cd`: 2 min 46 s of its 10 minutes, on an A40 (`cn-s-1`). Both rungs
+finished. Evidence: `docs/evidence/corrected_arm_gpu_check_2026-12-27.json`.
+
+| | needed | found |
+|---|---|---|
+| one copy, GPU against CPU: shares | within 0.01 of a step | 0.0001 at most |
+| travel and swing | within 0.1 mm | 0.0007 mm at most |
+| masses | within 1 g | the same |
+| 16 copies: every copy follows its own command | all | 14 of 14, and the 2 without a command stayed still |
+| `HeldSteps`, worst copy: share of its step | 0.90 to 1.05 | 0.97 to 1.02 |
+| `HeldSteps`, worst copy: furthest after the stop | 3.0 mm | 2.6 mm |
+
+The scorer is the one committed before the job. The job also ran PPO updates for
+timing, as the earlier one did. Nothing was kept or evaluated.
+
+**What it does not cover:** the recorder's start pose was not run on a GPU, only on a
+CPU. No step was near wood, no episode ended, and 16 copies is the most the
+corrected arm has run with.
+
+## What training uses now — December 27, 2026
+
+- **The training protocol names both choices** (`config/agents/protocol.yaml`):
+  `robot: light_frames_v1` and `step_version: HeldSteps`. `build_runner`, which
+  training goes through, reads them, and refuses to start on another arm.
+- **Everything else keeps its default.** A run that names no robot gets the old arm,
+  so the recorder and every recorded result are as they were.
+- **The policy is shown the target.** The user approved it. The actor and the critic
+  read three more numbers: where the target stands from the tool, along x, y and z.
+  The environment's own 278 are unchanged, so the comparison between observation
+  variants is too.
+
+**Why shares and not metres.** The three numbers are given as a share of the 5 mm
+reach. The trainer divides each input by its spread plus 0.01. A few millimetres
+written in metres are smaller than that 0.01: a spread of 2 mm would reach the
+network at a sixth of its proper size.
+
+**Checked in the simulator, on a CPU** with the corrected arm
+(`docs/evidence/step_target_observation_2026-12-27.json`, code `90b36d1`). Over 120
+known steps, the command that was sent was worked out again from what the policy
+could see: its output, the tool's pose and speed, and the shown target. It matched
+exactly at every step that uses the target. Without the target it would
+have been off by up to 2.7 mm. The first two steps of an episode do not use it, and
+the policy is shown zeros there.
+
+This says the policy has what it needs to predict its own command. It does not say
+that a policy learns better with it. Nothing has been trained.

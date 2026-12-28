@@ -8,6 +8,10 @@ sim_dt: 0.008333333333333333
 decimation: 2
 control_hz: 60
 slider_held_fixed: true
+# Chosen by a rule and confirmed on a GPU, December 27, 2026: docs/MEASUREMENT_CORRECTED_ARM_2026-12-27.md.
+# robot is a name in config/robot/ur5e_pruner.yaml. Everything recorded so far used that file's default robot.
+robot: light_frames_v1
+step_version: HeldSteps
 da2_in_ppo_loop: false
 variants:
   A_flow:

@@ -10,12 +10,13 @@ to check on a CPU:
                   unit quaternion, which a Gaussian policy cannot emit. The policy gives a Cartesian step
                   instead, bounded to the scripted approach's speed, and the orientation is held.
   HeldSteps       the same policy output, added to the last target instead of the measured position, so the tool
-                  can reach the commanded speed and a zero output holds it. Not the default.
+                  can reach the commanded speed and a zero output holds it. The training protocol names it;
+                  ``PruningVecEnv`` on its own still starts with ``StepActions``.
   PruningVecEnv   rsl_rl's vectorised-environment interface over the environment.
 
-``build_runner`` puts them together. ``hold_check``, ``step_response`` and ``timed_iterations`` are the
-measurements a simulator run makes with them. Importing this module trains nothing and needs neither rsl_rl
-nor Isaac.
+``build_runner`` puts them together as the training protocol says, and only on the protocol's robot.
+``hold_check``, ``step_response`` and ``timed_iterations`` are the measurements a simulator run makes with them.
+Importing this module trains nothing and needs neither rsl_rl nor Isaac.
 The roadmap's gate stands: no learned policy is reported without the scripted and the oracle baseline
 (``policies.protocol.assert_ready_for_policy_claim``), and ``tools/train.py`` still refuses to start.
 """
@@ -306,7 +307,7 @@ class HeldSteps:
 
         This and the tool's speed are all that the next command takes from earlier steps. It is zero while the next
         command will not use the target. Shares, not metres, because rsl_rl divides an observation by its spread
-        plus 0.01: a few millimetres written in metres would reach the network at about a sixth of their size.
+        plus 0.01: a spread of 2 mm written in metres would reach the network at a sixth of its size.
         """
         measured = tool_pose_b_wxyz[:, :3]
         if self.age is None:
@@ -397,9 +398,21 @@ class PruningVecEnv:
         return self.env.close()
 
 
+#: What ``step_version`` in config/agents/protocol.yaml may say.
+STEP_VERSIONS = {"StepActions": StepActions, "HeldSteps": HeldSteps}
+
+
 def build_runner(env, log_dir=None):
-    """rsl_rl's ``OnPolicyRunner`` on the environment. With no ``log_dir`` it writes nothing and saves nothing."""
-    return build_runner_on(PruningVecEnv(env), log_dir=log_dir)
+    """The runner training uses: rsl_rl's ``OnPolicyRunner`` with the protocol's step version, on its robot only.
+
+    With no ``log_dir`` it writes nothing and saves nothing.
+    """
+    from isaaclab_pruning.policies.protocol import assert_training_robot, load_training_protocol
+
+    protocol = load_training_protocol()
+    assert_training_robot(protocol.robot)
+    actions = STEP_VERSIONS[protocol.step_version](control_dt_s=float(env.step_dt))
+    return build_runner_on(PruningVecEnv(env, actions=actions), log_dir=log_dir)
 
 
 def build_runner_on(vector_env, log_dir=None):

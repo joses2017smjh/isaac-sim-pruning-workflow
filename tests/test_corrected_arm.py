@@ -310,3 +310,24 @@ def test_the_gpu_check_reads_a_real_jobs_reports():
     outcome, table = rule.confirm(rungs, RESULT["runs"]["default__zero"])
     assert outcome == "not_confirmed" and len(table["rows"]) == 2 * 7 * 4 + 20
     assert table["checks"] == {"same_as_the_cpu": True, "holds_with_many_copies": False}
+
+
+def test_the_recorded_gpu_check_follows_from_its_reports():
+    record = json.loads((ROOT / "docs/evidence/corrected_arm_gpu_check_2026-12-27.json").read_text())
+    rungs = {int(copies): report for copies, report in record["rung_reports"].items()}
+    outcome, table = rule.confirm(rungs, RESULT["runs"]["light_frames_v1__zero"])
+    assert outcome == record["outcome"] == "confirmed" and table["rows"] == record["rows"]
+    # It was the corrected arm that ran: 1 g on each frame, in every copy.
+    for report in rungs.values():
+        assert report["body_mass"]["same_in_every_copy"]
+        assert all(report["body_mass"]["kg_first_copy"][name] == pytest.approx(0.001) for name in asset.FRAMES)
+
+
+def test_the_recorded_check_of_the_shown_target():
+    found = json.loads((ROOT / "docs/evidence/step_target_observation_2026-12-27.json").read_text())
+    known = found["known_steps"]
+    assert found["ok"] and found["asset_id"] == EVIDENCE["asset_id"] and known["steps"] == 120
+    assert known["largest_miss_of_the_rebuilt_command_m"] == 0.0
+    assert known["largest_miss_if_the_target_were_not_shown_m"] == pytest.approx(0.0027, abs=5e-5)
+    assert found["iterations"]["observation_widths"] == {"policy": 278, "step_target": 3}
+    assert found["iterations"]["actor_first_layer_inputs"] == 281 and not found["iterations"]["checkpoint_written"]
