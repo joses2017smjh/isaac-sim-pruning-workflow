@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "label": "What the arm weighs in the simulator, from gravity torques recorded by finished runs.",
+  "frames": [
+    "ur5e__flange",
+    "ur5e__tool0",
+    "rotation_correction_plate__base",
+    "rotation_correction_plate__tool0",
+    "dovetail_male_mount__base",
+    "dovetail_male_mount__tool0",
+    "dovetail_female_mount__base",
+    "dovetail_female_mount__tool0"
+  ],
+  "fit": {
+    "reports_read": 326,
+    "reports_with_a_torque": 249,
+    "batches": 73,
+    "torques": 996,
+    "kg_per_frame": {
+      "min": 0.9999967171224705,
+      "median": 0.9999981663516514,
+      "max": 0.9999998908346649
+    },
+    "largest_left_with_none_nm": {
+      "min": 37.040028564746535,
+      "median": 45.07700343669922,
+      "max": 45.9681501277305
+    },
+    "largest_left_with_1_kg_nm": {
+      "min": 0.00014567483411553894,
+      "median": 0.00017163311872003817,
+      "max": 0.00022962178900343133
+    },
+    "shoulder_lift_nm": {
+      "min": -100.48171997070312,
+      "median": -96.06967544555664,
+      "max": -75.13142395019531
+    },
+    "shoulder_lift_without_nm": {
+      "min": -54.53300727111809,
+      "median": -50.99506004384579,
+      "max": -38.05315359670658
+    }
+  },
+  "start_pose": {
+    "commanded_joints_rad": [
+      0.0,
+      -0.65,
+      1.2,
+      -0.55,
+      -0.7,
+      0.0
+    ],
+    "recorded_rest_joints_rad": [
+      -0.00018381445261184126,
+      -0.5279237627983093,
+      1.2370585203170776,
+      -0.5600255131721497,
+      -0.698561429977417,
+      1.5747666111565195e-05
+    ],
+    "recorded_tool_drop_mm": 63.41681898950935,
+    "rest_with_1_kg": {
+      "joints_rad": [
+        0.0,
+        -0.5296817263748693,
+        1.2381357333747445,
+        -0.5600042349480134,
+        -0.6985708804999262,
+        0.0
+      ],
+      "tool_drop_mm": 62.70677857132634
+    },
+    "rest_with_none": {
+      "joints_rad": [
+        0.0,
+        -0.586381504753058,
+        1.2189827309604595,
+        -0.5510699068084819,
+        -0.699919995255837,
+        0.0
+      ],
+      "tool_drop_mm": 32.671993513285315
+    }
+  }
+}
