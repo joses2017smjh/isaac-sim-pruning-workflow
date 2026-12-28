@@ -251,6 +251,12 @@ Hard gate: do not report a learned policy without scripted and oracle baselines.
       about 8 kg too heavy at the wrist
       ([finding](FINDING_EXTRA_ARM_MASS_2026-12-27.md)), and then which step
       version to use.
+      **Decided the same night:** a corrected arm exists under a new name, and
+      on it the second version, `HeldSteps`, is the one to train with. It
+      covers a whole step and stops within 2.6 mm, on a CPU with one copy
+      ([result](MEASUREMENT_CORRECTED_ARM_2026-12-27.md#result--december-27-2026)).
+      Before training: confirm that on a GPU with 16 copies, and decide
+      whether the policy is shown the target the steps are added to.
 - [ ] Evaluate a native Lab 3 port before adding further compatibility shims.
       The current pinned-stack smoke passes with the existing surface shims;
       it is not evidence of compatibility with arbitrary future Lab releases.

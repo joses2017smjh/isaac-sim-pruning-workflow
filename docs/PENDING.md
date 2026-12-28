@@ -87,9 +87,20 @@ version on the corrected arm.
 
 - **The arm exists.** `light_frames_v1` is a copy of the imported robot whose
   eight empty frames weigh 1 g each. The old arm stays the default.
-- **The choice** follows a rule committed before the runs, on four short runs of
-  the simulator on a CPU ([note](MEASUREMENT_CORRECTED_ARM_2026-12-27.md)). It
-  uses no GPU time.
+- **The choice is `HeldSteps`** ([result](MEASUREMENT_CORRECTED_ARM_2026-12-27.md#result--december-27-2026)),
+  by a rule committed before the runs. On the corrected arm it covers 0.97 to
+  1.02 of a step and stops within 2.6 mm, at both start poses. The four runs
+  used the simulator's physics on a CPU, no GPU time.
+
+Open, for the user to decide:
+
+- **A GPU check of the corrected arm**, 1 and 16 copies: about 4 minutes, 10
+  reserved. Its rule is written. Not approved.
+- **Whether the policy is shown the target** that `HeldSteps` adds each step to.
+- **Repeats of finished closed-loop runs on the corrected arm.** A finished run
+  took 20 minutes of GPU time on average. The recorder's launcher always picks
+  the default arm, and the planned paths start where the old arm sagged to, so
+  both need work first.
 
 ## December 26, 2026, evening: three measurements run
 

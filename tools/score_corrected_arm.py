@@ -3,7 +3,8 @@
 
 ``predict`` writes down what the model of the arm expects, before the runs. ``score`` reads the runs. The rule and its
 limits are in docs/MEASUREMENT_CORRECTED_ARM_2026-12-27.md. The model's figures are expectations: they are set beside
-the runs, and the choice does not use them. ``score`` needs only the standard library.
+the runs, and the choice does not use them. ``confirm`` sets a GPU job of the corrected arm beside the CPU runs.
+``score`` and ``confirm`` need only the standard library.
 """
 
 from __future__ import annotations
@@ -17,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 NOTE = "docs/MEASUREMENT_CORRECTED_ARM_2026-12-27.md"
 PREDICTIONS = "docs/evidence/corrected_arm_predictions_2026-12-27.json"
+RESULT = "docs/evidence/corrected_arm_step_test_2026-12-27.json"
 #: The same arm, pose, steps and step versions at one copy on a GPU (job 22543978).
 GPU_RECORD = "docs/evidence/step_versions_2026-12-27.json"
 #: Where the recorder's arm came to rest, in the finished runs.
@@ -27,6 +29,14 @@ VERSIONS = {"measured": "step_response", "held": "step_response_held"}
 # ---- the control: does the simulator on a CPU give what it gave on a GPU, for the arm both have run?
 CONTROL_SHARE, CONTROL_MM, CONTROL_KG = 0.01, 0.1, 1.0e-3
 CONTROL_REST_MM, CONTROL_REST_RAD = 1.0, 0.005
+
+#: What the step test is compared by, wherever two runs of it are set beside each other: field, scale, tolerance.
+STEP_FIELDS = (
+    ("ratio_steady_out", 1.0, CONTROL_SHARE),
+    ("ratio_net_back", 1.0, CONTROL_SHARE),
+    ("after_zero_m", 1e3, CONTROL_MM),
+    ("swing_back_m", 1e3, CONTROL_MM),
+)
 
 # ---- the choice
 #: The share of a commanded step the tool covers once it is up to speed. Above 1 the tool is faster than the 4 cm/s
@@ -69,12 +79,7 @@ def control(runs, gpu, rest):
         for version, key in VERSIONS.items():
             for name, entry in moving(gpu[key]["patterns"]).items():
                 mine = run[key]["patterns"][name]
-                for field, scale, tolerance in (
-                    ("ratio_steady_out", 1.0, CONTROL_SHARE),
-                    ("ratio_net_back", 1.0, CONTROL_SHARE),
-                    ("after_zero_m", 1e3, CONTROL_MM),
-                    ("swing_back_m", 1e3, CONTROL_MM),
-                ):
+                for field, scale, tolerance in STEP_FIELDS:
                     got, recorded = median(mine, field, scale), median(entry, field, scale)
                     row(f"{version} {name} {field}", got, recorded, tolerance)
         for name, kg in gpu["body_mass"]["kg_first_copy"].items():
@@ -89,13 +94,44 @@ def control(runs, gpu, rest):
     return rows
 
 
-def limits(report):
-    """One step version in one run against the limits: the figure furthest from each, over the commanded patterns."""
+def confirm(rungs, cpu):
+    """The note's GPU check: one copy against the CPU run at the same pose, 16 copies against the limits.
+
+    ``rungs`` is ``{copies: report}`` of the GPU job, ``cpu`` the corrected arm's CPU run at the zero pose.
+    """
+    one, many = rungs.get(1), rungs.get(16)
+    if any(r is None or not r.get("ok") or any(k not in r for k in VERSIONS.values()) for r in (one, many)):
+        return "not_measured", {}
+    rows = []
+    for version, key in VERSIONS.items():
+        for name, entry in moving(cpu[key]["patterns"]).items():
+            for field, scale, tolerance in STEP_FIELDS:
+                got, expected = median(one[key]["patterns"][name], field, scale), median(entry, field, scale)
+                ok = got is not None and expected is not None and abs(got - expected) <= tolerance
+                rows.append({"what": f"{version} {name} {field}", "gpu": got, "cpu": expected, "ok": bool(ok)})
+    for name, kg in cpu["body_mass"].items():
+        got = one["body_mass"]["kg_first_copy"].get(name)
+        ok = got is not None and abs(got - kg) <= CONTROL_KG
+        rows.append({"what": f"mass of {name}", "gpu": got, "cpu": kg, "ok": bool(ok)})
+    held = many[VERSIONS["held"]]
+    worst = {side: limits(held, side) for side in ("min", "max")}
+    checks = {
+        "same_as_the_cpu": all(row["ok"] for row in rows),
+        "holds_with_many_copies": all(entry["meets_every_limit"] for entry in worst.values()),
+    }
+    table = {"checks": checks, "rows": rows, "sixteen_copies": worst}
+    return ("confirmed" if all(checks.values()) else "not_confirmed"), table
+
+
+def limits(report, side="median"):
+    """One step version in one run against the limits, by each commanded pattern's median, smallest or largest copy."""
     patterns = moving(report["patterns"])
-    share = {name: median(entry, "ratio_steady_out") for name, entry in patterns.items()}
-    after = {name: median(entry, "after_zero_m", 1e3) for name, entry in patterns.items()}
-    stop = {name: median(entry, "steps_to_stop") for name, entry in patterns.items()}
-    swing = {name: median(entry, "swing_back_m", 1e3) for name, entry in patterns.items()}
+
+    def by_pattern(field, scale=1.0):
+        return {name: scale * e[field][side] if e.get(field) else None for name, e in patterns.items()}
+
+    share, after = by_pattern("ratio_steady_out"), by_pattern("after_zero_m", 1e3)
+    stop, swing = by_pattern("steps_to_stop"), by_pattern("swing_back_m", 1e3)
     complete = all(value is not None for found in (share, after, stop) for value in found.values())
     low, high = STEADY_SHARE
     passed = {
@@ -166,8 +202,7 @@ def load_runs(batch):
 
 def score(batch, root=ROOT):
     gpu = json.loads((root / GPU_RECORD).read_text())["rung_reports"]["1"]
-    rest = json.loads((root / REST_RECORD).read_text())
-    rest = rest if "recorded_tool_drop_mm" in rest else next(v for v in rest.values() if "recorded_tool_drop_mm" in v)
+    rest = json.loads((root / REST_RECORD).read_text())["start_pose"]
     predictions = json.loads((root / PREDICTIONS).read_text())
     runs = load_runs(batch)
     rows = control(runs, gpu, rest)
@@ -240,8 +275,8 @@ def predict():
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("action", choices=("predict", "score"))
-    parser.add_argument("--batch-dir", type=Path, help="The finished batch, for score")
+    parser.add_argument("action", choices=("predict", "score", "confirm"))
+    parser.add_argument("--batch-dir", type=Path, help="The finished batch, for score and confirm")
     parser.add_argument("--output", type=Path, help="Also write the result here; never overwritten")
     args = parser.parse_args(argv)
     if args.output is not None and args.output.exists():
@@ -249,9 +284,19 @@ def main(argv=None):
     if args.action == "predict":
         result = predict()
         shown = result
+    elif args.batch_dir is None:
+        parser.error(f"{args.action} needs --batch-dir")
+    elif args.action == "confirm":
+        rungs = {}
+        for path in sorted((args.batch_dir / "rungs").glob("*/report.json")):
+            report = json.loads(path.read_text())
+            rungs[int(report["copies"])] = report
+        cpu = json.loads((ROOT / RESULT).read_text())["runs"][run_name("light_frames_v1", "zero")]
+        outcome, table = confirm(rungs, cpu)
+        result = {"schema_version": 1, "note": NOTE, "outcome": outcome, **table, "rung_reports": rungs}
+        shown = {"outcome": outcome, "checks": table.get("checks")}
+        shown["rows_failed"] = [row for row in table.get("rows", []) if not row["ok"]]
     else:
-        if args.batch_dir is None:
-            parser.error("score needs --batch-dir")
         result, runs = score(args.batch_dir)
         plan = args.batch_dir / "plan.json"
         result["batch"] = args.batch_dir.name

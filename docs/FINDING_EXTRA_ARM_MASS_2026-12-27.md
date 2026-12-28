@@ -93,3 +93,5 @@ runs, to see what changes.
   name, with this one kept as the default for everything already recorded. It is
   `light_frames_v1`. How it was made, and the test that chooses the step version
   on it, are in [the corrected arm's note](MEASUREMENT_CORRECTED_ARM_2026-12-27.md).
+  In the simulator it rests 33.0 mm below its commanded start, where the model
+  above said 33.

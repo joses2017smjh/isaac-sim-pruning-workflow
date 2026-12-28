@@ -135,3 +135,79 @@ python tools/score_corrected_arm.py predict --output docs/evidence/corrected_arm
 python tools/queue_corrected_arm.py --batch-id <name> --submit
 python tools/score_corrected_arm.py score --batch-dir artifacts/corrected_arm/<name>
 ```
+
+## Result — December 27, 2026
+
+**`HeldSteps` is the choice.** On the corrected arm it meets every limit at both
+poses. `StepActions` does not: it covers a fifth to a quarter of its step. The
+control passed all 83 of its rows.
+
+Job `22545520`, four tasks of 47 to 114 seconds on `dgxh-1`, `cn-d21` and
+`cn-e02`, code `013096a`. No GPU was used. Evidence:
+`docs/evidence/corrected_arm_step_test_2026-12-27.json`.
+
+| corrected arm | limit | `StepActions` | `HeldSteps` |
+|---|---|---:|---:|
+| share of its step, zero pose | 0.90 to 1.05 | 0.20 to 0.27 | **0.97 to 1.02** |
+| share of its step, recorder's pose | 0.90 to 1.05 | 0.27 to 0.28 | **0.99 to 1.00** |
+| furthest after the stop, zero pose | 3.0 mm | 1.2 mm | **2.6 mm** |
+| furthest after the stop, recorder's pose | 3.0 mm | 0.6 mm | **1.8 mm** |
+| slowest stop | 60 steps | 13 steps | **22 steps** |
+| meets every limit | | no | **yes** |
+
+- **The control.** For the old arm the CPU gave what is on record: shares to
+  0.0001 of a step, distances to 0.001 mm, and 63.42 mm of sag where the
+  recorder's runs have 63.42.
+- **Correcting the weight is what lets it pass.** On the old arm the same rule
+  rejects `HeldSteps` at both poses. At the zero pose it covers up to 1.22 of a
+  step and goes on for 5.0 mm. At the recorder's pose it covers 1.06, just over
+  the limit.
+- **The swing back is mostly gone:** at most 0.7 mm on the corrected arm, against
+  3.5 mm on the old one.
+- **Top speed.** The largest share, 1.02, is 4.1 cm/s. That is still a little
+  over 4 cm/s, inside the 5 % I allowed.
+
+### The model's expectations: six of seven held
+
+Masses, holding torque, and both versions' shares and travel came out within
+their tolerances. **The sag did not.** At the zero pose the arm came to rest
+74.7 mm down, where the model said 72.7 with a tolerance of 1 mm. At the
+recorder's pose it was 33.0 against 32.7. The old arm also sags about 1 % more
+than the model says. I have not found out why. The choice does not use the
+model.
+
+### One fix after the runs, before they were read
+
+The committed scorer stopped with an error on its first use. It looked for the
+recorded rest pose in the wrong place in a file, and my tests had not covered
+that line. It had printed no figure. I corrected the lookup, added a test of the
+whole path from files to choice, and ran it again. The rule, the limits and the
+tolerances are as committed in `013096a`.
+
+### What this does and does not settle
+
+- **Training should use the corrected arm and `HeldSteps`.** The code's defaults
+  are not changed yet: the runner still starts with `StepActions` and the old
+  arm.
+- **The policy cannot see the target `HeldSteps` moves from.** Whether to show it
+  that target is open. I recommend it: three numbers, the target's offset from
+  the tool.
+- **It is one copy on a CPU.** The check below would show whether a GPU with many
+  copies gives the same.
+
+## The GPU check — written December 27, 2026, not approved and not run
+
+The step-response job's two smallest rungs, 1 and 16 copies, on the corrected
+arm. The same rungs took 101 s and 98 s with the old arm on an RTX 8000, so about
+4 minutes with the start of the job. It would reserve 10, as one job that is not
+resubmitted. `tools/score_corrected_arm.py confirm` reads it:
+
+- **Same as the CPU:** at one copy and the zero pose, every share within 0.01 of
+  a step, every distance within 0.1 mm, every mass within 1 g of the CPU run.
+- **Holds with many copies:** at 16 copies every copy follows its own command,
+  and the worst copy of each pattern is inside the limits above with
+  `HeldSteps`.
+
+If both hold, the choice is **confirmed**. If one does not, it is **not
+confirmed**, and nothing is trained on it. If a rung is missing, it is **not
+measured**.

@@ -1219,3 +1219,14 @@ of up to 35, no resubmission, nothing scored. They used 48 min 21 s.
 |---|---|---|
 | `22543879` | [Third preview sweep](docs/MEASUREMENT_PREVIEW_SWEEP_3_2026-12-27.md): the 57 spurs left that are clear and visible in the model, code `2fef302`, batch `artifacts/preview_sweep/preview-sweep-3-20261227` | Ran 27 min 5 s on `cn-gpu6` (RTX 8000), 18:56 to 19:23. 40 of the 57 started, none refused, **40 previews at about 40 s each, 36 usable**. The time stopped it. [Result](docs/MEASUREMENT_PREVIEW_SWEEP_3_2026-12-27.md#result--december-27-2026), [summary](docs/evidence/preview_sweep_summary_3_2026-12-27.json) |
 | `22543978` | [Two step versions](docs/MEASUREMENT_STEP_VERSIONS_2026-12-27.md) through the runner's interface at 1, 16, 64 and 256 copies, no profiler, code `c4b5553`, batch `artifacts/env_speed/step-versions-20261227` | Ran 21 min 16 s on `cn-gpu6` (RTX 8000), 19:23 to 19:44. All four counts finished. **Every copy follows its own command**, all 8 expectations held. [Result](docs/MEASUREMENT_STEP_VERSIONS_2026-12-27.md#result--december-27-2026), [evidence](docs/evidence/step_versions_2026-12-27.json) |
+
+### The corrected arm on a CPU (December 27, 2026, night)
+
+No GPU was asked for. The user had approved the corrected arm and choosing the
+step version on it.
+
+| Job | What | Outcome |
+|---|---|---|
+| `22545280`, `22545281` | Could the environment run on a CPU at all? The old and the corrected arm at the zero pose, before the note. Never scored | The first ran 69 s and matched the GPU record. The second was cancelled after 48 s, before any step was measured |
+| `22545441` | Smoke run of the final script, the old arm at a pose used nowhere else. Never scored | Ran 70 s, every part finished |
+| `22545520` | [The corrected arm's step test](docs/MEASUREMENT_CORRECTED_ARM_2026-12-27.md), four tasks, code `013096a`, batch `artifacts/corrected_arm/corrected_arm_step_test_20261227` | Ran 47 to 114 s a task on `dgxh-1`, `cn-d21` and `cn-e02`. The control passed, and **`HeldSteps` is the choice**. [Result](docs/MEASUREMENT_CORRECTED_ARM_2026-12-27.md#result--december-27-2026), [evidence](docs/evidence/corrected_arm_step_test_2026-12-27.json) |

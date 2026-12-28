@@ -243,3 +243,61 @@ def test_the_models_figures_are_expectations_and_do_not_choose():
     assert rule.choose(found, True)[0] == "held"
     empty = rule.against_the_model({}, PREDICTIONS)
     assert {value["outcome"] for value in empty.values()} == {"not_measured"}
+
+
+def test_a_batch_is_scored_from_its_files(tmp_path):
+    """The whole path from the files to the choice. The first scoring stopped here, on a lookup no test had run."""
+    (tmp_path / "runs").mkdir()
+    for name, found in runs().items():
+        (tmp_path / "runs" / f"{name}.json").write_text(json.dumps(found))
+    result, read = rule.score(tmp_path)
+    assert result["control"]["ok"] and result["choice"] == "held" and set(read) == set(runs())
+    (tmp_path / "runs/default__working.json").unlink()
+    result, _ = rule.score(tmp_path)
+    assert result["choice"] == "undecided" and "against_the_model" not in result
+
+
+# ---- the recorded result and the GPU check
+
+
+RESULT = json.loads((ROOT / rule.RESULT).read_text())
+
+
+def test_the_recorded_choice_follows_from_the_recorded_runs():
+    rows = rule.control(RESULT["runs"], GPU, REST)
+    assert len(rows) == 83 and all(row["ok"] for row in rows)
+    choice, table = rule.choose(RESULT["runs"], True)
+    assert choice == RESULT["choice"] == "held" and table == RESULT["corrected_arm"]
+    assert rule.choose(RESULT["runs"], True, "default")[0] == "neither"
+    outcomes = {key: value["outcome"] for key, value in RESULT["against_the_model"].items()}
+    assert [key for key, outcome in outcomes.items() if outcome != "held"] == ["rest"] and len(outcomes) == 7
+
+
+def test_the_note_gives_the_recorded_figures():
+    note = (ROOT / rule.NOTE).read_text().split("## Result")[1]
+    held = {pose: RESULT["corrected_arm"]["held"][pose]["figures"] for pose in rule.POSES}
+    for pose in rule.POSES:
+        share, after = held[pose]["steady_share"].values(), held[pose]["after_zero_mm"].values()
+        assert f"**{min(share):.2f} to {max(share):.2f}**" in note and f"**{max(after):.1f} mm**" in note
+    assert f"**{max(max(f['steps_to_stop'].values()) for f in held.values()):.0f} steps**" in note
+    assert f"{RESULT['runs']['light_frames_v1__zero']['rest']['tool_drop_mm']:.1f} mm down" in note
+
+
+def gpu_rung(copies):
+    cpu = copy.deepcopy(RESULT["runs"]["light_frames_v1__zero"])
+    return {**cpu, "copies": copies, "body_mass": {"kg_first_copy": cpu["body_mass"]}}
+
+
+def test_the_gpu_check_can_say_yes_no_and_not_measured():
+    cpu = RESULT["runs"]["light_frames_v1__zero"]
+    assert rule.confirm({1: gpu_rung(1), 16: gpu_rung(16)}, cpu)[0] == "confirmed"
+    assert rule.confirm({1: gpu_rung(1)}, cpu)[0] == "not_measured"
+    other = gpu_rung(1)
+    other["step_response"]["patterns"]["+y"]["after_zero_m"]["median"] += 2e-4
+    outcome, table = rule.confirm({1: other, 16: gpu_rung(16)}, cpu)
+    assert outcome == "not_confirmed" and not table["checks"]["same_as_the_cpu"]
+    # One copy of a pattern over the limit is enough, though its median is inside.
+    many = gpu_rung(16)
+    many["step_response_held"]["patterns"]["+y"]["after_zero_m"]["max"] = 0.0031
+    outcome, table = rule.confirm({1: gpu_rung(1), 16: many}, cpu)
+    assert outcome == "not_confirmed" and not table["checks"]["holds_with_many_copies"]
