@@ -231,6 +231,17 @@ Hard gate: do not report a learned policy without scripted and oracle baselines.
       time-out have not passed through the runner; nothing was learned, kept
       or evaluated; the learning rate reached a bound of its schedule in
       every rung; and `tools/train.py` still refuses.
+      **Measured December 27 (job `22542736`), at one copy only:** the tool
+      settles at 0.20 to 0.27 of each commanded step, which the drive gains
+      and the damped IK predict, so a policy on this interface tops out near
+      1 cm/s along an axis. A zero output lets a moving tool coast. The
+      16-copy process then crashed while it was being built, most likely
+      because of a profiler in the job
+      ([result](MEASUREMENT_STEP_RESPONSE_2026-12-27.md#result--december-27-2026)).
+      Before training: choose how the runner commands motion, and show that
+      each copy gets its own command. Most of the build time is the ToF
+      sensors loading each copy's identical tree again; a one-mesh tree is
+      the thing to try.
 - [ ] Evaluate a native Lab 3 port before adding further compatibility shims.
       The current pinned-stack smoke passes with the existing surface shims;
       it is not evidence of compatibility with arbitrary future Lab releases.

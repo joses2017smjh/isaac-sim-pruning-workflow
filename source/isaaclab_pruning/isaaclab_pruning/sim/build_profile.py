@@ -1,89 +1,78 @@
-"""Where a long call spends its time, from stacks Python's fault handler wrote while it ran. No Isaac needed.
+"""Where a long call spends its time, from its stack sampled by a second thread. No Isaac needed.
 
-``faulthandler.dump_traceback_later(interval, repeat=True, file=...)`` writes every thread's stack to a file
-each ``interval`` seconds, from a watchdog thread that does not need the interpreter. The call being watched
-is not changed in any way. Each dump of the main thread stands for one interval of its time, so counting the
-dumps by what was on the stack splits the call's seconds. It is a sample: a part shorter than the interval can
-be missed, and a part's share is as coarse as the number of dumps.
+A daemon thread wakes every ``interval_s`` seconds, asks the interpreter for the main thread's current stack
+(``sys._current_frames``) and notes the time. It is ordinary Python and runs under the interpreter's lock, so the
+stack it reads cannot change while it reads it. The price is that a call which holds the lock delays the sample
+until it returns, so each sample carries the seconds since the one before, and those are what is counted.
 
-  watch(path, interval_s)   start and stop the dumps around a block
-  parse(text, thread_id)    the watched thread's stack in each dump, outermost call first
-  summarize(stacks, ...)    the counts
+The first version used ``faulthandler.dump_traceback_later``, which reads another thread's stack without the lock.
+In job 22542736 it crashed the process it was meant to watch, on December 27, 2026: the dump stops in the middle of
+a line. ``tools/check_stack_sampler.py`` reproduces that on a CPU and runs this version under the same load.
+
+  watch(path, interval_s)   sample around a block; the samples are also written to ``path``, one JSON line each
+  summarize(samples, ...)   seconds by what was on the stack
 """
 
 from __future__ import annotations
 
 import contextlib
-import faulthandler
-import re
+import json
+import sys
 import threading
+import time
 from collections import Counter
 from pathlib import Path
 
-HEADER = re.compile(r"^(?:Current thread|Thread) (0x[0-9a-fA-F]+)(?: \[[^\]]*\])? \(most recent call first\):\s*$")
-FRAME = re.compile(r'^\s+File "(?P<file>.*)", line (?P<line>\d+) in (?P<function>.*?)\s*$')
-#: A dump starts with this line when it comes from ``dump_traceback_later``.
-TIMEOUT = re.compile(r"^Timeout \(")
 
-
-def thread_name(thread_id):
-    """A thread's id as the fault handler prints it."""
-    return f"0x{int(thread_id):016x}"
+def current_stack(thread_id):
+    """The stack of a thread now, as ``(file, line, function)``, outermost call first; empty if it has none."""
+    frame, stack = sys._current_frames().get(thread_id), []
+    while frame is not None:
+        stack.append((frame.f_code.co_filename, frame.f_lineno or 0, frame.f_code.co_name))
+        frame = frame.f_back
+    return stack[::-1]
 
 
 @contextlib.contextmanager
 def watch(path, interval_s, enabled=True):
-    """Write every thread's stack to ``path`` each ``interval_s`` seconds while the block runs.
+    """Sample the calling thread's stack every ``interval_s`` seconds while the block runs.
 
-    Yields what happened: ``{"watching": True, ...}``, or the reason it could not start. A failure to start
-    never stops the block; the block's own exceptions pass through after the dumps are stopped.
+    Yields what happened: ``{"watching": True, "samples": [...]}``, or the reason it could not start. A sample is
+    ``{"seconds": since the one before, "stack": [...]}``. Neither a failure to start nor a failed sample nor an
+    unwritable ``path`` stops the block; the block's own exceptions pass through.
     """
-    state = {"watching": False, "interval_s": float(interval_s), "thread": thread_name(threading.main_thread().ident)}
-    stream = None
+    state = {"watching": False, "interval_s": float(interval_s), "samples": []}
+    done, watched, thread = threading.Event(), threading.get_ident(), None
+
+    def sample():
+        last = time.perf_counter()
+        while not done.wait(float(interval_s)):
+            try:
+                stack = current_stack(watched)
+            except Exception as error:  # noqa: BLE001 - the profile is optional
+                state["error"] = repr(error)
+                return
+            now = time.perf_counter()
+            state["samples"].append({"seconds": now - last, "stack": stack})
+            last = now
+
     if enabled:
         try:
-            stream = open(path, "w", encoding="utf-8")  # noqa: SIM115 - kept open for the watchdog thread
-            faulthandler.dump_traceback_later(float(interval_s), repeat=True, file=stream)
+            thread = threading.Thread(target=sample, name="build-profile", daemon=True)
+            thread.start()
             state["watching"] = True
-        except Exception as error:  # noqa: BLE001 - the profile is optional; the reason is the record
+        except Exception as error:  # noqa: BLE001 - the reason is the record
             state["error"] = repr(error)
     try:
         yield state
     finally:
+        done.set()
         if state["watching"]:
-            with contextlib.suppress(Exception):
-                faulthandler.cancel_dump_traceback_later()
-        if stream is not None:
-            with contextlib.suppress(Exception):
-                stream.close()
-
-
-def parse(text, thread_id):
-    """The stack of thread ``thread_id`` in each dump: a list of ``(file, line, function)``, outermost first.
-
-    ``thread_id`` is the hexadecimal name the fault handler prints (``thread_name``). A dump in which that
-    thread does not appear gives an empty stack, so the number of stacks is the number of dumps.
-    """
-    wanted = thread_id.lower()
-    stacks, current, in_wanted = [], None, False
-    for line in text.splitlines():
-        if TIMEOUT.match(line):
-            if current is not None:
-                stacks.append(list(reversed(current)))
-            current, in_wanted = [], False
-            continue
-        header = HEADER.match(line)
-        if header:
-            if current is None:  # a file that does not begin with a Timeout line is read as one dump
-                current = []
-            in_wanted = header.group(1).lower() == wanted
-            continue
-        frame = FRAME.match(line)
-        if frame and in_wanted and current is not None:
-            current.append((frame.group("file"), int(frame.group("line")), frame.group("function")))
-    if current is not None:
-        stacks.append(list(reversed(current)))
-    return stacks
+            thread.join(timeout=10.0)
+            try:
+                Path(path).write_text("".join(json.dumps(item) + "\n" for item in list(state["samples"])))
+            except OSError as error:
+                state["error"] = repr(error)
 
 
 def _name(frame, with_line=False):
@@ -92,11 +81,11 @@ def _name(frame, with_line=False):
 
 
 def _top(counter, limit):
-    return [{"where": where, "dumps": count} for where, count in counter.most_common(limit)]
+    return [{"where": where, "seconds": seconds} for where, seconds in counter.most_common(limit)]
 
 
-def summarize(stacks, interval_s, *, root_file, root_function="__init__", own_file=None, package="isaaclab", limit=20):
-    """Count the dumps by what was on the stack.
+def summarize(samples, *, root_file, root_function="__init__", own_file=None, package="isaaclab", limit=20):
+    """The sampled seconds by what was on the stack.
 
     ``by_statement``   the line of ``root_function`` in ``root_file`` that was running, and what it had called:
                        the top-level split of the watched call. For an Isaac Lab environment that is
@@ -107,36 +96,37 @@ def summarize(stacks, interval_s, *, root_file, root_function="__init__", own_fi
     ``by_innermost``   the innermost function of all.
     ``chains``         the most frequent whole stacks, innermost 25 calls.
 
-    One dump stands for ``interval_s`` seconds.
+    A part shorter than the sampling interval can be missed.
     """
     statements, own, in_package, innermost, chains = Counter(), Counter(), Counter(), Counter(), Counter()
     empty = 0
-    for stack in stacks:
+    for item in samples:
+        stack, seconds = [tuple(frame) for frame in item["stack"]], float(item["seconds"])
         if not stack:
             empty += 1
             continue
-        innermost[_name(stack[-1])] += 1
+        innermost[_name(stack[-1])] += seconds
         roots = [
             index for index, frame in enumerate(stack) if Path(frame[0]).name == root_file and frame[2] == root_function
         ]
         if roots:
             index = roots[-1]
             called = _name(stack[index + 1]) if index + 1 < len(stack) else "(itself)"
-            statements[f"{_name(stack[index], with_line=True)} -> {called}"] += 1
+            statements[f"{_name(stack[index], with_line=True)} -> {called}"] += seconds
         else:
-            statements[f"(outside {root_file}:{root_function})"] += 1
+            statements[f"(outside {root_file}:{root_function})"] += seconds
         mine = [frame for frame in stack if own_file is not None and Path(frame[0]).name == own_file]
-        own[_name(mine[-1]) if mine else f"(no call of {own_file} on the stack)"] += 1
+        own[_name(mine[-1]) if mine else f"(no call of {own_file} on the stack)"] += seconds
         packaged = [frame for frame in stack if package in frame[0]]
-        in_package[_name(packaged[-1]) if packaged else f"(no {package} call on the stack)"] += 1
-        chains[" > ".join(_name(frame, with_line=True) for frame in stack[-25:])] += 1
+        in_package[_name(packaged[-1]) if packaged else f"(no {package} call on the stack)"] += seconds
+        chains[" > ".join(_name(frame, with_line=True) for frame in stack[-25:])] += seconds
     return {
-        "what": "stacks of the main thread, written by Python's fault handler while the copies were built; one "
-        "dump stands for one interval of the build",
-        "interval_s": float(interval_s),
-        "dumps": len(stacks),
-        "dumps_without_the_thread": empty,
-        "seconds_covered": float(interval_s) * (len(stacks) - empty),
+        "what": "the main thread's stack, sampled from a second thread while the copies were built; each sample "
+        "stands for the seconds since the one before",
+        "samples": len(samples),
+        "samples_without_a_stack": empty,
+        "seconds_covered": sum(float(item["seconds"]) for item in samples),
+        "longest_gap_s": max((float(item["seconds"]) for item in samples), default=0.0),
         "by_statement": _top(statements, limit),
         "by_own_method": _top(own, limit),
         "by_package": _top(in_package, limit),

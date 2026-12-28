@@ -26,10 +26,27 @@ minutes each, no resubmission, nothing scored.
   because the arm starts inside wood it then sags clear of. Checking the
   start pose too agrees on 155 of 177 judged spurs, against 162 for the
   October rule, which stays (`tools/start_pose_clearance.py`).
-- [The runner's step response](MEASUREMENT_STEP_RESPONSE_2026-12-27.md) is
-  submitted as job `22542736`, with the tool's motion during iterations and
-  the build time of the environment's copies recorded in the same job. That
-  is the last of the 70 minutes.
+- [The runner's step response](MEASUREMENT_STEP_RESPONSE_2026-12-27.md#result--december-27-2026)
+  ran as job `22542736` and ended after 76 seconds. At one copy the tool
+  settles at 0.20 to 0.27 of each commanded step and coasts on a zero output.
+  The 16-copy process crashed while it was being built, most likely because
+  of a profiler I had added.
+- **Where the build time goes:** the ToF sensors load each copy's identical
+  tree again, 1.4 s of the 1.9 s per copy on a CPU. Stored as one mesh the
+  tree loads in 0.06 s. Not tried in the simulator.
+
+The two jobs used 33 min 28 s of the 70 minutes reserved, and nothing more is
+approved. Left open:
+
+- Whether each copy gets its own command, and whether the shares hold at 16,
+  64 and 256 copies. The profiler is replaced and off by default, and the
+  check now waits for rest between patterns. It needs a new protocol and a
+  new approval.
+- How the runner should command motion. It aims one step ahead of the
+  measured position, which gives about 1 cm/s and no stop on zero. This is a
+  choice to make before anything is trained.
+- A one-mesh tree for the training environment, and its build time.
+- Previews of the 57 spurs left that are clear and visible in the model.
 
 ## December 26, 2026, evening: three measurements run
 

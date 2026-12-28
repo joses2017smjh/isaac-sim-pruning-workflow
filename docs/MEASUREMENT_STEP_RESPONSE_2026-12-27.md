@@ -145,3 +145,131 @@ tested on a CPU against stand-in environments with known answers: a tool that
 goes where it is told, one that covers half of each step, one that gets
 another copy's command, one that moves along the wrong axis, and one that
 turns.
+
+## Result — December 27, 2026
+
+Job `22542736` ran on one RTX 8000 (`cn-gpu6`) from the frozen `37111bf`
+snapshot, from 17:37 to 17:39: 76 seconds of the 35 minutes reserved. **One
+copy finished. The 16-copy process crashed while its copies were being
+built, and the climb stopped there by its rule.** The profile I added to the
+job is what crashed it. Everything is in one
+[evidence file](evidence/step_response_2026-12-27.json). The job is not
+resubmitted.
+
+So question 1 is answered at one copy, question 2 is not answered, 3 is
+answered at one copy, and 4 is answered mostly by CPU work after the job.
+
+### 1. The tool covers about a fifth to a quarter of each step
+
+| Commanded, 0.67 mm per step | First step | 30th step | Whole 30 steps | 30 steps back |
+|---|---|---|---|---|
+| +x | 0.09 | 0.20 | 0.19 | 0.18 |
+| −x | 0.20 | 0.20 | 0.20 | 0.18 |
+| +y | 0.00 | 0.24 | 0.16 | 0.08 |
+| −y | 0.23 | 0.27 | 0.26 | 0.07 |
+| +z | 0.02 | 0.24 | 0.16 | 0.05 |
+| −z | 0.21 | 0.27 | 0.25 | 0.04 |
+| +x, half a step | 0.09 | 0.20 | 0.19 | 0.18 |
+
+Each figure is distance covered along the command over distance commanded.
+Half a step gives the same shares as a whole one, and the tool turned at most
+0.08°. The first-step column also holds motion left over from the pattern
+before, which is explained below.
+
+- **A policy built on this interface tops out near 1 cm/s along an axis,**
+  not the 4 cm/s the step limit was chosen for.
+- **The response lags.** After a reversal along y or z the tool keeps moving
+  the old way for 7 to 10 steps, about a sixth of a second.
+- **A zero output is not a stop.** In the round that commanded nothing, the
+  tool coasted 2.05 mm from the round before. The hold of December 26 began
+  at rest, so it could not show this.
+
+**The size follows from the controller's own settings.** The runner puts the
+target one step ahead of the measured position, every step. The joint drives
+(stiffness 800, damping 40) then never have more than one step's error to
+push with. `tools/predict_step_ratio.py` works out where that settles, from
+the gains, the update rate, the IK damping and the robot's geometry, with
+nothing fitted:
+
+| | Predicted | Recorded at the 30th step |
+|---|---|---|
+| x | 0.19 | 0.20 and 0.20 |
+| y | 0.26 | 0.24, still rising, and 0.27 |
+| z | 0.26 | 0.24, still rising, and 0.27 |
+
+x is lower because the training environment starts with every joint at zero,
+close to a singular pose, where the damped IK gives up part of the motion.
+The prediction was made after the figures were seen.
+
+### The yes-or-no line reads no, for a reason in my design
+
+`applied_in_every_copy` is false, and it stays false. Six of seven commanded
+patterns followed their own command. The +z pattern's cosine is 0.86, under
+the 0.9 bound, and the pattern that commanded nothing moved 2.05 mm, over
+the 1 mm bound.
+
+At one copy the patterns run one after another, and I did not make the tool
+come to rest between them. +z began while it still moved along y, and the
+zero pattern while it still moved along z. The check now waits for rest
+before each round (`SETTLED_M_PER_STEP`), and a test with a coasting tool
+fails without the wait and passes with it. That is a CPU test. It does not
+turn this job's line into a yes.
+
+### 3. Under the policy's noise the tool hardly follows
+
+Over three PPO iterations at one copy the commanded step averaged 0.79 to
+0.86 mm and the tool moved 0.08 to 0.10 mm per step. 4% to 7% of the
+commanded distance was covered along each command. The output is fresh noise
+every step and the arm takes about ten steps just to stop, so most of the
+noise cancels. In 96 steps the tool got at most 2.3 mm from its start.
+
+### 4. Where the build time goes
+
+- **The ToF sensors load every copy's tree separately.** The library's ray
+  caster keeps loaded meshes by path. Each copy has its own path, so each
+  identical tree is converted again, in Python.
+- **One tree is 1,798 cylinders.** Loading one with the library's own
+  helpers takes 1.4 s on a CPU (`tools/time_tree_mesh.py`), of the 1.9 s per
+  copy the ladder measured on its own nodes. The same tree stored as one
+  mesh loads in 0.06 s.
+- **The samples agree, as far as they go.** 3 of the 6 at one copy, and 2 of
+  the 5 whole ones at 16 copies before the crash, were inside that loading.
+
+Nobody has built the environment with a one-mesh tree yet, so the time saved
+is an expectation. The remaining half second per copy is not accounted for.
+
+### Why the job stopped
+
+I used Python's fault handler to write the stacks, because it needs nothing
+from the interpreter. That is also the danger: it reads the main thread's
+stack while that thread is changing it. The 16-copy process died of a
+segmentation fault six seconds into the build, and its stack file ends in the
+middle of a line.
+
+`tools/check_stack_sampler.py` puts both methods under a load made to be
+hard, on a CPU. Two of two processes read by the fault handler crashed after
+one sample. Two of two read by the replacement survived about 1,400 samples
+each, and so did the control with no sampling. That shows the fault handler
+can do this. Together with the cut-off file it is the likely cause here. It
+does not prove that this crash had no other one.
+
+Two sentences above are therefore wrong:
+
+- *"The build is the same call as in the timing job and is not changed."* The
+  call is the same. The process around it was not.
+- *"Neither may cost the step response."* I guarded against a part that
+  raises an error. A crash is not an error a program can catch, and it cost
+  the job its other three rungs.
+
+The replacement samples from a thread that holds the interpreter's lock
+(`sim/build_profile.py`). It is off unless a rung asks for it, so a next job
+can put the profile in a last rung of its own.
+
+### Still open, and it needs a new approval
+
+- **Whether each copy gets its own command,** at 16, 64 and 256 copies.
+- **Whether the shares hold** at those counts.
+- **What to do about the short steps.** The choices are to aim from the last
+  commanded position with a leash, to command a longer step, or to accept
+  about 1 cm/s. None is chosen, and it should be settled before anything is
+  trained.

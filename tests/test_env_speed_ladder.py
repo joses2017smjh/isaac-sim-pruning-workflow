@@ -449,7 +449,7 @@ def test_a_step_response_rung_is_handed_its_legs_and_a_part_that_raised_does_not
         calls.append((command, dict(env)))
         clock.now += 100.0
         copies = int(env["PRUNING_SPEED_COPIES"])
-        report = {"ok": True, "phase": "done", "construct_s": 3.0, "soft_failures": [], "build_profile": {"dumps": 3}}
+        report = {"ok": True, "phase": "done", "construct_s": 3.0, "soft_failures": [], "build_profile": {"samples": 3}}
         if copies == 16:
             # One part raised; the process still reached its end, so the climb goes on.
             report["soft_failures"] = ["step_response"]
@@ -485,7 +485,7 @@ def test_a_step_response_rung_is_handed_its_legs_and_a_part_that_raised_does_not
     assert document["stopped"] == {"reason": "ladder_complete"} and all(rung["ok"] for rung in document["rungs"])
     first, second = document["rungs"][:2]
     assert (first["step_applied_in_every_copy"], first["step_orientation_held"]) == (True, True)
-    assert (first["step_ratio_net_out"], first["motion_along_ratio"], first["build_profile_dumps"]) == (0.8, 0.4, 3)
+    assert (first["step_ratio_net_out"], first["motion_along_ratio"], first["build_profile_samples"]) == (0.8, 0.4, 3)
     assert second["soft_failures"] == ["step_response"] and second["step_applied_in_every_copy"] is None
     third = document["rungs"][2]
     assert third["ok"] and third["soft_failures"] == ["iterations"] and third["step_applied_in_every_copy"] is True
@@ -495,8 +495,12 @@ def test_a_step_response_rung_is_handed_its_legs_and_a_part_that_raised_does_not
 def test_the_step_response_script_keeps_its_promises():
     source = (ROOT / "hpc/inner/measure_step_response.py").read_text()
     # The build is watched, not changed: the environment is built by the same call as in the timing job.
-    watched = source.index("with build_profile.watch(stacks_path, STACK_INTERVAL_S) as watching:")
-    assert source.index("env = Env(cfg=cfg)", watched) - watched < 120
+    watched = source.index(
+        "with build_profile.watch(stacks_path, STACK_INTERVAL_S, enabled=profile_build) as watching:"
+    )
+    assert source.index("env = Env(cfg=cfg)", watched) - watched < 140
+    # The profile is off unless a rung asks for it: an earlier one crashed the build it watched (job 22542736).
+    assert 'profile_build = os.environ.get("PRUNING_SPEED_PROFILE_BUILD") == "1"' in source
     assert "env = Env(cfg=cfg)" in (ROOT / "hpc/inner/measure_runner_speed.py").read_text()
     # Known steps come before any learning step, and each part is written down as it ends.
     response = source.index('report["step_response"] = step_response(vector, leg_steps)')

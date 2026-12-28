@@ -40,6 +40,7 @@ RUNG_SETTINGS = (
     ("hold_steps", "PRUNING_SPEED_HOLD_STEPS"),
     ("iterations", "PRUNING_SPEED_ITERATIONS"),
     ("leg_steps", "PRUNING_SPEED_LEG_STEPS"),
+    ("profile_build", "PRUNING_SPEED_PROFILE_BUILD"),
 )
 
 
@@ -152,7 +153,7 @@ def climb(batch, end_unix_s, *, clock=time.time, run=launch, environment=None):
                 "step_orientation_held": response.get("orientation_held"),
                 "step_ratio_net_out": (response.get("ratio_net_out_all_commanded") or {}).get("median"),
                 "motion_along_ratio": motion.get("along_ratio_median_iteration"),
-                "build_profile_dumps": (report.get("build_profile") or {}).get("dumps"),
+                "build_profile_samples": (report.get("build_profile") or {}).get("samples"),
             }
         )
         print(

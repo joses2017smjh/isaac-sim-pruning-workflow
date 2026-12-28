@@ -2,10 +2,9 @@
 
 One process, one number of copies, the task's tree scene. Three parts, each written to the report as it ends:
 
-  construct      Building the copies. While it runs, Python's fault handler writes every thread's stack to a
-                 file once a second, from a watchdog thread that does not need the interpreter
-                 (sim.build_profile). The main thread's stacks say where the build's seconds went; the build
-                 itself is not changed.
+  construct      Building the copies. With PRUNING_SPEED_PROFILE_BUILD=1 a second thread samples the main
+                 thread's stack while it runs (sim.build_profile), and the samples say where the seconds
+                 went. Off by default: in job 22542736 an earlier profiler crashed the build it was watching.
   step_response  policies.rsl_rl_runner.step_response: a different known step per copy, out and back, through
                  the interface the runner uses (PruningVecEnv). The first steps whose result is recorded.
   iterations     PRUNING_SPEED_ITERATIONS iterations of rsl_rl's PPO with the tool's position read before and
@@ -23,7 +22,8 @@ by every copy. tools/run_env_speed_ladder.py starts one of these per rung.
   PRUNING_SPEED_COPIES       how many copies of the environment
   PRUNING_SPEED_LEG_STEPS    control steps of each leg of the step response
   PRUNING_SPEED_ITERATIONS   PPO iterations
-  BENCH_OUT                  where the JSON report goes; build_stacks.txt is written beside it
+  PRUNING_SPEED_PROFILE_BUILD  1 to sample the build's stack; build_stacks.jsonl is written beside the report
+  BENCH_OUT                  where the JSON report goes
 """
 
 from __future__ import annotations
@@ -39,12 +39,13 @@ from pathlib import Path
 
 #: As the environment smoke: at floor level the zero pose puts the pruner mesh in the ground (job 21201622).
 BASE_HEIGHT_M = 0.70
-#: How often the fault handler writes the stacks while the copies are built.
-STACK_INTERVAL_S = 1.0
+#: How often the stack is sampled while the copies are built.
+STACK_INTERVAL_S = 0.25
 
 copies = int(os.environ["PRUNING_SPEED_COPIES"])
 leg_steps = int(os.environ["PRUNING_SPEED_LEG_STEPS"])
 iterations = int(os.environ["PRUNING_SPEED_ITERATIONS"])
+profile_build = os.environ.get("PRUNING_SPEED_PROFILE_BUILD") == "1"
 if copies < 1 or leg_steps < 3 or iterations < 1:
     raise SystemExit("PRUNING_SPEED_COPIES and PRUNING_SPEED_ITERATIONS must be >= 1, PRUNING_SPEED_LEG_STEPS >= 3")
 
@@ -133,27 +134,26 @@ try:
     cfg.robot_cfg.init_state.pos = (0.0, 0.0, BASE_HEIGHT_M)
     report["tof_noise_enabled"] = bool(cfg.tof_noise_enabled)
 
-    # ---- construct, with the stacks written beside the report while it runs
+    # ---- construct, with its stack sampled when asked
     Env = make_pruning_env_cls()
     report["phase"] = "construct"
     _flush()
-    stacks_path = Path(os.environ["BENCH_OUT"]).with_name("build_stacks.txt")
+    stacks_path = Path(os.environ["BENCH_OUT"]).with_name("build_stacks.jsonl")
     started = time.time()
-    with build_profile.watch(stacks_path, STACK_INTERVAL_S) as watching:
+    with build_profile.watch(stacks_path, STACK_INTERVAL_S, enabled=profile_build) as watching:
         env = Env(cfg=cfg)
     report["construct_s"] = time.time() - started
-    try:
-        if not watching["watching"]:
-            raise RuntimeError(f"the fault handler did not start: {watching.get('error')}")
-        report["build_profile"] = build_profile.summarize(
-            build_profile.parse(stacks_path.read_text(encoding="utf-8", errors="replace"), watching["thread"]),
-            STACK_INTERVAL_S,
-            root_file="direct_rl_env.py",
-            own_file="pruning_env.py",
-        )
-        report["build_profile"]["stacks_file"] = stacks_path.name
-    except Exception as error:  # noqa: BLE001 - the profile is a rider; the stacks file is kept either way
-        _soft("build_profile", error)
+    report["build_profiled"] = profile_build
+    if profile_build:
+        try:
+            if not watching["watching"]:
+                raise RuntimeError(f"the sampler did not start: {watching.get('error')}")
+            report["build_profile"] = build_profile.summarize(
+                watching["samples"], root_file="direct_rl_env.py", own_file="pruning_env.py"
+            )
+            report["build_profile"]["stacks_file"] = stacks_path.name
+        except Exception as error:  # noqa: BLE001 - the profile is a rider
+            _soft("build_profile", error)
 
     report["phase"] = "interface"
     _flush()

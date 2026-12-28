@@ -239,7 +239,10 @@ def test_with_fewer_copies_than_patterns_the_deal_is_repeated_until_each_was_com
 ):
     env = _still(check, copies)
     report = runner.step_response(_plain_interface(monkeypatch, env), leg_steps=3)
-    assert report["rounds"] == rounds and len(env.commands) == rounds * 6
+    # One step to see that the tool is at rest, three out and three back, in each round.
+    assert report["rounds"] == rounds and len(env.commands) == rounds * 7
+    assert report["settling"] == [{"steps": 1, "largest_last_step_m": 0.0}] * rounds
+    assert report["at_rest_before_every_round"]
     assert all(entry["copies"] >= 1 for entry in report["patterns"].values())
     assert sum(entry["copies"] for entry in report["patterns"].values()) == rounds * copies
     assert report["applied_in_every_copy"]
@@ -444,3 +447,34 @@ def test_the_loop_records_the_tools_motion_when_asked(check):
     read = set(re.findall(r'measured\.get\("([a-z_]+)"', script))
     assert read >= {"control_steps", "wall_s", "environment_steps_per_s", "count", "parameters_finite"}
     assert read <= set(measured), read - set(measured)
+
+
+def test_each_round_starts_from_rest_even_when_a_zero_output_lets_the_tool_coast(monkeypatch, check):
+    class Coasting(check.StandInEnv):
+        """A tool with momentum: it keeps most of its last motion and adds a share of the step commanded."""
+
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            self.speed = torch.zeros_like(self.position)
+
+        def step(self, command):
+            self.speed = 0.9 * self.speed + 0.03 * (command[:, :3] - self.position)
+            moved = command.clone()
+            moved[:, :3] = self.position + self.speed
+            return super().step(moved)
+
+    def respond(settle_steps):
+        env = Coasting(1, max_episode_length=10**9, reach_m=0.0)
+        return runner.step_response(_plain_interface(monkeypatch, env), leg_steps=30, settle_steps=settle_steps)
+
+    # Without the wait this is job 22542736: at one copy the "zero" round coasts from the round before it.
+    hurried = respond(0)
+    assert not hurried["at_rest_before_every_round"] and not hurried["applied_in_every_copy"]
+    assert hurried["patterns"]["zero"]["moved_m"]["max"] > hurried["zero_copy_bound_m"]
+    rested = respond(240)
+    assert rested["at_rest_before_every_round"] and rested["applied_in_every_copy"]
+    assert rested["patterns"]["zero"]["moved_m"]["max"] < 1e-4
+    assert rested["settling"][0]["steps"] == 1 and 20 < rested["settling"][1]["steps"] < 240
+    # The first step covers little and the last ones more: the response has a lag, and the series shows it.
+    series = rested["patterns"]["+x"]["ratio_per_step_median_copy"]
+    assert series[0] < 0.1 < series[29]

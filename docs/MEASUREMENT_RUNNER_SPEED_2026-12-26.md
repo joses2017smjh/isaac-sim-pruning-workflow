@@ -254,3 +254,13 @@ as it was.
    256 copies,** where it ended 7.6 times below the ceiling. What the figures
    support is that the rate reached a bound of its schedule during the run in
    every rung: the floor at 1 and at 64 copies, and the ceiling at 256.
+
+## Addendum — December 27, 2026: the step's response, at one copy
+
+Job `22542736` commanded known steps through the runner
+([result](MEASUREMENT_STEP_RESPONSE_2026-12-27.md#result--december-27-2026)).
+At one copy the tool covers 0.20 to 0.27 of a step once it moves steadily,
+and it coasts when a zero output follows motion. So the hold above holds only
+from rest: a zero output is not a stop. Whether each copy gets its own command
+is still not shown, because the 16-copy process crashed while it was being
+built. The timing figures above are unchanged.

@@ -133,3 +133,11 @@ this job ran, the [runner's timing](MEASUREMENT_RUNNER_SPEED_2026-12-26.md)
 was submitted as job `22526655`, at 1, 256 and 64 copies. One number of its
 plan was amended after this ladder and before submission: a rung's time
 limit, 15 minutes instead of 9, because of the 476 s build above.
+
+## Addendum — December 27, 2026: where the build time goes
+
+The ToF sensors' ray caster loads every copy's tree separately, and one tree
+is 1,798 cylinders. Loading one takes 1.4 s on a CPU, of the 1.9 s per copy
+measured above, and 0.06 s when the same tree is stored as one mesh. No
+environment has been built with a one-mesh tree yet
+([detail](MEASUREMENT_STEP_RESPONSE_2026-12-27.md#4-where-the-build-time-goes)).

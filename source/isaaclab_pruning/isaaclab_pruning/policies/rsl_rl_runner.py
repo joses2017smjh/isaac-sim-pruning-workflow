@@ -61,6 +61,9 @@ STEP_PATTERNS = (
 #: is the measurement.
 STEP_DIRECTION_COSINE_BOUND = 0.9
 STEP_ZERO_COPY_BOUND_M = 0.001
+#: Before each round ``step_response`` commands nothing until no copy moves more than this in a control step. In
+#: job 22542736 it did not wait, and at one copy each pattern began while the tool still coasted from the last.
+SETTLED_M_PER_STEP = 2.0e-6
 #: Settings of the skrl file whose numbers are carried over, and where each goes.
 CARRIED = {
     "agent.rollouts": "num_steps_per_env",
@@ -389,12 +392,14 @@ def _spread(values):
     }
 
 
-def step_response(vector_env, leg_steps=30):
+def step_response(vector_env, leg_steps=30, settle_steps=240):
     """Command known steps, a different one per copy, out and back, and record how the tool follows.
 
     Each copy is dealt one of ``STEP_PATTERNS`` and given it for ``leg_steps`` control steps, then its negative
     for as many. It goes through ``PruningVecEnv.step``, the path the runner uses. With fewer copies than
-    patterns the deal is repeated in rounds until every pattern has been commanded.
+    patterns the deal is repeated in rounds until every pattern has been commanded. Before each round nothing is
+    commanded until every copy is at rest (``SETTLED_M_PER_STEP``), for at most ``settle_steps`` steps: a zero
+    output sets no target to stop at, so a moving tool coasts. ``settling`` says how that went for each round.
 
     The command is ``measured position + step`` every control step, so the target is always one step ahead of
     the tool, never further. What is reported, per pattern, over the copies that were dealt it:
@@ -431,9 +436,18 @@ def step_response(vector_env, leg_steps=30):
     tail = max(1, leg_steps // 3)
     kept = {key: [] for key in ("pattern", "size", "along", "first", "steady", "back", "off", "cosine")}
     kept.update({key: [] for key in ("returned", "far", "turned", "ended")})
-    series, reward_finite = {}, True
+    series, reward_finite, settling = {}, True, []
+    nothing = torch.zeros((copies, vector_env.num_actions), device=device)
     started = time.perf_counter()
     for round_index in range(rounds):
+        settling.append({"steps": 0, "largest_last_step_m": None})
+        while settling[-1]["steps"] < int(settle_steps):
+            before = env._control_tool_pose_b()[:, :3].clone()
+            vector_env.step(nothing)
+            moved = torch.linalg.vector_norm(env._control_tool_pose_b()[:, :3] - before, dim=-1).max()
+            settling[-1] = {"steps": settling[-1]["steps"] + 1, "largest_last_step_m": float(moved)}
+            if settling[-1]["largest_last_step_m"] <= SETTLED_M_PER_STEP:
+                break
         which = (index + round_index * copies) % len(STEP_PATTERNS)
         output = outputs[which]
         commanded = torch.clamp(output, -1.0, 1.0) * max_step
@@ -512,6 +526,11 @@ def step_response(vector_env, leg_steps=30):
         "what": "known steps commanded through the runner's interface, a different one per copy, out and back",
         "leg_steps": leg_steps,
         "rounds": rounds,
+        "settling": settling,
+        "at_rest_before_every_round": all(
+            item["largest_last_step_m"] is not None and item["largest_last_step_m"] <= SETTLED_M_PER_STEP
+            for item in settling
+        ),
         "copies": copies,
         "step_limit_m": max_step,
         "wall_s": time.perf_counter() - started,
