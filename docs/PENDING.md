@@ -15,8 +15,8 @@ GPU-minutes.**
   Both planned approaches should stop before the cut, because the jaw hides
   more of the spur from the new rest pose. 19145 should start this time.
 - **Registered plans mostly do not suit the new arm:** 10 of 34 still pass the
-  planner's own rule. A new search from the new rest pose is the next CPU
-  step.
+  planner's own rule. A new search from the new rest pose found 25 spurs, 21 of
+  them with the robot above the ground. Their jaw counts leave little margin.
 - **Cost:** one job of up to 10 GPU-minutes for the previews, then four full
   runs. The runs of December 16 took 20 to 33 minutes each, 27 on average,
   not the "about 20" said before.

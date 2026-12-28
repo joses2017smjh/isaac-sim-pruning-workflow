@@ -258,3 +258,33 @@ moving arm: the first full run is that test, and it counts. The second straight 
 held in the queue until the first has been looked at. Looking means checking that the
 run finished and that it used the planned arm and settings. How it ended does not
 decide whether the others run. A failed job is not repeated without asking.
+
+## New plans for the corrected arm — December 28, 2026
+
+This is for later runs. It changes nothing about the repeats. The first full repeat
+had finished when the search did, and the planned ones had not started.
+
+The search covered the planner's pool of 442 spurs from the corrected arm's rest pose
+([evidence](evidence/arm_repeats_replan_2026-12-28.json)). It used the planner's own
+rule, 15.7 CPU-hours and no GPU.
+
+| | from the old rest pose | from the new one |
+|---|---:|---:|
+| spurs with a plan that qualifies | 34 | **25** |
+| in both lists | 9 | 9 |
+| robot touches wood at the start | 233 | 238 |
+| spur not visible at the start | 25 | 28 |
+
+- **Four of the 25 cannot be used:** tree0 590 and 650, tree1 3433 and 3493. The
+  ground screen puts the robot beneath the ground there, and the planner does not
+  know the ground. That leaves 21.
+- **None of the 25 has a safe jaw count.** The planner expects 140 to 164 elements to
+  stay visible on the way in, and the tracker needs 140. The recorded count was up to
+  25 lower than the planner's. From the old pose the plans had 140 to 166, most of
+  them 157 or more.
+- **Why the counts are lower is not studied.** The orientations tried and the camera's
+  aim both follow from the rest pose.
+
+The search code was checked first. From the old rest pose it gives the stored answers.
+From the new one, its clearance at the start is the forecast's on all 86 spurs that
+are in both.
