@@ -273,3 +273,10 @@ can put the profile in a last rung of its own.
   commanded position with a leash, to command a longer step, or to accept
   about 1 cm/s. None is chosen, and it should be settled before anything is
   trained.
+
+## Correction to the Result — December 27, 2026, the same evening
+
+The Result's first paragraph says of the profile "is what crashed it". That is
+stronger than the evidence. The section "Why the job stopped" has it right:
+the profile is the likely cause, and the crash itself was not repeated in the
+simulator. No figure changes.
