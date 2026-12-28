@@ -1,8 +1,18 @@
 #!/bin/bash
 set -euo pipefail
 cd "$PRUNING_ROOT"
-# Resolve the promoted asset explicitly so both report paths retain provenance.
-readarray -t asset_fields < <("$PY" -c 'from isaaclab_pruning.robot import load_ur5e_pruner_config, repository_root; c=load_ur5e_pruner_config()["usd"]; print(c["asset_id"]); print(repository_root()/c["relative_path"]); print(repository_root()/c["import_evidence"])')
+# Resolve the promoted asset explicitly so both report paths retain provenance. PRUNING_ROBOT names another robot of
+# config/robot/ur5e_pruner.yaml; without it the run uses the default one. An unknown name prints nothing, and the
+# unset fields below stop the script.
+readarray -t asset_fields < <("$PY" -c '
+import os
+from isaaclab_pruning.robot import load_ur5e_pruner_config, repository_root, robot_environment
+named = robot_environment(os.environ.get("PRUNING_ROBOT"))
+c = load_ur5e_pruner_config()["usd"]
+print(named.get("PRUNING_ASSET_ID", c["asset_id"]))
+print(named.get("PRUNING_USD", repository_root() / c["relative_path"]))
+print(named.get("PRUNING_USD_EVIDENCE", repository_root() / c["import_evidence"]))
+')
 export PRUNING_ASSET_ID="${asset_fields[0]}"
 export PRUNING_USD="${asset_fields[1]}"
 export PRUNING_USD_EVIDENCE="${asset_fields[2]}"

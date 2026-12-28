@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from research_storage import assess
-from vision_experiment_assets import inventory_assets
+from vision_experiment_assets import inventory_assets, named_robot
 
 MINUTES_PER_TRIAL = 17  # Measured 16.5 on array 21360571; rounded up for the declared budget.
 TRIAL_TIME_LIMIT_MINUTES = 25  # The sbatch directive for a 200-frame episode; scaled with the plan's frames.
@@ -506,6 +506,44 @@ def refuse_path_beneath_ground(targets, strategy, allow, path_ground=PATH_GROUND
     }
 
 
+#: What the planner expects of each recorded path from the corrected arm's rest pose (tools/plan_arm_repeats.py).
+#: The two checks above are for the default robot, which rests about 30 mm lower.
+ARM_REPEATS_PROTOCOL = "docs/EVAL_PROTOCOL_ARM_REPEATS_2026-12-28.md"
+ARM_REPEATS_FORECAST = Path(__file__).resolve().parents[1] / "docs/evidence/arm_repeats_forecast_2026-12-28.json"
+
+
+def forecast_for_robot(targets, strategy, robot, allow_beneath=False, forecast_path=ARM_REPEATS_FORECAST):
+    """What the forecast says about each target's path under this robot, for the plan.
+
+    It stands in for the home screen and the path check, so it refuses what they refuse: a path that takes the
+    robot beneath the ground. It also refuses a path it did not follow, because nothing else has looked at it."""
+    document = json.loads(Path(forecast_path).read_text(encoding="utf-8"))
+    if document["robot"] != robot or document["outcome"] != "forecast":
+        raise ValueError(f"{forecast_path} holds no forecast for the robot {robot!r}")
+    kind = modelled_path(strategy)
+    rows = []
+    for target in targets:
+        tree, vertex = int(target["target_tree_index"]), int(target["component_first_vertex"])
+        quat = target.get("planned_final_tool_quat_wxyz") if kind == "planned" else None
+        found = [
+            unit
+            for unit in document["units"]
+            if (unit["tree"], unit["first_vertex"], unit["kind"]) == (tree, vertex, kind)
+            and unit["standoff_m"] == float((strategy or {}).get("standoff_m", 0.0))
+            and (
+                (quat is None) == (unit["quat_wxyz"] is None)
+                and all(abs(float(a) - b) < 1e-6 for a, b in zip(quat or (), unit["quat_wxyz"] or (), strict=True))
+            )
+        ]
+        if len(found) != 1:
+            raise ValueError(f"the forecast did not follow this path of tree{tree} {vertex} for {robot}")
+        new = found[0]["new"]
+        if new["ground"] != "clear" and not allow_beneath:
+            raise ValueError(f"the forecast takes {robot} beneath the orchard's ground for tree{tree} {vertex}")
+        rows.append({"layout": found[0]["layout"], "expected": new["expected"], "ground": new["ground"]})
+    return {"forecast": "docs/evidence/arm_repeats_forecast_2026-12-28.json", "robot": robot, "targets": rows}
+
+
 def _strategy_row(strategy, target):
     """The strategy as frozen in one plan row; a planned approach carries this target's own orientation."""
     row = {k: v for k, v in strategy.items() if k != "frames"}
@@ -515,8 +553,14 @@ def _strategy_row(strategy, target):
     return row
 
 
-def experiment_plan(targets=None, daylight="source", photometric_normalization="raw", strategy=None):
-    """Build the frozen plan. Without targets this is the original lighting pilot."""
+def experiment_plan(
+    targets=None, daylight="source", photometric_normalization="raw", strategy=None, robot=None, smoke_frames=None
+):
+    """Build the frozen plan. Without targets this is the original lighting pilot.
+
+    ``robot`` is ``{"name", "asset_id"}`` of a robot other than the default; a plan without one says nothing.
+    ``smoke_frames`` makes a short run that only shows the pieces work together. The plan says so and no scorer of
+    a robot's repeats takes it."""
     base = {
         "schema_version": 1,
         "max_concurrent_gpus": 1,
@@ -531,6 +575,8 @@ def experiment_plan(targets=None, daylight="source", photometric_normalization="
         if strategy not in STRATEGIES:
             raise ValueError(f"Unknown strategy {strategy!r}; registered: {sorted(STRATEGIES)}")
         base["frames"] = STRATEGIES[strategy]["frames"]
+    if robot is not None and (targets is None or strategy is None):
+        raise ValueError("A run with another robot needs a registered target file and a strategy")
     if targets is None:
         return {
             **base,
@@ -544,6 +590,10 @@ def experiment_plan(targets=None, daylight="source", photometric_normalization="
             ],
         }
 
+    if smoke_frames is not None:
+        if not 30 <= smoke_frames < base["frames"] or len(targets) != 1:
+            raise ValueError("A smoke run is one target and at least 30 frames, fewer than the strategy's own")
+        base.update(frames=int(smoke_frames), smoke=True)
     runs = [
         {
             "index": index,
@@ -552,6 +602,7 @@ def experiment_plan(targets=None, daylight="source", photometric_normalization="
             "target_tree_index": int(target["target_tree_index"]),
             "component_first_vertex": int(target["component_first_vertex"]),
             **({"strategy": _strategy_row(STRATEGIES[strategy], target)} if strategy is not None else {}),
+            **({"robot": dict(robot)} if robot is not None else {}),
         }
         for index, target in enumerate(targets)
     ]
@@ -567,11 +618,13 @@ def experiment_plan(targets=None, daylight="source", photometric_normalization="
             "orientation and local occlusion at a canonicalized approach pose. Not a field "
             "success rate and not a reachability study."
         ),
-        "protocol": "docs/EVAL_PROTOCOL_2026-09-23.md"
+        "protocol": ARM_REPEATS_PROTOCOL
+        if robot is not None
+        else "docs/EVAL_PROTOCOL_2026-09-23.md"
         if strategy is None
         else STRATEGY_PROTOCOLS.get(strategy, "docs/EVAL_PROTOCOL_STRATEGIES_2026-09-23.md"),
         "strategy": None if strategy is None else STRATEGIES[strategy],
-        "maximum_gpu_minutes": MINUTES_PER_TRIAL * len(runs) * (base["frames"] // 200),
+        "maximum_gpu_minutes": MINUTES_PER_TRIAL * len(runs) * max(1, base["frames"] // 200),
         "runs": runs,
     }
 
@@ -690,6 +743,8 @@ def queue_batch(
     share_used_bytes=None,
     share_du_file=None,
     placement=None,
+    robot=None,
+    smoke_frames=None,
 ):
     root = root.resolve()
     extra_options = placement_options(placement)
@@ -698,7 +753,7 @@ def queue_batch(
     if _git(root, "diff", "HEAD", "--name-only").strip():
         raise ValueError("Commit tracked changes before freezing experiments; untracked work is preserved")
     revision = _git(root, "rev-parse", "HEAD").decode().strip()
-    plan = experiment_plan(targets, daylight, normalization, strategy)
+    plan = experiment_plan(targets, daylight, normalization, strategy, robot, smoke_frames)
     if target_provenance:
         plan["target_register"] = target_provenance
     plan["code_revision"] = revision
@@ -723,7 +778,7 @@ def queue_batch(
         if name not in hashes:
             raise ValueError(f"Required runner is not committed: {name}")
     plan["source_sha256"] = hashes
-    plan["external_assets_sha256"] = inventory_assets(batch / "code")
+    plan["external_assets_sha256"] = inventory_assets(batch / "code", *([robot["name"]] if robot else []))
     (batch / "plan.json").write_text(json.dumps(plan, indent=2) + "\n")
     (batch / "queue_before.txt").write_text(queue_before)
     vision_storage_preflight(batch, plan, share_used_bytes, share_du_file)
@@ -774,6 +829,8 @@ def main():
     parser.add_argument("--photometric-normalization", default="raw", help="Tracker preprocessing for a target sweep")
     parser.add_argument("--after", help="Queue behind this Slurm job id; that job is never modified")
     parser.add_argument("--strategy", choices=sorted(STRATEGIES), help="Labelled approach strategy for a target sweep")
+    parser.add_argument("--robot", help="A robot of the configuration's other_robots; omit for the default robot")
+    parser.add_argument("--smoke-frames", type=int, help="A short, labelled and never scored run of one target")
     parser.add_argument("--share-used-bytes", type=int, help="Measured du of the user's share, in bytes")
     parser.add_argument("--share-du-file", type=Path, help="File holding 'du -sx -B1' output for the share")
     parser.add_argument("--partition", help="Override the script's partition, e.g. gpu,ampere")
@@ -793,13 +850,18 @@ def main():
             "minutes_per_task": args.minutes_per_task,
         }
 
+    robot = None
+    if args.robot is not None:
+        robot = {"name": args.robot, "asset_id": named_robot(args.root, args.robot)["asset_id"]}
     targets, provenance = (None, None)
     if args.targets_file is not None:
         targets, provenance = load_targets(args.targets_file)
-        provenance["ground_screen"] = refuse_beneath_ground(targets, args.allow_beneath_ground)
-        provenance["path_ground"] = refuse_path_beneath_ground(
-            targets, STRATEGIES.get(args.strategy) if args.strategy else None, args.allow_beneath_ground
-        )
+        strategy = STRATEGIES.get(args.strategy) if args.strategy else None
+        if robot is not None:
+            provenance["robot_forecast"] = forecast_for_robot(targets, strategy, args.robot, args.allow_beneath_ground)
+        else:
+            provenance["ground_screen"] = refuse_beneath_ground(targets, args.allow_beneath_ground)
+            provenance["path_ground"] = refuse_path_beneath_ground(targets, strategy, args.allow_beneath_ground)
 
     if args.submit:
         result = queue_batch(
@@ -814,9 +876,13 @@ def main():
             share_used_bytes=args.share_used_bytes,
             share_du_file=args.share_du_file,
             placement=placement,
+            robot=robot,
+            smoke_frames=args.smoke_frames,
         )
     else:
-        result = experiment_plan(targets, args.daylight, args.photometric_normalization, args.strategy)
+        result = experiment_plan(
+            targets, args.daylight, args.photometric_normalization, args.strategy, robot, args.smoke_frames
+        )
         if placement is not None:
             result["placement"] = placement
             result["sbatch_placement_options"] = placement_options(placement)

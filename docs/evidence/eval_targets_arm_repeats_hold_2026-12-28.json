@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "scope": "Repeats of finished runs on the corrected arm (docs/EVAL_PROTOCOL_ARM_REPEATS_2026-12-28.md). Same spurs, same settings, another arm: not new geometry, not a success rate, never pooled with runs of the old arm.",
+  "selection_rule": "Part 1 of the protocol's rule, planned approach with the closure hold: tree0 21386 (full marks) and tree0 12261 (not full marks). Entries copied unchanged from docs/evidence/eval_targets_fresh_closures_hold_tree0_2026-12-16.json, including planned_final_tool_quat_wxyz.",
+  "seed": null,
+  "derived_from": [
+    "docs/evidence/eval_targets_fresh_closures_hold_tree0_2026-12-16.json"
+  ],
+  "targets": [
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 12261,
+      "max_radius_m": 0.006671451232722041,
+      "length_m": 0.05003225014038707,
+      "axis": [
+        0.2977697408944321,
+        0.7858232488641873,
+        0.5420470486518643
+      ],
+      "source_center_m": [
+        -0.6530116697152456,
+        0.5610147037346563,
+        1.5317662053369907
+      ],
+      "planned_final_tool_quat_wxyz": [
+        -0.4820997058990949,
+        0.05816757737420268,
+        0.6579259327176701,
+        0.5756126072038436
+      ]
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 21386,
+      "max_radius_m": 0.006622648922021299,
+      "length_m": 0.04951437074465925,
+      "axis": [
+        -0.03381041526207652,
+        0.1830847935452112,
+        0.9825155541732218
+      ],
+      "source_center_m": [
+        0.9802016665538152,
+        0.764726015118514,
+        2.1335847330899242
+      ],
+      "planned_final_tool_quat_wxyz": [
+        -0.4820997058990949,
+        0.05816757737420268,
+        0.6579259327176701,
+        0.5756126072038436
+      ]
+    }
+  ],
+  "target_count": 2
+}

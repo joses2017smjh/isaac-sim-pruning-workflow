@@ -1,0 +1,329 @@
+{
+ "schema_version": 1,
+ "kind": "arm_repeats_selection",
+ "protocol": "docs/EVAL_PROTOCOL_ARM_REPEATS_2026-12-28.md",
+ "runs_read": 226,
+ "chosen": [
+  {
+   "approach": "planned_with_hold",
+   "kind": "full_marks",
+   "spur": "tree0_21386",
+   "tree": 0,
+   "first_vertex": 21386,
+   "strategy": "planned_pose_jaw_hold_ground",
+   "run": "fresh-hold-tree0-20261216/run_03_source_tree0_v21386_planned_pose_jaw_hold_ground",
+   "outcome": "vision_guided_simulated_detachment_and_retreat",
+   "checks_passed": 17,
+   "checks_failed": [],
+   "runs_of_this_setting": [
+    "control-rerun-a-20261125/run_00_source_tree0_v21386_planned_pose_jaw_hold_ctl",
+    "control-rerun-b-20261125/run_00_source_tree0_v21386_planned_pose_jaw_hold_ctl",
+    "control-rerun-c-20261125/run_00_source_tree0_v21386_planned_pose_jaw_hold_ctl",
+    "fresh-hold-tree0-20261216/run_03_source_tree0_v21386_planned_pose_jaw_hold_ground",
+    "hold-sweep-20261006/run_14_source_tree0_v21386_planned_pose_jaw_hold_sweep"
+   ],
+   "all_the_same": true,
+   "beneath_ground": false
+  },
+  {
+   "approach": "planned_with_hold",
+   "kind": "not_full_marks",
+   "spur": "tree0_12261",
+   "tree": 0,
+   "first_vertex": 12261,
+   "strategy": "planned_pose_jaw_hold_ground",
+   "run": "fresh-hold-tree0-20261216/run_01_source_tree0_v12261_planned_pose_jaw_hold_ground",
+   "outcome": "simulated_detachment_requested",
+   "checks_passed": 16,
+   "checks_failed": [
+    "piece_dropped_after_release"
+   ],
+   "runs_of_this_setting": [
+    "fresh-hold-tree0-20261216/run_01_source_tree0_v12261_planned_pose_jaw_hold_ground",
+    "hold-sweep-20261006/run_08_source_tree0_v12261_planned_pose_jaw_hold_sweep"
+   ],
+   "all_the_same": true,
+   "beneath_ground": false
+  },
+  {
+   "approach": "straight",
+   "kind": "full_marks",
+   "spur": "tree0_8235",
+   "tree": 0,
+   "first_vertex": 8235,
+   "strategy": "baseline_ground",
+   "run": "fresh-straight-20261216/run_00_source_tree0_v8235_baseline_ground",
+   "outcome": "vision_guided_simulated_detachment_and_retreat",
+   "checks_passed": 17,
+   "checks_failed": [],
+   "runs_of_this_setting": [
+    "fresh-straight-20261216/run_00_source_tree0_v8235_baseline_ground",
+    "lighting-20260919/run_00_source_raw"
+   ],
+   "all_the_same": true,
+   "beneath_ground": false
+  },
+  {
+   "approach": "straight",
+   "kind": "not_full_marks",
+   "spur": "tree1_14884",
+   "tree": 1,
+   "first_vertex": 14884,
+   "strategy": "baseline_ground",
+   "run": "fresh-straight-20261216/run_01_source_tree1_v14884_baseline_ground",
+   "outcome": "simulated_detachment_requested",
+   "checks_passed": 16,
+   "checks_failed": [
+    "piece_dropped_after_release"
+   ],
+   "runs_of_this_setting": [
+    "fresh-straight-20261216/run_01_source_tree1_v14884_baseline_ground",
+    "tree1-listed-baseline-20260923/run_00_source_tree1_v14884_baseline",
+    "tree1-listed-repeat-r1-20260926/run_00_source_tree1_v14884_baseline",
+    "tree1-listed-repeat-r2-20260926/run_00_source_tree1_v14884_baseline",
+    "tree1-listed-repeat-r3-20260926/run_00_source_tree1_v14884_baseline"
+   ],
+   "all_the_same": true,
+   "beneath_ground": false
+  }
+ ],
+ "groups": {
+  "planned_with_hold/full_marks": [
+   {
+    "spur": "tree0_8175",
+    "tree": 0,
+    "first_vertex": 8175,
+    "strategy": "planned_pose_jaw_hold_ground",
+    "run": "fresh-hold-tree0-20261216/run_00_source_tree0_v8175_planned_pose_jaw_hold_ground",
+    "outcome": "vision_guided_simulated_detachment_and_retreat",
+    "checks_passed": 17,
+    "checks_failed": [],
+    "runs_of_this_setting": [
+     "fresh-hold-tree0-20261216/run_00_source_tree0_v8175_planned_pose_jaw_hold_ground",
+     "hold-sweep-20261006/run_04_source_tree0_v8175_planned_pose_jaw_hold_sweep"
+    ],
+    "all_the_same": true,
+    "beneath_ground": false
+   },
+   {
+    "spur": "tree0_21386",
+    "tree": 0,
+    "first_vertex": 21386,
+    "strategy": "planned_pose_jaw_hold_ground",
+    "run": "fresh-hold-tree0-20261216/run_03_source_tree0_v21386_planned_pose_jaw_hold_ground",
+    "outcome": "vision_guided_simulated_detachment_and_retreat",
+    "checks_passed": 17,
+    "checks_failed": [],
+    "runs_of_this_setting": [
+     "control-rerun-a-20261125/run_00_source_tree0_v21386_planned_pose_jaw_hold_ctl",
+     "control-rerun-b-20261125/run_00_source_tree0_v21386_planned_pose_jaw_hold_ctl",
+     "control-rerun-c-20261125/run_00_source_tree0_v21386_planned_pose_jaw_hold_ctl",
+     "fresh-hold-tree0-20261216/run_03_source_tree0_v21386_planned_pose_jaw_hold_ground",
+     "hold-sweep-20261006/run_14_source_tree0_v21386_planned_pose_jaw_hold_sweep"
+    ],
+    "all_the_same": true,
+    "beneath_ground": false
+   },
+   {
+    "spur": "tree0_28610",
+    "tree": 0,
+    "first_vertex": 28610,
+    "strategy": "planned_pose_jaw_hold_ground",
+    "run": "fresh-hold-tree0-20261216/run_04_source_tree0_v28610_planned_pose_jaw_hold_ground",
+    "outcome": "vision_guided_simulated_detachment_and_retreat",
+    "checks_passed": 17,
+    "checks_failed": [],
+    "runs_of_this_setting": [
+     "fresh-hold-tree0-20261216/run_04_source_tree0_v28610_planned_pose_jaw_hold_ground",
+     "hold-sweep-20261006/run_16_source_tree0_v28610_planned_pose_jaw_hold_sweep"
+    ],
+    "all_the_same": true,
+    "beneath_ground": false
+   },
+   {
+    "spur": "tree1_14944",
+    "tree": 1,
+    "first_vertex": 14944,
+    "strategy": "planned_pose_jaw_hold_ground",
+    "run": "fresh-hold-tree1-20261216/run_00_source_tree1_v14944_planned_pose_jaw_hold_ground",
+    "outcome": "vision_guided_simulated_detachment_and_retreat",
+    "checks_passed": 17,
+    "checks_failed": [],
+    "runs_of_this_setting": [
+     "control-rerun-tof-ground-20261125/run_00_source_tree1_v14944_planned_pose_jaw_hold_ctl_tof_ground",
+     "fresh-hold-tree1-20261216/run_00_source_tree1_v14944_planned_pose_jaw_hold_ground",
+     "hold-gen-ctl-20261004/run_01_source_tree1_v14944_planned_pose_jaw_hold_gen",
+     "hold-sweep-ctl-20261006/run_01_source_tree1_v14944_planned_pose_jaw_hold_sweep",
+     "jaw-hold-b-20261001/run_01_source_tree1_v14944_planned_pose_jaw_hold"
+    ],
+    "all_the_same": true,
+    "beneath_ground": false
+   },
+   {
+    "spur": "tree1_15004",
+    "tree": 1,
+    "first_vertex": 15004,
+    "strategy": "planned_pose_jaw_hold_ground",
+    "run": "fresh-hold-tree1-20261216/run_01_source_tree1_v15004_planned_pose_jaw_hold_ground",
+    "outcome": "vision_guided_simulated_detachment_and_retreat",
+    "checks_passed": 17,
+    "checks_failed": [],
+    "runs_of_this_setting": [
+     "fresh-hold-tree1-20261216/run_01_source_tree1_v15004_planned_pose_jaw_hold_ground",
+     "jaw-hold-c-20261001/run_01_source_tree1_v15004_planned_pose_jaw_hold"
+    ],
+    "all_the_same": true,
+    "beneath_ground": false
+   },
+   {
+    "spur": "tree1_36786",
+    "tree": 1,
+    "first_vertex": 36786,
+    "strategy": "planned_pose_jaw_hold_ground",
+    "run": "fresh-hold-tree1-20261216/run_02_source_tree1_v36786_planned_pose_jaw_hold_ground",
+    "outcome": "vision_guided_simulated_detachment_and_retreat",
+    "checks_passed": 17,
+    "checks_failed": [],
+    "runs_of_this_setting": [
+     "fresh-hold-tree1-20261216/run_02_source_tree1_v36786_planned_pose_jaw_hold_ground",
+     "hold-sweep-20261006/run_27_source_tree1_v36786_planned_pose_jaw_hold_sweep"
+    ],
+    "all_the_same": true,
+    "beneath_ground": false
+   }
+  ],
+  "planned_with_hold/not_full_marks": [
+   {
+    "spur": "tree0_12261",
+    "tree": 0,
+    "first_vertex": 12261,
+    "strategy": "planned_pose_jaw_hold_ground",
+    "run": "fresh-hold-tree0-20261216/run_01_source_tree0_v12261_planned_pose_jaw_hold_ground",
+    "outcome": "simulated_detachment_requested",
+    "checks_passed": 16,
+    "checks_failed": [
+     "piece_dropped_after_release"
+    ],
+    "runs_of_this_setting": [
+     "fresh-hold-tree0-20261216/run_01_source_tree0_v12261_planned_pose_jaw_hold_ground",
+     "hold-sweep-20261006/run_08_source_tree0_v12261_planned_pose_jaw_hold_sweep"
+    ],
+    "all_the_same": true,
+    "beneath_ground": false
+   },
+   {
+    "spur": "tree0_12321",
+    "tree": 0,
+    "first_vertex": 12321,
+    "strategy": "planned_pose_jaw_hold_ground",
+    "run": "fresh-hold-tree0-20261216/run_02_source_tree0_v12321_planned_pose_jaw_hold_ground",
+    "outcome": "simulated_detachment_requested",
+    "checks_passed": 16,
+    "checks_failed": [
+     "piece_dropped_after_release"
+    ],
+    "runs_of_this_setting": [
+     "fresh-hold-tree0-20261216/run_02_source_tree0_v12321_planned_pose_jaw_hold_ground",
+     "hold-sweep-20261006/run_09_source_tree0_v12321_planned_pose_jaw_hold_sweep"
+    ],
+    "all_the_same": true,
+    "beneath_ground": false
+   },
+   {
+    "spur": "tree0_530",
+    "tree": 0,
+    "first_vertex": 530,
+    "strategy": "planned_pose_jaw_hold_ground",
+    "run": "ground-stop-530-20261216/run_00_source_tree0_v530_planned_pose_jaw_hold_ground",
+    "outcome": "vision_stopped_failure",
+    "checks_passed": 8,
+    "checks_failed": [
+     "detach_has_completed_certified_closure",
+     "detached_state_consistent_with_event",
+     "no_recorded_stops",
+     "one_matching_detach_event_and_request",
+     "piece_dropped_after_release",
+     "piece_stationary_before_release",
+     "post_detach_retreat_toward_home",
+     "returned_home_and_final_phase_complete",
+     "vision_commands_applied_and_counted"
+    ],
+    "runs_of_this_setting": [
+     "ground-stop-530-20261216/run_00_source_tree0_v530_planned_pose_jaw_hold_ground",
+     "hold-gen-ctl-20261004/run_00_source_tree0_v530_planned_pose_jaw_hold_gen",
+     "hold-sweep-ctl-20261006/run_00_source_tree0_v530_planned_pose_jaw_hold_sweep",
+     "jaw-hold-a-20261001/run_00_source_tree0_v530_planned_pose_jaw_hold",
+     "jaw-hold-b-20261001/run_00_source_tree0_v530_planned_pose_jaw_hold",
+     "jaw-hold-c-20261001/run_00_source_tree0_v530_planned_pose_jaw_hold"
+    ],
+    "all_the_same": false,
+    "beneath_ground": true
+   },
+   {
+    "spur": "tree1_18143",
+    "tree": 1,
+    "first_vertex": 18143,
+    "strategy": "planned_pose_jaw_hold_ground",
+    "run": "smoke-ground-default-20261216/run_00_source_tree1_v18143_planned_pose_jaw_hold_ground",
+    "outcome": "vision_stopped_failure",
+    "checks_passed": 9,
+    "checks_failed": [
+     "detach_has_completed_certified_closure",
+     "detached_state_consistent_with_event",
+     "no_recorded_stops",
+     "one_matching_detach_event_and_request",
+     "piece_dropped_after_release",
+     "piece_stationary_before_release",
+     "post_detach_retreat_toward_home",
+     "returned_home_and_final_phase_complete"
+    ],
+    "runs_of_this_setting": [
+     "smoke-ground-default-20261216/run_00_source_tree1_v18143_planned_pose_jaw_hold_ground"
+    ],
+    "all_the_same": true,
+    "beneath_ground": false
+   }
+  ],
+  "straight/full_marks": [
+   {
+    "spur": "tree0_8235",
+    "tree": 0,
+    "first_vertex": 8235,
+    "strategy": "baseline_ground",
+    "run": "fresh-straight-20261216/run_00_source_tree0_v8235_baseline_ground",
+    "outcome": "vision_guided_simulated_detachment_and_retreat",
+    "checks_passed": 17,
+    "checks_failed": [],
+    "runs_of_this_setting": [
+     "fresh-straight-20261216/run_00_source_tree0_v8235_baseline_ground",
+     "lighting-20260919/run_00_source_raw"
+    ],
+    "all_the_same": true,
+    "beneath_ground": false
+   }
+  ],
+  "straight/not_full_marks": [
+   {
+    "spur": "tree1_14884",
+    "tree": 1,
+    "first_vertex": 14884,
+    "strategy": "baseline_ground",
+    "run": "fresh-straight-20261216/run_01_source_tree1_v14884_baseline_ground",
+    "outcome": "simulated_detachment_requested",
+    "checks_passed": 16,
+    "checks_failed": [
+     "piece_dropped_after_release"
+    ],
+    "runs_of_this_setting": [
+     "fresh-straight-20261216/run_01_source_tree1_v14884_baseline_ground",
+     "tree1-listed-baseline-20260923/run_00_source_tree1_v14884_baseline",
+     "tree1-listed-repeat-r1-20260926/run_00_source_tree1_v14884_baseline",
+     "tree1-listed-repeat-r2-20260926/run_00_source_tree1_v14884_baseline",
+     "tree1-listed-repeat-r3-20260926/run_00_source_tree1_v14884_baseline"
+    ],
+    "all_the_same": true,
+    "beneath_ground": false
+   }
+  ]
+ }
+}

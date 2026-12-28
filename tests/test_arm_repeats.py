@@ -1,0 +1,426 @@
+"""Repeats on the corrected arm: the rule that picks them, the forecast, the launcher and the scorer."""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+ROBOT = {"name": "light_frames_v1", "asset_id": "ur5e_mock_pruner_light_frames_v1"}
+
+
+@pytest.fixture
+def tools(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "tools"))
+    found = {}
+    for name in ("plan_arm_repeats", "score_arm_repeats", "queue_vision_robustness", "run_vision_experiment"):
+        spec = importlib.util.spec_from_file_location(name, ROOT / f"tools/{name}.py")
+        found[name] = importlib.util.module_from_spec(spec)
+        monkeypatch.setitem(sys.modules, name, found[name])
+        spec.loader.exec_module(found[name])
+    return found
+
+
+def _strategy(tools, name, quat=None):
+    row = {k: v for k, v in tools["queue_vision_robustness"].STRATEGIES[name].items() if k != "frames"}
+    return {**row, "planned_tool_quat_wxyz": quat} if row["mode"] == "planned_pose_standoff" else row
+
+
+def _run(tools, strategy, tree, vertex, failed=(), name="r", outcome="done", reason=None):
+    return {
+        "run": name,
+        "tree": tree,
+        "first_vertex": vertex,
+        "strategy": strategy,
+        "outcome": outcome,
+        "stopped_reason": reason,
+        "checks_passed": 17 - len(failed),
+        "checks_total": 17,
+        "checks_failed": sorted(failed),
+    }
+
+
+# ------------------------------------------------------------------------------------------- the rule
+def test_the_rule_takes_the_most_repeated_spur_whose_runs_all_agree(tools):
+    plan = tools["plan_arm_repeats"]
+    ground, plain = _strategy(tools, "baseline_ground"), _strategy(tools, "baseline")
+    rows = [
+        # tree0 1: three runs, one of them different. tree0 2: two that agree. tree1 3: one. tree0 9: beneath.
+        *[_run(tools, ground, 0, 1), _run(tools, plain, 0, 1), _run(tools, plain, 0, 1, ["x"])],
+        *[_run(tools, ground, 0, 2), _run(tools, plain, 0, 2)],
+        _run(tools, ground, 1, 3),
+        *[_run(tools, ground, 0, 9)] * 4,
+        # Another tracker is another setting, and a spur with no run under the present ToF setting is not eligible.
+        *[_run(tools, _strategy(tools, "similarity_tracker"), 1, 3)] * 5,
+        *[_run(tools, plain, 1, 4)] * 6,
+        _run(tools, ground, 1, 5, ["piece_dropped_after_release"]),
+    ]
+    chosen, groups = plan.select_known(rows, beneath={(0, 9)})
+    assert [(c["approach"], c["kind"], c["spur"]) for c in chosen] == [
+        ("straight", "full_marks", "tree0_2"),
+        ("straight", "not_full_marks", "tree1_5"),
+    ]
+    assert len(chosen[0]["runs_of_this_setting"]) == 2
+    assert {e["spur"]: e["all_the_same"] for e in groups["straight/full_marks"]}["tree0_1"] is False
+
+
+def test_a_tie_goes_to_the_lower_tree_and_vertex(tools):
+    plan, ground = tools["plan_arm_repeats"], _strategy(tools, "baseline_ground")
+    chosen, _ = plan.select_known(
+        [_run(tools, ground, 1, 2), _run(tools, ground, 0, 7), _run(tools, ground, 0, 5)], set()
+    )
+    assert chosen[0]["spur"] == "tree0_5"
+
+
+def test_a_target_the_recorder_never_placed_is_not_a_result(tools, tmp_path):
+    plan = tools["plan_arm_repeats"]
+    condition = {"daylight": "source", "photometric_normalization": "raw", "target_tree_index": 1}
+    cases = {
+        "a": ({"component_first_vertex": 1}, "runtime_failure", {"stopped_reason": None}),
+        "b": ({"component_first_vertex": 2}, "runtime_failure", {"startup_contact_force_n": 60.0}),
+        "c": ({"component_first_vertex": 3}, "vision_stopped_failure", {"stopped_reason": "hazard_contact"}),
+        "d": ({"component_first_vertex": 4, "ros2_loop": {"delay_steps": 0}}, "done", {}),
+        "e": ({"component_first_vertex": 5, "robot": ROBOT}, "done", {}),
+    }
+    for name, (extra, outcome, report) in cases.items():
+        run = tmp_path / "batch" / f"run_{name}"
+        run.mkdir(parents=True)
+        result = {"condition": {**condition, **extra}, "task_outcome": outcome}
+        (run / "experiment_result.json").write_text(json.dumps(result))
+        (run / "report.json").write_text(json.dumps(report))
+        (run / "sequence_grade.json").write_text(json.dumps({"checks": {"one": True, "two": False}}))
+    rows = plan.recorded_runs(tmp_path)
+    assert [(r["first_vertex"], r["outcome"], r["stopped_reason"]) for r in rows] == [
+        (2, "refused_at_start", "startup_contact"),
+        (3, "vision_stopped_failure", "hazard_contact"),
+    ]
+    assert rows[0]["checks_failed"] == ["two"]
+
+
+def _unit(layout, old, new, runs=1, agrees=True, **extra):
+    return {
+        "layout": layout,
+        "tree": 0,
+        "first_vertex": 1,
+        "kind": "straight",
+        "old": {"expected": old, "ground": "clear"},
+        "new": {"expected": new, "ground": "clear"},
+        "runs": ["r"] * runs,
+        "all_the_same": True,
+        "old_agrees": agrees,
+        **extra,
+    }
+
+
+def test_part_two_wants_a_change_the_planner_has_earned(tools):
+    pick = tools["plan_arm_repeats"].select_forecast_change
+    assert pick([_unit("a", "clear", "clear", runs=9)]) is None
+    assert pick([_unit("a", "clear", "tof", runs=2), _unit("b", "tof", "clear", runs=5)]) == "b"
+    # A model that had the old pose wrong, runs that disagree, and two words for one stop do not count.
+    assert pick([_unit("a", "clear", "tof", runs=9, agrees=False), _unit("b", "tof", "clear")]) == "b"
+    assert pick([_unit("a", "clear", "tof", runs=9, all_the_same=False)]) is None
+    assert pick([_unit("a", "contact", "target_contact", runs=9)]) is None
+    beneath = _unit("a", "clear", "tof", runs=9)
+    beneath["new"]["ground"] = "beneath_from_home"
+    assert pick([beneath]) is None
+
+
+@pytest.mark.parametrize(
+    "expected,reasons,fits",
+    [
+        ("tof", ["tof_minimum_clearance"], True),
+        ("tof", ["vision_invalid"], False),
+        ("target_contact", ["hazard_contact"], True),
+        ("clear", [None, "vision_invalid"], True),
+        ("clear", ["hazard_contact"], False),
+        ("clear", ["startup_contact"], False),
+        ("los", ["vision_invalid"], True),
+        ("refused_at_start", ["startup_contact"], True),
+        ("not_visible_at_start", ["initial_target_not_visible"], True),
+        ("not_visible_at_start", [None], False),
+    ],
+)
+def test_when_the_planner_fits_the_record(tools, expected, reasons, fits):
+    assert tools["plan_arm_repeats"].agrees_with_record(expected, reasons) is fits
+
+
+def test_layouts_keep_a_spurs_paths_apart(tools):
+    plan = tools["plan_arm_repeats"]
+    quat = [1.0, 0.0, 0.0, 0.0]
+    rows = [
+        _run(tools, _strategy(tools, "baseline"), 0, 1),
+        _run(tools, _strategy(tools, "baseline_ground"), 0, 1),
+        _run(tools, _strategy(tools, "planned_pose", quat), 0, 1),
+        _run(tools, _strategy(tools, "planned_pose_jaw_hold_ground", quat), 0, 1),
+        _run(tools, _strategy(tools, "planned_pose_jaw_hold_gen_s100", quat), 0, 1),
+        _run(tools, _strategy(tools, "planned_pose", None), 0, 1),
+        _run(tools, _strategy(tools, "tool_axis_standoff"), 0, 1),
+        _run(tools, _strategy(tools, "mount_side"), 0, 1),
+    ]
+    assert [(e["layout"], len(e["runs"])) for e in plan.layouts(rows)] == [
+        ("tree0_1/planned/60mm", 2),
+        ("tree0_1/planned/100mm", 1),
+        ("tree0_1/straight", 2),
+    ]
+
+
+def test_the_rest_poses_come_from_the_recorders_own_start(tools):
+    plan = tools["plan_arm_repeats"]
+    old, new = plan.rest_joints("default"), plan.rest_joints(plan.ROBOT)
+    assert old[1] == pytest.approx(-0.5279, abs=1e-4) and new[1] == pytest.approx(-0.5856, abs=1e-4)
+    evidence = json.loads((ROOT / plan.STEP_TEST).read_text())
+    evidence["runs"]["default__working"]["joints_rad"][1] = -0.6
+    with pytest.raises(ValueError, match="start pose"):
+        plan.rest_joints("default", evidence)
+
+
+def _part(plan, units):
+    return {
+        "units": units,
+        "layouts": len(units),
+        "rest_joints_rad": {"old": [0.0], "new": [1.0]},
+        "code_revision": "c",
+        "inputs_sha256": {},
+    }
+
+
+def test_the_control_comes_before_the_new_pose(tools):
+    plan = tools["plan_arm_repeats"]
+    found = {"clearance_m": 0.01, "tof_m": 0.08, "first_event": None, "expected": "clear", "ground": "clear"}
+    unit = {
+        "layout": "tree0_1/straight",
+        "tree": 0,
+        "first_vertex": 1,
+        "kind": "straight",
+        "standoff_m": 0.0,
+        "quat_wxyz": None,
+        "runs": ["batch/run"],
+        "stopped_reasons": [None],
+        "all_the_same": True,
+        "old": found,
+        "new": {**found, "expected": "tof"},
+    }
+    replay = {
+        "first": {},
+        "worst_clear_approach": [0.01],
+        "worst_clear_retreat": [0.02],
+        "worst_tof_approach": [0.08],
+        "worst_tof_retreat": [0.09],
+    }
+    acceptance = {"units": {"replays": {"1": {"run": "batch/run", "replay": replay}}}}
+    good = plan.assemble([_part(plan, [dict(unit)])], {"units": {}}, acceptance)
+    assert good["outcome"] == "forecast" and good["expected_to_change"] == ["tree0_1/straight"]
+    assert good["chosen_by_part_2"] == "tree0_1/straight" and good["old_pose_agrees_with_record"] == 1
+    replay["worst_tof_approach"] = [0.0801]
+    bad = plan.assemble([_part(plan, [dict(unit)])], {"units": {}}, acceptance)
+    assert bad["outcome"] == "control_failed" and "units" not in bad and "expected_to_change" not in bad
+    with pytest.raises(ValueError, match="hold 1 of 2"):
+        plan.assemble([{**_part(plan, [dict(unit)]), "layouts": 2}], {"units": {}}, acceptance)
+
+
+# ------------------------------------------------------------------------------------------- the launcher
+def test_a_row_can_name_the_robot_and_every_other_row_is_as_before(tools, tmp_path):
+    queue, run = tools["queue_vision_robustness"], tools["run_vision_experiment"]
+    target = [{"target_tree_index": 0, "component_first_vertex": 8235}]
+    plain = queue.experiment_plan(target, strategy="baseline_ground")
+    named = queue.experiment_plan(target, strategy="baseline_ground", robot=ROBOT)
+    assert "robot" not in plain["runs"][0] and named["runs"][0]["robot"] == ROBOT
+    assert named["protocol"] == queue.ARM_REPEATS_PROTOCOL != plain["protocol"]
+    inherited = {"PRUNING_ROBOT": "left over", "PATH": "/bin"}
+    before = run.run_environment(plain, plain["runs"][0], tmp_path, tmp_path / "o", inherited)
+    after = run.run_environment(named, named["runs"][0], tmp_path, tmp_path / "o", inherited)
+    assert "PRUNING_ROBOT" not in before
+    assert after == {**before, "PRUNING_ROBOT": "light_frames_v1"}
+    assert run.run_label(0, named["runs"][0]) == run.run_label(0, plain["runs"][0]) + "_light_frames_v1"
+    with pytest.raises(ValueError, match="needs a registered target file"):
+        queue.experiment_plan(robot=ROBOT)
+
+
+def test_the_robot_a_run_was_told_to_use_must_be_the_plans(tools):
+    matches = tools["run_vision_experiment"].robot_matches
+    assert matches({}, None) and matches({"robot_name": None, "asset_id": "old"}, None)
+    assert not matches({"robot_name": "light_frames_v1"}, None)
+    assert matches({"robot_name": ROBOT["name"], "asset_id": ROBOT["asset_id"]}, ROBOT)
+    assert not matches({"robot_name": ROBOT["name"], "asset_id": "old"}, ROBOT)
+    assert not matches({}, ROBOT)
+
+
+def test_the_launcher_script_resolves_the_named_robot():
+    script = (ROOT / "hpc/inner/render_pruning_workflow.sh").read_text()
+    start = script.index("readarray -t asset_fields")
+    lines = script[start : script.index('"$PY" tools/check_isaac_render_stack.py')]
+    end = 'printf "%s\\n" "$PRUNING_ASSET_ID" "$PRUNING_USD" "$PRUNING_USD_EVIDENCE"\n'
+    base = {k: v for k, v in os.environ.items() if not k.startswith("PRUNING_")}
+    base.update(PY=sys.executable, PYTHONPATH=os.pathsep.join([str(ROOT / "source/isaaclab_pruning"), *sys.path]))
+
+    def resolve(**extra):
+        return subprocess.run(
+            ["bash", "-c", "set -euo pipefail\n" + lines + end], env={**base, **extra}, capture_output=True, text=True
+        )
+
+    default, named = resolve().stdout.split(), resolve(PRUNING_ROBOT="light_frames_v1").stdout.split()
+    assert default[0].endswith("_urdf6b02ce9330be") and default[2].endswith("urdf_import_21136450.json")
+    assert named[0] == ROBOT["asset_id"] and named[1].endswith("ur5e_mock_pruner_light_frames_v1.usda")
+    assert named[2].endswith("corrected_arm_asset_2026-12-27.json")
+    unknown = resolve(PRUNING_ROBOT="no_such_arm")
+    assert unknown.returncode != 0 and unknown.stdout == ""
+
+
+def test_the_named_robots_files_are_pinned_too(tools):
+    from importlib import import_module
+
+    assets = import_module("vision_experiment_assets")
+    assert assets.named_robot(ROOT, "light_frames_v1")["asset_id"] == ROBOT["asset_id"]
+    with pytest.raises(ValueError, match="no robot is called"):
+        assets.named_robot(ROOT, "no_such_arm")
+
+
+def _forecast(expected="clear", ground="clear", quat=None, kind="straight", standoff=0.0):
+    unit = {
+        "layout": "tree0_1/x",
+        "tree": 0,
+        "first_vertex": 1,
+        "kind": kind,
+        "standoff_m": standoff,
+        "quat_wxyz": quat,
+        "new": {"expected": expected, "ground": ground, "tool_at_rest_m": [0.0, 0.0, 0.03]},
+        "old": {"expected": "clear", "tool_at_rest_m": [0.0, 0.0, 0.0]},
+    }
+    return {"robot": "light_frames_v1", "outcome": "forecast", "units": [unit], "chosen_by_part_2": None}
+
+
+def test_a_named_robot_runs_only_on_paths_the_forecast_followed(tools, tmp_path):
+    queue, path = tools["queue_vision_robustness"], tmp_path / "forecast.json"
+    straight, planned = queue.STRATEGIES["baseline_ground"], queue.STRATEGIES["planned_pose_jaw_hold_ground"]
+    target = {"target_tree_index": 0, "component_first_vertex": 1}
+
+    def ask(document, strategy=straight, targets=(target,), robot="light_frames_v1", **kwargs):
+        path.write_text(json.dumps(document))
+        return queue.forecast_for_robot(list(targets), strategy, robot, forecast_path=path, **kwargs)
+
+    assert ask(_forecast("tof"))["targets"] == [{"layout": "tree0_1/x", "expected": "tof", "ground": "clear"}]
+    quat = [1.0, 0.0, 0.0, 0.0]
+    turned = {**target, "planned_final_tool_quat_wxyz": quat}
+    assert ask(_forecast(quat=quat, kind="planned", standoff=0.06), planned, [turned])["targets"]
+    for document, strategy, targets in (
+        (_forecast(), straight, [{**target, "component_first_vertex": 2}]),
+        (_forecast(), planned, [turned]),
+        (_forecast(quat=[0.0, 1.0, 0.0, 0.0], kind="planned", standoff=0.06), planned, [turned]),
+        (_forecast(quat=quat, kind="planned", standoff=0.1), planned, [turned]),
+    ):
+        with pytest.raises(ValueError, match="did not follow"):
+            ask(document, strategy, targets)
+    with pytest.raises(ValueError, match="beneath"):
+        ask(_forecast(ground="beneath_along_path"))
+    assert ask(_forecast(ground="beneath_along_path"), allow_beneath=True)
+    assert ask(_forecast("refused_at_start"))["targets"][0]["expected"] == "refused_at_start"
+    with pytest.raises(ValueError, match="no forecast"):
+        ask(_forecast(), robot="another")
+    with pytest.raises(ValueError, match="no forecast"):
+        ask({**_forecast(), "outcome": "control_failed"})
+
+
+def test_a_smoke_run_is_short_labelled_and_of_one_target(tools):
+    queue = tools["queue_vision_robustness"]
+    target = [{"target_tree_index": 0, "component_first_vertex": 1}]
+    plan = queue.experiment_plan(target, strategy="baseline_ground", robot=ROBOT, smoke_frames=30)
+    assert plan["smoke"] is True and plan["frames"] == 30 and plan["maximum_gpu_minutes"] == 17
+    assert "smoke" not in queue.experiment_plan(target, strategy="baseline_ground")
+    for frames, targets in ((29, target), (200, target), (30, [*target, {**target[0], "component_first_vertex": 2}])):
+        with pytest.raises(ValueError, match="smoke run"):
+            queue.experiment_plan(targets, strategy="baseline_ground", smoke_frames=frames)
+
+
+# ------------------------------------------------------------------------------------------- the scorer
+def _capture(tools, output, row, plan, rest_z=0.0301, failed=(), reason=None, contact=0.0, named=ROBOT):
+    output.mkdir(parents=True)
+    report = {
+        "photometric_normalization": "raw",
+        "frame_count": plan["frames"],
+        "stopped_reason": reason,
+        "startup_contact_force_n": contact,
+        "initial_tool_pose_wxyz": [[0.0, 0.0, rest_z, 1.0, 0.0, 0.0, 0.0]],
+        "approach_strategy": {k: row["strategy"][k] for k in ("mode", "standoff_m", "max_step_m")},
+        "blender_scene": {
+            "daylight": {"preset": "source"},
+            "target": {"id": "tree0_SPUR_component_1"},
+            "tof_ground_mesh_paths": ["/ground"],
+        },
+        "provenance": {"robot_name": named["name"], "asset_id": named["asset_id"]},
+    }
+    outcome = "runtime_failure" if contact > 5 else "done"
+    if contact > 5:
+        report.update(frame_count=0)
+    (output / "report.json").write_text(json.dumps(report))
+    (output / "experiment_result.json").write_text(json.dumps({"task_outcome": outcome}))
+    checks = {f"c{i}": f"c{i}" not in failed for i in range(17)}
+    (output / "sequence_grade.json").write_text(
+        json.dumps({"checks": checks, "metrics": {"detach_event_frame_indexes": [80], "final_home_error_m": 0.0}})
+    )
+
+
+@pytest.mark.parametrize(
+    "capture,verdict",
+    [
+        ({}, "unchanged"),
+        ({"failed": ["c3"]}, "changed"),
+        ({"reason": "hazard_contact"}, "changed"),
+        ({"contact": 60.0}, "changed"),
+        ({"rest_z": 0.0}, "not_measured"),
+        ({"rest_z": 0.015}, "not_measured"),
+        ({"named": {**ROBOT, "asset_id": "old"}}, "not_measured"),
+        (None, "not_measured"),
+    ],
+)
+def test_one_repeat_against_its_originals(tools, tmp_path, capture, verdict):
+    queue, score = tools["queue_vision_robustness"], tools["score_arm_repeats"]
+    target = [{"target_tree_index": 0, "component_first_vertex": 1}]
+    plan = queue.experiment_plan(target, strategy="baseline_ground", robot=ROBOT)
+    row, unit = plan["runs"][0], _forecast()["units"][0]
+    originals = [_run(tools, _strategy(tools, "baseline"), 0, 1, name="original")]
+    if capture is not None:
+        _capture(tools, tmp_path / "run", row, plan, **capture)
+    found = score.score_run(plan, 0, tmp_path / "run", originals, unit)
+    assert found["verdict"] == verdict, found
+    if capture == {}:
+        assert found["numbers"]["detach_frame"] == 80 and found["forecast_fits"] is True
+
+
+def test_only_registered_repeats_are_scored(tools, tmp_path, monkeypatch):
+    queue, score = tools["queue_vision_robustness"], tools["score_arm_repeats"]
+    target = [{"target_tree_index": 0, "component_first_vertex": 1}]
+    plan = {**queue.experiment_plan(target, strategy="baseline_ground", robot=ROBOT), "code_revision": "c"}
+    batch, row = tmp_path / "batch", plan["runs"][0]
+    label = tools["run_vision_experiment"].run_label(0, row)
+    _capture(tools, batch / label, row, plan)
+    recorded = [_run(tools, _strategy(tools, "baseline"), 0, 1, name="old/run")]
+    (tmp_path / "old/run").mkdir(parents=True)
+    (tmp_path / "old/run/sequence_grade.json").write_text(json.dumps({"checks": {}, "metrics": {}}))
+    monkeypatch.setattr(score, "verify_snapshot", lambda *args: None)
+    forecast = _forecast()
+    forecast["units"][0]["layout"] = "tree0_1/straight"
+
+    def ask(selection, **changes):
+        (batch / "plan.json").write_text(json.dumps({**plan, **changes}))
+        return score.score([batch], selection, forecast, recorded, tmp_path)
+
+    chosen = {
+        "chosen": [{"spur": "tree0_1", "approach": "straight"}, {"spur": "tree0_2", "approach": "planned_with_hold"}]
+    }
+    found = ask(chosen)
+    assert found["tally"] == {"unchanged": 1, "changed": 0, "not_measured": 0}
+    assert found["registered_but_not_run"] == ["tree0_2/planned/60mm"]
+    with pytest.raises(ValueError, match="not registered"):
+        ask({"chosen": []})
+    with pytest.raises(ValueError, match="smoke"):
+        ask(chosen, smoke=True)
+    with pytest.raises(ValueError, match="protocol"):
+        ask(chosen, protocol="another")
+    with pytest.raises(ValueError, match="does not name the corrected arm"):
+        ask(chosen, runs=[{k: v for k, v in row.items() if k != "robot"}])

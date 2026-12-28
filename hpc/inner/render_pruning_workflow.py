@@ -285,6 +285,7 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
         "approach_strategy": asdict(approach),
         "provenance": {
             "robot": "UR5e + reviewed BDS mock-pruner, six actuated UR joints",
+            "robot_name": os.environ.get("PRUNING_ROBOT"),
             "asset_id": os.environ.get("PRUNING_ASSET_ID"),
             "usd": os.environ.get("PRUNING_USD"),
             "usd_evidence": os.environ.get("PRUNING_USD_EVIDENCE"),

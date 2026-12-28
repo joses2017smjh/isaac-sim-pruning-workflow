@@ -42,12 +42,48 @@ def _pin(path: Path, inventory: dict[str, str], expected: str | None = None) -> 
         raise ValueError(f"Asset changed during inventory: {path}")
 
 
-def inventory_assets(root: Path) -> dict[str, str]:
+def named_robot(root: Path, name: str) -> dict[str, str]:
+    """The entry of a robot a plan can name, from the robot configuration under ``root``."""
+    path = root / "source/isaaclab_pruning/isaaclab_pruning/config/robot/ur5e_pruner.yaml"
+    robots = yaml.safe_load(path.read_text()).get("other_robots", {})
+    if name not in robots:
+        raise ValueError(f"no robot is called {name!r}; there are {sorted(robots)}")
+    return robots[name]
+
+
+def _pin_robot(root: Path, inventory: dict[str, str], asset_id: str, relative_path: str, evidence_name: str) -> None:
+    """Pin one robot: its evidence, every file the evidence lists, and its root layer."""
+    evidence_path = _recorded_path(root, evidence_name)
+    _pin(evidence_path, inventory)
+    evidence = json.loads(evidence_path.read_text())
+    if (
+        evidence.get("ok") is not True
+        or evidence.get("status") != "complete"
+        or evidence.get("imported") is not True
+        or evidence.get("asset_id") != asset_id
+    ):
+        raise ValueError("Robot evidence must describe the configured successful import")
+    output = evidence["output"]
+    configured_usd = _recorded_path(root, relative_path)
+    if _recorded_path(root, output["root_layer"]).resolve() != configured_usd.resolve():
+        raise ValueError("Robot evidence root layer differs from configured USD")
+    files = output["files"]
+    if not files:
+        raise ValueError("Robot evidence has no output inventory")
+    for item in files:
+        _pin(_recorded_path(root, item["path"]), inventory, item["sha256"])
+    if not any(_recorded_path(root, item["path"]).resolve() == configured_usd.resolve() for item in files):
+        raise ValueError("Robot root layer is absent from the importer inventory")
+    _pin(configured_usd, inventory)
+
+
+def inventory_assets(root: Path, robot: str | None = None) -> dict[str, str]:
     """Validate exporter/importer inventories and pin every listed local file.
 
     Includes the scene manifest, exported USD and textures, robot configuration
     and importer evidence, all robot payload files, and the external cluster
-    launcher. Missing or already modified assets abort before submission.
+    launcher. Missing or already modified assets abort before submission. A plan
+    that names another robot gets that robot's files as well as the default's.
     """
     root = root.absolute()
     inventory: dict[str, str] = {}
@@ -67,28 +103,10 @@ def inventory_assets(root: Path) -> dict[str, str]:
     config_path = root / "source/isaaclab_pruning/isaaclab_pruning/config/robot/ur5e_pruner.yaml"
     _pin(config_path, inventory)
     config = yaml.safe_load(config_path.read_text())["usd"]
-    evidence_path = _recorded_path(root, config["import_evidence"])
-    _pin(evidence_path, inventory)
-    evidence = json.loads(evidence_path.read_text())
-    if (
-        evidence.get("ok") is not True
-        or evidence.get("status") != "complete"
-        or evidence.get("imported") is not True
-        or evidence.get("asset_id") != config["asset_id"]
-    ):
-        raise ValueError("Robot evidence must describe the configured successful import")
-    output = evidence["output"]
-    configured_usd = _recorded_path(root, config["relative_path"])
-    if _recorded_path(root, output["root_layer"]).resolve() != configured_usd.resolve():
-        raise ValueError("Robot evidence root layer differs from configured USD")
-    files = output["files"]
-    if not files:
-        raise ValueError("Robot evidence has no output inventory")
-    for item in files:
-        _pin(_recorded_path(root, item["path"]), inventory, item["sha256"])
-    if not any(_recorded_path(root, item["path"]).resolve() == configured_usd.resolve() for item in files):
-        raise ValueError("Robot root layer is absent from the importer inventory")
-    _pin(configured_usd, inventory)
+    _pin_robot(root, inventory, config["asset_id"], config["relative_path"], config["import_evidence"])
+    if robot is not None:
+        other = named_robot(root, robot)
+        _pin_robot(root, inventory, other["asset_id"], other["relative_path"], other["evidence"])
     _pin(_environment_script(), inventory)
     verify_assets(inventory)
     return dict(sorted(inventory.items()))

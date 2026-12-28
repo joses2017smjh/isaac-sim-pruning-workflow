@@ -37,6 +37,10 @@ def run_environment(plan, row, batch, output, inherited):
         PRUNING_RUN_ENV_SMOKE="0",
         BENCH_OUT=str(output / "smoke.json"),
     )
+    # Which robot the run uses. Only a row that names one gets the switch, so every other plan keeps the default
+    # robot, the one all recorded runs before December 28, 2026 used. The launcher script looks the name up.
+    if row.get("robot") is not None:
+        env["PRUNING_ROBOT"] = str(row["robot"]["name"])
     # A target-sweep plan names its spur explicitly. A lighting plan omits both
     # keys and keeps the renderer's own defaults, so older frozen plans are
     # unaffected. The pair is always set together or not at all.
@@ -124,6 +128,8 @@ def run_label(index, row):
             suffix += f"_tofeach{int(row['ros2_loop']['tof_sensor_missing_frames'])}"
         if row["ros2_loop"].get("gate_kill_after_decisions") is not None:
             suffix += f"_gatekill{int(row['ros2_loop']['gate_kill_after_decisions'])}"
+    if row.get("robot") is not None:
+        suffix += f"_{row['robot']['name']}"
     if "component_first_vertex" in row:
         label = f"run_{index:02d}_{row['daylight']}_tree{row['target_tree_index']}_v{row['component_first_vertex']}"
         return label + suffix
@@ -216,6 +222,7 @@ def configuration_matches(report, row, plan):
                     and recorded_quat is not None
                     and all(abs(float(a) - float(b)) < 1e-6 for a, b in zip(recorded_quat, wanted_quat, strict=True))
                 )
+    matches = matches and robot_matches(report.get("provenance") or {}, row.get("robot"))
     loop = report.get("ros2_loop") or {}
     if "ros2_loop" in row:
         matches = matches and loop.get("enabled") is True and loop.get("delay_steps") == row["ros2_loop"]["delay_steps"]
@@ -228,6 +235,16 @@ def configuration_matches(report, row, plan):
         and tof_per_sensor_matches(loop, wanted_loop.get("tof_sensor_missing_frames"), live="ros2_loop" in row)
         and answer_wait_matches(loop, wanted_loop.get("answer_wait_s"))
     )
+
+
+def robot_matches(provenance, wanted):
+    """Whether the run was started with the robot the row names. A row that names none must not have named one.
+
+    This compares names. The recorder echoes what it was told, so the arm itself is checked from the run's own
+    measurements where that matters (tools/score_arm_repeats.py)."""
+    if wanted is None:
+        return provenance.get("robot_name") is None
+    return provenance.get("robot_name") == wanted["name"] and provenance.get("asset_id") == wanted["asset_id"]
 
 
 def tof_per_sensor_matches(loop, wanted, live=True):
