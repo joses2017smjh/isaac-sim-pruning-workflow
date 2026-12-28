@@ -70,6 +70,35 @@ STEP_LEG_STEPS = 30
 #: Then nothing is commanded for a second, while the tool still moves from the second leg.
 STEP_STOP_STEPS = 60
 STEP_FIRST_ITERATIONS, STEP_LATER_ITERATIONS = 3, 10
+#: The same test on a robot chosen by name, to see whether a GPU gives the corrected arm what a CPU gave it. 16 copies
+#: is the fewest at which every pattern, the zero one too, is commanded in two copies at once.
+ROBOT_NOTE = "docs/MEASUREMENT_CORRECTED_ARM_2026-12-27.md"
+ROBOT_COPIES = (1, 16)
+#: An RTX 8000 took 101 s and 98 s for these two rungs with the default arm (job 22543978), plus the start of the job.
+ROBOT_MINUTES = 10
+
+
+def robot_check_plan(robot):
+    """The step-response job's one-copy and 16-copy rungs on the robot called ``robot``.
+
+    Where its files are is filled in when the code is frozen (``name_the_robot``).
+    """
+    plan = step_response_plan()
+    plan["protocol"], plan["maximum_gpu_minutes"] = ROBOT_NOTE, ROBOT_MINUTES
+    plan["robot"] = robot
+    plan["env_speed"]["one_allocation_minutes"] = ROBOT_MINUTES
+    plan["env_speed"]["rungs"] = [r for r in plan["env_speed"]["rungs"] if r["copies"] in ROBOT_COPIES]
+    return plan
+
+
+def name_the_robot(plan, code):
+    """Point the rungs of a plan with a robot at its files under ``code``. Returns those files with their hashes."""
+    import queue_corrected_arm as corrected
+
+    files = corrected.corrected_files(code)
+    plan["env_speed"]["robot_environment"] = corrected.robot_environment(plan["robot"], code)
+    corrected.check_loader(plan["env_speed"]["robot_environment"], code)
+    return files
 
 
 def step_response_plan():
@@ -222,7 +251,7 @@ def runner_plan(ladder_path):
 def queue_ladder(root, batch_id, after=None, placement=None, copies=COPIES, plan=None, required=REQUIRED):
     root = Path(root).resolve()
     if placement is not None and placement.get("minutes_per_task") is not None:
-        raise ValueError(f"a speed ladder is one {JOB_MINUTES}-minute allocation; its time limit is not an option")
+        raise ValueError("a speed ladder is one allocation of its plan's length; its time limit is not an option")
     extra_options = sweep_tool.placement_options(placement)
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}", batch_id):
         raise ValueError("batch-id must be a short letters/digits/underscore/dash identifier")
@@ -249,6 +278,8 @@ def queue_ladder(root, batch_id, after=None, placement=None, copies=COPIES, plan
     assets = inventory_assets(batch / "code")
     tree = (batch / "code" / TREE_USD).absolute()
     assets[str(tree)] = hashlib.sha256(tree.read_bytes()).hexdigest()
+    if plan.get("robot"):
+        assets.update(name_the_robot(plan, batch / "code"))
     plan["external_assets_sha256"] = assets
     (batch / "plan.json").write_text(json.dumps(plan, indent=2) + "\n")
     (batch / "queue_before.txt").write_text(queue_before)
@@ -257,7 +288,7 @@ def queue_ladder(root, batch_id, after=None, placement=None, copies=COPIES, plan
         "sbatch",
         "--parsable",
         "--time",
-        f"00:{JOB_MINUTES:02d}:00",
+        f"00:{int(plan['maximum_gpu_minutes']):02d}:00",
         *extra_options,
         *sweep_tool.dependency_option(after),
         "--chdir",
@@ -296,11 +327,15 @@ def main():
         help="Plan the runner's timing instead, at the copy counts this finished ladder's results allow",
     )
     parser.add_argument("--step-response", action="store_true", help="Plan the step-response job instead")
+    parser.add_argument("--robot", help="With --step-response: its two smallest rungs on this robot, by name")
     args = parser.parse_args()
+    if args.robot is not None and not args.step_response:
+        parser.error("--robot goes with --step-response")
     if args.step_response and args.runner_from is not None:
         parser.error("--step-response and --runner-from are different jobs")
     if args.step_response:
-        plan, required = step_response_plan(), STEP_REQUIRED
+        plan = step_response_plan() if args.robot is None else robot_check_plan(args.robot)
+        required = STEP_REQUIRED if args.robot is None else (*STEP_REQUIRED, ROBOT_NOTE, "tools/queue_corrected_arm.py")
     elif args.runner_from is not None:
         plan, required = runner_plan(args.runner_from), RUNNER_REQUIRED
     else:

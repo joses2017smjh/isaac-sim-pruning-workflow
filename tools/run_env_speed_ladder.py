@@ -63,6 +63,8 @@ def rung_environment(plan, rung, batch, output, inherited):
     for setting, variable in RUNG_SETTINGS:
         if setting in rung:
             env[variable] = str(int(rung[setting]))
+    # A plan that names a robot says which files that is. Without one the environment loads its default robot.
+    env.update(plan["env_speed"].get("robot_environment") or {})
     return env
 
 

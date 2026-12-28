@@ -540,3 +540,19 @@ def test_the_step_response_script_keeps_its_promises():
     wrapper = (ROOT / "hpc/inner/measure_step_response.sh").read_text()
     assert wrapper.rstrip().endswith('exec "$PY" "$PRUNING_ROOT/hpc/inner/measure_step_response.py"')
     assert "PPO runner is not implemented" in (ROOT / "tools/train.py").read_text()
+
+
+def test_a_robot_is_named_in_the_plan_and_handed_to_every_rung(tools, tmp_path):
+    ladder, queue = tools["run_env_speed_ladder"], tools["queue_env_speed"]
+    plan, usual = queue.robot_check_plan("light_frames_v1"), queue.step_response_plan()
+    assert [rung["copies"] for rung in plan["env_speed"]["rungs"]] == [1, 16]
+    assert [rung["copies"] for rung in usual["env_speed"]["rungs"]] == list(queue.STEP_COPIES)
+    assert plan["env_speed"]["rungs"] == usual["env_speed"]["rungs"][:2]
+    assert plan["maximum_gpu_minutes"] == plan["env_speed"]["one_allocation_minutes"] == queue.ROBOT_MINUTES == 10
+    assert "robot" not in usual and usual["maximum_gpu_minutes"] == queue.JOB_MINUTES
+    # A robot left over in the submitting shell is dropped; the plan's own is passed on.
+    inherited = {"PRUNING_USD": "/left/over.usda", "HOME": "/home/x"}
+    rung = plan["env_speed"]["rungs"][0]
+    assert "PRUNING_USD" not in ladder.rung_environment(usual, rung, tmp_path, tmp_path, inherited)
+    plan["env_speed"]["robot_environment"] = {"PRUNING_USD": "/batch/code/robot.usda"}
+    assert ladder.rung_environment(plan, rung, tmp_path, tmp_path, inherited)["PRUNING_USD"] == "/batch/code/robot.usda"

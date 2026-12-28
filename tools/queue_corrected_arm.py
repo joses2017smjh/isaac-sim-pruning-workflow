@@ -46,6 +46,13 @@ def robot_environment(name, code):
     return named(None if name == "default" else name, code)
 
 
+def check_loader(named, code, env=None):
+    """Load the robot from the frozen code before anything is submitted. Raises when the loader refuses it."""
+    env = sweep_tool.submission_environment(os.environ) if env is None else env
+    loader = {**env, **named, "PYTHONPATH": str(Path(code) / "source/isaaclab_pruning")}
+    subprocess.run([sys.executable, "-c", LOAD], env=loader, check=True, timeout=60, stdout=subprocess.DEVNULL)
+
+
 def plan_runs(code):
     return [
         {"name": rule.run_name(arm, pose), "arm": arm, "pose": pose, "robot_environment": robot_environment(arm, code)}
@@ -88,8 +95,7 @@ def queue(root, batch_id):
     assets[str(tree)] = hashlib.sha256(tree.read_bytes()).hexdigest()
     runs = plan_runs(code)
     for run in runs:
-        loader = {**env, **run["robot_environment"], "PYTHONPATH": str(code / "source/isaaclab_pruning")}
-        subprocess.run([sys.executable, "-c", LOAD], env=loader, check=True, timeout=60, stdout=subprocess.DEVNULL)
+        check_loader(run["robot_environment"], code, env)
     plan = {
         "schema_version": 1,
         "note": rule.NOTE,
