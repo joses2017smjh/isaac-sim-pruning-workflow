@@ -10,6 +10,7 @@ at a slightly different tool angle. Two things follow for a repeat, and this too
   forecast-part   follow each recorded layout's own path from a rest pose, with the known-map planner's geometry
                   (tools/known_map_planner.py, imported and unchanged): home clearance, whether the camera sees the
                   spur, contact, ToF clearance, line of sight, and height above the ground
+  own-start       the control for a run that did not start from the arm's usual rest pose, from where it did start
   forecast        put the parts together: the old rest pose against what is on file (the control), then the new one
                   against the old
 
@@ -61,6 +62,8 @@ STOP_OF = {
 GEOMETRY_STOPS = ("hazard_contact", "tof_minimum_clearance", "startup_contact")
 #: How closely the control must reproduce what is on file, in metres.
 CONTROL_TOLERANCE_M = 1e-5
+#: Two starts are the same pose when no joint differs by more than this.
+SAME_START_RAD = 1e-4
 #: Fields of a strategy that name it or its length and do not change what a run does.
 LABELS = ("name", "frames", "tof_ground")
 
@@ -305,6 +308,25 @@ def follow(kmp, paths, ctx, ground_index, layout, entry, q_home, ik_updates):
     return out
 
 
+def recorded_start(run, runs_root=RUNS):
+    """The joints a recorded run started from."""
+    report = json.loads((Path(runs_root) / run / "report.json").read_text())
+    return [float(v) for v in report["initial_control_state"]["joint_pos"][0]]
+
+
+def started_elsewhere(acceptance, old_rest, runs_root=RUNS):
+    """The planner's stored replays that did not start from the arm's usual rest pose, with where they started.
+
+    The stored replays follow each run from that run's own start. An arm that already leaned on wood when it was
+    let go rests somewhere else."""
+    found = {}
+    for replay in acceptance["units"]["replays"].values():
+        start = recorded_start(replay["run"], runs_root)
+        if max(abs(a - b) for a, b in zip(start, old_rest, strict=True)) > SAME_START_RAD:
+            found[replay["run"]] = start
+    return found
+
+
 def on_file(layout, search, acceptance):
     """What the committed planner files already say about this layout from the old rest pose, or None."""
     vertex, unit = str(layout["first_vertex"]), search["units"].get(name_of(spur(layout)))
@@ -315,6 +337,7 @@ def on_file(layout, search, acceptance):
         summary = replay["replay"]
         return {
             "source": "acceptance replay",
+            "run": replay["run"],
             "clearance_m": min(summary["worst_clear_approach"][0], summary["worst_clear_retreat"][0]),
             "tof_m": min(summary["worst_tof_approach"][0], summary["worst_tof_retreat"][0]),
             "first_event": first_event(summary["first"]),
@@ -386,7 +409,9 @@ def select_forecast_change(units):
     return min(changed, key=lambda u: (-len(u["runs"]), u["tree"], u["first_vertex"], u["kind"]))["layout"]
 
 
-def assemble(parts, search, acceptance):
+def assemble(parts, search, acceptance, own_start=None, elsewhere=None):
+    """``elsewhere`` names the stored replays with a start of their own (``started_elsewhere``), and ``own_start``
+    holds this tool's answers from those starts. A stored answer is compared from the pose it was computed from."""
     units = [unit for part in parts for unit in part["units"]]
     if len({unit["layout"] for unit in units}) != len(units) or len(units) != parts[0]["layouts"]:
         raise ValueError(f"the parts hold {len(units)} of {parts[0]['layouts']} layouts")
@@ -396,7 +421,14 @@ def assemble(parts, search, acceptance):
     control = []
     for unit in units:
         stored = on_file(unit, search, acceptance)
-        if stored is not None:
+        if stored is None:
+            continue
+        if stored.get("run") in (elsewhere or {}):
+            answers = [u for u in (own_start or {"units": []})["units"] if u["run"] == stored["run"]]
+            if len(answers) != 1 or answers[0]["start_joints_rad"] != elsewhere[stored["run"]]:
+                raise ValueError(f"{stored['run']} started from a pose of its own; run own-start for it")
+            control.append({**control_row(unit, answers[0]["found"], stored), "from": "the run's own start"})
+        else:
             control.append(control_row(unit, unit["old"], stored))
     ok = bool(control) and all(row["ok"] for row in control)
     document = {
@@ -445,17 +477,13 @@ def finite(value):
     return None if isinstance(value, float) and value in (float("inf"), float("-inf")) else value
 
 
-def forecast_part(args):
+def planner_world(args):
+    """The planner, its shared state, the ground, and the pool of spurs by name."""
     import check_path_ground as paths
     import known_map_planner as kmp
     import orchard_ground
 
     kmp.require_passing_acceptance(ROOT / ACCEPTANCE)
-    rows = recorded_runs(args.runs_root)
-    todo = layouts(rows)
-    k, n = (int(v) for v in args.shard.split("/"))
-    if not 1 <= k <= n:
-        raise SystemExit("--shard must be K/N with 1 <= K <= N")
     ctx = kmp.Context(args, lambda message: print(message, file=sys.stderr, flush=True))
     ground_index = kmp.Open3dMeshIndex([orchard_ground.stream_ground(args.export_dir, args.isaac_python)])
     excluded, kmp.EXCLUDED_FROM_SEARCH = kmp.EXCLUDED_FROM_SEARCH, ()
@@ -463,7 +491,31 @@ def forecast_part(args):
         pool, _report = kmp.measure_pool(ctx)
     finally:
         kmp.EXCLUDED_FROM_SEARCH = excluded
-    pool = {(entry["tree"], entry["first_vertex"]): entry for entry in pool}
+    return kmp, paths, ctx, ground_index, {(entry["tree"], entry["first_vertex"]): entry for entry in pool}
+
+
+def own_start(args):
+    acceptance = json.loads((ROOT / ACCEPTANCE).read_text())
+    elsewhere = started_elsewhere(acceptance, rest_joints("default"), args.runs_root)
+    todo = [u for u in layouts(recorded_runs(args.runs_root)) if u["kind"] == "straight"]
+    kmp, paths, ctx, ground_index, pool = planner_world(args)
+    units = []
+    for run, start in elsewhere.items():
+        layout = next(u for u in todo if run in [row["run"] for row in u["runs"]])
+        entry = pool[layout["tree"], layout["first_vertex"]]
+        found = follow(kmp, paths, ctx, ground_index, layout, entry, start, args.ik_frame_updates)
+        units.append(finite({"layout": layout["layout"], "run": run, "start_joints_rad": start, "found": found}))
+        print(f"{layout['layout']} from its own start", file=sys.stderr, flush=True)
+    write_new(args.output, {"schema_version": SCHEMA_VERSION, "kind": "arm_repeats_own_start", "units": units})
+
+
+def forecast_part(args):
+    rows = recorded_runs(args.runs_root)
+    todo = layouts(rows)
+    k, n = (int(v) for v in args.shard.split("/"))
+    if not 1 <= k <= n:
+        raise SystemExit("--shard must be K/N with 1 <= K <= N")
+    kmp, paths, ctx, ground_index, pool = planner_world(args)
     homes = {"old": [float(v) for v in ctx.q_home_ref]}
     apart = max(abs(a - b) for a, b in zip(homes["old"], rest_joints("default"), strict=True))
     if apart > 1e-5:
@@ -511,17 +563,25 @@ def main(argv=None):
     p = sub.add_parser("select", help="apply part 1 of the rule to the recorded runs")
     p.add_argument("--runs-root", type=Path, default=RUNS)
     p.add_argument("--output", type=Path, required=True)
-    p = sub.add_parser("forecast-part", help="follow a share of the recorded layouts from both rest poses")
-    p.add_argument("--runs-root", type=Path, default=RUNS)
-    p.add_argument("--export-dir", type=Path, default=ROOT / "artifacts/blender_scene/orchard_two_trees_v1")
-    p.add_argument("--urdf", type=Path)
-    p.add_argument("--isaac-python")
-    p.add_argument("--ik-frame-updates", type=int, default=80)
+    helps = {
+        "own-start": "the control for runs that started from a pose of their own",
+        "forecast-part": "follow a share of the recorded layouts from both rest poses",
+    }
+    for name, text in helps.items():
+        p = sub.add_parser(name, help=text)
+        p.add_argument("--runs-root", type=Path, default=RUNS)
+        p.add_argument("--export-dir", type=Path, default=ROOT / "artifacts/blender_scene/orchard_two_trees_v1")
+        p.add_argument("--urdf", type=Path)
+        p.add_argument("--isaac-python")
+        p.add_argument("--ik-frame-updates", type=int, default=80)
+        if name == "own-start":
+            p.add_argument("--output", type=Path, required=True)
     p.add_argument("--shard", default="1/1")
     p.add_argument("--old-only", action="store_true", help="the control alone; the new rest pose is not read")
     p.add_argument("--output", type=Path, required=True)
     p = sub.add_parser("forecast", help="check the control and compare the two rest poses")
     p.add_argument("--parts", type=Path, nargs="+", required=True)
+    p.add_argument("--own-start", type=Path, help="the own-start file, when a stored replay needs one")
     p.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     if args.command == "select":
@@ -546,17 +606,20 @@ def main(argv=None):
                 "groups": groups,
             },
         )
-    elif args.command == "forecast-part":
+    elif args.command in ("forecast-part", "own-start"):
         import known_map_planner as kmp
 
         args.urdf = args.urdf or kmp.URDF_DEFAULT
         args.isaac_python = args.isaac_python or kmp.ISAAC_PYTHON_DEFAULT
-        forecast_part(args)
+        (own_start if args.command == "own-start" else forecast_part)(args)
     else:
+        acceptance = json.loads((ROOT / ACCEPTANCE).read_text())
         document = assemble(
             [json.loads(path.read_text()) for path in args.parts],
             json.loads((ROOT / SEARCH).read_text()),
-            json.loads((ROOT / ACCEPTANCE).read_text()),
+            acceptance,
+            json.loads(args.own_start.read_text()) if args.own_start else None,
+            started_elsewhere(acceptance, rest_joints("default")),
         )
         control = document["control"]
         print(f"control: {sum(r['ok'] for r in control['rows'])} of {len(control['rows'])} as on file")

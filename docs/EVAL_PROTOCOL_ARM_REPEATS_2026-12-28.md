@@ -119,3 +119,30 @@ python tools/plan_arm_repeats.py forecast --parts <directory>/part_*.json --outp
 python tools/queue_vision_robustness.py --robot light_frames_v1 --strategy <strategy> --targets-file <register>
 python tools/score_arm_repeats.py --batch-dir <batch> --output docs/evidence/arm_repeats_verdicts_2026-12-28.json
 ```
+
+## Change to the control — December 28, 2026, before the new pose was read
+
+**The control failed on 1 of its 42 rows, and the row was compared wrongly.** The
+forecast ran from commit `65a31a9`. As registered, the tool then held back
+everything about the new rest pose, and I have not read it.
+
+The row is tree0 18669. The planner's stored answer for it starts from that run's own
+first pose. In that run the arm was already resting on a twig when it was let go, so
+one joint stood 0.022 rad away from the arm's usual rest pose. I had compared the
+stored answer with one from the usual pose. The two differ by 8.5 mm of clearance. The
+other 41 rows agree within 0.0015 mm.
+
+**The change:** a stored answer is compared from the pose it was computed from. The row
+is not dropped. Of the planner's eleven stored replays, this is the only one that
+started elsewhere (by more than 0.0001 rad in any joint). From its own start the tool
+gives the stored answer
+([evidence](evidence/arm_repeats_own_start_2026-12-28.json)), so the control passes
+with all 42 rows.
+
+Nothing else in the rule, the forecast or the verdicts is changed. For tree0 18669
+itself, the forecast from either rest pose does not describe a run, because the twig is
+in the way of both.
+
+**Eleven of the 23 shares ran twice.** They failed at once on two older nodes, where the
+simulator's Python does not start. The job script now asks for newer nodes, and the
+eleven were run again with the same code. No share ran to the end twice.

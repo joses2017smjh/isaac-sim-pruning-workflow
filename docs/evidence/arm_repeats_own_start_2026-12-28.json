@@ -1,0 +1,84 @@
+{
+ "schema_version": 1,
+ "kind": "arm_repeats_own_start",
+ "units": [
+  {
+   "layout": "tree0_18669/straight",
+   "run": "targets-source-20260923/run_07_source_tree0_v18669",
+   "start_joints_rad": [
+    0.00423465808853507,
+    -0.5060557126998901,
+    1.2465764284133911,
+    -0.5603576302528381,
+    -0.6982053518295288,
+    -4.626335430657491e-05
+   ],
+   "found": {
+    "home_min_clear_m": -0.0008276820299215615,
+    "home_min_link": "ur5e__forearm_link",
+    "home_min_obj": "tree0_SPUR(non-target):19265",
+    "home_target_clear_m": 0.2746916711330414,
+    "seed_visible": true,
+    "tool_at_rest_m": [
+     0.4496320199097745,
+     0.3689388461837488,
+     0.7410026450976387
+    ],
+    "first": {
+     "contact": [
+      0,
+      "approach",
+      "ur5e__forearm_link",
+      "tree0_SPUR(non-target):19265",
+      -0.0006
+     ],
+     "tof": [
+      26,
+      "approach",
+      0.0536,
+      {
+       "tof0": [
+        0.2331424504518509,
+        "tree0_SPUR(non-target):18491"
+       ],
+       "tof0_n_below_0p03": 0,
+       "tof1": [
+        0.05358479544520378,
+        "wire0_3:0"
+       ],
+       "tof1_n_below_0p03": 0
+      }
+     ],
+     "los": [
+      39,
+      "wire0_3"
+     ]
+    },
+    "approach_frames": 68,
+    "frames_needed": 146,
+    "clearance_m": -0.027900733053684235,
+    "nearest": [
+     "ur5e__forearm_link",
+     "tree0_SPUR(non-target):18968"
+    ],
+    "tof_m": 0.045694950968027115,
+    "los_blocked_frames": 8,
+    "fov_out_frames": 0,
+    "first_event": [
+     0,
+     "contact"
+    ],
+    "ground": "clear",
+    "least_height_above_ground_mm": 1178.6,
+    "final_tool_axis_w": [
+     -0.6366034778299037,
+     0.7625609267391705,
+     0.11505148858475792
+    ],
+    "jaw_axis_defined": true,
+    "max_ik_error_m": 9.090547295166849e-07,
+    "expected": "refused_at_start"
+   }
+  }
+ ]
+}

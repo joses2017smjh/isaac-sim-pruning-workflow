@@ -220,6 +220,14 @@ def test_the_control_comes_before_the_new_pose(tools):
     replay["worst_tof_approach"] = [0.0801]
     bad = plan.assemble([_part(plan, [dict(unit)])], {"units": {}}, acceptance)
     assert bad["outcome"] == "control_failed" and "units" not in bad and "expected_to_change" not in bad
+    # A stored answer that started somewhere else is compared from there, and is never skipped.
+    elsewhere = {"batch/run": [0.5]}
+    with pytest.raises(ValueError, match="pose of its own"):
+        plan.assemble([_part(plan, [dict(unit)])], {"units": {}}, acceptance, None, elsewhere)
+    for tof, outcome in ((0.0801, "forecast"), (0.08, "control_failed")):
+        answer = {"run": "batch/run", "start_joints_rad": [0.5], "found": {**found, "tof_m": tof}}
+        got = plan.assemble([_part(plan, [dict(unit)])], {"units": {}}, acceptance, {"units": [answer]}, elsewhere)
+        assert got["outcome"] == outcome and got["control"]["rows"][0]["from"] == "the run's own start"
     with pytest.raises(ValueError, match="hold 1 of 2"):
         plan.assemble([{**_part(plan, [dict(unit)]), "layouts": 2}], {"units": {}}, acceptance)
 
