@@ -20,13 +20,17 @@ import queue_vision_robustness as sweep_tool
 from research_storage import assess
 from vision_experiment_assets import inventory_assets
 
-#: The allocation, in minutes. It is the whole budget of the sweep and is not a parameter.
+#: The allocation of the first two sweeps, in minutes. It is a sweep's whole budget and is not an option: a register
+#: is run under the note and the minutes its own sweep was approved for (``rules_for``).
 JOB_MINUTES = 35
 #: The unchanged straight approach with the ground stated: the fixed camera mount most earlier previews used.
 STRATEGY = "baseline_ground"
 NOTE = "docs/MEASUREMENT_PREVIEW_SWEEP_2026-12-26.md"
 #: The note of a sweep whose register continues an earlier one and carries the home check per spur.
 SECOND_NOTE = "docs/MEASUREMENT_PREVIEW_SWEEP_2_2026-12-27.md"
+#: The third sweep: the spurs left that are clear and visible in the model. Approved at 30 minutes.
+THIRD_NOTE = "docs/MEASUREMENT_PREVIEW_SWEEP_3_2026-12-27.md"
+THIRD_MINUTES = 30
 #: Worst case per spur: the fallback's 30 frames at the 2.2 MB a frame of a 200-frame run, rounded up.
 BYTES_PER_SPUR = 80 * 1024 * 1024
 REQUIRED = (
@@ -37,7 +41,14 @@ REQUIRED = (
 )
 
 
-def preview_plan(targets, note=NOTE):
+def rules_for(register):
+    """``(note, minutes)`` a register's sweep runs under."""
+    if register.get("sweep") == 3:
+        return THIRD_NOTE, THIRD_MINUTES
+    return (SECOND_NOTE if "continues" in register else NOTE), JOB_MINUTES
+
+
+def preview_plan(targets, note=NOTE, minutes=JOB_MINUTES):
     """The frozen plan: the straight approach's rows, each marked preview-only, and the sweep's own rules."""
     plan = sweep_tool.experiment_plan(targets, "source", "raw", STRATEGY)
     for run, target in zip(plan["runs"], targets, strict=True):
@@ -54,9 +65,9 @@ def preview_plan(targets, note=NOTE):
             "a success rate, and no network is trained or tested on it here."
         ),
         protocol=note,
-        maximum_gpu_minutes=JOB_MINUTES,
+        maximum_gpu_minutes=minutes,
         preview_sweep={
-            "one_allocation_minutes": JOB_MINUTES,
+            "one_allocation_minutes": minutes,
             "array": False,
             "resubmitted": "never",
             "usable": (
@@ -69,17 +80,27 @@ def preview_plan(targets, note=NOTE):
     return plan
 
 
-def queue_sweep(root, batch_id, targets, provenance, share_used_bytes, after=None, placement=None, note=NOTE):
+def queue_sweep(
+    root,
+    batch_id,
+    targets,
+    provenance,
+    share_used_bytes,
+    after=None,
+    placement=None,
+    note=NOTE,
+    minutes=JOB_MINUTES,
+):
     root = Path(root).resolve()
     if placement is not None and placement.get("minutes_per_task") is not None:
-        raise ValueError(f"a preview sweep is one {JOB_MINUTES}-minute allocation; its time limit is not an option")
+        raise ValueError(f"a preview sweep is one {minutes}-minute allocation; its time limit is not an option")
     extra_options = sweep_tool.placement_options(placement)
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}", batch_id):
         raise ValueError("batch-id must be a short letters/digits/underscore/dash identifier")
     if sweep_tool._git(root, "diff", "HEAD", "--name-only").strip():
         raise ValueError("Commit tracked changes before freezing experiments; untracked work is preserved")
     revision = sweep_tool._git(root, "rev-parse", "HEAD").decode().strip()
-    plan = preview_plan(targets, note)
+    plan = preview_plan(targets, note, minutes)
     plan["target_register"] = provenance
     plan["code_revision"] = revision
     plan["created_utc"] = datetime.now(timezone.utc).isoformat()
@@ -116,7 +137,7 @@ def queue_sweep(root, batch_id, targets, provenance, share_used_bytes, after=Non
         "sbatch",
         "--parsable",
         "--time",
-        f"00:{JOB_MINUTES:02d}:00",
+        f"00:{minutes:02d}:00",
         *extra_options,
         *sweep_tool.dependency_option(after),
         "--chdir",
@@ -127,6 +148,7 @@ def queue_sweep(root, batch_id, targets, provenance, share_used_bytes, after=Non
         str(batch / "logs/%x-%j.out"),
         str(batch / "code/hpc/slurm/preview_sweep.sbatch"),
         str(batch),
+        str(minutes),
     ]
     # Record intent before the only scheduler mutation, and never retry: a client error can follow acceptance.
     (batch / "submission_intent.json").write_text(json.dumps(command, indent=2) + "\n")
@@ -156,18 +178,17 @@ def main():
     if args.partition or args.constraint:
         placement = {"partition": args.partition, "constraint": args.constraint, "minutes_per_task": None}
     targets, provenance = sweep_tool.load_targets(args.targets_file)
-    # A register that continues an earlier sweep is the second sweep's, and is run under its note.
-    note = SECOND_NOTE if "continues" in json.loads(args.targets_file.read_text()) else NOTE
+    note, minutes = rules_for(json.loads(args.targets_file.read_text()))
     provenance["ground_screen"] = sweep_tool.refuse_beneath_ground(targets, False)
     provenance["path_ground"] = sweep_tool.refuse_path_beneath_ground(targets, sweep_tool.STRATEGIES[STRATEGY], False)
     if args.submit:
         if args.share_used_bytes is None:
             parser.error("--submit needs --share-used-bytes")
         result = queue_sweep(
-            args.root, args.batch_id, targets, provenance, args.share_used_bytes, args.after, placement, note
+            args.root, args.batch_id, targets, provenance, args.share_used_bytes, args.after, placement, note, minutes
         )
     else:
-        result = preview_plan(targets, note)
+        result = preview_plan(targets, note, minutes)
         result["target_register"] = provenance
         if placement is not None:
             result["placement"] = placement

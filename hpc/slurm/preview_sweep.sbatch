@@ -17,8 +17,9 @@ if [[ -n "${SLURM_ARRAY_TASK_ID:-}" ]]; then
 fi
 export PRUNING_BATCH_DIR="${1:?requires frozen batch directory}"
 export PRUNING_ROOT="$PRUNING_BATCH_DIR/code"
-# When the allocation ends: Slurm's own figure, or 35 minutes from this line less a little for the start.
-export PREVIEW_SWEEP_END_UNIX="${SLURM_JOB_END_TIME:-$(( $(date +%s) + 35 * 60 - 20 ))}"
+# When the allocation ends: Slurm's own figure, or the minutes reserved (35 unless given) from this line, less a
+# little for the start. The submission's --time and this second argument come from the same number.
+export PREVIEW_SWEEP_END_UNIX="${SLURM_JOB_END_TIME:-$(( $(date +%s) + ${2:-35} * 60 - 20 ))}"
 export PREVIEW_SWEEP_GPU="$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1 || true)"
 export BHL_STACK=v60
 source /nfs/hpc/share/$USER/Humanoid_Lite/bhl-robustness-ladder/slurm/_env.sh

@@ -418,8 +418,10 @@ def test_the_sweep_is_submitted_as_one_job_and_never_as_an_array(tmp_path, monke
     result = queue.queue_sweep(tmp_path, "sweep-1", _targets(6), {"targets_file": "x"}, 10**12)
     (command,) = commands
     assert "--array" not in command and command[command.index("--time") + 1] == "00:35:00"
-    assert command[-2].endswith("artifacts/preview_sweep/sweep-1/code/hpc/slurm/preview_sweep.sbatch")
-    assert command[-1].endswith("artifacts/preview_sweep/sweep-1") and result["job_id"] == "4242"
+    assert command[-3].endswith("artifacts/preview_sweep/sweep-1/code/hpc/slurm/preview_sweep.sbatch")
+    assert command[-2].endswith("artifacts/preview_sweep/sweep-1") and result["job_id"] == "4242"
+    # The job script's own idea of its end comes from the same number as --time.
+    assert command[-1] == "35"
     plan = json.loads((tmp_path / "artifacts/preview_sweep/sweep-1/plan.json").read_text())
     assert len(plan["runs"]) == 6 and plan["code_revision"] == "abc123"
     # The time limit is the budget, not an option; and a batch is never queued twice.
@@ -773,3 +775,63 @@ def test_the_second_register_carries_the_first_over_and_every_spurs_home_check(t
     assert plan["protocol"] == "docs/MEASUREMENT_PREVIEW_SWEEP_2_2026-12-27.md"
     assert (ROOT / plan["protocol"]).is_file()
     assert [row["home_check"]["predicted"] for row in plan["runs"][:3]] == ["starts", "starts", "refused"]
+
+
+def test_a_third_list_is_every_unstarted_spur_that_is_clear_and_whose_seed_the_model_sees(tools):
+    select = tools["select_preview_targets"]
+    left = {0: [_item(v) for v in (1, 2, 3, 4)], 1: [_item(v) for v in (10, 11, 12, 13, 14, 15)]}
+    seen = {"visible_at_home": True}
+    home = {(0, 1): {**_home(0.02), **seen}, (0, 2): {**_home(0.004), **seen}, (0, 3): {**_home(-0.1), **seen}}
+    home[(0, 4)] = {**_home(0.3), "visible_at_home": False}
+    home.update({(1, v): {**_home(0.005), **seen} for v in (10, 11, 12, 13)})
+    home[(1, 14)] = {**_home(0.2), "visible_at_home": None}  # and (1, 15) is not in the search file
+    targets = select.clear_and_visible(left, home, seed=5)
+    keys = [(t["target_tree_index"], t["component_first_vertex"]) for t in targets]
+    assert set(keys) == {(0, 1), (1, 10), (1, 11), (1, 12), (1, 13)} and len(keys) == 5
+    # The trees alternate until one is used up, and the draw is fixed by its seed.
+    assert [tree for tree, _ in keys] == [0, 1, 1, 1, 1]
+    assert {t["list_part"] for t in targets} == {"clear_and_visible"}
+    assert all(t["home_check"]["predicted"] == "starts" for t in targets)
+    assert targets == select.clear_and_visible(left, home, seed=5)
+
+
+def test_the_third_register_holds_the_spurs_left_and_runs_for_thirty_minutes(tools):
+    evidence, queue = ROOT / "docs/evidence", tools["queue_preview_sweep"]
+    third = evidence / "eval_targets_preview_sweep_3_2026-12-27.json"
+    document = json.loads(third.read_text())
+    targets = document["targets"]
+    keys = {(t["target_tree_index"], t["component_first_vertex"]) for t in targets}
+    assert document["target_count"] == len(targets) == len(keys) == 57
+    # No sweep has started one of them, and no register but the two preview registers names one.
+    for name in ("preview_sweep_summary_2026-12-26.json", "preview_sweep_summary_2026-12-27.json"):
+        rows = json.loads((evidence / name).read_text())["spurs"]
+        assert not keys & {(row["tree"], row["first_vertex"]) for row in rows}
+    cited = {Path(entry["path"]).name for entry in document["continues"]["registers"]}
+    assert cited == {"eval_targets_preview_sweep_2026-12-26.json", "eval_targets_preview_sweep_2026-12-27.json"}
+    for name, digest in document["earlier_registers_sha256"].items():
+        assert hashlib.sha256((evidence / name).read_bytes()).hexdigest() == digest
+        if name not in cited:
+            listed = json.loads((evidence / name).read_text())["targets"]
+            assert not keys & {(t["target_tree_index"], t["component_first_vertex"]) for t in listed}
+    home = tools["home_overlap_check"]
+    said = home.predictions(home.load_search())
+    for target in targets:
+        assert target["home_check"] == said[(target["target_tree_index"], target["component_first_vertex"])]
+        assert target["home_check"]["clearance_class"] == "clear" and target["home_check"]["visible_at_home"] is True
+    assert document["left_by_class"]["overlap"] == 148 and document["left_by_class"]["clear"] == 68
+    # Its own note and its own minutes, in the plan and in every place the time limit is read from.
+    note, minutes = queue.rules_for(document)
+    assert (note, minutes) == ("docs/MEASUREMENT_PREVIEW_SWEEP_3_2026-12-27.md", 30) and (ROOT / note).is_file()
+    assert queue.rules_for(json.loads(REGISTER.read_text())) == (queue.NOTE, 35)
+    second = json.loads((evidence / "eval_targets_preview_sweep_2026-12-27.json").read_text())
+    assert queue.rules_for(second) == (queue.SECOND_NOTE, 35)
+    loaded, _ = tools["queue_vision_robustness"].load_targets(third)
+    plan = queue.preview_plan(loaded, note, minutes)
+    assert plan["maximum_gpu_minutes"] == plan["preview_sweep"]["one_allocation_minutes"] == 30
+    assert all(row["preview_only"] and row["home_check"]["predicted"] == "starts" for row in plan["runs"])
+    assert "${2:-35} * 60" in (ROOT / "hpc/slurm/preview_sweep.sbatch").read_text()
+    # The launcher accepts it: nothing beneath the ground at home or on the modelled straight path.
+    runs = tools["queue_vision_robustness"]
+    assert runs.refuse_beneath_ground(loaded, False)["beneath_ground"] == []
+    path = runs.refuse_path_beneath_ground(loaded, runs.STRATEGIES["baseline_ground"], False)
+    assert path["beneath_along_path"] == [] and path["not_checked"] == []

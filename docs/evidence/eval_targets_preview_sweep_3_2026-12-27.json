@@ -1,0 +1,1543 @@
+{
+  "schema_version": 1,
+  "scope": "Ordered list of never-recorded spurs for a preview sweep: the start pose only, one preview per spur, as many as fit in one allocation. A measurement of cost and of how many previews are usable. Not graded, not a success rate, and no network is trained or tested on these spurs here. A third sweep: the spurs left that the home check expects to start and to show their seed.",
+  "export_dir": "artifacts/blender_scene/orchard_two_trees_v1",
+  "export_sha256": {
+    "tree0.usdc": "0009894fd16426c548571ef1fc94f3920b2984e5e4f040782515b63be7ec0df0",
+    "tree1.usdc": "d1d6e7dcd82f076d8a3f2c0621bef3f889960ee1433f9106c0e7187ee2dcac5b"
+  },
+  "enumerator_sha256": "ffb59b013182facb8fb53b60f7f30f98c1b89d2df01a696238be5557bc6bc45e",
+  "selector_sha256": "8e3c2bc67a9fdd11463b223ea53b53214170ac5f20d88df72bb1e972b7d1b090",
+  "max_radius_m": 0.012,
+  "populations": {
+    "tree0": {
+      "measured_components": 310,
+      "screened_in": 185,
+      "beneath_the_ground": 29,
+      "in_an_earlier_register": 73,
+      "never_recorded": 87
+    },
+    "tree1": {
+      "measured_components": 399,
+      "screened_in": 259,
+      "beneath_the_ground": 34,
+      "in_an_earlier_register": 104,
+      "never_recorded": 129
+    }
+  },
+  "ground_screen": {
+    "path": "docs/evidence/ground_screen_2026-11-25.json",
+    "sha256": "f3faa40de4194976a3aa445d22dcbac21fd3b9e372f7a668a66bebd5deb3f18d"
+  },
+  "earlier_registers_sha256": {
+    "eval_targets_2026-09-23.json": "d8c21ee06a61e5e68ac9e709acfecb8f7679865816669dfce6b9b6e46fe07ce8",
+    "eval_targets_agreement_12142_2026-10-03.json": "c564b4ed4f52e4a44053ca653ed2202ad5fd44663681866992036564eeee7446",
+    "eval_targets_agreement_14944_2026-10-03.json": "68bfd9d32afaf45a195499d7403cf13679df9b06eb992fd0687371f1f0e5b3b7",
+    "eval_targets_agreement_19444_2026-10-03.json": "ca576da2a3f2e37ffa07e7d60ef2486795e32107aed490a0dc7e869e6f00d78e",
+    "eval_targets_control_rerun_2026-11-25.json": "9a69e5a858d2227974d2ddfee50876d0021cb3cfbf1457b527aeda753e0d1634",
+    "eval_targets_control_rerun_tof_ground_2026-11-25.json": "984c60c580a0e08903a9e6f4e85cc2452b5bcf2b3ee9d2d0d86dc8afd8df2c41",
+    "eval_targets_depth_loop_12142_2026-10-01.json": "217d39e65e321781eeb14e39cd5f5b8d932a6beca19a0639c6b8db882c3f6e7f",
+    "eval_targets_depth_loop_15004_2026-10-01.json": "9c62abb06561c179fa2f03f102b0cdb591945ef8cbd57c8ec5ff254d41554b5e",
+    "eval_targets_depth_loop_19444_2026-10-01.json": "31adee763c5f2fdc90cda1f052ada9a4925e6d25ea3f12a5db829a244800e09b",
+    "eval_targets_depth_loop_tree1_2026-10-01.json": "628e26d0a45011f125ac70a3dba9cedd2753b760e36ef0206f884e6e8396b1fb",
+    "eval_targets_fresh_closures_hold_tree0_2026-12-16.json": "ed8ea15c582685bf2f495faecacbf55c95d2a6f78702ec23c99f700ad6f829bc",
+    "eval_targets_fresh_closures_hold_tree1_2026-12-16.json": "34850eedf049bdffd63c3274553c59f8789445fd1f9e361e0bfb90167abaaebc",
+    "eval_targets_fresh_closures_straight_2026-12-16.json": "85cc1cced2c2eff68f04fcba07963a13e42f18ef8518853fe4800a46c0e9cfa7",
+    "eval_targets_ground_stop_530_2026-12-16.json": "541dfabb4379c853727d2d2a8916b9c9e24af88a7c9d4dcb5aaae18e2c505335",
+    "eval_targets_hold_gen_18143_2026-10-04.json": "65062362be13c5217804920ef237ea8e416ada744aed528a6b6ecb11b9747fd7",
+    "eval_targets_hold_gen_a_2026-10-04.json": "bcd9134703bb472a877fed29a330c364ac09145ae3ef79495f02761089df05e6",
+    "eval_targets_hold_sweep_2026-10-06.json": "06a0a404c0501318a88129fde1dfb315c6b66e42b9adf58524ba17a0762f71d0",
+    "eval_targets_jaw_hold_a_2026-09-30.json": "71ecc9af478670b01d9258920211a292dd5597010d94de930fe4040db116c67b",
+    "eval_targets_jaw_hold_b_2026-09-30.json": "c0f53023a2aa3faa7e4edb12debbe60735f4d0a418659dba07a0fbc0bbc6674b",
+    "eval_targets_jaw_hold_c_2026-09-30.json": "f2689da48287e423c8342c952f5cb375d52b459609e34650267b5b8908a74c69",
+    "eval_targets_jaw_shadow_evening_2026-09-30.json": "24f5cd46970d055b651490043f50d4566cf47d0c73a4b45f5445c7cf84273756",
+    "eval_targets_jaw_shadow_morning_2026-09-30.json": "fd012ee3691a9308f9198c542bfd7f1bbac463647a5f82b0e94f6c45039febf5",
+    "eval_targets_mount_flip_2026-09-26.json": "d4f0d623ec0a557853d4e2971bb89df95478c0f53b48d200634d4bbccbe68f7c",
+    "eval_targets_planned_pose_2026-09-27.json": "9ceb188111cc3a6c827be52571d63758e22929530c4715ac66b0cffb01c5ec3e",
+    "eval_targets_preview_sweep_2026-12-26.json": "076661031151403442e7540458b0f6008124e3b73a900ba2e9fb0eec4eb8a1d3",
+    "eval_targets_preview_sweep_2026-12-27.json": "490c21c81fcdf8aa01e54bd3b98d50838de0a4b26c65813b55a4f4fc16dba90d",
+    "eval_targets_tree0_2026-09-23.json": "3d34ec70c040d6ffa1f441b9e423657de60f29628e59d5422f1d9f4838ba6b02",
+    "eval_targets_tree1_listed_2026-09-23.json": "e428ed18c3d16153388c5b97f01ee4d37bc4b3c5d6a591bfa06dbeadd44b7b11",
+    "eval_targets_tree1_seeded30_2026-09-26.json": "eb6043c108a603e24d93e796f30c8e6dbdfc2046b2bad674e759c7d88f9b2233",
+    "eval_targets_tree1_seeded_2026-09-26.json": "563c0e900816d6a243f975100bcf93a9bc072e579452bcd9c34376e5fd9cba00"
+  },
+  "selection_rule": "One part, clear_and_visible: every jaw-fit spur that is not beneath the ground, is in no register other than the preview registers named under 'continues', was started by none of their sweeps, has at least 0.005 m of home-pose clearance in docs/evidence/search_known_map_planner_2026-10-04.json, and whose seed that file marks visible from home. Shuffled per tree with seed '20261228:preview:tree<N>' over the spurs ordered by component_first_vertex, alternating tree0, tree1 until both are used up.",
+  "sweep": 3,
+  "seed": 20261228,
+  "continues": {
+    "registers": [
+      {
+        "path": "docs/evidence/eval_targets_preview_sweep_2026-12-26.json",
+        "sha256": "076661031151403442e7540458b0f6008124e3b73a900ba2e9fb0eec4eb8a1d3"
+      },
+      {
+        "path": "docs/evidence/eval_targets_preview_sweep_2026-12-27.json",
+        "sha256": "490c21c81fcdf8aa01e54bd3b98d50838de0a4b26c65813b55a4f4fc16dba90d"
+      }
+    ],
+    "sweep_summaries": [
+      {
+        "path": "docs/evidence/preview_sweep_summary_2026-12-26.json",
+        "sha256": "0a495f08944c39566dae8d9ab010c4c6d2db7c1ad44d1fbc94b6ebfc7aca6312"
+      },
+      {
+        "path": "docs/evidence/preview_sweep_summary_2026-12-27.json",
+        "sha256": "8a7f9435f37c6d076d0f2ae58ef4ad61b6aca3bd6e93a47439a136a8450a3ac3"
+      }
+    ],
+    "started": 89
+  },
+  "home_check": {
+    "search": {
+      "path": "docs/evidence/search_known_map_planner_2026-10-04.json",
+      "sha256": "a1d7a3e55fdd538b8a801fdbd31ed6f434edf423dbe54635fb37d95afea24d7d"
+    },
+    "rule": "predicted refused when the committed home_min_clear_m is below zero, predicted to start otherwise",
+    "near_zero_m": 0.005,
+    "geometry_unchanged": true,
+    "inputs_matched": {
+      "geometry": 16,
+      "home_pose": 1
+    }
+  },
+  "left_by_class": {
+    "overlap": 148,
+    "near_zero": 0,
+    "clear": 68,
+    "clear_and_seed_not_visible": 11,
+    "not_in_the_search_file": 0
+  },
+  "parts": {
+    "clear_and_visible": {
+      "listed": 57
+    }
+  },
+  "target_count": 57,
+  "targets": [
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 27018,
+      "max_radius_m": 0.007849875008825781,
+      "length_m": 0.1003888146384685,
+      "axis": [
+        0.9720397164936242,
+        -0.15388592798828563,
+        -0.1773637807619672
+      ],
+      "source_center_m": [
+        0.9611848748030782,
+        1.1255269189027723,
+        3.212608233012547
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.11163856834173203,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_BRANCH:10703",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 30106,
+      "max_radius_m": 0.01130341324905465,
+      "length_m": 0.14823012041886457,
+      "axis": [
+        0.3953079551121429,
+        0.8956812195885104,
+        0.20368302212382458
+      ],
+      "source_center_m": [
+        -1.6773994366327922,
+        -0.8695441685883647,
+        3.167783703023422
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.06317107379436493,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "post3:0",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 9529,
+      "max_radius_m": 0.006628822853224355,
+      "length_m": 0.04964849797150343,
+      "axis": [
+        0.46300555758775497,
+        0.6782044993489702,
+        0.5706702293844186
+      ],
+      "source_center_m": [
+        -0.952770001689593,
+        0.3807789282853974,
+        1.071732820772468
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.0238332562148571,
+        "home_min_link": "ur5e__upper_arm_link",
+        "home_min_obj": "tree0_SPUR(non-target):13213",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 27778,
+      "max_radius_m": 0.004750762671173861,
+      "length_m": 0.04950709529052556,
+      "axis": [
+        -0.5254936809610342,
+        0.5712337332763655,
+        0.6305144036714535
+      ],
+      "source_center_m": [
+        -0.9512633313735326,
+        -1.029100705212849,
+        3.129788979525363
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.021934840828180313,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree1_SPUR(non-target):29213",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 11787,
+      "max_radius_m": 0.006626489429256035,
+      "length_m": 0.04900294276078214,
+      "axis": [
+        -0.10755706041886656,
+        0.9931026790088251,
+        0.04667491509950761
+      ],
+      "source_center_m": [
+        -0.3931049982706706,
+        0.6085448548424762,
+        1.4202982021508426
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.20924650132656097,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_SPUR(non-target):12321",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 18203,
+      "max_radius_m": 0.006651254961050602,
+      "length_m": 0.049159122411594085,
+      "axis": [
+        -0.46370900214696625,
+        -0.28164231299074416,
+        0.8400306951898179
+      ],
+      "source_center_m": [
+        1.2454900006453196,
+        -0.5107226878409283,
+        1.5364388764124743
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.07286544144153595,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree1_BRANCH:6168",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 21506,
+      "max_radius_m": 0.006691533919852747,
+      "length_m": 0.05005286395145632,
+      "axis": [
+        0.9616155471190251,
+        -0.20278745405041315,
+        0.1848588326770734
+      ],
+      "source_center_m": [
+        1.2550300002098083,
+        0.77948344150198,
+        2.304971701614789
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.10230476409196854,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_BRANCH:8406",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 26905,
+      "max_radius_m": 0.010732260560772647,
+      "length_m": 0.09964192138885146,
+      "axis": [
+        -0.26903701025029336,
+        0.29363412310838594,
+        0.9172775418933754
+      ],
+      "source_center_m": [
+        -0.5714050406167487,
+        -0.44006567243651257,
+        2.8727178526486092
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.2563832998275757,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree1_SPUR(non-target):27183",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 11906,
+      "max_radius_m": 0.004865792918690127,
+      "length_m": 0.04934747422901597,
+      "axis": [
+        0.7434356769501616,
+        -0.36345778798325423,
+        -0.561428384205835
+      ],
+      "source_center_m": [
+        -0.42392500042915343,
+        0.8108908024479078,
+        1.368181523309867
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.30885565280914307,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_SPUR(non-target):11430",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 28495,
+      "max_radius_m": 0.006717763366456149,
+      "length_m": 0.04978879640254683,
+      "axis": [
+        0.6748770445882546,
+        -0.5725031776932378,
+        -0.4655975582184342
+      ],
+      "source_center_m": [
+        -0.9639833331108093,
+        -1.061818940835632,
+        3.0934922749925766
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.05060770735144615,
+        "home_min_link": "ur5e__wrist_1_link",
+        "home_min_obj": "tree1_SPUR(non-target):30106",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 11667,
+      "max_radius_m": 0.006585773741414917,
+      "length_m": 0.05004291469909617,
+      "axis": [
+        0.03835213921899644,
+        0.8728789949712151,
+        -0.48642715133447156
+      ],
+      "source_center_m": [
+        -0.38470500012238823,
+        0.7009498076971353,
+        1.394426835762679
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.206136554479599,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_SPUR(non-target):11906",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 18442,
+      "max_radius_m": 0.006523674363679333,
+      "length_m": 0.04926945604271046,
+      "axis": [
+        0.6423586595059719,
+        0.1424839835153117,
+        0.7530429383503303
+      ],
+      "source_center_m": [
+        1.5735683341821034,
+        -0.4073309424586612,
+        1.5296692054132264
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.13145391643047333,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree1_SPUR(non-target):18023",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 8056,
+      "max_radius_m": 0.011823738822974767,
+      "length_m": 0.10045618966768423,
+      "axis": [
+        0.2137418884999638,
+        0.38110212772137336,
+        0.8994862830230992
+      ],
+      "source_center_m": [
+        -0.1826932773369701,
+        0.3951750732257003,
+        0.7826448833442514
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.22217777371406555,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_SPUR(non-target):8353",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 17963,
+      "max_radius_m": 0.006698621476146208,
+      "length_m": 0.04945229255027482,
+      "axis": [
+        0.7997928152991384,
+        -0.34721482412863675,
+        0.48966653806564975
+      ],
+      "source_center_m": [
+        0.9824433267116547,
+        -0.3709094213016115,
+        1.2931434215089395
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.012472509406507015,
+        "home_min_link": "ur5e__base_link_inertia",
+        "home_min_obj": "wire0_2:0",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 24703,
+      "max_radius_m": 0.006692430454863131,
+      "length_m": 0.04975424831333314,
+      "axis": [
+        0.1079882156825074,
+        -0.4970010666300803,
+        0.8610043467034713
+      ],
+      "source_center_m": [
+        -1.1812133332093557,
+        0.5928509784475303,
+        2.3622938879546065
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.008229860104620457,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_BRANCH:10228",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 27183,
+      "max_radius_m": 0.006673698537488281,
+      "length_m": 0.049618158782685856,
+      "axis": [
+        0.640173571419495,
+        0.012866050902903452,
+        0.7681225574022498
+      ],
+      "source_center_m": [
+        -0.7406733284393946,
+        -0.5624766494967436,
+        2.691929460464313
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.30691802501678467,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree1_SPUR(non-target):27123",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 17844,
+      "max_radius_m": 0.008637095763700513,
+      "length_m": 0.15019058660099677,
+      "axis": [
+        0.04813852851122806,
+        0.5521871451715753,
+        0.8323292850669377
+      ],
+      "source_center_m": [
+        -0.3262429378800473,
+        0.7762324699021488,
+        1.9083899212596565
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.24459297955036163,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_SPUR(non-target):18021",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 34185,
+      "max_radius_m": 0.006644436169827697,
+      "length_m": 0.04947603638463916,
+      "axis": [
+        0.32955724068552195,
+        -0.35847944078741295,
+        0.8734326050958304
+      ],
+      "source_center_m": [
+        1.2984933336575826,
+        -0.7440559450838212,
+        2.495809723112639
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.10125136375427246,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree1_SPUR(non-target):25772",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 21148,
+      "max_radius_m": 0.006593379593538004,
+      "length_m": 0.04924774470801262,
+      "axis": [
+        0.16761698157459312,
+        0.8015838542276388,
+        -0.5739058042304386
+      ],
+      "source_center_m": [
+        0.733559998869896,
+        0.693282934202511,
+        2.455394061540854
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.02865133248269558,
+        "home_min_link": "ur5e__upper_arm_link",
+        "home_min_obj": "tree0_SPUR(non-target):26602",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 32068,
+      "max_radius_m": 0.0070649994104239906,
+      "length_m": 0.1001220284983427,
+      "axis": [
+        0.863918631636428,
+        -0.29483568531294796,
+        -0.40830933932190017
+      ],
+      "source_center_m": [
+        0.8296521710312885,
+        -0.72671584224418,
+        2.841200510039749
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.0690808817744255,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree1_SPUR(non-target):31470",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 29494,
+      "max_radius_m": 0.006663816559797922,
+      "length_m": 0.04999706385983335,
+      "axis": [
+        -0.0036148182577269206,
+        0.4950271692374941,
+        0.8688699757763975
+      ],
+      "source_center_m": [
+        -0.8188499987125397,
+        0.9102773638632663,
+        3.0907517989526108
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.059462595731019974,
+        "home_min_link": "ur5e__wrist_1_link",
+        "home_min_obj": "tree0_SPUR(non-target):30506",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 18083,
+      "max_radius_m": 0.006686963709455889,
+      "length_m": 0.05006336824241388,
+      "axis": [
+        -0.29083792233812666,
+        -0.1528627225360147,
+        0.944482022586412
+      ],
+      "source_center_m": [
+        1.2738000055154164,
+        -0.4855259231467392,
+        1.44544772165609
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.018927045166492462,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree1_SPUR(non-target):17903",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 18196,
+      "max_radius_m": 0.006555974431862744,
+      "length_m": 0.04892987039227619,
+      "axis": [
+        0.19866752521990588,
+        0.25737482366915815,
+        0.9456687657759815
+      ],
+      "source_center_m": [
+        -0.4116900006930033,
+        0.6615098989326931,
+        2.041365005187642
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.1152336522936821,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_BRANCH:7105",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 15359,
+      "max_radius_m": 0.006788743213567881,
+      "length_m": 0.049496605653547195,
+      "axis": [
+        -0.4211474857072658,
+        0.7960899316895478,
+        0.43459822358700406
+      ],
+      "source_center_m": [
+        0.14377333347996077,
+        -0.48080925961475984,
+        1.446177506703203
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.055115774273872375,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "wire1_2:0",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 13094,
+      "max_radius_m": 0.007409937439838729,
+      "length_m": 0.10016155200276591,
+      "axis": [
+        0.020449420005924354,
+        0.9494541181249426,
+        -0.31323904417714177
+      ],
+      "source_center_m": [
+        -1.2328663823985253,
+        0.6035651727138963,
+        1.418658766296785
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.15788725018501282,
+        "home_min_link": "ur5e__wrist_1_link",
+        "home_min_obj": "post1:0",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 28377,
+      "max_radius_m": 0.007368135188849155,
+      "length_m": 0.10025977456100443,
+      "axis": [
+        -0.4492648272135104,
+        0.7017990531073917,
+        0.5528464561579312
+      ],
+      "source_center_m": [
+        -0.9248305089392904,
+        -1.110748370211975,
+        3.0538061556776364
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.0677458718419075,
+        "home_min_link": "ur5e__wrist_1_link",
+        "home_min_obj": "wire1_6:0",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 20915,
+      "max_radius_m": 0.0066697722471347025,
+      "length_m": 0.049792853214728997,
+      "axis": [
+        0.24412963989092154,
+        0.04795519329251085,
+        0.9685561513732731
+      ],
+      "source_center_m": [
+        0.6179083327452342,
+        0.7826605811315713,
+        2.462057096457997
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.008608401753008366,
+        "home_min_link": "ur5e__forearm_link",
+        "home_min_obj": "tree0_SPUR(non-target):25357",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 17903,
+      "max_radius_m": 0.006673581150286849,
+      "length_m": 0.05004248110308186,
+      "axis": [
+        0.6626949727562331,
+        -0.3101000195155622,
+        0.6816695320901938
+      ],
+      "source_center_m": [
+        1.0187083293994268,
+        -0.3872096928746909,
+        1.3222409645038995
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.022146714851260185,
+        "home_min_link": "ur5e__base_link_inertia",
+        "home_min_obj": "wire0_2:0",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 7287,
+      "max_radius_m": 0.004692870073816616,
+      "length_m": 0.04987679485572688,
+      "axis": [
+        0.9565501745457219,
+        0.290325512968947,
+        0.0268860576482777
+      ],
+      "source_center_m": [
+        1.932263336579005,
+        0.3620704958894118,
+        0.8340857174144796
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.10113350301980972,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_SPUR(non-target):7049",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 27658,
+      "max_radius_m": 0.006611591833326323,
+      "length_m": 0.04955546925170504,
+      "axis": [
+        0.4643334512023255,
+        -0.463545656309816,
+        0.7546654030832733
+      ],
+      "source_center_m": [
+        -0.8738316655158996,
+        -0.9577904031294925,
+        3.1923780475431545
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.04449041187763214,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree1_SPUR(non-target):29213",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 4554,
+      "max_radius_m": 0.00655059585202258,
+      "length_m": 0.04983510784781109,
+      "axis": [
+        -0.02324758079256896,
+        0.4301681150812753,
+        0.9024494128507792
+      ],
+      "source_center_m": [
+        -0.04062166679650545,
+        0.26125415508545957,
+        0.7044210344343562
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.044443439692258835,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_SPUR(non-target):8353",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 22474,
+      "max_radius_m": 0.004559965336989811,
+      "length_m": 0.05013021592320149,
+      "axis": [
+        0.7710298920440156,
+        0.27746243141577154,
+        -0.5731731891212657
+      ],
+      "source_center_m": [
+        1.055006894572028,
+        -0.6491088459201977,
+        2.1279839604914055
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.06987009942531586,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree1_SPUR(non-target):20995",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 6454,
+      "max_radius_m": 0.006652656866847754,
+      "length_m": 0.05008836897397545,
+      "axis": [
+        0.584932664627917,
+        -0.5096301497802275,
+        0.6309761392368713
+      ],
+      "source_center_m": [
+        1.4752483308315276,
+        0.3564632174168925,
+        1.1579039729307792
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.019249429926276207,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_SPUR(non-target):6038",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 22004,
+      "max_radius_m": 0.0065203056800150795,
+      "length_m": 0.04887405949597465,
+      "axis": [
+        -0.04190949632562323,
+        -0.22930387672499175,
+        0.9724522231125923
+      ],
+      "source_center_m": [
+        1.111520004272461,
+        -0.5658673736212361,
+        1.8147111248356012
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.046004220843315125,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "wire1_3:0",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 5858,
+      "max_radius_m": 0.00688601147606017,
+      "length_m": 0.049838142567483354,
+      "axis": [
+        -0.308888061795595,
+        0.10511750780716142,
+        0.9452716407639509
+      ],
+      "source_center_m": [
+        1.0157433291276297,
+        0.3387182536670742,
+        0.9349273937278623
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.06232660263776779,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_BRANCH:1462",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 33188,
+      "max_radius_m": 0.009130876555445812,
+      "length_m": 0.09816832429397047,
+      "axis": [
+        -0.48019855876029255,
+        -0.1044382064091867,
+        0.8709202059928167
+      ],
+      "source_center_m": [
+        0.9102796614170074,
+        -0.7082609705771293,
+        3.017992072992778
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.09262826293706894,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree1_SPUR(non-target):32536",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 27551,
+      "max_radius_m": 0.0067592969830939185,
+      "length_m": 0.04905773728102482,
+      "axis": [
+        0.9829887229364161,
+        -0.16583039389077706,
+        0.07895220732736889
+      ],
+      "source_center_m": [
+        1.0261900007724762,
+        1.190883811961799,
+        3.1992111117378244
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.15892700850963593,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_BRANCH:10703",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 15479,
+      "max_radius_m": 0.00507218500967671,
+      "length_m": 0.049979487517668966,
+      "axis": [
+        0.7939879488700092,
+        -0.5477526732189807,
+        -0.2637236167480199
+      ],
+      "source_center_m": [
+        -0.007838333211839198,
+        -0.3041552081133778,
+        1.49847828936369
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.10600680857896805,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree1_SPUR(non-target):15659",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 5918,
+      "max_radius_m": 0.006841604923981849,
+      "length_m": 0.050109078191606204,
+      "axis": [
+        -0.35533676924700963,
+        -0.08948231653126341,
+        0.9304454285175977
+      ],
+      "source_center_m": [
+        1.0323033332824707,
+        0.3383523691996632,
+        0.8881583060104116
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.03405437991023064,
+        "home_min_link": "ur5e__wrist_2_link",
+        "home_min_obj": "tree0_SPUR(non-target):4971",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 32008,
+      "max_radius_m": 0.008260704581976237,
+      "length_m": 0.0497186400979794,
+      "axis": [
+        0.7450114387521847,
+        -0.167221970831245,
+        -0.6457513210204947
+      ],
+      "source_center_m": [
+        0.7679116636514663,
+        -0.707598887323842,
+        2.8771697233788394
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.09493785351514816,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree1_SPUR(non-target):31470",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 20207,
+      "max_radius_m": 0.006798744729382292,
+      "length_m": 0.049609003474894116,
+      "axis": [
+        0.8190055335923064,
+        0.11883057260299067,
+        0.5613459102550113
+      ],
+      "source_center_m": [
+        -0.05144166670118769,
+        1.034152155658245,
+        2.1243218286129815
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.19746626913547516,
+        "home_min_link": "ur5e__upper_arm_link",
+        "home_min_obj": "tree0_TRUNK:1417",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 34006,
+      "max_radius_m": 0.011250272270443128,
+      "length_m": 0.1007821545267322,
+      "axis": [
+        0.5160109268097806,
+        -0.0850446639262159,
+        0.8523497689039335
+      ],
+      "source_center_m": [
+        1.344176468728971,
+        -0.7551508767734785,
+        2.6084942646679177
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.0927724614739418,
+        "home_min_link": "ur5e__upper_arm_link",
+        "home_min_obj": "tree1_SPUR(non-target):33128",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 6693,
+      "max_radius_m": 0.006655061525418639,
+      "length_m": 0.04913321734008186,
+      "axis": [
+        0.6572362148901519,
+        -0.4013198292495116,
+        -0.6379521553282884
+      ],
+      "source_center_m": [
+        1.4403200070063273,
+        0.5064709219094364,
+        1.081562321544405
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.1585049331188202,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_BRANCH:2013",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 28197,
+      "max_radius_m": 0.004715410947442142,
+      "length_m": 0.04921680645041378,
+      "axis": [
+        -0.5307370967319771,
+        0.6668357227326575,
+        0.5231139962189182
+      ],
+      "source_center_m": [
+        -0.8890750010808309,
+        -1.1403835348212579,
+        3.057467518546802
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.04426569864153862,
+        "home_min_link": "ur5e__wrist_1_link",
+        "home_min_obj": "wire1_6:0",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 12855,
+      "max_radius_m": 0.006768797720130977,
+      "length_m": 0.1000030409259477,
+      "axis": [
+        -0.5234259075949727,
+        0.4830974143550082,
+        0.701884753718076
+      ],
+      "source_center_m": [
+        -0.9698134485413047,
+        0.4318889904199565,
+        1.328946166672993
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.12318307161331177,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_SPUR(non-target):13213",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 22415,
+      "max_radius_m": 0.00459734988440728,
+      "length_m": 0.049378425695994224,
+      "axis": [
+        -0.48370418050314673,
+        -0.26576071244976907,
+        0.8339073746417948
+      ],
+      "source_center_m": [
+        1.0864135491645943,
+        -0.6354896211976341,
+        2.092734973179592
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.023629633709788322,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree1_SPUR(non-target):21055",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 5738,
+      "max_radius_m": 0.0065501909930864065,
+      "length_m": 0.049200417411557104,
+      "axis": [
+        0.7131153723026319,
+        0.6692545698777016,
+        0.20872179206659597
+      ],
+      "source_center_m": [
+        0.980744997660319,
+        0.40170756043574923,
+        0.9362955475438847
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.0877227857708931,
+        "home_min_link": "ur5e__upper_arm_link",
+        "home_min_obj": "tree0_SPUR(non-target):15241",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 29213,
+      "max_radius_m": 0.004756609751605995,
+      "length_m": 0.049833105699428656,
+      "axis": [
+        0.4562383133590377,
+        -0.30347241826974886,
+        0.8365112627889784
+      ],
+      "source_center_m": [
+        -1.3085066656271616,
+        -0.8813852348646606,
+        3.1649541581314
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.030251992866396904,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree1_SPUR(non-target):30283",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 6633,
+      "max_radius_m": 0.006708751440510883,
+      "length_m": 0.05002098571737208,
+      "axis": [
+        0.842241132444137,
+        -0.4423602499752848,
+        -0.30813517173640115
+      ],
+      "source_center_m": [
+        1.4774366696675618,
+        0.4856079021337901,
+        1.0582603460054891
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.13464941084384918,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_SPUR(non-target):6038",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 22064,
+      "max_radius_m": 0.009418412380597405,
+      "length_m": 0.10040556534929915,
+      "axis": [
+        0.004151259661180387,
+        -0.3995464907651902,
+        0.9167035337340244
+      ],
+      "source_center_m": [
+        1.080737291756323,
+        -0.5950883026036219,
+        1.930569649376482
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.03471723198890686,
+        "home_min_link": "ur5e__upper_arm_link",
+        "home_min_obj": "tree1_SPUR(non-target):21234",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 22691,
+      "max_radius_m": 0.008092606234132833,
+      "length_m": 0.10048363922313511,
+      "axis": [
+        0.7482647986068943,
+        0.32935748427843586,
+        -0.5758675531018945
+      ],
+      "source_center_m": [
+        0.038349579851753995,
+        1.1494604548585579,
+        2.2378901453848217
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.19111190736293793,
+        "home_min_link": "ur5e__upper_arm_link",
+        "home_min_obj": "tree0_TRUNK:1417",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 17843,
+      "max_radius_m": 0.006631630797754576,
+      "length_m": 0.04989517713244869,
+      "axis": [
+        0.5374046958742803,
+        -0.5550848854551361,
+        0.6348834245682671
+      ],
+      "source_center_m": [
+        1.0486233333746593,
+        -0.4087614278551125,
+        1.3550559562055338
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.04071465879678726,
+        "home_min_link": "ur5e__base_link_inertia",
+        "home_min_obj": "wire0_2:0",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 19968,
+      "max_radius_m": 0.0045571277597294775,
+      "length_m": 0.05003661780234789,
+      "axis": [
+        -0.1434813103769911,
+        0.8298063669186445,
+        0.5392907443984001
+      ],
+      "source_center_m": [
+        -1.7387483298778534,
+        0.8547692028245296,
+        1.8834603857836056
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.08149992674589157,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "post1:0",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 18323,
+      "max_radius_m": 0.008299907281337383,
+      "length_m": 0.10049826486604962,
+      "axis": [
+        0.4131645778721294,
+        0.21958106383269282,
+        0.883786845341029
+      ],
+      "source_center_m": [
+        1.5378193314335926,
+        -0.42026785641542413,
+        1.466480346071322
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.11207716912031174,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree1_BRANCH:6288",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 0,
+      "component_first_vertex": 21862,
+      "max_radius_m": 0.006612057466816669,
+      "length_m": 0.04956506721205453,
+      "axis": [
+        -0.5893486207694376,
+        -0.2000535949634839,
+        0.7827175495281472
+      ],
+      "source_center_m": [
+        1.464433334271113,
+        0.7800312174079345,
+        2.147041066228335
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.1504494845867157,
+        "home_min_link": "mock_pruner__base",
+        "home_min_obj": "tree0_SPUR(non-target):21386",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 21055,
+      "max_radius_m": 0.004901166932628312,
+      "length_m": 0.04970175614252115,
+      "axis": [
+        0.6968090577884284,
+        0.6784527023532635,
+        0.2327210081912594
+      ],
+      "source_center_m": [
+        0.8214300046364467,
+        -0.4794846416091072,
+        1.9574439290198389
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.13895811140537262,
+        "home_min_link": "ur5e__wrist_1_link",
+        "home_min_obj": "tree1_SPUR(non-target):23531",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    },
+    {
+      "target_tree_index": 1,
+      "component_first_vertex": 13940,
+      "max_radius_m": 0.010155560853768685,
+      "length_m": 0.14957904931073174,
+      "axis": [
+        -0.18950309888484984,
+        0.954943236332078,
+        -0.22841188869377155
+      ],
+      "source_center_m": [
+        -1.313497735282122,
+        -0.209805296332541,
+        0.9991581004333432
+      ],
+      "list_part": "clear_and_visible",
+      "home_check": {
+        "home_min_clear_m": 0.016276029869914055,
+        "home_min_link": "ur5e__upper_arm_link",
+        "home_min_obj": "tree0_SPUR:10300",
+        "predicted": "starts",
+        "clearance_class": "clear",
+        "visible_at_home": true
+      }
+    }
+  ]
+}
