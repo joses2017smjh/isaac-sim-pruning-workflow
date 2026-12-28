@@ -98,6 +98,9 @@ Open, for the user to decide:
   46 s of 10, [confirmed](MEASUREMENT_CORRECTED_ARM_2026-12-27.md#gpu-check-result--december-27-2026).
 - (Approved and done.) **The policy is shown the target** that `HeldSteps` adds
   each step to: three numbers, as a group of their own.
+
+  The 10 GPU-minutes for the check are closed, and nothing more is approved. The
+  training protocol now names the corrected arm and `HeldSteps`.
 - **Repeats of finished closed-loop runs on the corrected arm.** A finished run
   took 20 minutes of GPU time on average. The recorder's launcher always picks
   the default arm, and the planned paths start where the old arm sagged to, so

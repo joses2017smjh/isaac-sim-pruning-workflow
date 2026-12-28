@@ -331,3 +331,13 @@ def test_the_recorded_check_of_the_shown_target():
     assert known["largest_miss_if_the_target_were_not_shown_m"] == pytest.approx(0.0027, abs=5e-5)
     assert found["iterations"]["observation_widths"] == {"policy": 278, "step_target": 3}
     assert found["iterations"]["actor_first_layer_inputs"] == 281 and not found["iterations"]["checkpoint_written"]
+
+
+def test_what_the_policy_could_know_of_its_own_command():
+    found = json.loads((ROOT / "docs/evidence/step_target_observation_2026-12-27_second.json").read_text())[
+        "known_steps"
+    ]
+    seen = found["miss_with_the_speed_the_policy_sees_m"]
+    assert seen["largest"] == pytest.approx(0.00019, abs=5e-6) and seen["median"] == pytest.approx(0.00008, abs=5e-6)
+    assert found["largest_miss_of_the_rebuilt_command_m"] == 0.0
+    assert found["largest_miss_if_the_target_were_not_shown_m"] > 10 * seen["largest"]

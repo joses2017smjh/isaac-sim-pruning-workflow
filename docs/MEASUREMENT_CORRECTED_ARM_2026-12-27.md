@@ -267,3 +267,29 @@ the policy is shown zeros there.
 
 This says the policy has what it needs to predict its own command. It does not say
 that a policy learns better with it. Nothing has been trained.
+
+## Correction — December 27, 2026, later that night
+
+**"From what the policy could see" was wrong.** The check above rebuilt each command
+with the tool's movement over the last step, which the script had kept for itself.
+The policy does not see that movement. It sees joint velocities, and it has no memory
+of the step before. So the exact match shows that the shown target is the right one,
+read at the right moment. It does not show that the policy could work out its command
+exactly.
+
+The check now asks that as well
+(`docs/evidence/step_target_observation_2026-12-27_second.json`, code `db03317`, the same
+120 steps):
+
+| the command rebuilt with | off by, at most |
+|---|---:|
+| the shown target and the tool's true movement | 0 mm |
+| the shown target and the speed the observation's joint velocities give | 0.19 mm (0.08 mm in the median step) |
+| the tool's true movement, without the target | 2.7 mm |
+
+One full step is 0.67 mm. So the policy can predict its command closely with the
+target, and cannot without it. Showing it the last step's movement too would close the
+rest. I have not added that.
+
+The first check was also run once from the working tree before its code was committed,
+with the same figures.

@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "phase": "done",
+  "asset_id": "ur5e_mock_pruner_light_frames_v1",
+  "known_steps": {
+    "steps": 120,
+    "legs": [
+      {
+        "policy_output": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "steps": 30,
+        "largest_share_shown": 0.5386114120483398,
+        "shown_at_the_end": [
+          0.541377067565918,
+          0.037729740142822266,
+          -0.01957416534423828
+        ]
+      },
+      {
+        "policy_output": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "steps": 30,
+        "largest_share_shown": 0.541377067565918,
+        "shown_at_the_end": [
+          0.014770030975341797,
+          0.005221366882324219,
+          0.0007390975952148438
+        ]
+      },
+      {
+        "policy_output": [
+          -0.5,
+          0.0,
+          0.0
+        ],
+        "steps": 30,
+        "largest_share_shown": 0.2704620361328125,
+        "shown_at_the_end": [
+          -0.27130842208862305,
+          -0.015592575073242188,
+          0.006091594696044922
+        ]
+      },
+      {
+        "policy_output": [
+          0.0,
+          0.699999988079071,
+          -1.0
+        ],
+        "steps": 30,
+        "largest_share_shown": 0.5068920850753784,
+        "shown_at_the_end": [
+          0.07617473602294922,
+          0.2914905548095703,
+          -0.32934248447418213
+        ]
+      }
+    ],
+    "largest_miss_of_the_rebuilt_command_m": 0.0,
+    "largest_miss_if_the_target_were_not_shown_m": 0.00270688533782959,
+    "miss_with_the_speed_the_policy_sees_m": {
+      "median": 7.793307304382324e-05,
+      "largest": 0.00018584728240966797
+    },
+    "that_speed_against_the_movement_m_s": {
+      "median": 0.0015590877155773342,
+      "largest": 0.0037165023386478424
+    },
+    "tolerance_m": 1e-06
+  },
+  "iterations": {
+    "count": 2,
+    "observation_widths": {
+      "policy": 278,
+      "step_target": 3
+    },
+    "actor_reads": [
+      "policy",
+      "step_target"
+    ],
+    "actor_first_layer_inputs": 281,
+    "actor_changed": true,
+    "parameters_finite": true,
+    "checkpoint_written": false,
+    "wall_s": 1.6033821105957031
+  }
+}
