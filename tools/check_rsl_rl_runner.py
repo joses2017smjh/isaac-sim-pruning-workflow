@@ -174,6 +174,9 @@ def main(argv=None):
         and report["iterations_held"]["count"] == args.iterations
         and report["iterations_held"]["parameters_finite"]
         and "motion" in report["iterations_held"]
+        # The step version that keeps a target shows it to the policy: three more inputs. The other has none to show.
+        and measured["actor_first_layer_inputs"] == OBSERVATION_WIDTH
+        and report["iterations_held"]["actor_first_layer_inputs"] == OBSERVATION_WIDTH + ACTION_SIZE
         and report["held_largest_command_ahead_m"] <= report["held_reach_m"] + STEP_TOLERANCE_M
     )
     report["ok"] = bool(ok)

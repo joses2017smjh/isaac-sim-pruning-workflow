@@ -555,6 +555,75 @@ def test_a_copy_whose_episode_ended_forgets_its_target_even_if_the_first_pose_re
     assert vector.actions.age.tolist() == [0, 2, 2]
 
 
+def test_the_target_is_shown_as_a_share_of_the_reach_and_only_once_it_is_used():
+    actions, held = _held(1, brake_s=0.0)
+    still, out = torch.zeros((1, 3)), torch.tensor([[1.0, 0.0, -0.5]])
+    assert torch.equal(actions.observation(_pose(still)), torch.zeros((1, 3)))  # before the first command
+    actions.command(out, _pose(still), held)
+    assert torch.equal(actions.observation(_pose(still)), torch.zeros((1, 3)))  # the second will not use it either
+    actions.command(out, _pose(still), held)
+    share = actions.max_step_m / actions.reach_m
+    torch.testing.assert_close(actions.observation(_pose(still)), torch.tensor([[share, 0.0, -0.5 * share]]))
+    # The tool moves toward the target and less of it is left. Nothing is clipped.
+    moved = torch.tensor([[actions.max_step_m, 0.0, 0.0]])
+    torch.testing.assert_close(
+        actions.observation(_pose(moved)), torch.tensor([[0.0, 0.0, -0.5 * share]]), atol=1e-6, rtol=0
+    )
+    actions.restart(torch.tensor([True]))
+    assert torch.equal(actions.observation(_pose(moved)), torch.zeros((1, 3)))
+
+
+def test_the_next_command_follows_from_what_the_policy_is_shown_and_the_tools_speed():
+    """Nothing else is hidden: the pose, the speed and the shown target give the command exactly."""
+    actions, held = _held(64)
+    draw = torch.Generator().manual_seed(3)
+    position, before = torch.zeros((64, 3)), torch.zeros((64, 3))
+    for _ in range(20):
+        shown = actions.observation(_pose(position))
+        output = torch.randn((64, 3), generator=draw)
+        used, speed = actions.age is not None and bool((actions.age >= 2).all()), (position - before) * 60.0
+        command = actions.command(output, _pose(position), held)[:, :3]
+        if used:
+            step = output.clamp(-1.0, 1.0) * actions.max_step_m
+            ahead = runner._within(shown * actions.reach_m + step, actions.reach_m)
+            lead = runner._within(ahead + actions.brake_s * (step * 60.0 - speed), actions.reach_m)
+            torch.testing.assert_close(command, position + lead, atol=1e-7, rtol=0)
+        before, position = position, position + 0.3 * (command - position)
+    assert used and float(shown.abs().max()) > 0.2  # the target did stand off the tool
+
+
+def test_the_environments_own_observation_keeps_its_width_and_the_target_is_a_group_beside_it(monkeypatch, check):
+    env = _still(check, 4)
+    vector = _plain_interface(monkeypatch, env)
+    assert vector.observation_groups == ("policy",) and set(vector.get_observations()) == {"policy"}
+    vector.actions = runner.HeldSteps(control_dt_s=env.step_dt)
+    assert vector.observation_groups == ("policy", "step_target")
+    for _ in range(3):
+        observations = vector.step(torch.ones((4, 3)))[0]
+    assert observations["policy"].shape == (4, check.OBSERVATION_WIDTH)
+    torch.testing.assert_close(observations["step_target"], vector.actions.observation(env._control_tool_pose_b()))
+    config = runner.ppo_config(groups=vector.observation_groups)
+    assert config["obs_groups"] == {"actor": ["policy", "step_target"], "critic": ["policy", "step_target"]}
+
+
+def test_a_copy_that_starts_again_is_not_shown_the_old_episodes_target(monkeypatch, check):
+    env = check.StandInEnv(2, max_episode_length=5, reach_m=0.0)
+    vector = _plain_interface(monkeypatch, env)
+    vector.actions = runner.HeldSteps(control_dt_s=env.step_dt)
+    env.episode_length_buf[1] = -100  # this copy's episode goes on
+    # The tool lags, so a target stands off it.
+    plain = env.step
+    monkeypatch.setattr(
+        env, "step", lambda c: plain(torch.cat((env.position + 0.2 * (c[:, :3] - env.position), c[:, 3:]), -1))
+    )
+    for _ in range(5):
+        observations, _, dones, _ = vector.step(torch.ones((2, 3)))
+    assert dones.tolist() == [1, 0]
+    assert torch.equal(observations["step_target"][0], torch.zeros(3)) and bool(
+        (observations["step_target"][1] > 0.1).all()
+    )
+
+
 def test_the_default_step_version_is_the_old_one(monkeypatch, check):
     assert type(_plain_interface(monkeypatch, _still(check, 2)).actions) is runner.StepActions
 

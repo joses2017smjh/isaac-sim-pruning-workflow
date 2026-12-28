@@ -37,6 +37,8 @@ ACTION_SIZE = 3
 SCRIPTED_APPROACH_SPEED_M_S = 0.04
 #: The observation group the environment publishes, used for both the actor and the critic.
 OBSERVATION_GROUP = "policy"
+#: The group a step version adds when it keeps something between steps: ``HeldSteps``'s target, seen from the tool.
+STEP_TARGET_GROUP = "step_target"
 #: ``hold_check`` is inside its bounds when no copy's tool moved or turned further than this from its start.
 #: Chosen before the first simulator run. They are loose on purpose: they are there to catch a wrong quaternion
 #: order or a command in the wrong frame, not to grade how well a zero step holds.
@@ -160,8 +162,10 @@ def _skrl_ppo():
     return yaml.safe_load(text)
 
 
-def ppo_config(save_interval=50):
+def ppo_config(save_interval=50, groups=(OBSERVATION_GROUP,)):
     """The skrl PPO file as rsl_rl 5.0.x's ``OnPolicyRunner`` configuration dictionary.
+
+    ``groups`` are the observation groups the actor and the critic both read, one after the other.
 
     Every setting in the file is either carried over, required to keep the value at which the two libraries do
     the same thing, or listed as not carried. A setting that is none of the three is refused, so a new line in
@@ -190,7 +194,7 @@ def ppo_config(save_interval=50):
         "num_steps_per_env": int(agent["rollouts"]),
         "save_interval": int(save_interval),
         "check_for_nan": True,
-        "obs_groups": {"actor": [OBSERVATION_GROUP], "critic": [OBSERVATION_GROUP]},
+        "obs_groups": {"actor": list(groups), "critic": list(groups)},
         "algorithm": {
             "class_name": "PPO",
             "num_learning_epochs": int(agent["learning_epochs"]),
@@ -276,7 +280,8 @@ class HeldSteps:
     It is for an arm that lags its target. A tool that jumped straight to every command would be thrown about by the
     second term, inside the reach.
 
-    The target is a state the policy does not see: at most ``reach_m`` of it. The first two commands of an episode are
+    The target is kept between steps, so the policy is shown it (``observation``): the same output at the same pose
+    gives a different command when the target stands elsewhere. The first two commands of an episode are
     ``StepActions``'s, because the pose read right after a reset may still be the old episode's.
     """
 
@@ -295,6 +300,19 @@ class HeldSteps:
         """Forget the target of every copy whose episode ended."""
         if self.age is not None:
             self.age = torch.where(ended, torch.zeros_like(self.age), self.age)
+
+    def observation(self, tool_pose_b_wxyz):
+        """Where the target stands from the tool along x, y and z, as a share of the reach. One row per copy.
+
+        This and the tool's speed are all that the next command takes from earlier steps. It is zero while the next
+        command will not use the target. Shares, not metres, because rsl_rl divides an observation by its spread
+        plus 0.01: a few millimetres written in metres would reach the network at about a sixth of their size.
+        """
+        measured = tool_pose_b_wxyz[:, :3]
+        if self.age is None:
+            return torch.zeros_like(measured)
+        unused = (self.age < 2).unsqueeze(-1)
+        return torch.where(unused, torch.zeros_like(measured), (self.target - measured) / self.reach_m)
 
     def command(self, policy_output, tool_pose_b_wxyz, held_quaternion_wxyz):
         """The environment's action: the held target's pose and the held orientation, as xyz + wxyz."""
@@ -321,6 +339,9 @@ class PruningVecEnv:
     running out of time is passed on as ``time_outs`` so the value is bootstrapped there. The one addition is
     ``StepActions`` between the policy and the environment. Like that wrapper it resets the environment once,
     because the runner never does.
+
+    A step version that keeps something between steps has an ``observation``. It is published as a group of its own,
+    ``STEP_TARGET_GROUP``, beside the environment's, which keeps its width.
     """
 
     def __init__(self, env, actions=None):
@@ -342,13 +363,23 @@ class PruningVecEnv:
     def episode_length_buf(self, value):
         self.env.episode_length_buf = value
 
+    @property
+    def observation_groups(self):
+        """The groups the actor and the critic read with the step version in use."""
+        return (OBSERVATION_GROUP, STEP_TARGET_GROUP) if hasattr(self.actions, "observation") else (OBSERVATION_GROUP,)
+
+    def _with_step_target(self, observations):
+        if STEP_TARGET_GROUP not in self.observation_groups:
+            return observations
+        return {**observations, STEP_TARGET_GROUP: self.actions.observation(self.env._control_tool_pose_b())}
+
     def _observations(self, observations):
         from tensordict import TensorDict
 
         return TensorDict(observations, batch_size=[self.num_envs])
 
     def get_observations(self):
-        return self._observations(self.env._get_observations())
+        return self._observations(self._with_step_target(self.env._get_observations()))
 
     def step(self, actions):
         command = self.actions.command(actions, self.env._control_tool_pose_b(), self._held_quaternion)
@@ -358,7 +389,9 @@ class PruningVecEnv:
             restart(terminated | truncated)
         extras = dict(extras)
         extras["time_outs"] = truncated
-        return self._observations(observations), rewards, (terminated | truncated).to(dtype=torch.long), extras
+        # After the restart: a copy whose episode ended is not shown the old episode's target.
+        observations = self._observations(self._with_step_target(observations))
+        return observations, rewards, (terminated | truncated).to(dtype=torch.long), extras
 
     def close(self):
         return self.env.close()
@@ -373,7 +406,8 @@ def build_runner_on(vector_env, log_dir=None):
     """The same on a ``PruningVecEnv`` that already exists, for a caller that steps it before the runner does."""
     from rsl_rl.runners import OnPolicyRunner
 
-    return OnPolicyRunner(vector_env, ppo_config(), log_dir=log_dir, device=str(vector_env.device))
+    config = ppo_config(groups=vector_env.observation_groups)
+    return OnPolicyRunner(vector_env, config, log_dir=log_dir, device=str(vector_env.device))
 
 
 def time_iterations(runner, iterations):
@@ -837,6 +871,9 @@ def timed_iterations(vector_env, iterations, synchronize=None, motion=False):
             copies * steps_per_iteration / median_later if median_later else None
         ),
         "episodes_ended": int(counted["ended"].item()),
+        "observation_widths": {name: int(value.shape[-1]) for name, value in vector_env.get_observations().items()},
+        "actor_reads": list(vector_env.observation_groups),
+        "actor_first_layer_inputs": int(next(p for p in after if p.ndim == 2).shape[1]),
         "actor_parameters": int(sum(parameter.numel() for parameter in after)),
         "actor_changed": bool(any(not torch.equal(a, b) for a, b in zip(before, after, strict=True))),
         "parameters_finite": bool(all(torch.isfinite(parameter).all().item() for parameter in after)),
