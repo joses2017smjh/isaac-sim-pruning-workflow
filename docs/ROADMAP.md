@@ -569,6 +569,13 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       ([correction](MEASUREMENT_PREVIEW_SWEEP_2026-12-26.md#correction--december-27-2026)).
       A [second sweep](MEASUREMENT_PREVIEW_SWEEP_2_2026-12-27.md) is planned
       with each spur's expected outcome written into its plan first.
+      **Measured December 27** (job `22541543`): the preview-only mode works
+      at about 31 s a spur. 66 started, 19 refused, 47 previews, 36 usable,
+      54 s of GPU time per usable preview. The check agreed on 60 of 66
+      ([result](MEASUREMENT_PREVIEW_SWEEP_2_2026-12-27.md#result--december-27-2026)).
+      With the first sweep's 9 that is 45 usable previews. Of the 216 spurs
+      left, 57 are clear and visible in the model: about half an hour of GPU
+      time, not approved. No second finder is registered.
 - [x] A jerk term in the reward, on a toy (registered and run December 16):
       a small policy on a fast cut-approach task with exact positions, cloned
       from a scripted demonstrator and fine-tuned with a group-relative update

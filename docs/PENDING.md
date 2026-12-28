@@ -18,12 +18,18 @@ minutes each, no resubmission, nothing scored.
   (`tools/home_overlap_check.py`).
 - **The sweep's fallback rule now tells a refused layout from a broken
   mode** (`tools/run_preview_sweep.py`).
-- [A second preview sweep](MEASUREMENT_PREVIEW_SWEEP_2_2026-12-27.md) is
-  planned: 86 spurs, each with its expected start-up outcome written into
-  the plan before the job. It is the first run of the preview-only mode.
-- Still in preparation, for the second job: the runner's response to a
-  non-zero step, the tool's motion during iterations, and where the build
-  time of the environment's copies goes.
+- [The second preview sweep](MEASUREMENT_PREVIEW_SWEEP_2_2026-12-27.md#result--december-27-2026)
+  ran as job `22541543`, 32 minutes. The preview-only mode works at about
+  31 s a spur: 66 started, 19 refused, 47 previews, 36 usable. The home check
+  agreed on 60 of 66.
+- **A stricter check was tried and is worse.** One clear spur was refused
+  because the arm starts inside wood it then sags clear of. Checking the
+  start pose too agrees on 155 of 177 judged spurs, against 162 for the
+  October rule, which stays (`tools/start_pose_clearance.py`).
+- [The runner's step response](MEASUREMENT_STEP_RESPONSE_2026-12-27.md) is
+  submitted as job `22542736`, with the tool's motion during iterations and
+  the build time of the environment's copies recorded in the same job. That
+  is the last of the 70 minutes.
 
 ## December 26, 2026, evening: three measurements run
 
@@ -53,7 +59,8 @@ of the 105 minutes reserved, and nothing more is approved.
 Left open by these, and not approved:
 
 - What a preview-only spur costs. The mode's return after the preview has
-  never run in the simulator.
+  never run in the simulator. *Answered December 27: about 31 s; see the
+  section above.*
 - Whether a start-up refusal can be predicted on CPU, from the geometry of
   the start pose. 14 of 23 starts were refused. *Answered December 27: a
   committed check already predicted all 14; see the section above.*

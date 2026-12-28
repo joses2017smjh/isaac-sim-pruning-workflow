@@ -134,3 +134,107 @@ The user approved this on December 27: one job of up to 35 GPU-minutes, no
 resubmission, nothing scored. Minutes it does not use are approved for
 nothing else. None of the changed code has run in the simulator. The loop's
 rules are tested on a CPU with a stand-in recorder.
+
+## Result — December 27, 2026
+
+Job `22541543` ran on one A40 (`cn-r-1`) from the frozen `25e3107` snapshot,
+from 16:07 to 16:39 (32 min 12 s of the 35 reserved). CPU job `22541544`,
+chained behind it, wrote the
+[summary](evidence/preview_sweep_summary_2026-12-27.json) (sha256
+`8a7f9435…`). Nothing was trained. The job is not resubmitted.
+
+**The preview-only mode works, and a spur costs about 31 s.** The fallback
+was never used.
+
+| | Count |
+|---|---|
+| Spurs started | 66 of the 86 listed: all of the first two parts, 20 of the third |
+| Refused at start-up, robot contact above 5 N | 19 |
+| Complete previews | 47 |
+| Usable: the seed visible and at least 8 px inside the image | 36; in the other 11 the seed was hidden |
+| Timed out, or failed for another reason | 0 |
+
+| | Seconds |
+|---|---|
+| A complete spur, launch to exit | 29.7 to 33.0, median 31.2; the first of the job took 60 |
+| of which: launch to the preview files | 26.9 to 30.2, median 28.0; 57 for the first |
+| of which: the shutdown after the preview | 2.7 to 3.6, median 3.1 |
+| A refused spur | 22 to 25, median 23 |
+| GPU time per usable preview, as run | 54: the loop's 1,931 s over 36 previews |
+
+The first sweep paid 200 s per usable preview. The shutdown, the part that
+had never run, is 3 s, and every complete spur exited 0.
+
+**The home check agreed with the simulator on 60 of 66 spurs.** Each
+expectation was in the plan before the job.
+
+| Committed clearance | Refused | Started |
+|---|---|---|
+| Below zero | 13 | 0 |
+| From zero up to 5 mm | 5 | 5 |
+| 5 mm and more | 1 | 42 |
+
+- **All six misses are refusals it did not expect.** Five are in the middle
+  class, each within 1.4 mm of a trellis wire. That class came out even:
+  half started.
+- **The sixth is the first miss in the clear class.** tree1 spur 33710 has
+  29 mm of clearance and was refused at 49,860 N. The next section says why.
+- **With every earlier run added** the check agrees on 160 of 175 spurs
+  ([comparison](evidence/home_overlap_cross_2026-12-27_second.json)): 52
+  refused and 2 started below zero, 12 and 7 in the middle class, 1 and 101
+  in the clear class.
+
+**The model's view of the seed matched the recorder's on 44 of 47.** It
+expected all 36 usable ones. Of the 11 hidden seeds it expected 8. The other
+three are tree1 32360, tree1 18562 and tree0 11074.
+
+### Why the check missed a clear spur
+
+The check measures clearance where the arm comes to rest. The simulator
+starts the arm at the commanded pose, and the shoulder then sags by 0.12 rad,
+which lowers the tool by 63 mm. At the commanded pose, spur 33710's layout
+puts the pruner's base 28 mm inside the same side spur that it clears by
+29 mm at rest. By the model, the arm started inside the wood.
+
+That suggested a better rule: refuse a layout that overlaps anywhere between
+the two poses. I computed it on the CPU for all 177 spurs the simulator has
+judged (`tools/start_pose_clearance.py`,
+[comparison](evidence/start_pose_clearance_2026-12-27.json)). **It is worse:**
+
+| Refused when the clearance is below zero | Agrees | Refusals missed | False alarms |
+|---|---|---|---|
+| at the settled pose, the October rule | 162 of 177 | 13 | 2 |
+| at the commanded pose | 149 of 177 | 17 | 11 |
+| at any of five poses between them | 155 of 177 | 11 | 11 |
+
+Eleven spurs overlap on the way and are clear at rest. Two were refused and
+nine started, one of them from 47 mm inside. So an overlap at the start pose
+explains this refusal and does not predict the next one. The October rule
+stays. All of these outcomes were known when the rules were compared, so the
+table chooses between them and tests none.
+
+### What it means for a second finder
+
+- **45 usable previews of never-recorded spurs exist:** 9 from the first
+  sweep and 36 from this one.
+- **216 of the 305 spurs are left.** By the committed clearances 148 overlap
+  and 68 have 5 mm or more. The middle class is used up. For 57 of the 68
+  the model also sees the seed from home.
+- **Those 57 would take about half an hour.** In this sweep 34 of the 36
+  spurs that were clear and visible in the model gave a usable preview. At
+  31 s each that is about 33 s per usable preview. It is arithmetic on this
+  sweep, not a measurement of the next, and it needs a new approval.
+
+**What it does not show** is unchanged from the section above. In
+particular, 34 of 36 is a rate among spurs the check chose, not among the
+orchard's.
+
+**Notes on this record.**
+
+1. *The loop stopped with 92 s left.* It starts a spur only if twice the
+   slowest complete one still fits. The slowest was the job's first, 60 s on
+   a cold cache, so the rule asked for 120 s where a spur needed 31. It cost
+   two or three spurs.
+2. *Two of the 177 spurs in the last table are not in the October file,*
+   which is why the table above it counts 175. At the settled pose the
+   recomputed clearance matches that file to a micrometre on the other 175.

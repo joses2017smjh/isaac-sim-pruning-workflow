@@ -1,0 +1,3451 @@
+{
+  "schema_version": 1,
+  "label": "Three clearance rules against the recorder's start-up check, compared after every outcome was known. Not a test of any of them.",
+  "fractions_from_commanded_to_settled": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "commanded_joints_rad": [
+    0.0,
+    -0.65,
+    1.2,
+    -0.55,
+    -0.7,
+    0.0
+  ],
+  "settled_joints_rad": [
+    -0.00018381445261184126,
+    -0.5279237627983093,
+    1.2370585203170776,
+    -0.5600255131721497,
+    -0.698561429977417,
+    1.5747666111565195e-05
+  ],
+  "reports_read": 413,
+  "spurs_compared": 177,
+  "settled_pose_against_the_october_file": {
+    "spurs": 175,
+    "largest_difference_m": 2.0116567611694336e-07
+  },
+  "code_sha256": {
+    "tools/start_pose_clearance.py": "24ed5a5e94830c7cc517dadcfbdcf0b0ff68ba3fe16c91c17d59954e40c007a5",
+    "tools/known_map_planner.py": "d8c88e5f2b7d9b6b7b9d76c41a938119b04b503410e327fa0b67e26f63e57e74"
+  },
+  "export_sha256": {
+    "manifest.json": "b81dac17066f1c99acee64c34ff7a5f765dd6c6da024d73f79933f406464e678",
+    "tree0.usdc": "0009894fd16426c548571ef1fc94f3920b2984e5e4f040782515b63be7ec0df0",
+    "tree1.usdc": "d1d6e7dcd82f076d8a3f2c0621bef3f889960ee1433f9106c0e7187ee2dcac5b",
+    "environment.usdc": "f8007fe5670f64c60fe1e2e904e3dda8217a4eca69407ddd959893083b2801cd"
+  },
+  "counts": {
+    "settled": {
+      "spurs": 177,
+      "agree": 162,
+      "refusals_missed": 13,
+      "false_alarms": 2,
+      "cells": {
+        "refused_refused": 52,
+        "starts_started": 110,
+        "starts_refused": 13,
+        "refused_started": 2
+      }
+    },
+    "commanded": {
+      "spurs": 177,
+      "agree": 149,
+      "refusals_missed": 17,
+      "false_alarms": 11,
+      "cells": {
+        "refused_refused": 48,
+        "starts_started": 101,
+        "starts_refused": 17,
+        "refused_started": 11
+      }
+    },
+    "sag": {
+      "spurs": 177,
+      "agree": 155,
+      "refusals_missed": 11,
+      "false_alarms": 11,
+      "cells": {
+        "refused_refused": 54,
+        "starts_started": 101,
+        "starts_refused": 11,
+        "refused_started": 11
+      }
+    },
+    "overlaps_on_the_way_and_clear_at_rest": {
+      "spurs": 11,
+      "refused": 2,
+      "started": 9
+    }
+  },
+  "spurs": {
+    "tree0_10001": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 226.12619018554688,
+      "runs": 7,
+      "clearance_m": [
+        -0.04850326105952263,
+        -0.05289322882890701,
+        -0.04296809062361717,
+        -0.0299226101487875,
+        -0.016044290736317635
+      ],
+      "nearest": [
+        "mock_pruner__base to wire0_2:0",
+        "mock_pruner__base to wire0_2:0",
+        "mock_pruner__base to wire0_2:0",
+        "mock_pruner__base to wire0_2:0",
+        "mock_pruner__base to wire0_2:0"
+      ]
+    },
+    "tree0_10061": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 1588447.5,
+      "runs": 7,
+      "clearance_m": [
+        -0.013923381455242634,
+        -0.01537131518125534,
+        -0.017499634996056557,
+        -0.016451681032776833,
+        -0.013446895405650139
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree0_BRANCH:5059",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):13508",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):13508",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):13508",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):13508"
+      ]
+    },
+    "tree0_10300": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 13016.24609375,
+      "runs": 1,
+      "clearance_m": [
+        -0.024585826322436333,
+        -0.03025153838098049,
+        -0.03591528534889221,
+        -0.040103085339069366,
+        -0.04041589796543121
+      ],
+      "nearest": [
+        "ur5e__forearm_link to post1:0",
+        "ur5e__forearm_link to post1:0",
+        "ur5e__forearm_link to post1:0",
+        "ur5e__forearm_link to post1:0",
+        "ur5e__forearm_link to post1:0"
+      ]
+    },
+    "tree0_10956": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.12360399961471558,
+        0.13814014196395874,
+        0.15237022936344147,
+        0.1667748987674713,
+        0.18132075667381287
+      ],
+      "nearest": [
+        "mock_pruner__base to tree0_SPUR(non-target):11906",
+        "mock_pruner__base to tree0_SPUR(non-target):11906",
+        "mock_pruner__base to tree0_SPUR(non-target):11906",
+        "mock_pruner__base to tree0_SPUR(non-target):11906",
+        "mock_pruner__base to tree0_SPUR(non-target):11906"
+      ]
+    },
+    "tree0_11074": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.1674164980649948,
+        0.1809329390525818,
+        0.19477705657482147,
+        0.20884956419467926,
+        0.22284579277038574
+      ],
+      "nearest": [
+        "mock_pruner__base to tree0_SPUR(non-target):11906",
+        "mock_pruner__base to tree0_SPUR(non-target):11906",
+        "mock_pruner__base to tree0_SPUR(non-target):11906",
+        "mock_pruner__base to tree0_SPUR(non-target):11906",
+        "mock_pruner__base to tree0_SPUR(non-target):11906"
+      ]
+    },
+    "tree0_11607": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.2155492603778839,
+        0.21300646662712097,
+        0.21113471686840057,
+        0.20994140207767487,
+        0.2094266414642334
+      ],
+      "nearest": [
+        "mock_pruner__base to tree0_SPUR(non-target):11906",
+        "mock_pruner__base to tree0_SPUR(non-target):11906",
+        "mock_pruner__base to tree0_SPUR(non-target):11906",
+        "mock_pruner__base to tree0_SPUR(non-target):11906",
+        "mock_pruner__base to tree0_SPUR(non-target):11906"
+      ]
+    },
+    "tree0_11727": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.18688909709453583,
+        0.19816595315933228,
+        0.2096654176712036,
+        0.21825489401817322,
+        0.21384018659591675
+      ],
+      "nearest": [
+        "mock_pruner__base to tree0_SPUR(non-target):12381",
+        "mock_pruner__base to tree0_SPUR(non-target):12381",
+        "mock_pruner__base to tree0_SPUR(non-target):12381",
+        "mock_pruner__base to tree0_SPUR(non-target):11906",
+        "mock_pruner__base to tree0_SPUR(non-target):11906"
+      ]
+    },
+    "tree0_12142": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 9,
+      "clearance_m": [
+        0.032640375196933746,
+        0.0322614386677742,
+        0.031881529837846756,
+        0.03150559961795807,
+        0.03113677352666855
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):11906",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):11906",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):11906",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):11906",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):11906"
+      ]
+    },
+    "tree0_12261": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 2,
+      "clearance_m": [
+        0.12121033668518066,
+        0.11152900010347366,
+        0.09662213921546936,
+        0.08209666609764099,
+        0.0713520497083664
+      ],
+      "nearest": [
+        "mock_pruner__base to tree0_BRANCH:4700",
+        "ur5e__wrist_3_link to tree0_SPUR(non-target):13213",
+        "ur5e__wrist_3_link to tree0_SPUR(non-target):13213",
+        "ur5e__wrist_3_link to tree0_SPUR(non-target):13213",
+        "ur5e__wrist_2_link to tree0_SPUR(non-target):13213"
+      ]
+    },
+    "tree0_12321": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 2,
+      "clearance_m": [
+        0.16589920222759247,
+        0.1567576676607132,
+        0.14193807542324066,
+        0.12955787777900696,
+        0.12013933062553406
+      ],
+      "nearest": [
+        "ur5e__wrist_1_link to tree0_SPUR(non-target):18908",
+        "ur5e__wrist_3_link to tree0_SPUR(non-target):13213",
+        "ur5e__wrist_3_link to tree0_SPUR(non-target):13213",
+        "ur5e__wrist_3_link to tree0_SPUR(non-target):13213",
+        "ur5e__wrist_2_link to tree0_SPUR(non-target):13213"
+      ]
+    },
+    "tree0_12381": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.19171695411205292,
+        0.19734324514865875,
+        0.18465743958950043,
+        0.17411892116069794,
+        0.16615785658359528
+      ],
+      "nearest": [
+        "ur5e__wrist_1_link to tree0_SPUR(non-target):18908",
+        "ur5e__wrist_3_link to tree0_SPUR(non-target):13213",
+        "ur5e__wrist_2_link to tree0_SPUR(non-target):13213",
+        "ur5e__wrist_2_link to tree0_SPUR(non-target):13213",
+        "ur5e__wrist_2_link to tree0_SPUR(non-target):13213"
+      ]
+    },
+    "tree0_12974": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.08515354990959167,
+        0.08593384176492691,
+        0.08784028887748718,
+        0.09024973213672638,
+        0.0814889669418335
+      ],
+      "nearest": [
+        "ur5e__wrist_1_link to tree0_BRANCH:5059",
+        "mock_pruner__base to wire0_2:0",
+        "mock_pruner__base to wire0_2:0",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):13213",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):13213"
+      ]
+    },
+    "tree0_13213": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.18575312197208405,
+        0.18938814103603363,
+        0.1940574049949646,
+        0.19967249035835266,
+        0.20623165369033813
+      ],
+      "nearest": [
+        "ur5e__wrist_1_link to post1:0",
+        "ur5e__wrist_1_link to post1:0",
+        "ur5e__wrist_1_link to post1:0",
+        "ur5e__wrist_1_link to post1:0",
+        "ur5e__wrist_1_link to post1:0"
+      ]
+    },
+    "tree0_13568": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 145.14791870117188,
+      "runs": 1,
+      "clearance_m": [
+        -0.029640192165970802,
+        -0.03106597810983658,
+        -0.031184175983071327,
+        -0.03811884671449661,
+        -0.04717027395963669
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to post1:0",
+        "ur5e__upper_arm_link to post1:0",
+        "ur5e__upper_arm_link to post1:0",
+        "mock_pruner__base to post1:0",
+        "mock_pruner__base to post1:0"
+      ]
+    },
+    "tree0_13688": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        -0.012107448652386665,
+        -0.008890449069440365,
+        -0.0053129857406020164,
+        -0.0018418811960145831,
+        0.0015275317709892988
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to post1:0",
+        "ur5e__upper_arm_link to post1:0",
+        "ur5e__upper_arm_link to post1:0",
+        "ur5e__upper_arm_link to post1:0",
+        "ur5e__upper_arm_link to post1:0"
+      ]
+    },
+    "tree0_14105": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.13348597288131714,
+        0.1277221143245697,
+        0.12474711984395981,
+        0.12454982846975327,
+        0.12650933861732483
+      ],
+      "nearest": [
+        "mock_pruner__base to tree0_SPUR(non-target):11074",
+        "mock_pruner__base to tree0_SPUR(non-target):11074",
+        "mock_pruner__base to tree0_SPUR(non-target):11074",
+        "mock_pruner__base to tree0_SPUR(non-target):11074",
+        "mock_pruner__base to tree0_SPUR(non-target):11074"
+      ]
+    },
+    "tree0_14404": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 207637.125,
+      "runs": 1,
+      "clearance_m": [
+        -0.05920432507991791,
+        -0.05931117758154869,
+        -0.059379126876592636,
+        -0.05944158881902695,
+        -0.05950578302145004
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree0_TRUNK:947",
+        "ur5e__upper_arm_link to tree0_TRUNK:947",
+        "ur5e__upper_arm_link to tree0_TRUNK:947",
+        "ur5e__upper_arm_link to tree0_TRUNK:947",
+        "ur5e__upper_arm_link to tree0_TRUNK:947"
+      ]
+    },
+    "tree0_14644": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 232.97589111328125,
+      "runs": 1,
+      "clearance_m": [
+        -0.046442463994026184,
+        -0.04816943407058716,
+        -0.04877003654837608,
+        -0.04888387396931648,
+        -0.0482918918132782
+      ],
+      "nearest": [
+        "mock_pruner__base to tree0_TRUNK:947",
+        "mock_pruner__base to tree0_BRANCH:5238",
+        "mock_pruner__base to tree0_TRUNK:947",
+        "mock_pruner__base to tree0_TRUNK:947",
+        "mock_pruner__base to tree0_TRUNK:947"
+      ]
+    },
+    "tree0_14823": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 178.41946411132812,
+      "runs": 1,
+      "clearance_m": [
+        -0.01706983894109726,
+        -0.02274085208773613,
+        -0.022870250046253204,
+        -0.02281184494495392,
+        -0.0180550217628479
+      ],
+      "nearest": [
+        "ur5e__wrist_3_link to tree0_TRUNK:947",
+        "ur5e__wrist_3_link to tree0_TRUNK:947",
+        "ur5e__wrist_3_link to tree0_TRUNK:947",
+        "ur5e__wrist_3_link to tree0_TRUNK:947",
+        "ur5e__wrist_3_link to tree0_TRUNK:947"
+      ]
+    },
+    "tree0_14942": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 263.65069580078125,
+      "runs": 1,
+      "clearance_m": [
+        -0.02284945361316204,
+        -0.022650303319096565,
+        -0.021472996100783348,
+        -0.014002070762217045,
+        -0.02100277692079544
+      ],
+      "nearest": [
+        "ur5e__wrist_3_link to tree0_TRUNK:947",
+        "ur5e__wrist_3_link to tree0_TRUNK:947",
+        "ur5e__wrist_3_link to tree0_TRUNK:947",
+        "ur5e__wrist_3_link to tree0_TRUNK:947",
+        "ur5e__wrist_3_link to tree0_BRANCH:5238"
+      ]
+    },
+    "tree0_15599": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.06768672168254852,
+        0.05761003494262695,
+        0.05079646781086922,
+        0.04726476967334747,
+        0.042274799197912216
+      ],
+      "nearest": [
+        "ur5e__wrist_3_link to tree0_SPUR(non-target):15002",
+        "ur5e__wrist_3_link to tree0_SPUR(non-target):15002",
+        "ur5e__wrist_3_link to tree0_SPUR(non-target):15002",
+        "ur5e__wrist_3_link to tree0_SPUR(non-target):15002",
+        "ur5e__wrist_3_link to tree0_SPUR(non-target):14942"
+      ]
+    },
+    "tree0_15834": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 110.61653137207031,
+      "runs": 1,
+      "clearance_m": [
+        0.008861005306243896,
+        -0.0011342753423377872,
+        -0.016382742673158646,
+        -0.03219429776072502,
+        -0.038504306226968765
+      ],
+      "nearest": [
+        "ur5e__wrist_2_link to tree0_SPUR(non-target):14942",
+        "ur5e__wrist_2_link to tree0_SPUR(non-target):14942",
+        "ur5e__wrist_2_link to tree0_SPUR(non-target):14823",
+        "ur5e__wrist_2_link to tree0_SPUR(non-target):14823",
+        "ur5e__wrist_2_link to tree0_SPUR(non-target):14823"
+      ]
+    },
+    "tree0_16072": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.029134586453437805,
+        0.020002108067274094,
+        0.014222725294530392,
+        0.0089790727943182,
+        0.004107947926968336
+      ],
+      "nearest": [
+        "mock_pruner__base to tree0_SPUR(non-target):15599",
+        "mock_pruner__base to tree0_SPUR(non-target):15952",
+        "mock_pruner__base to tree0_SPUR(non-target):15952",
+        "mock_pruner__base to tree0_SPUR(non-target):15952",
+        "mock_pruner__base to tree0_SPUR(non-target):15952"
+      ]
+    },
+    "tree0_16660": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.07459137588739395,
+        0.07893701642751694,
+        0.08512017875909805,
+        0.08495312184095383,
+        0.08439826965332031
+      ],
+      "nearest": [
+        "ur5e__wrist_2_link to tree0_SPUR(non-target):15952",
+        "ur5e__wrist_2_link to tree0_SPUR(non-target):15952",
+        "ur5e__wrist_1_link to tree0_SPUR(non-target):15952",
+        "ur5e__wrist_1_link to tree0_SPUR(non-target):15952",
+        "ur5e__wrist_1_link to tree0_SPUR(non-target):15952"
+      ]
+    },
+    "tree0_16897": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.03695865347981453,
+        0.038239073008298874,
+        0.04275687783956528,
+        0.05129440873861313,
+        0.06303074955940247
+      ],
+      "nearest": [
+        "mock_pruner__base to tree0_BRANCH:5983",
+        "mock_pruner__base to tree0_BRANCH:6102",
+        "mock_pruner__base to tree0_BRANCH:5983",
+        "mock_pruner__base to tree0_BRANCH:6102",
+        "mock_pruner__base to tree0_BRANCH:6102"
+      ]
+    },
+    "tree0_17724": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.08084205538034439,
+        0.0813189148902893,
+        0.08174169063568115,
+        0.08205169439315796,
+        0.08232634514570236
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree0_TRUNK:947",
+        "ur5e__upper_arm_link to tree0_TRUNK:947",
+        "ur5e__upper_arm_link to tree0_TRUNK:947",
+        "ur5e__upper_arm_link to tree0_TRUNK:947",
+        "ur5e__upper_arm_link to tree0_TRUNK:947"
+      ]
+    },
+    "tree0_18373": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.05832286179065704,
+        0.07315696775913239,
+        0.07316860556602478,
+        0.05703212693333626,
+        0.04444076120853424
+      ],
+      "nearest": [
+        "mock_pruner__base to wire0_4:0",
+        "mock_pruner__base to wire0_4:0",
+        "mock_pruner__base to tree0_BRANCH:7283",
+        "mock_pruner__base to tree0_BRANCH:7283",
+        "mock_pruner__base to tree0_BRANCH:7283"
+      ]
+    },
+    "tree0_18669": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 7,
+      "clearance_m": [
+        -0.04409658536314964,
+        -0.03899196907877922,
+        -0.031311631202697754,
+        -0.017002873122692108,
+        -0.012671008706092834
+      ],
+      "nearest": [
+        "mock_pruner__base to tree0_SPUR(non-target):18908",
+        "ur5e__wrist_1_link to tree0_SPUR(non-target):19265",
+        "ur5e__wrist_1_link to tree0_SPUR(non-target):19265",
+        "ur5e__forearm_link to tree0_SPUR(non-target):19265",
+        "ur5e__forearm_link to tree0_SPUR(non-target):19265"
+      ]
+    },
+    "tree0_18908": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.01881488598883152,
+        0.018051398918032646,
+        0.01979825086891651,
+        0.023784121498465538,
+        0.032809868454933167
+      ],
+      "nearest": [
+        "ur5e__wrist_1_link to tree0_SPUR(non-target):19968",
+        "ur5e__wrist_1_link to tree0_SPUR(non-target):19968",
+        "ur5e__wrist_1_link to tree0_SPUR(non-target):19968",
+        "ur5e__wrist_1_link to tree0_SPUR(non-target):19968",
+        "ur5e__wrist_1_link to tree0_SPUR(non-target):19968"
+      ]
+    },
+    "tree0_19265": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        -0.008298228494822979,
+        0.005326552782207727,
+        0.019143618643283844,
+        0.033081553876399994,
+        0.04707511514425278
+      ],
+      "nearest": [
+        "mock_pruner__base to tree0_SPUR(non-target):19968",
+        "mock_pruner__base to tree0_SPUR(non-target):19968",
+        "mock_pruner__base to tree0_SPUR(non-target):19968",
+        "mock_pruner__base to tree0_SPUR(non-target):19968",
+        "mock_pruner__base to tree0_SPUR(non-target):19968"
+      ]
+    },
+    "tree0_19736": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.038770642131567,
+        0.03399449586868286,
+        0.0294867642223835,
+        0.02489350363612175,
+        0.020929470658302307
+      ],
+      "nearest": [
+        "mock_pruner__base to post1:0",
+        "mock_pruner__base to post1:0",
+        "mock_pruner__base to post1:0",
+        "mock_pruner__base to post1:0",
+        "mock_pruner__base to post1:0"
+      ]
+    },
+    "tree0_19796": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.0028949747793376446,
+        0.004283136688172817,
+        0.006832983810454607,
+        0.010552829131484032,
+        0.015284469351172447
+      ],
+      "nearest": [
+        "mock_pruner__base to post1:0",
+        "mock_pruner__base to post1:0",
+        "mock_pruner__base to post1:0",
+        "mock_pruner__base to post1:0",
+        "mock_pruner__base to post1:0"
+      ]
+    },
+    "tree0_20088": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.15082712471485138,
+        0.15390333533287048,
+        0.15677179396152496,
+        0.159465491771698,
+        0.16201244294643402
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree0_TRUNK:1417",
+        "ur5e__upper_arm_link to tree0_TRUNK:1417",
+        "ur5e__upper_arm_link to tree0_TRUNK:1417",
+        "ur5e__upper_arm_link to tree0_TRUNK:1417",
+        "ur5e__upper_arm_link to tree0_TRUNK:1417"
+      ]
+    },
+    "tree0_21268": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.02661481313407421,
+        0.030594807118177414,
+        0.03094308450818062,
+        0.03037092089653015,
+        0.03184866905212402
+      ],
+      "nearest": [
+        "ur5e__wrist_2_link to tree0_BRANCH:7996",
+        "ur5e__wrist_1_link to tree0_BRANCH:7996",
+        "ur5e__wrist_1_link to tree0_BRANCH:7996",
+        "ur5e__wrist_1_link to tree0_BRANCH:7996",
+        "ur5e__wrist_1_link to tree0_BRANCH:7996"
+      ]
+    },
+    "tree0_21386": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 5,
+      "clearance_m": [
+        0.023714404553174973,
+        0.024763012304902077,
+        0.028248293325304985,
+        0.042187511920928955,
+        0.06192638352513313
+      ],
+      "nearest": [
+        "ur5e__wrist_1_link to tree0_BRANCH:7996",
+        "ur5e__wrist_1_link to tree0_BRANCH:7996",
+        "ur5e__wrist_1_link to tree0_BRANCH:7996",
+        "ur5e__wrist_1_link to tree0_BRANCH:7996",
+        "ur5e__wrist_1_link to tree0_BRANCH:7996"
+      ]
+    },
+    "tree0_21566": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.06322270631790161,
+        0.06497586518526077,
+        0.06886296719312668,
+        0.07696948945522308,
+        0.0837024599313736
+      ],
+      "nearest": [
+        "mock_pruner__base to tree0_BRANCH:8406",
+        "mock_pruner__base to tree0_BRANCH:8406",
+        "mock_pruner__base to tree0_BRANCH:8406",
+        "mock_pruner__base to tree0_BRANCH:8406",
+        "mock_pruner__base to tree0_SPUR(non-target):21268"
+      ]
+    },
+    "tree0_22100": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.17325471341609955,
+        0.16648125648498535,
+        0.16118663549423218,
+        0.15758289396762848,
+        0.1561800092458725
+      ],
+      "nearest": [
+        "mock_pruner__base to tree0_SPUR(non-target):21446",
+        "mock_pruner__base to tree0_SPUR(non-target):21446",
+        "mock_pruner__base to tree0_SPUR(non-target):21446",
+        "mock_pruner__base to tree0_SPUR(non-target):21446",
+        "mock_pruner__base to tree0_SPUR(non-target):21446"
+      ]
+    },
+    "tree0_22337": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.17293895781040192,
+        0.18103182315826416,
+        0.18969479203224182,
+        0.19901125133037567,
+        0.2089919000864029
+      ],
+      "nearest": [
+        "mock_pruner__base to tree0_SPUR(non-target):22100",
+        "mock_pruner__base to tree0_SPUR(non-target):22100",
+        "mock_pruner__base to tree0_SPUR(non-target):22100",
+        "mock_pruner__base to tree0_SPUR(non-target):22100",
+        "mock_pruner__base to tree0_SPUR(non-target):22100"
+      ]
+    },
+    "tree0_22810": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.17444097995758057,
+        0.17798857390880585,
+        0.17890509963035583,
+        0.17797508835792542,
+        0.1767888069152832
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree0_TRUNK:1417",
+        "ur5e__upper_arm_link to tree0_TRUNK:1417",
+        "mock_pruner__base to tree0_TRUNK:1417",
+        "mock_pruner__base to tree0_TRUNK:1417",
+        "mock_pruner__base to tree0_TRUNK:1417"
+      ]
+    },
+    "tree0_22988": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 7,
+      "clearance_m": [
+        -0.004771715495735407,
+        0.008148259483277798,
+        0.020989933982491493,
+        0.03388698399066925,
+        0.039660047739744186
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree0_BRANCH:11884",
+        "ur5e__upper_arm_link to tree0_BRANCH:11884",
+        "ur5e__upper_arm_link to tree0_BRANCH:11884",
+        "ur5e__upper_arm_link to tree0_BRANCH:11884",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):28375"
+      ]
+    },
+    "tree0_23167": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 292.44281005859375,
+      "runs": 7,
+      "clearance_m": [
+        -0.021441875025629997,
+        -0.019605906680226326,
+        -0.017260439693927765,
+        -0.014816339127719402,
+        -0.012259501963853836
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):28610",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):28610",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):28610",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):28610",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):28610"
+      ]
+    },
+    "tree0_23405": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 410.2105712890625,
+      "runs": 1,
+      "clearance_m": [
+        -0.03868439793586731,
+        -0.03598817437887192,
+        -0.022480636835098267,
+        -0.03371009975671768,
+        -0.03709984943270683
+      ],
+      "nearest": [
+        "ur5e__wrist_2_link to tree0_BRANCH:9872",
+        "ur5e__wrist_2_link to tree0_BRANCH:9872",
+        "ur5e__wrist_2_link to tree0_SPUR(non-target):24053",
+        "ur5e__wrist_1_link to tree0_BRANCH:9872",
+        "ur5e__wrist_1_link to tree0_BRANCH:9872"
+      ]
+    },
+    "tree0_23519": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 108.59568786621094,
+      "runs": 1,
+      "clearance_m": [
+        -0.03849919140338898,
+        -0.027151137590408325,
+        -0.016905106604099274,
+        -0.015704132616519928,
+        -0.02623504213988781
+      ],
+      "nearest": [
+        "mock_pruner__base to tree0_SPUR(non-target):23934",
+        "mock_pruner__base to tree0_SPUR(non-target):23934",
+        "ur5e__wrist_2_link to tree0_SPUR(non-target):24053",
+        "ur5e__wrist_2_link to tree0_SPUR(non-target):24053",
+        "ur5e__wrist_1_link to tree0_SPUR(non-target):24053"
+      ]
+    },
+    "tree0_24231": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.07653187960386276,
+        0.07876671850681305,
+        0.08445604145526886,
+        0.09351997077465057,
+        0.10498844087123871
+      ],
+      "nearest": [
+        "mock_pruner__base to wire0_4:0",
+        "mock_pruner__base to wire0_4:0",
+        "mock_pruner__base to wire0_4:0",
+        "mock_pruner__base to wire0_4:0",
+        "mock_pruner__base to wire0_4:0"
+      ]
+    },
+    "tree0_25534": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 184.9139862060547,
+      "runs": 1,
+      "clearance_m": [
+        -0.02085360698401928,
+        -0.030068274587392807,
+        -0.03873779997229576,
+        -0.04674650728702545,
+        -0.05243328586220741
+      ],
+      "nearest": [
+        "mock_pruner__base to tree0_BRANCH:11824",
+        "mock_pruner__base to tree0_BRANCH:11824",
+        "mock_pruner__base to tree0_BRANCH:11824",
+        "mock_pruner__base to tree0_BRANCH:11824",
+        "mock_pruner__base to tree0_BRANCH:11824"
+      ]
+    },
+    "tree0_26958": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.1270924061536789,
+        0.12891152501106262,
+        0.13181383907794952,
+        0.13526670634746552,
+        0.13926689326763153
+      ],
+      "nearest": [
+        "mock_pruner__base to tree0_SPUR(non-target):26722",
+        "mock_pruner__base to tree0_SPUR(non-target):26722",
+        "mock_pruner__base to tree0_SPUR(non-target):26722",
+        "mock_pruner__base to tree0_SPUR(non-target):26722",
+        "mock_pruner__base to tree0_SPUR(non-target):26722"
+      ]
+    },
+    "tree0_28375": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.1844388246536255,
+        0.19197100400924683,
+        0.19955451786518097,
+        0.20710346102714539,
+        0.2134724110364914
+      ],
+      "nearest": [
+        "mock_pruner__base to tree0_BRANCH:11884",
+        "mock_pruner__base to tree0_BRANCH:11884",
+        "mock_pruner__base to tree0_BRANCH:11884",
+        "mock_pruner__base to tree0_BRANCH:11884",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):28902"
+      ]
+    },
+    "tree0_28493": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.1845306009054184,
+        0.18404042720794678,
+        0.18365395069122314,
+        0.1837032437324524,
+        0.18366743624210358
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):28902",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):28902",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):28902",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):28902",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):28902"
+      ]
+    },
+    "tree0_28610": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 2,
+      "clearance_m": [
+        0.17224249243736267,
+        0.17283926904201508,
+        0.17406943440437317,
+        0.1758410632610321,
+        0.17823460698127747
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):28902",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):28902",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):28902",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):28902",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):28902"
+      ]
+    },
+    "tree0_29434": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.02947411686182022,
+        0.040926624089479446,
+        0.05590268224477768,
+        0.07098132371902466,
+        0.0824451595544815
+      ],
+      "nearest": [
+        "mock_pruner__base to wire0_6:0",
+        "mock_pruner__base to wire0_6:0",
+        "mock_pruner__base to wire0_6:0",
+        "mock_pruner__base to wire0_6:0",
+        "ur5e__wrist_1_link to tree0_SPUR(non-target):30506"
+      ]
+    },
+    "tree0_29554": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.035689033567905426,
+        0.03913974016904831,
+        0.0390358604490757,
+        0.03866065293550491,
+        0.04091193526983261
+      ],
+      "nearest": [
+        "ur5e__wrist_2_link to tree0_SPUR(non-target):30506",
+        "ur5e__wrist_1_link to tree0_SPUR(non-target):30506",
+        "ur5e__wrist_1_link to tree0_SPUR(non-target):30506",
+        "ur5e__wrist_1_link to tree0_SPUR(non-target):30506",
+        "ur5e__wrist_1_link to tree0_SPUR(non-target):30506"
+      ]
+    },
+    "tree0_29792": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.022018499672412872,
+        0.026774099096655846,
+        0.020249443128705025,
+        0.013263891451060772,
+        0.006236432585865259
+      ],
+      "nearest": [
+        "mock_pruner__base to tree0_BRANCH:12469",
+        "mock_pruner__base to wire0_6:0",
+        "mock_pruner__base to wire0_6:0",
+        "mock_pruner__base to wire0_6:0",
+        "mock_pruner__base to wire0_6:0"
+      ]
+    },
+    "tree0_30866": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 122.00150299072266,
+      "runs": 1,
+      "clearance_m": [
+        -0.0013413447886705399,
+        -0.009964016266167164,
+        -0.0184865053743124,
+        -0.026944175362586975,
+        -0.035315535962581635
+      ],
+      "nearest": [
+        "mock_pruner__base to post1:0",
+        "mock_pruner__base to post1:0",
+        "mock_pruner__base to post1:0",
+        "mock_pruner__base to post1:0",
+        "mock_pruner__base to post1:0"
+      ]
+    },
+    "tree0_3721": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 3,
+      "clearance_m": [
+        0.10071469098329544,
+        0.10257852077484131,
+        0.10400032997131348,
+        0.10230375826358795,
+        0.10171380639076233
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree0_TRUNK:534",
+        "ur5e__upper_arm_link to tree0_TRUNK:534",
+        "mock_pruner__base to tree0_BRANCH:0",
+        "mock_pruner__base to tree0_BRANCH:0",
+        "mock_pruner__base to tree0_BRANCH:0"
+      ]
+    },
+    "tree0_4438": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.06528285890817642,
+        0.06966714560985565,
+        0.07561196386814117,
+        0.08283641934394836,
+        0.08409537374973297
+      ],
+      "nearest": [
+        "mock_pruner__base to tree0_SPUR(non-target):8353",
+        "mock_pruner__base to tree0_SPUR(non-target):8353",
+        "mock_pruner__base to tree0_SPUR(non-target):8353",
+        "mock_pruner__base to tree0_SPUR(non-target):8353",
+        "ur5e__upper_arm_link to tree0_TRUNK:534"
+      ]
+    },
+    "tree0_4852": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 66.99964904785156,
+      "runs": 1,
+      "clearance_m": [
+        -0.015631429851055145,
+        -0.011250979267060757,
+        -0.018726494163274765,
+        -0.024168746545910835,
+        -0.027260025963187218
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree0_TRUNK:711",
+        "ur5e__upper_arm_link to tree0_TRUNK:711",
+        "mock_pruner__base to tree0_TRUNK:474",
+        "mock_pruner__base to tree0_TRUNK:474",
+        "mock_pruner__base to tree0_TRUNK:474"
+      ]
+    },
+    "tree0_5210": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 197.81553649902344,
+      "runs": 1,
+      "clearance_m": [
+        -0.024959780275821686,
+        -0.0381728932261467,
+        -0.03877338394522667,
+        -0.03884671628475189,
+        -0.03001253679394722
+      ],
+      "nearest": [
+        "ur5e__wrist_1_link to tree0_BRANCH:2721",
+        "ur5e__wrist_1_link to tree0_BRANCH:2721",
+        "ur5e__wrist_1_link to tree0_BRANCH:2721",
+        "ur5e__wrist_1_link to tree0_BRANCH:2721",
+        "ur5e__wrist_1_link to tree0_BRANCH:2721"
+      ]
+    },
+    "tree0_530": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 16,
+      "clearance_m": [
+        0.12154664099216461,
+        0.1402771770954132,
+        0.1600612848997116,
+        0.17212219536304474,
+        0.17359240353107452
+      ],
+      "nearest": [
+        "ur5e__wrist_1_link to wire0_1:0",
+        "ur5e__wrist_1_link to wire0_1:0",
+        "mock_pruner__base to tree0_SPUR(non-target):1418",
+        "ur5e__wrist_1_link to tree0_SPUR(non-target):1656",
+        "ur5e__wrist_1_link to tree0_SPUR(non-target):1656"
+      ]
+    },
+    "tree0_590": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 7,
+      "clearance_m": [
+        0.14934349060058594,
+        0.1683577597141266,
+        0.18178099393844604,
+        0.18530505895614624,
+        0.17855702340602875
+      ],
+      "nearest": [
+        "ur5e__wrist_1_link to wire0_1:0",
+        "ur5e__wrist_1_link to wire0_1:0",
+        "mock_pruner__base to tree0_BRANCH:0",
+        "mock_pruner__base to wire0_0:0",
+        "mock_pruner__base to wire0_0:0"
+      ]
+    },
+    "tree0_5978": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.040657464414834976,
+        0.0425972156226635,
+        0.03706773743033409,
+        0.017431454733014107,
+        0.0070091052912175655
+      ],
+      "nearest": [
+        "mock_pruner__base to tree0_BRANCH:1462",
+        "mock_pruner__base to tree0_BRANCH:1462",
+        "ur5e__wrist_2_link to tree0_SPUR(non-target):4971",
+        "ur5e__wrist_2_link to tree0_SPUR(non-target):4971",
+        "ur5e__wrist_2_link to tree0_SPUR(non-target):4971"
+      ]
+    },
+    "tree0_6098": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.06426303833723068,
+        0.061088260263204575,
+        0.05937957391142845,
+        0.058258261531591415,
+        0.057587917894124985
+      ],
+      "nearest": [
+        "mock_pruner__base to tree0_SPUR(non-target):5738",
+        "mock_pruner__base to tree0_SPUR(non-target):5738",
+        "mock_pruner__base to tree0_SPUR(non-target):5738",
+        "mock_pruner__base to tree0_SPUR(non-target):5738",
+        "mock_pruner__base to tree0_SPUR(non-target):5738"
+      ]
+    },
+    "tree0_6216": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        -0.005606022663414478,
+        -0.0070821018889546394,
+        -0.007054207380861044,
+        -0.007007688749581575,
+        0.00101445522159338
+      ],
+      "nearest": [
+        "mock_pruner__base to tree0_SPUR(non-target):5738",
+        "mock_pruner__base to tree0_SPUR(non-target):5738",
+        "mock_pruner__base to tree0_SPUR(non-target):5738",
+        "mock_pruner__base to tree0_SPUR(non-target):5738",
+        "mock_pruner__base to tree0_SPUR(non-target):5738"
+      ]
+    },
+    "tree0_6813": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.07279236614704132,
+        0.08492565900087357,
+        0.0976911187171936,
+        0.10733924806118011,
+        0.12023454159498215
+      ],
+      "nearest": [
+        "mock_pruner__base to tree0_SPUR(non-target):6514",
+        "mock_pruner__base to tree0_SPUR(non-target):6514",
+        "mock_pruner__base to tree0_SPUR(non-target):6514",
+        "ur5e__wrist_1_link to tree0_SPUR(non-target):6038",
+        "ur5e__wrist_1_link to tree0_SPUR(non-target):6038"
+      ]
+    },
+    "tree0_7049": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.15978245437145233,
+        0.16345398128032684,
+        0.16530591249465942,
+        0.1651909500360489,
+        0.16524022817611694
+      ],
+      "nearest": [
+        "ur5e__wrist_1_link to tree0_BRANCH:2013",
+        "ur5e__wrist_1_link to tree0_SPUR(non-target):5738",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):6693",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):6693",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):6693"
+      ]
+    },
+    "tree0_7227": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.11382406949996948,
+        0.12421909719705582,
+        0.1201760321855545,
+        0.11807873100042343,
+        0.11667381227016449
+      ],
+      "nearest": [
+        "mock_pruner__base to tree0_SPUR(non-target):6514",
+        "mock_pruner__base to tree0_SPUR(non-target):7049",
+        "mock_pruner__base to tree0_SPUR(non-target):7049",
+        "mock_pruner__base to tree0_SPUR(non-target):7049",
+        "mock_pruner__base to tree0_SPUR(non-target):7049"
+      ]
+    },
+    "tree0_7524": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 7,
+      "clearance_m": [
+        0.05001746490597725,
+        0.05521060526371002,
+        0.0461161844432354,
+        0.036551687866449356,
+        0.02991788275539875
+      ],
+      "nearest": [
+        "ur5e__wrist_1_link to tree0_BRANCH:2073",
+        "mock_pruner__base to tree0_SPUR(non-target):7049",
+        "mock_pruner__base to tree0_SPUR(non-target):7049",
+        "mock_pruner__base to tree0_SPUR(non-target):7049",
+        "mock_pruner__base to tree0_SPUR(non-target):7049"
+      ]
+    },
+    "tree0_7644": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.2268194556236267,
+        0.23324689269065857,
+        0.24010124802589417,
+        0.24734093248844147,
+        0.2548668682575226
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):11074",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):11074",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):11074",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):11074",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):11074"
+      ]
+    },
+    "tree0_7760": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.2559763491153717,
+        0.26539725065231323,
+        0.27507930994033813,
+        0.28205302357673645,
+        0.2852015197277069
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):11074",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):11074",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):11074",
+        "mock_pruner__base to tree0_SPUR(non-target):8353",
+        "mock_pruner__base to tree0_SPUR(non-target):8353"
+      ]
+    },
+    "tree0_8175": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 2,
+      "clearance_m": [
+        0.14847905933856964,
+        0.16086772084236145,
+        0.17337919771671295,
+        0.1860610842704773,
+        0.19883199036121368
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):11906",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):11906",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):11906",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):11906",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):11906"
+      ]
+    },
+    "tree0_8235": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 8,
+      "clearance_m": [
+        0.10552428662776947,
+        0.11791722476482391,
+        0.1303381770849228,
+        0.1428847759962082,
+        0.15548256039619446
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):11906",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):11906",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):11906",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):11906",
+        "ur5e__upper_arm_link to tree0_SPUR(non-target):11906"
+      ]
+    },
+    "tree0_8353": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 8,
+      "clearance_m": [
+        0.21673107147216797,
+        0.2250765562057495,
+        0.23476268351078033,
+        0.2455579936504364,
+        0.2572692334651947
+      ],
+      "nearest": [
+        "mock_pruner__base to wire0_1:0",
+        "mock_pruner__base to wire0_1:0",
+        "mock_pruner__base to wire0_1:0",
+        "mock_pruner__base to wire0_1:0",
+        "mock_pruner__base to wire0_1:0"
+      ]
+    },
+    "tree0_8532": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.1591956466436386,
+        0.15843693912029266,
+        0.15787571668624878,
+        0.15948157012462616,
+        0.16156317293643951
+      ],
+      "nearest": [
+        "ur5e__wrist_1_link to tree0_SPUR(non-target):9529",
+        "mock_pruner__base to wire0_1:0",
+        "mock_pruner__base to wire0_1:0",
+        "mock_pruner__base to wire0_1:0",
+        "mock_pruner__base to wire0_1:0"
+      ]
+    },
+    "tree0_9649": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.012375736609101295,
+        0.033631909638643265,
+        0.05053899437189102,
+        0.04847449064254761,
+        0.041537653654813766
+      ],
+      "nearest": [
+        "ur5e__wrist_1_link to wire0_2:0",
+        "ur5e__wrist_1_link to wire0_2:0",
+        "ur5e__forearm_link to tree0_SPUR(non-target):13926",
+        "mock_pruner__base to tree0_SPUR(non-target):10419",
+        "mock_pruner__base to tree0_SPUR(non-target):10419"
+      ]
+    },
+    "tree1_1012": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 1516176.75,
+      "runs": 1,
+      "clearance_m": [
+        -0.029798297211527824,
+        -0.03145512938499451,
+        -0.032117027789354324,
+        -0.03307058662176132,
+        -0.03474219888448715
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree0_BRANCH:1462",
+        "ur5e__upper_arm_link to tree0_BRANCH:1462",
+        "ur5e__upper_arm_link to tree0_BRANCH:1462",
+        "ur5e__upper_arm_link to tree0_BRANCH:1462",
+        "ur5e__upper_arm_link to tree0_BRANCH:1462"
+      ]
+    },
+    "tree1_10557": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 16184023040.0,
+      "runs": 1,
+      "clearance_m": [
+        -0.027477605268359184,
+        -0.024056190624833107,
+        -0.019380206242203712,
+        -0.014678442850708961,
+        -0.012941009365022182
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_SPUR(non-target):9666",
+        "mock_pruner__base to tree1_SPUR(non-target):9666",
+        "mock_pruner__base to tree1_SPUR(non-target):9666",
+        "mock_pruner__base to tree1_SPUR(non-target):9666",
+        "ur5e__shoulder_link to tree0_SPUR:6098"
+      ]
+    },
+    "tree1_10737": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        -0.018883882090449333,
+        -0.005911295767873526,
+        0.0006868878263048828,
+        0.0006868878263048828,
+        0.0006868878263048828
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_BRANCH:3558",
+        "mock_pruner__base to tree1_BRANCH:3558",
+        "ur5e__base_link_inertia to tree0_BRANCH:2192",
+        "ur5e__base_link_inertia to tree0_BRANCH:2192",
+        "ur5e__base_link_inertia to tree0_BRANCH:2192"
+      ]
+    },
+    "tree1_11094": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        -0.0006466521881520748,
+        -0.0006468176725320518,
+        -0.0006469828658737242,
+        -0.0006471482920460403,
+        -0.0006473137182183564
+      ],
+      "nearest": [
+        "ur5e__shoulder_link to tree0_SPUR:6514",
+        "ur5e__shoulder_link to tree0_SPUR:6514",
+        "ur5e__shoulder_link to tree0_SPUR:6514",
+        "ur5e__shoulder_link to tree0_SPUR:6514",
+        "ur5e__shoulder_link to tree0_SPUR:6514"
+      ]
+    },
+    "tree1_11688": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 15282156.0,
+      "runs": 1,
+      "clearance_m": [
+        -0.014879429712891579,
+        -0.014800608158111572,
+        -0.014782518148422241,
+        -0.014765468426048756,
+        -0.019467152655124664
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree0_BRANCH:2721",
+        "ur5e__upper_arm_link to tree0_BRANCH:2721",
+        "ur5e__upper_arm_link to tree0_BRANCH:2721",
+        "ur5e__upper_arm_link to tree0_BRANCH:2721",
+        "ur5e__upper_arm_link to tree0_SPUR:8822"
+      ]
+    },
+    "tree1_11748": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 26656486.0,
+      "runs": 1,
+      "clearance_m": [
+        -0.03374901041388512,
+        -0.033759236335754395,
+        -0.03377019986510277,
+        -0.03593285009264946,
+        -0.033739104866981506
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree0_SPUR:8413",
+        "ur5e__upper_arm_link to tree0_SPUR:8413",
+        "ur5e__upper_arm_link to tree0_SPUR:8413",
+        "ur5e__upper_arm_link to tree0_SPUR:8650",
+        "ur5e__upper_arm_link to tree0_SPUR:8413"
+      ]
+    },
+    "tree1_1189": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 8722.953125,
+      "runs": 1,
+      "clearance_m": [
+        -0.02974948100745678,
+        -0.03046528622508049,
+        -0.0309023205190897,
+        -0.03185128793120384,
+        -0.032039154320955276
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree0_BRANCH:1462",
+        "ur5e__upper_arm_link to tree0_BRANCH:1462",
+        "ur5e__upper_arm_link to tree0_BRANCH:1462",
+        "ur5e__upper_arm_link to tree0_BRANCH:1462",
+        "ur5e__upper_arm_link to tree0_BRANCH:1462"
+      ]
+    },
+    "tree1_12164": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 26266460.0,
+      "runs": 1,
+      "clearance_m": [
+        -0.04669136181473732,
+        -0.04730277881026268,
+        -0.04752129316329956,
+        -0.04775090143084526,
+        -0.04821302741765976
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree0_BRANCH:2721",
+        "ur5e__upper_arm_link to tree0_BRANCH:2721",
+        "ur5e__upper_arm_link to tree0_BRANCH:2721",
+        "ur5e__upper_arm_link to tree0_BRANCH:2721",
+        "ur5e__upper_arm_link to tree0_BRANCH:2721"
+      ]
+    },
+    "tree1_12284": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.020094947889447212,
+        0.02009453810751438,
+        0.020094478502869606,
+        0.020095085725188255,
+        0.02009461633861065
+      ],
+      "nearest": [
+        "ur5e__shoulder_link to wire0_2:0",
+        "ur5e__shoulder_link to wire0_2:0",
+        "ur5e__shoulder_link to wire0_2:0",
+        "ur5e__shoulder_link to wire0_2:0",
+        "ur5e__shoulder_link to wire0_2:0"
+      ]
+    },
+    "tree1_1353": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 645735.25,
+      "runs": 1,
+      "clearance_m": [
+        -0.042761120945215225,
+        -0.04454846680164337,
+        -0.04574725776910782,
+        -0.04759083315730095,
+        -0.0492248460650444
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree0_BRANCH:1462",
+        "ur5e__upper_arm_link to tree0_BRANCH:1462",
+        "ur5e__upper_arm_link to tree0_BRANCH:1462",
+        "ur5e__upper_arm_link to tree0_BRANCH:1462",
+        "ur5e__upper_arm_link to tree0_BRANCH:1462"
+      ]
+    },
+    "tree1_13820": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 317.8304443359375,
+      "runs": 1,
+      "clearance_m": [
+        -0.04298204928636551,
+        -0.04053462669253349,
+        -0.037988997995853424,
+        -0.0348808653652668,
+        -0.03229069337248802
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree0_BRANCH:3418",
+        "ur5e__upper_arm_link to tree0_BRANCH:3418",
+        "ur5e__upper_arm_link to tree0_BRANCH:3418",
+        "ur5e__upper_arm_link to tree0_BRANCH:3418",
+        "ur5e__upper_arm_link to tree0_BRANCH:3418"
+      ]
+    },
+    "tree1_14414": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 2229.685546875,
+      "runs": 1,
+      "clearance_m": [
+        -0.031000465154647827,
+        -0.031000465154647827,
+        -0.031000465154647827,
+        -0.031000465154647827,
+        -0.031000465154647827
+      ],
+      "nearest": [
+        "ur5e__base_link_inertia to tree0_SPUR:10778",
+        "ur5e__base_link_inertia to tree0_SPUR:10778",
+        "ur5e__base_link_inertia to tree0_SPUR:10778",
+        "ur5e__base_link_inertia to tree0_SPUR:10778",
+        "ur5e__base_link_inertia to tree0_SPUR:10778"
+      ]
+    },
+    "tree1_14474": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 1039149.0,
+      "runs": 1,
+      "clearance_m": [
+        -0.049698710441589355,
+        -0.05014792084693909,
+        -0.05060557648539543,
+        -0.05107123777270317,
+        -0.051544468849897385
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree0_BRANCH:3770",
+        "ur5e__upper_arm_link to tree0_BRANCH:3770",
+        "ur5e__upper_arm_link to tree0_BRANCH:3770",
+        "ur5e__upper_arm_link to tree0_BRANCH:3770",
+        "ur5e__upper_arm_link to tree0_BRANCH:3770"
+      ]
+    },
+    "tree1_14884": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 12,
+      "clearance_m": [
+        0.06567207723855972,
+        0.06567206233739853,
+        0.06567240506410599,
+        0.06567253172397614,
+        0.06567265093326569
+      ],
+      "nearest": [
+        "ur5e__shoulder_link to wire0_2:0",
+        "ur5e__shoulder_link to wire0_2:0",
+        "ur5e__shoulder_link to wire0_2:0",
+        "ur5e__shoulder_link to wire0_2:0",
+        "ur5e__shoulder_link to wire0_2:0"
+      ]
+    },
+    "tree1_14944": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 51,
+      "clearance_m": [
+        0.06639964133501053,
+        0.06639984250068665,
+        0.06639975309371948,
+        0.06639990210533142,
+        0.06640003621578217
+      ],
+      "nearest": [
+        "ur5e__shoulder_link to wire0_2:0",
+        "ur5e__shoulder_link to wire0_2:0",
+        "ur5e__shoulder_link to wire0_2:0",
+        "ur5e__shoulder_link to wire0_2:0",
+        "ur5e__shoulder_link to wire0_2:0"
+      ]
+    },
+    "tree1_15004": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 26,
+      "clearance_m": [
+        0.07514337450265884,
+        0.07514345645904541,
+        0.07514351606369019,
+        0.07514400780200958,
+        0.07514385879039764
+      ],
+      "nearest": [
+        "ur5e__shoulder_link to wire0_2:0",
+        "ur5e__shoulder_link to wire0_2:0",
+        "ur5e__shoulder_link to wire0_2:0",
+        "ur5e__shoulder_link to wire0_2:0",
+        "ur5e__shoulder_link to wire0_2:0"
+      ]
+    },
+    "tree1_15184": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.06537088751792908,
+        0.06591597944498062,
+        0.0659613087773323,
+        0.06668879836797714,
+        0.06839855015277863
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_SPUR(non-target):15659",
+        "mock_pruner__base to tree1_SPUR(non-target):15659",
+        "mock_pruner__base to tree1_SPUR(non-target):15659",
+        "mock_pruner__base to tree1_SPUR(non-target):15659",
+        "mock_pruner__base to tree1_SPUR(non-target):15659"
+      ]
+    },
+    "tree1_15419": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.0912039652466774,
+        0.08552881330251694,
+        0.08059413731098175,
+        0.07717306911945343,
+        0.07484643161296844
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_SPUR(non-target):15659",
+        "mock_pruner__base to tree1_SPUR(non-target):15659",
+        "mock_pruner__base to tree1_SPUR(non-target):15659",
+        "mock_pruner__base to tree1_SPUR(non-target):15659",
+        "mock_pruner__base to tree1_SPUR(non-target):15659"
+      ]
+    },
+    "tree1_15599": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.11472048610448837,
+        0.11472071707248688,
+        0.11472084373235703,
+        0.11472143977880478,
+        0.11472130566835403
+      ],
+      "nearest": [
+        "ur5e__shoulder_link to wire0_3:0",
+        "ur5e__shoulder_link to wire0_3:0",
+        "ur5e__shoulder_link to wire0_3:0",
+        "ur5e__shoulder_link to wire0_3:0",
+        "ur5e__shoulder_link to wire0_3:0"
+      ]
+    },
+    "tree1_17066": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 357.61083984375,
+      "runs": 1,
+      "clearance_m": [
+        -0.038138050585985184,
+        -0.03830801323056221,
+        -0.038462329655885696,
+        -0.038581278175115585,
+        -0.038649749010801315
+      ],
+      "nearest": [
+        "ur5e__wrist_2_link to tree1_TRUNK:0",
+        "ur5e__wrist_2_link to tree1_TRUNK:0",
+        "ur5e__wrist_2_link to tree1_TRUNK:0",
+        "ur5e__wrist_2_link to tree1_TRUNK:0",
+        "ur5e__wrist_2_link to tree1_TRUNK:0"
+      ]
+    },
+    "tree1_17605": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.0257238931953907,
+        0.017772126942873,
+        0.013214458711445332,
+        0.015090462751686573,
+        0.025365982204675674
+      ],
+      "nearest": [
+        "mock_pruner__base to wire1_2:0",
+        "mock_pruner__base to wire1_2:0",
+        "mock_pruner__base to wire1_2:0",
+        "mock_pruner__base to wire1_2:0",
+        "mock_pruner__base to wire1_2:0"
+      ]
+    },
+    "tree1_17723": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.03436434641480446,
+        0.023320507258176804,
+        0.014547699131071568,
+        0.007813987322151661,
+        0.00042693797149695456
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_BRANCH:3084",
+        "mock_pruner__base to tree1_BRANCH:3084",
+        "mock_pruner__base to tree1_BRANCH:3084",
+        "mock_pruner__base to tree1_SPUR(non-target):9134",
+        "mock_pruner__base to tree1_SPUR(non-target):9134"
+      ]
+    },
+    "tree1_18143": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 4,
+      "clearance_m": [
+        0.08441910147666931,
+        0.07649213820695877,
+        0.0710943192243576,
+        0.06716295331716537,
+        0.05811476334929466
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_BRANCH:6168",
+        "mock_pruner__base to tree1_BRANCH:6168",
+        "mock_pruner__base to tree1_BRANCH:6168",
+        "mock_pruner__base to tree1_BRANCH:6108",
+        "mock_pruner__base to tree1_SPUR(non-target):17843"
+      ]
+    },
+    "tree1_18562": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        -0.03662828728556633,
+        -0.04116077721118927,
+        -0.026807665824890137,
+        -0.012216527946293354,
+        0.0022661983966827393
+      ],
+      "nearest": [
+        "mock_pruner__base to wire1_2:0",
+        "mock_pruner__base to wire1_2:0",
+        "mock_pruner__base to wire1_2:0",
+        "mock_pruner__base to wire1_2:0",
+        "mock_pruner__base to wire1_2:0"
+      ]
+    },
+    "tree1_19145": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 60.55413818359375,
+      "runs": 8,
+      "clearance_m": [
+        0.03117378242313862,
+        0.01754848286509514,
+        0.004619278945028782,
+        -0.00872720405459404,
+        -0.022469379007816315
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_SPUR(non-target):18442",
+        "mock_pruner__base to tree1_SPUR(non-target):18442",
+        "mock_pruner__base to tree1_SPUR(non-target):18442",
+        "mock_pruner__base to tree1_SPUR(non-target):18442",
+        "mock_pruner__base to tree1_SPUR(non-target):18442"
+      ]
+    },
+    "tree1_19264": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 9,
+      "clearance_m": [
+        0.0189357977360487,
+        0.03411509469151497,
+        0.0491550974547863,
+        0.03809089586138725,
+        0.017913807183504105
+      ],
+      "nearest": [
+        "mock_pruner__base to wire1_3:0",
+        "mock_pruner__base to wire1_3:0",
+        "mock_pruner__base to wire1_3:0",
+        "rotation_correction_plate__body to tree1_SPUR(non-target):18442",
+        "rotation_correction_plate__body to tree1_SPUR(non-target):18442"
+      ]
+    },
+    "tree1_19384": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 8,
+      "clearance_m": [
+        0.034531235694885254,
+        0.03453148901462555,
+        0.034531738609075546,
+        0.03453198820352554,
+        0.03453223779797554
+      ],
+      "nearest": [
+        "ur5e__shoulder_link to tree0_SPUR:17251",
+        "ur5e__shoulder_link to tree0_SPUR:17251",
+        "ur5e__shoulder_link to tree0_SPUR:17251",
+        "ur5e__shoulder_link to tree0_SPUR:17251",
+        "ur5e__shoulder_link to tree0_SPUR:17251"
+      ]
+    },
+    "tree1_19444": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 14,
+      "clearance_m": [
+        0.06108032912015915,
+        0.06108042597770691,
+        0.06108051910996437,
+        0.06108061969280243,
+        0.05801263079047203
+      ],
+      "nearest": [
+        "ur5e__shoulder_link to tree0_SPUR:17251",
+        "ur5e__shoulder_link to tree0_SPUR:17251",
+        "ur5e__shoulder_link to tree0_SPUR:17251",
+        "ur5e__shoulder_link to tree0_SPUR:17251",
+        "mock_pruner__base to wire1_2:0"
+      ]
+    },
+    "tree1_19504": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.029613152146339417,
+        0.04069708287715912,
+        0.052935365587472916,
+        0.06014495715498924,
+        0.06127960607409477
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_SPUR(non-target):18323",
+        "mock_pruner__base to tree1_SPUR(non-target):18323",
+        "mock_pruner__base to tree1_SPUR(non-target):18323",
+        "mock_pruner__base to tree1_BRANCH:6348",
+        "mock_pruner__base to wire1_2:0"
+      ]
+    },
+    "tree1_19740": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.11801706999540329,
+        0.11805570870637894,
+        0.117515429854393,
+        0.11645739525556564,
+        0.1148872897028923
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_TRUNK:0",
+        "mock_pruner__base to tree1_TRUNK:0",
+        "mock_pruner__base to tree1_TRUNK:0",
+        "mock_pruner__base to tree1_TRUNK:0",
+        "mock_pruner__base to tree1_TRUNK:0"
+      ]
+    },
+    "tree1_20099": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 187.1677703857422,
+      "runs": 1,
+      "clearance_m": [
+        -0.022121189162135124,
+        -0.03264288231730461,
+        -0.04280669614672661,
+        -0.04612959176301956,
+        -0.046330805867910385
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_BRANCH:8091",
+        "mock_pruner__base to tree1_BRANCH:8091",
+        "mock_pruner__base to tree1_BRANCH:8091",
+        "mock_pruner__base to tree1_BRANCH:8091",
+        "mock_pruner__base to tree1_BRANCH:8091"
+      ]
+    },
+    "tree1_20518": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 146.6085205078125,
+      "runs": 1,
+      "clearance_m": [
+        -0.003364541567862034,
+        -0.007386952638626099,
+        -0.016935773193836212,
+        -0.037235941737890244,
+        -0.039668142795562744
+      ],
+      "nearest": [
+        "ur5e__wrist_2_link to tree1_SPUR(non-target):23531",
+        "ur5e__wrist_1_link to tree1_BRANCH:8374",
+        "ur5e__wrist_1_link to tree1_BRANCH:8374",
+        "ur5e__forearm_link to tree1_BRANCH:8374",
+        "ur5e__forearm_link to tree1_BRANCH:8374"
+      ]
+    },
+    "tree1_2065": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 208466.375,
+      "runs": 1,
+      "clearance_m": [
+        -0.0589509978890419,
+        -0.0591062568128109,
+        -0.05946065112948418,
+        -0.05934703350067139,
+        -0.058913808315992355
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree0_SPUR:5330",
+        "ur5e__upper_arm_link to tree0_SPUR:5330",
+        "ur5e__upper_arm_link to tree0_SPUR:5330",
+        "ur5e__upper_arm_link to tree0_SPUR:5330",
+        "ur5e__upper_arm_link to tree0_SPUR:5330"
+      ]
+    },
+    "tree1_20698": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.04357510060071945,
+        0.04670025035738945,
+        0.057741597294807434,
+        0.07278292626142502,
+        0.06923135370016098
+      ],
+      "nearest": [
+        "ur5e__wrist_1_link to tree1_SPUR(non-target):23531",
+        "ur5e__wrist_1_link to tree1_SPUR(non-target):23531",
+        "ur5e__wrist_1_link to tree1_SPUR(non-target):23531",
+        "ur5e__wrist_2_link to tree1_SPUR(non-target):19564",
+        "ur5e__wrist_2_link to tree1_SPUR(non-target):19564"
+      ]
+    },
+    "tree1_20995": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.08319111168384552,
+        0.08360805362462997,
+        0.08590339124202728,
+        0.09309812635183334,
+        0.1056213304400444
+      ],
+      "nearest": [
+        "ur5e__wrist_1_link to tree1_SPUR(non-target):23531",
+        "ur5e__wrist_1_link to tree1_SPUR(non-target):23531",
+        "ur5e__wrist_1_link to tree1_SPUR(non-target):23531",
+        "ur5e__wrist_1_link to tree1_SPUR(non-target):23531",
+        "ur5e__wrist_1_link to tree1_SPUR(non-target):23531"
+      ]
+    },
+    "tree1_21115": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.19420629739761353,
+        0.19352693855762482,
+        0.1947372406721115,
+        0.19681516289710999,
+        0.2016221582889557
+      ],
+      "nearest": [
+        "ur5e__wrist_1_link to tree1_SPUR(non-target):23531",
+        "ur5e__wrist_1_link to tree1_SPUR(non-target):23531",
+        "ur5e__wrist_1_link to tree1_SPUR(non-target):23531",
+        "ur5e__wrist_1_link to tree1_SPUR(non-target):23531",
+        "ur5e__wrist_1_link to tree1_SPUR(non-target):23531"
+      ]
+    },
+    "tree1_21588": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.11104143410921097,
+        0.10728555917739868,
+        0.10367905348539352,
+        0.1035199910402298,
+        0.10538120567798615
+      ],
+      "nearest": [
+        "ur5e__wrist_2_link to tree1_SPUR(non-target):23531",
+        "mock_pruner__base to tree1_BRANCH:7202",
+        "mock_pruner__base to tree1_BRANCH:7202",
+        "mock_pruner__base to tree1_BRANCH:7202",
+        "ur5e__wrist_2_link to tree1_SPUR(non-target):19800"
+      ]
+    },
+    "tree1_21648": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.09878254681825638,
+        0.10072457045316696,
+        0.10491403937339783,
+        0.10249953716993332,
+        0.09936775267124176
+      ],
+      "nearest": [
+        "ur5e__wrist_2_link to tree1_SPUR(non-target):23531",
+        "ur5e__wrist_2_link to tree1_SPUR(non-target):23531",
+        "ur5e__wrist_2_link to tree1_SPUR(non-target):23531",
+        "ur5e__forearm_link to tree1_SPUR(non-target):23531",
+        "ur5e__forearm_link to tree1_SPUR(non-target):23531"
+      ]
+    },
+    "tree1_21766": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 158.2730255126953,
+      "runs": 1,
+      "clearance_m": [
+        0.0027721524238586426,
+        -0.011599267832934856,
+        -0.019851021468639374,
+        -0.021586859598755836,
+        -0.018030360341072083
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_SPUR(non-target):20995",
+        "mock_pruner__base to tree1_SPUR(non-target):20995",
+        "mock_pruner__base to tree1_SPUR(non-target):20995",
+        "mock_pruner__base to tree1_SPUR(non-target):20995",
+        "mock_pruner__base to tree1_SPUR(non-target):20995"
+      ]
+    },
+    "tree1_22182": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.06094687804579735,
+        0.06553672254085541,
+        0.06565722823143005,
+        0.0657263696193695,
+        0.0657421201467514
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_SPUR(non-target):20758",
+        "ur5e__upper_arm_link to tree1_SPUR(non-target):21234",
+        "ur5e__upper_arm_link to tree1_SPUR(non-target):21234",
+        "ur5e__upper_arm_link to tree1_SPUR(non-target):21234",
+        "ur5e__upper_arm_link to tree1_SPUR(non-target):21234"
+      ]
+    },
+    "tree1_22242": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.09273151308298111,
+        0.08514859527349472,
+        0.07945526391267776,
+        0.07533107697963715,
+        0.07256977260112762
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_SPUR(non-target):16417",
+        "mock_pruner__base to tree1_SPUR(non-target):16417",
+        "mock_pruner__base to tree1_SPUR(non-target):16417",
+        "mock_pruner__base to tree1_SPUR(non-target):16417",
+        "mock_pruner__base to tree1_SPUR(non-target):16417"
+      ]
+    },
+    "tree1_2243": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 3607312.0,
+      "runs": 1,
+      "clearance_m": [
+        -0.05418938770890236,
+        -0.05244428664445877,
+        -0.04874679446220398,
+        -0.17840208113193512,
+        -0.022588597610592842
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_BRANCH:527",
+        "mock_pruner__base to tree1_BRANCH:527",
+        "mock_pruner__base to tree1_BRANCH:527",
+        "ur5e__forearm_link to tree0_BRANCH:1462",
+        "mock_pruner__base to tree1_BRANCH:527"
+      ]
+    },
+    "tree1_22885": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 186.9540557861328,
+      "runs": 1,
+      "clearance_m": [
+        -0.03276311606168747,
+        -0.03151301294565201,
+        -0.041971608996391296,
+        -0.048302050679922104,
+        -0.04254525527358055
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_SPUR(non-target):22242",
+        "mock_pruner__base to wire1_3:0",
+        "mock_pruner__base to wire1_3:0",
+        "mock_pruner__base to wire1_3:0",
+        "mock_pruner__base to wire1_3:0"
+      ]
+    },
+    "tree1_25008": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 19.67353057861328,
+      "runs": 1,
+      "clearance_m": [
+        -0.015879247337579727,
+        -0.014942469075322151,
+        -0.013724219053983688,
+        -0.012492595240473747,
+        -0.011304337531328201
+      ],
+      "nearest": [
+        "ur5e__forearm_link to tree1_TRUNK:0",
+        "ur5e__forearm_link to tree1_TRUNK:0",
+        "ur5e__forearm_link to tree1_TRUNK:0",
+        "ur5e__forearm_link to tree1_TRUNK:0",
+        "ur5e__forearm_link to tree1_TRUNK:0"
+      ]
+    },
+    "tree1_25592": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 63.882598876953125,
+      "runs": 1,
+      "clearance_m": [
+        0.046290501952171326,
+        0.027670470997691154,
+        0.009840806946158409,
+        0.0009216759353876114,
+        0.0007754466496407986
+      ],
+      "nearest": [
+        "mock_pruner__base to wire1_4:0",
+        "mock_pruner__base to wire1_4:0",
+        "mock_pruner__base to wire1_4:0",
+        "mock_pruner__base to wire1_4:0",
+        "mock_pruner__base to wire1_4:0"
+      ]
+    },
+    "tree1_25652": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 53.65464401245117,
+      "runs": 1,
+      "clearance_m": [
+        0.027924219146370888,
+        0.019954998046159744,
+        0.005612477194517851,
+        -0.002346001798287034,
+        0.0014307022793218493
+      ],
+      "nearest": [
+        "ur5e__wrist_1_link to tree1_SPUR(non-target):31232",
+        "ur5e__wrist_2_link to tree1_BRANCH:8434",
+        "ur5e__wrist_2_link to tree1_BRANCH:8434",
+        "ur5e__wrist_2_link to tree1_BRANCH:8434",
+        "mock_pruner__base to wire1_4:0"
+      ]
+    },
+    "tree1_26307": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.07991044968366623,
+        0.07278023660182953,
+        0.06575394421815872,
+        0.05893166735768318,
+        0.05212094262242317
+      ],
+      "nearest": [
+        "mock_pruner__base to wire1_4:0",
+        "mock_pruner__base to wire1_4:0",
+        "mock_pruner__base to wire1_4:0",
+        "mock_pruner__base to wire1_4:0",
+        "mock_pruner__base to wire1_4:0"
+      ]
+    },
+    "tree1_26425": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.14913716912269592,
+        0.14175495505332947,
+        0.1341753900051117,
+        0.12732277810573578,
+        0.11696801334619522
+      ],
+      "nearest": [
+        "mock_pruner__base to wire1_4:0",
+        "mock_pruner__base to wire1_4:0",
+        "mock_pruner__base to wire1_4:0",
+        "mock_pruner__base to wire1_4:0",
+        "ur5e__wrist_2_link to tree1_SPUR(non-target):21234"
+      ]
+    },
+    "tree1_26545": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 181.4652557373047,
+      "runs": 1,
+      "clearance_m": [
+        -0.023865921422839165,
+        -0.030635636299848557,
+        -0.03736738860607147,
+        -0.036405812948942184,
+        -0.0219962690025568
+      ],
+      "nearest": [
+        "mock_pruner__base to wire1_4:0",
+        "mock_pruner__base to wire1_4:0",
+        "mock_pruner__base to wire1_4:0",
+        "mock_pruner__base to wire1_4:0",
+        "mock_pruner__base to wire1_4:0"
+      ]
+    },
+    "tree1_26845": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.2195654809474945,
+        0.21480828523635864,
+        0.21103033423423767,
+        0.20846223831176758,
+        0.20722895860671997
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_SPUR(non-target):27183",
+        "mock_pruner__base to tree1_SPUR(non-target):27183",
+        "mock_pruner__base to tree1_SPUR(non-target):27183",
+        "mock_pruner__base to tree1_SPUR(non-target):27183",
+        "mock_pruner__base to tree1_SPUR(non-target):27183"
+      ]
+    },
+    "tree1_27123": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.2573237121105194,
+        0.252720445394516,
+        0.2484765499830246,
+        0.24454568326473236,
+        0.24058693647384644
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_SPUR(non-target):27183",
+        "mock_pruner__base to tree1_SPUR(non-target):27183",
+        "mock_pruner__base to tree1_SPUR(non-target):27183",
+        "mock_pruner__base to tree1_SPUR(non-target):27183",
+        "mock_pruner__base to tree1_SPUR(non-target):27183"
+      ]
+    },
+    "tree1_27362": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.24562077224254608,
+        0.23894688487052917,
+        0.23392502963542938,
+        0.23063141107559204,
+        0.2290603518486023
+      ],
+      "nearest": [
+        "mock_pruner__base to wire1_5:0",
+        "mock_pruner__base to wire1_5:0",
+        "mock_pruner__base to wire1_5:0",
+        "mock_pruner__base to wire1_5:0",
+        "mock_pruner__base to wire1_5:0"
+      ]
+    },
+    "tree1_2781": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 63.06705856323242,
+      "runs": 1,
+      "clearance_m": [
+        0.017093291506171227,
+        0.006663612090051174,
+        -0.0013863628264516592,
+        -0.009026682935655117,
+        -0.016984092071652412
+      ],
+      "nearest": [
+        "ur5e__forearm_link to tree0_SPUR:5798",
+        "mock_pruner__base to tree1_BRANCH:706",
+        "mock_pruner__base to tree1_BRANCH:766",
+        "mock_pruner__base to tree1_BRANCH:766",
+        "mock_pruner__base to tree1_BRANCH:766"
+      ]
+    },
+    "tree1_27838": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        -0.011357749812304974,
+        -0.002883424749597907,
+        0.005911044776439667,
+        0.015624693594872952,
+        0.026990696787834167
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_SPUR(non-target):29213",
+        "mock_pruner__base to tree1_SPUR(non-target):29213",
+        "mock_pruner__base to tree1_SPUR(non-target):29213",
+        "mock_pruner__base to tree1_SPUR(non-target):29213",
+        "mock_pruner__base to tree1_SPUR(non-target):29213"
+      ]
+    },
+    "tree1_28018": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 157.5698699951172,
+      "runs": 1,
+      "clearance_m": [
+        0.0022421530447900295,
+        -0.01481071300804615,
+        -0.030729250982403755,
+        -0.041059184819459915,
+        -0.04896967113018036
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_BRANCH:10735",
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0"
+      ]
+    },
+    "tree1_28317": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        -0.0017166343750432134,
+        0.009891772642731667,
+        0.031249048188328743,
+        0.04376440867781639,
+        0.05964111164212227
+      ],
+      "nearest": [
+        "ur5e__wrist_1_link to wire1_6:0",
+        "ur5e__wrist_1_link to wire1_6:0",
+        "rotation_correction_plate__body to tree1_SPUR(non-target):29333",
+        "rotation_correction_plate__body to tree1_SPUR(non-target):29333",
+        "rotation_correction_plate__body to tree1_SPUR(non-target):29333"
+      ]
+    },
+    "tree1_28973": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 164.15054321289062,
+      "runs": 1,
+      "clearance_m": [
+        -0.036156412214040756,
+        -0.04690501466393471,
+        -0.049319252371788025,
+        -0.04206116870045662,
+        -0.03047872707247734
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_SPUR(non-target):30106",
+        "mock_pruner__base to tree1_SPUR(non-target):30106",
+        "mock_pruner__base to tree1_SPUR(non-target):30106",
+        "mock_pruner__base to tree1_SPUR(non-target):30106",
+        "mock_pruner__base to tree1_SPUR(non-target):30106"
+      ]
+    },
+    "tree1_29333": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.039837609976530075,
+        0.043508853763341904,
+        0.04809139296412468,
+        0.05354584753513336,
+        0.058809466660022736
+      ],
+      "nearest": [
+        "ur5e__wrist_2_link to post3:0",
+        "ur5e__wrist_2_link to post3:0",
+        "ur5e__wrist_2_link to post3:0",
+        "ur5e__wrist_2_link to post3:0",
+        "ur5e__wrist_1_link to post3:0"
+      ]
+    },
+    "tree1_29869": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 19.94582748413086,
+      "runs": 1,
+      "clearance_m": [
+        -0.002895485609769821,
+        -0.004631932824850082,
+        -0.005340453237295151,
+        -0.0051947603933513165,
+        -0.0044442880898714066
+      ],
+      "nearest": [
+        "mock_pruner__base to post3:0",
+        "mock_pruner__base to post3:0",
+        "mock_pruner__base to post3:0",
+        "mock_pruner__base to post3:0",
+        "mock_pruner__base to post3:0"
+      ]
+    },
+    "tree1_30046": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.04980146512389183,
+        0.046590566635131836,
+        0.04340021312236786,
+        0.04038655012845993,
+        0.037372007966041565
+      ],
+      "nearest": [
+        "mock_pruner__base to post3:0",
+        "mock_pruner__base to post3:0",
+        "mock_pruner__base to post3:0",
+        "mock_pruner__base to post3:0",
+        "mock_pruner__base to post3:0"
+      ]
+    },
+    "tree1_3015": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 720.1005249023438,
+      "runs": 1,
+      "clearance_m": [
+        -0.05401018634438515,
+        -0.05291188508272171,
+        -0.05163852870464325,
+        -0.050854526460170746,
+        -0.0494048073887825
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_SPUR(non-target):1189",
+        "mock_pruner__base to tree1_SPUR(non-target):1249",
+        "mock_pruner__base to tree1_SPUR(non-target):1249",
+        "mock_pruner__base to tree1_SPUR(non-target):1249",
+        "mock_pruner__base to tree1_SPUR(non-target):1249"
+      ]
+    },
+    "tree1_30283": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.14519351720809937,
+        0.14511939883232117,
+        0.145889550447464,
+        0.14739038050174713,
+        0.14888086915016174
+      ],
+      "nearest": [
+        "mock_pruner__base to post3:0",
+        "mock_pruner__base to post3:0",
+        "mock_pruner__base to post3:0",
+        "mock_pruner__base to post3:0",
+        "mock_pruner__base to post3:0"
+      ]
+    },
+    "tree1_3075": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.022813791409134865,
+        0.026751840487122536,
+        0.03060653619468212,
+        0.01606101356446743,
+        0.006747236009687185
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree0_SPUR:6098",
+        "ur5e__upper_arm_link to tree0_SPUR:6098",
+        "ur5e__upper_arm_link to tree0_SPUR:6216",
+        "mock_pruner__base to tree1_BRANCH:706",
+        "mock_pruner__base to tree1_BRANCH:706"
+      ]
+    },
+    "tree1_30875": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.02662382461130619,
+        0.026625456288456917,
+        0.02660013735294342,
+        0.026535088196396828,
+        0.026524314656853676
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree1_BRANCH:9596",
+        "ur5e__upper_arm_link to tree1_BRANCH:9596",
+        "ur5e__upper_arm_link to tree1_BRANCH:9596",
+        "ur5e__upper_arm_link to tree1_BRANCH:9596",
+        "ur5e__upper_arm_link to tree1_BRANCH:9596"
+      ]
+    },
+    "tree1_31828": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.045995477586984634,
+        0.05927446857094765,
+        0.06593018770217896,
+        0.0475434847176075,
+        0.029234694316983223
+      ],
+      "nearest": [
+        "ur5e__wrist_1_link to tree1_SPUR(non-target):34719",
+        "ur5e__wrist_1_link to tree1_SPUR(non-target):34719",
+        "mock_pruner__base to tree1_BRANCH:11153",
+        "mock_pruner__base to tree1_BRANCH:11153",
+        "mock_pruner__base to tree1_BRANCH:11153"
+      ]
+    },
+    "tree1_32183": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.034564562141895294,
+        0.037193186581134796,
+        0.045215290039777756,
+        0.05796634778380394,
+        0.07272041589021683
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_SPUR(non-target):31588",
+        "mock_pruner__base to tree1_SPUR(non-target):31588",
+        "mock_pruner__base to tree1_SPUR(non-target):31588",
+        "mock_pruner__base to tree1_SPUR(non-target):31588",
+        "mock_pruner__base to tree1_SPUR(non-target):31588"
+      ]
+    },
+    "tree1_32360": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.1849709153175354,
+        0.1781061887741089,
+        0.17248377203941345,
+        0.16855581104755402,
+        0.1648949533700943
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_SPUR(non-target):31588",
+        "mock_pruner__base to tree1_SPUR(non-target):31588",
+        "mock_pruner__base to tree1_SPUR(non-target):31588",
+        "mock_pruner__base to tree1_SPUR(non-target):31588",
+        "mock_pruner__base to tree1_SPUR(non-target):31588"
+      ]
+    },
+    "tree1_32536": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.2644209563732147,
+        0.26045525074005127,
+        0.25768014788627625,
+        0.2514655888080597,
+        0.2464751899242401
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_SPUR(non-target):31588",
+        "mock_pruner__base to tree1_SPUR(non-target):31588",
+        "mock_pruner__base to tree1_SPUR(non-target):31588",
+        "mock_pruner__base to tree1_SPUR(non-target):31470",
+        "mock_pruner__base to tree1_SPUR(non-target):31470"
+      ]
+    },
+    "tree1_32654": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.14249826967716217,
+        0.13673749566078186,
+        0.13179488480091095,
+        0.1261269450187683,
+        0.11886382848024368
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_SPUR(non-target):32536",
+        "mock_pruner__base to tree1_SPUR(non-target):32536",
+        "mock_pruner__base to tree1_SPUR(non-target):32536",
+        "mock_pruner__base to tree1_SPUR(non-target):32536",
+        "mock_pruner__base to tree1_SPUR(non-target):31588"
+      ]
+    },
+    "tree1_33128": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.09521768987178802,
+        0.1028938964009285,
+        0.111533522605896,
+        0.12104763835668564,
+        0.13123543560504913
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_SPUR(non-target):32536",
+        "mock_pruner__base to tree1_SPUR(non-target):32536",
+        "mock_pruner__base to tree1_SPUR(non-target):32536",
+        "mock_pruner__base to tree1_SPUR(non-target):32536",
+        "mock_pruner__base to tree1_SPUR(non-target):32536"
+      ]
+    },
+    "tree1_33366": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        -0.04709456488490105,
+        -0.03758969530463219,
+        -0.024468405172228813,
+        -0.011767638847231865,
+        0.0005305586964823306
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_SPUR(non-target):32068",
+        "mock_pruner__base to tree1_SPUR(non-target):32068",
+        "mock_pruner__base to tree1_SPUR(non-target):32068",
+        "mock_pruner__base to tree1_SPUR(non-target):32068",
+        "mock_pruner__base to tree1_SPUR(non-target):32068"
+      ]
+    },
+    "tree1_33710": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 49860.109375,
+      "runs": 1,
+      "clearance_m": [
+        -0.028014998883008957,
+        -0.021389078348875046,
+        -0.00702545465901494,
+        0.010981829836964607,
+        0.028831934556365013
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_SPUR(non-target):33128",
+        "mock_pruner__base to tree1_SPUR(non-target):33128",
+        "mock_pruner__base to tree1_SPUR(non-target):33128",
+        "mock_pruner__base to tree1_SPUR(non-target):33128",
+        "mock_pruner__base to tree1_SPUR(non-target):33128"
+      ]
+    },
+    "tree1_34125": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.11158318817615509,
+        0.11016760021448135,
+        0.10953547805547714,
+        0.10964550077915192,
+        0.11056201905012131
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree1_SPUR(non-target):33128",
+        "ur5e__upper_arm_link to tree1_SPUR(non-target):33128",
+        "ur5e__upper_arm_link to tree1_SPUR(non-target):33128",
+        "ur5e__upper_arm_link to tree1_SPUR(non-target):33128",
+        "ur5e__upper_arm_link to tree1_SPUR(non-target):33128"
+      ]
+    },
+    "tree1_3433": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.0760418251156807,
+        0.07879418879747391,
+        0.07451964914798737,
+        0.07102889567613602,
+        0.06816001236438751
+      ],
+      "nearest": [
+        "ur5e__forearm_link to tree0_SPUR:5978",
+        "ur5e__upper_arm_link to wire0_1:0",
+        "ur5e__upper_arm_link to wire0_1:0",
+        "ur5e__upper_arm_link to wire0_1:0",
+        "ur5e__upper_arm_link to wire0_1:0"
+      ]
+    },
+    "tree1_3493": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.0995970144867897,
+        0.08731856942176819,
+        0.07619132101535797,
+        0.06897998601198196,
+        0.06285595893859863
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to wire0_1:0",
+        "mock_pruner__base to wire0_0:0",
+        "mock_pruner__base to wire0_0:0",
+        "mock_pruner__base to wire0_0:0",
+        "mock_pruner__base to wire0_0:0"
+      ]
+    },
+    "tree1_35546": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 80.36905670166016,
+      "runs": 1,
+      "clearance_m": [
+        0.04126806557178497,
+        0.022855263203382492,
+        0.0049991300329566,
+        0.00010475821181898937,
+        0.0006623388035222888
+      ],
+      "nearest": [
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0"
+      ]
+    },
+    "tree1_35662": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 122.60060119628906,
+      "runs": 1,
+      "clearance_m": [
+        0.018772240728139877,
+        0.0030864616855978966,
+        0.002049400471150875,
+        0.00042198982555419207,
+        9.282645805797074e-06
+      ],
+      "nearest": [
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0",
+        "rotation_correction_plate__body to wire1_6:0"
+      ]
+    },
+    "tree1_35837": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 104.29839324951172,
+      "runs": 1,
+      "clearance_m": [
+        0.017011340707540512,
+        3.521343387546949e-06,
+        5.745919224864338e-06,
+        0.00017076301446650177,
+        7.081077637849376e-05
+      ],
+      "nearest": [
+        "mock_pruner__base to wire1_6:0",
+        "ur5e__wrist_2_link to wire1_6:0",
+        "rotation_correction_plate__body to wire1_6:0",
+        "dovetail_male_mount__body to wire1_6:0",
+        "dovetail_female_mount__body to wire1_6:0"
+      ]
+    },
+    "tree1_35897": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 88.89796447753906,
+      "runs": 1,
+      "clearance_m": [
+        0.03534647822380066,
+        0.01728975586593151,
+        0.0008888067095540464,
+        0.00045480113476514816,
+        0.000464125070720911
+      ],
+      "nearest": [
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0"
+      ]
+    },
+    "tree1_35957": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 195.80911254882812,
+      "runs": 1,
+      "clearance_m": [
+        0.0013430147664621472,
+        0.0008793796878308058,
+        0.00012066400813637301,
+        0.00014611434016842395,
+        1.7441063391743228e-05
+      ],
+      "nearest": [
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0",
+        "rotation_correction_plate__body to wire1_6:0",
+        "rotation_correction_plate__body to wire1_6:0",
+        "ur5e__wrist_3_link to wire1_6:0"
+      ]
+    },
+    "tree1_36017": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 164.7953338623047,
+      "runs": 1,
+      "clearance_m": [
+        1.964527473319322e-05,
+        6.910862430231646e-05,
+        0.00012704117398243397,
+        5.987300482956925e-06,
+        0.00010910185665125027
+      ],
+      "nearest": [
+        "ur5e__wrist_2_link to wire1_6:0",
+        "dovetail_male_mount__body to wire1_6:0",
+        "ur5e__wrist_2_link to wire1_6:0",
+        "rotation_correction_plate__body to wire1_6:0",
+        "mock_pruner__base to wire1_6:0"
+      ]
+    },
+    "tree1_36077": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 71.59283447265625,
+      "runs": 1,
+      "clearance_m": [
+        2.8826780180679634e-05,
+        1.5369130778708495e-05,
+        0.0015629047993570566,
+        0.0005536192911677063,
+        0.0004339692532084882
+      ],
+      "nearest": [
+        "rotation_correction_plate__body to wire1_6:0",
+        "ur5e__wrist_3_link to wire1_6:0",
+        "ur5e__wrist_1_link to wire1_6:0",
+        "ur5e__wrist_1_link to wire1_6:0",
+        "ur5e__wrist_1_link to wire1_6:0"
+      ]
+    },
+    "tree1_36196": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 3,
+      "clearance_m": [
+        0.12496966123580933,
+        0.10701736807823181,
+        0.089569590985775,
+        0.07217679917812347,
+        0.0551716573536396
+      ],
+      "nearest": [
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0"
+      ]
+    },
+    "tree1_36666": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 212.86093139648438,
+      "runs": 1,
+      "clearance_m": [
+        -0.0044179679825901985,
+        -0.01687079668045044,
+        -0.02794043719768524,
+        -0.027818875387310982,
+        -0.018688887357711792
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_BRANCH:12418",
+        "mock_pruner__base to tree1_BRANCH:12418",
+        "mock_pruner__base to tree1_BRANCH:12418",
+        "mock_pruner__base to tree1_BRANCH:12418",
+        "mock_pruner__base to tree1_BRANCH:12418"
+      ]
+    },
+    "tree1_3673": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.179300457239151,
+        0.19724777340888977,
+        0.20097914338111877,
+        0.19746875762939453,
+        0.19423767924308777
+      ],
+      "nearest": [
+        "ur5e__wrist_1_link to wire0_1:0",
+        "ur5e__wrist_1_link to wire0_1:0",
+        "ur5e__upper_arm_link to tree0_SPUR:5978",
+        "ur5e__upper_arm_link to tree0_SPUR:5978",
+        "mock_pruner__base to wire0_0:0"
+      ]
+    },
+    "tree1_36786": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 2,
+      "clearance_m": [
+        0.0845663994550705,
+        0.07769401371479034,
+        0.07055088877677917,
+        0.06306176632642746,
+        0.05660704895853996
+      ],
+      "nearest": [
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0"
+      ]
+    },
+    "tree1_37023": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.06624046713113785,
+        0.062026362866163254,
+        0.06294741481542587,
+        0.06519755721092224,
+        0.0709194540977478
+      ],
+      "nearest": [
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to tree1_BRANCH:13108"
+      ]
+    },
+    "tree1_37083": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.054776616394519806,
+        0.047655172646045685,
+        0.040442079305648804,
+        0.0339745469391346,
+        0.026592332869768143
+      ],
+      "nearest": [
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0",
+        "mock_pruner__base to wire1_6:0"
+      ]
+    },
+    "tree1_37736": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.019509537145495415,
+        0.025729894638061523,
+        0.02670542523264885,
+        0.028063107281923294,
+        0.01948133483529091
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_SPUR(non-target):37616",
+        "mock_pruner__base to tree1_SPUR(non-target):37616",
+        "mock_pruner__base to tree1_SPUR(non-target):37202",
+        "mock_pruner__base to tree1_SPUR(non-target):37202",
+        "ur5e__wrist_2_link to tree1_SPUR(non-target):33188"
+      ]
+    },
+    "tree1_37796": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.040008578449487686,
+        0.034884292632341385,
+        0.029636695981025696,
+        0.02361523173749447,
+        0.0198059044778347
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_BRANCH:13348",
+        "mock_pruner__base to tree1_BRANCH:13348",
+        "mock_pruner__base to tree1_BRANCH:13348",
+        "mock_pruner__base to tree1_SPUR(non-target):37202",
+        "mock_pruner__base to tree1_SPUR(non-target):37202"
+      ]
+    },
+    "tree1_37856": {
+      "outcome": "started",
+      "largest_startup_contact_n": 0.0,
+      "runs": 1,
+      "clearance_m": [
+        0.03595174849033356,
+        0.024388447403907776,
+        0.018254728987812996,
+        0.013885024935007095,
+        0.009293726645410061
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_BRANCH:13348",
+        "mock_pruner__base to tree1_BRANCH:13348",
+        "mock_pruner__base to tree1_BRANCH:13348",
+        "mock_pruner__base to tree1_BRANCH:13348",
+        "mock_pruner__base to tree1_BRANCH:13348"
+      ]
+    },
+    "tree1_4261": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 3318051.5,
+      "runs": 1,
+      "clearance_m": [
+        -0.0588986873626709,
+        -0.0585344061255455,
+        -0.05780290812253952,
+        -0.05738244205713272,
+        -0.05724142864346504
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree0_SPUR:6873",
+        "ur5e__upper_arm_link to tree0_SPUR:6873",
+        "ur5e__upper_arm_link to tree0_SPUR:6873",
+        "ur5e__upper_arm_link to tree0_SPUR:6873",
+        "ur5e__upper_arm_link to tree0_SPUR:6873"
+      ]
+    },
+    "tree1_5275": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 56421.5546875,
+      "runs": 1,
+      "clearance_m": [
+        -0.059535350650548935,
+        -0.05949997156858444,
+        -0.059569742530584335,
+        -0.05956089869141579,
+        -0.05948738008737564
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to tree0_BRANCH:3358",
+        "ur5e__upper_arm_link to tree0_BRANCH:3358",
+        "ur5e__upper_arm_link to tree0_BRANCH:3358",
+        "ur5e__upper_arm_link to tree0_BRANCH:3358",
+        "ur5e__upper_arm_link to tree0_BRANCH:3358"
+      ]
+    },
+    "tree1_5395": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 81695.875,
+      "runs": 1,
+      "clearance_m": [
+        -0.04691149294376373,
+        -0.04745146632194519,
+        -0.04274950921535492,
+        -0.03503228724002838,
+        -0.028029510751366615
+      ],
+      "nearest": [
+        "ur5e__forearm_link to tree0_SPUR:1894",
+        "ur5e__forearm_link to tree0_SPUR:1894",
+        "ur5e__forearm_link to tree0_SPUR:1894",
+        "ur5e__forearm_link to tree0_SPUR:1894",
+        "ur5e__forearm_link to tree0_SPUR:1894"
+      ]
+    },
+    "tree1_5753": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 235728.546875,
+      "runs": 1,
+      "clearance_m": [
+        -0.03832342475652695,
+        -0.03655795380473137,
+        -0.041503146290779114,
+        -0.04709741845726967,
+        -0.052791569381952286
+      ],
+      "nearest": [
+        "ur5e__wrist_2_link to tree0_SPUR:2364",
+        "ur5e__upper_arm_link to wire0_1:0",
+        "ur5e__upper_arm_link to wire0_1:0",
+        "ur5e__upper_arm_link to wire0_1:0",
+        "ur5e__upper_arm_link to wire0_1:0"
+      ]
+    },
+    "tree1_5932": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 317.5927734375,
+      "runs": 1,
+      "clearance_m": [
+        -0.022878654301166534,
+        -0.013635702431201935,
+        -0.022852057591080666,
+        -0.027498701587319374,
+        -0.028507785871624947
+      ],
+      "nearest": [
+        "ur5e__forearm_link to wire0_1:0",
+        "ur5e__forearm_link to wire0_1:0",
+        "ur5e__wrist_3_link to tree0_BRANCH:867",
+        "mock_pruner__base to tree0_BRANCH:867",
+        "mock_pruner__base to tree0_BRANCH:867"
+      ]
+    },
+    "tree1_654": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 544153.9375,
+      "runs": 1,
+      "clearance_m": [
+        -0.05279625579714775,
+        -0.051882412284612656,
+        -0.05182982608675957,
+        -0.05096244439482689,
+        -0.049969933927059174
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_TRUNK:0",
+        "mock_pruner__base to tree1_TRUNK:0",
+        "mock_pruner__base to tree1_TRUNK:0",
+        "mock_pruner__base to tree1_TRUNK:0",
+        "mock_pruner__base to tree1_TRUNK:0"
+      ]
+    },
+    "tree1_6939": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 6420.830078125,
+      "runs": 1,
+      "clearance_m": [
+        -0.05205295979976654,
+        -0.05504555255174637,
+        -0.05757657438516617,
+        -0.0595628023147583,
+        -0.05913813039660454
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to wire0_1:0",
+        "ur5e__upper_arm_link to wire0_1:0",
+        "ur5e__upper_arm_link to wire0_1:0",
+        "ur5e__upper_arm_link to wire0_1:0",
+        "ur5e__upper_arm_link to wire0_1:0"
+      ]
+    },
+    "tree1_8011": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 225355344.0,
+      "runs": 1,
+      "clearance_m": [
+        -0.03708958253264427,
+        -0.03937533125281334,
+        -0.041808854788541794,
+        -0.04382999986410141,
+        -0.04482697322964668
+      ],
+      "nearest": [
+        "mock_pruner__base to post3:0",
+        "mock_pruner__base to post3:0",
+        "mock_pruner__base to post3:0",
+        "mock_pruner__base to post3:0",
+        "mock_pruner__base to post3:0"
+      ]
+    },
+    "tree1_8721": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 455.88006591796875,
+      "runs": 1,
+      "clearance_m": [
+        -0.04484180361032486,
+        -0.04694245755672455,
+        -0.053074903786182404,
+        -0.21970362961292267,
+        -0.04257948696613312
+      ],
+      "nearest": [
+        "mock_pruner__base to tree1_BRANCH:4318",
+        "mock_pruner__base to tree1_BRANCH:4318",
+        "mock_pruner__base to tree1_SPUR(non-target):12045",
+        "ur5e__forearm_link to tree0_BRANCH:2721",
+        "ur5e__upper_arm_link to tree1_BRANCH:3913"
+      ]
+    },
+    "tree1_892": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 76.54739379882812,
+      "runs": 1,
+      "clearance_m": [
+        -0.006537538021802902,
+        -0.016898948699235916,
+        -0.008443918079137802,
+        0.0041097127832472324,
+        -0.0052757528610527515
+      ],
+      "nearest": [
+        "ur5e__wrist_2_link to tree0_SPUR:4554",
+        "ur5e__wrist_2_link to tree0_SPUR:4554",
+        "ur5e__wrist_2_link to tree0_SPUR:4554",
+        "ur5e__wrist_2_link to tree0_SPUR:4554",
+        "dovetail_female_mount__body to tree0_SPUR:3959"
+      ]
+    },
+    "tree1_8957": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 1006403256320.0,
+      "runs": 1,
+      "clearance_m": [
+        0.0013202213449403644,
+        0.0013224829453974962,
+        0.0013253968209028244,
+        0.0013277149992063642,
+        0.0013303366722539067
+      ],
+      "nearest": [
+        "ur5e__shoulder_link to wire0_2:0",
+        "ur5e__shoulder_link to wire0_2:0",
+        "ur5e__shoulder_link to wire0_2:0",
+        "ur5e__shoulder_link to wire0_2:0",
+        "ur5e__shoulder_link to wire0_2:0"
+      ]
+    },
+    "tree1_9486": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 342.4607238769531,
+      "runs": 1,
+      "clearance_m": [
+        0.00039107611519284546,
+        0.0030279813800007105,
+        0.0008328234544023871,
+        0.0002614872937556356,
+        0.0013788029318675399
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to wire0_2:0",
+        "ur5e__upper_arm_link to wire0_2:0",
+        "ur5e__upper_arm_link to wire0_2:0",
+        "ur5e__upper_arm_link to wire0_2:0",
+        "ur5e__upper_arm_link to wire0_2:0"
+      ]
+    },
+    "tree1_9546": {
+      "outcome": "refused",
+      "largest_startup_contact_n": 274.5053405761719,
+      "runs": 1,
+      "clearance_m": [
+        0.00010787911742227152,
+        0.004581327084451914,
+        0.0037234609480947256,
+        0.002266040537506342,
+        0.002782730385661125
+      ],
+      "nearest": [
+        "ur5e__upper_arm_link to wire0_2:0",
+        "ur5e__upper_arm_link to wire0_2:0",
+        "ur5e__upper_arm_link to wire0_2:0",
+        "ur5e__upper_arm_link to wire0_2:0",
+        "ur5e__upper_arm_link to wire0_2:0"
+      ]
+    }
+  }
+}

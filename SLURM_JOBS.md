@@ -1198,3 +1198,14 @@ On CPU, inside the worker job `22524494` and the simulator's container:
 | The list of never-recorded spurs (`tools/select_preview_targets.py`), which needs the simulator's USD library | 130 on tree0 and 175 on tree1; 60 listed |
 | The rsl_rl runner's loop against a stand-in environment, from a clean clone of `be4d40a` | 3 iterations, 96 steps, weights changed and finite, no checkpoint. [Evidence](docs/evidence/rsl_rl_runner_cpu_check_2026-12-26.json). Its list of three skrl settings not carried over was incomplete; the next row's has all 14 |
 | The same from a clean clone of `558bf11`, with the hold check first | A zero step left the stand-in's tool where it was (20 steps), then 3 iterations, 96 control steps, weights changed and finite, no checkpoint. The stand-in ignores orientation. [Evidence](docs/evidence/rsl_rl_runner_cpu_check_2026-12-26_second.json) |
+
+### Follow-ups to the three measurements (December 27)
+
+The user approved 70 GPU-minutes on December 27 for two jobs of up to 35
+minutes each, no resubmission, nothing scored.
+
+| Job | What | Outcome |
+|---|---|---|
+| `22541543` | [Second preview sweep](docs/MEASUREMENT_PREVIEW_SWEEP_2_2026-12-27.md): the preview-only mode, 86 spurs listed with the expected start-up outcome of each, code `25e3107`, batch `artifacts/preview_sweep/preview-sweep-20261227` | Ran 32 min 12 s on `cn-r-1` (A40), 16:07 to 16:39. 66 spurs started, 19 refused at start-up, **47 previews at about 31 s each, 36 usable**, no time-out, fallback not used. The home check agreed on 60 of 66. [Result](docs/MEASUREMENT_PREVIEW_SWEEP_2_2026-12-27.md#result--december-27-2026) |
+| `22541544` | CPU: the sweep's summary from a clean clone of `25e3107`, chained behind it | Ran 13 s on `dgxh-1`. [Summary](docs/evidence/preview_sweep_summary_2026-12-27.json) |
+| `22542736` | [Step response of the runner](docs/MEASUREMENT_STEP_RESPONSE_2026-12-27.md): known steps through the runner's interface at 1, 16, 64 and 256 copies, with the tool's motion during PPO iterations and a build-time profile, code `37111bf`, batch `artifacts/env_speed/step-response-20261227` | Submitted December 27, 17:34. The last 35 of the 70 minutes |
