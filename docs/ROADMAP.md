@@ -561,6 +561,14 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       ([result](MEASUREMENT_PREVIEW_SWEEP_2026-12-26.md#result--december-26-2026)).
       Open before a second finder is registered: what the preview-only mode
       costs, and whether a refusal can be predicted without the simulator.
+      **Corrected December 27:** a refusal could already be predicted. The
+      known-map planner's home-pose clearance, committed October 4, puts all
+      14 refused spurs in overlap and none of the 9 that started; the list
+      was drawn without it. Over every earlier run it agrees on 100 of 109
+      spurs and expects 130 of the 305 to start
+      ([correction](MEASUREMENT_PREVIEW_SWEEP_2026-12-26.md#correction--december-27-2026)).
+      A [second sweep](MEASUREMENT_PREVIEW_SWEEP_2_2026-12-27.md) is planned
+      with each spur's expected outcome written into its plan first.
 - [x] A jerk term in the reward, on a toy (registered and run December 16):
       a small policy on a fast cut-approach task with exact positions, cloned
       from a scripted demonstrator and fine-tuned with a group-relative update

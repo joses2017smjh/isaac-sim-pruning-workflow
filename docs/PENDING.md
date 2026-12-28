@@ -1,7 +1,29 @@
 # Pending work and stretch goals
 
-Updated December 26, 2026. Job details are in [SLURM_JOBS.md](../SLURM_JOBS.md)
+Updated December 27, 2026. Job details are in [SLURM_JOBS.md](../SLURM_JOBS.md)
 and results in the [roadmap](ROADMAP.md).
+
+## December 27, 2026: follow-ups to the three measurements
+
+The user asked for the follow-ups the evening's measurements left open, and
+approved 70 GPU-minutes for the two that need a GPU: one job of up to 35
+minutes each, no resubmission, nothing scored.
+
+- **A check that predicts start-up refusals already existed.** The known-map
+  planner's home-pose clearance, committed October 4, puts all 14 spurs the
+  first sweep saw refused in overlap, and none of the 9 that started. The
+  sweep's list was drawn without it, and its Result said no such check
+  exists ([correction](MEASUREMENT_PREVIEW_SWEEP_2026-12-26.md#correction--december-27-2026)).
+  Over every earlier run it agrees on 100 of 109 spurs
+  (`tools/home_overlap_check.py`).
+- **The sweep's fallback rule now tells a refused layout from a broken
+  mode** (`tools/run_preview_sweep.py`).
+- [A second preview sweep](MEASUREMENT_PREVIEW_SWEEP_2_2026-12-27.md) is
+  planned: 86 spurs, each with its expected start-up outcome written into
+  the plan before the job. It is the first run of the preview-only mode.
+- Still in preparation, for the second job: the runner's response to a
+  non-zero step, the tool's motion during iterations, and where the build
+  time of the environment's copies goes.
 
 ## December 26, 2026, evening: three measurements run
 
@@ -33,7 +55,8 @@ Left open by these, and not approved:
 - What a preview-only spur costs. The mode's return after the preview has
   never run in the simulator.
 - Whether a start-up refusal can be predicted on CPU, from the geometry of
-  the start pose. 14 of 23 starts were refused.
+  the start pose. 14 of 23 starts were refused. *Answered December 27: a
+  committed check already predicted all 14; see the section above.*
 - Why building the environment's copies takes 1.9 s each, and whether 1,024
   copies can be built at all in a useful time.
 - The step's response: how closely a non-zero policy output of up to 0.67 mm

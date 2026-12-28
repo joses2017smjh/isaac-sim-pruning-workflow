@@ -25,6 +25,8 @@ JOB_MINUTES = 35
 #: The unchanged straight approach with the ground stated: the fixed camera mount most earlier previews used.
 STRATEGY = "baseline_ground"
 NOTE = "docs/MEASUREMENT_PREVIEW_SWEEP_2026-12-26.md"
+#: The note of a sweep whose register continues an earlier one and carries the home check per spur.
+SECOND_NOTE = "docs/MEASUREMENT_PREVIEW_SWEEP_2_2026-12-27.md"
 #: Worst case per spur: the fallback's 30 frames at the 2.2 MB a frame of a 200-frame run, rounded up.
 BYTES_PER_SPUR = 80 * 1024 * 1024
 REQUIRED = (
@@ -35,18 +37,23 @@ REQUIRED = (
 )
 
 
-def preview_plan(targets):
+def preview_plan(targets, note=NOTE):
     """The frozen plan: the straight approach's rows, each marked preview-only, and the sweep's own rules."""
     plan = sweep_tool.experiment_plan(targets, "source", "raw", STRATEGY)
-    for run in plan["runs"]:
+    for run, target in zip(plan["runs"], targets, strict=True):
         run["preview_only"] = True
+        # A register that says where a spur is in its list, and what the known-map planner's home-pose
+        # clearance expects of the start-up check, has both written into the plan before the job.
+        for key in ("list_part", "home_check"):
+            if key in target:
+                run[key] = target[key]
     plan.update(
         scope=(
             "Preview sweep of never-recorded spurs: the start pose only, one preview per spur, as many as fit in "
             "one allocation. A measurement of cost per spur and of how many previews are usable. Not graded, not "
             "a success rate, and no network is trained or tested on it here."
         ),
-        protocol=NOTE,
+        protocol=note,
         maximum_gpu_minutes=JOB_MINUTES,
         preview_sweep={
             "one_allocation_minutes": JOB_MINUTES,
@@ -62,7 +69,7 @@ def preview_plan(targets):
     return plan
 
 
-def queue_sweep(root, batch_id, targets, provenance, share_used_bytes, after=None, placement=None):
+def queue_sweep(root, batch_id, targets, provenance, share_used_bytes, after=None, placement=None, note=NOTE):
     root = Path(root).resolve()
     if placement is not None and placement.get("minutes_per_task") is not None:
         raise ValueError(f"a preview sweep is one {JOB_MINUTES}-minute allocation; its time limit is not an option")
@@ -72,7 +79,7 @@ def queue_sweep(root, batch_id, targets, provenance, share_used_bytes, after=Non
     if sweep_tool._git(root, "diff", "HEAD", "--name-only").strip():
         raise ValueError("Commit tracked changes before freezing experiments; untracked work is preserved")
     revision = sweep_tool._git(root, "rev-parse", "HEAD").decode().strip()
-    plan = preview_plan(targets)
+    plan = preview_plan(targets, note)
     plan["target_register"] = provenance
     plan["code_revision"] = revision
     plan["created_utc"] = datetime.now(timezone.utc).isoformat()
@@ -149,16 +156,18 @@ def main():
     if args.partition or args.constraint:
         placement = {"partition": args.partition, "constraint": args.constraint, "minutes_per_task": None}
     targets, provenance = sweep_tool.load_targets(args.targets_file)
+    # A register that continues an earlier sweep is the second sweep's, and is run under its note.
+    note = SECOND_NOTE if "continues" in json.loads(args.targets_file.read_text()) else NOTE
     provenance["ground_screen"] = sweep_tool.refuse_beneath_ground(targets, False)
     provenance["path_ground"] = sweep_tool.refuse_path_beneath_ground(targets, sweep_tool.STRATEGIES[STRATEGY], False)
     if args.submit:
         if args.share_used_bytes is None:
             parser.error("--submit needs --share-used-bytes")
         result = queue_sweep(
-            args.root, args.batch_id, targets, provenance, args.share_used_bytes, args.after, placement
+            args.root, args.batch_id, targets, provenance, args.share_used_bytes, args.after, placement, note
         )
     else:
-        result = preview_plan(targets)
+        result = preview_plan(targets, note)
         result["target_register"] = provenance
         if placement is not None:
             result["placement"] = placement

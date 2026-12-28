@@ -11,6 +11,16 @@ spur are left out before anything is drawn:
 What is left is shuffled per tree with a fixed seed, and the two trees are interleaved, so a sweep that runs out
 of time part of the way down the list has seen both trees about equally. No spur is chosen by hand, and no
 image is looked at.
+
+``--continue-from`` builds the list of a second sweep instead (December 27, 2026). The first sweep's list was
+drawn without the known-map planner's home-pose clearance, and 14 of its 23 started spurs were layouts the
+recorder refused at start-up. The second list has three parts, in this order, and every spur carries what that
+clearance says about it (tools/home_overlap_check.py), written down before the job:
+
+  carried_over  the first list's spurs that were never started, all of them, in that list's order;
+  near_zero     every other never-recorded spur whose clearance is from zero up to 5 mm, where the model's
+                answer has been wrong before;
+  fresh         never-recorded spurs with at least 5 mm of clearance, shuffled per tree and interleaved.
 """
 
 from __future__ import annotations
@@ -26,6 +36,7 @@ if str(ROOT / "tools") not in sys.path:
     sys.path.insert(0, str(ROOT / "tools"))
 
 import enumerate_spur_targets as pool_tool  # noqa: E402
+import home_overlap_check as home_tool  # noqa: E402
 
 SCHEMA_VERSION = 1
 GROUND_SCREEN = "docs/evidence/ground_screen_2026-11-25.json"
@@ -52,6 +63,17 @@ def never_recorded(accepted_by_tree, beneath, registered):
     }
 
 
+def _target(tree, item):
+    return {
+        "target_tree_index": tree,
+        "component_first_vertex": item["component_first_vertex"],
+        "max_radius_m": item["max_radius_m"],
+        "length_m": item["length_m"],
+        "axis": item["axis"],
+        "source_center_m": item["center_m"],
+    }
+
+
 def interleaved(left_by_tree, per_tree, seed):
     """Shuffle each tree's spurs with its own seeded generator, take ``per_tree``, and alternate the trees."""
     drawn = {}
@@ -64,17 +86,39 @@ def interleaved(left_by_tree, per_tree, seed):
     ordered = []
     for position in range(per_tree):
         for tree in sorted(drawn):
-            item = drawn[tree][position]
-            ordered.append(
-                {
-                    "target_tree_index": tree,
-                    "component_first_vertex": item["component_first_vertex"],
-                    "max_radius_m": item["max_radius_m"],
-                    "length_m": item["length_m"],
-                    "axis": item["axis"],
-                    "source_center_m": item["center_m"],
-                }
-            )
+            ordered.append(_target(tree, drawn[tree][position]))
+    return ordered
+
+
+def continued(earlier_targets, started, left_by_tree, home, fresh_per_tree, seed):
+    """The second sweep's list: the first list's unstarted spurs, the near-zero spurs, then fresh ones.
+
+    ``home`` is ``home_overlap_check.predictions``. Each target gets its ``list_part`` and its ``home_check``.
+    A never-recorded spur the search file does not name is in no part, because nothing is predicted for it.
+    """
+    carried = [
+        dict(target)
+        for target in earlier_targets
+        if (int(target["target_tree_index"]), int(target["component_first_vertex"])) not in started
+    ]
+    by_class = {name: {} for name in home_tool.CLASSES}
+    for tree in sorted(left_by_tree):
+        for item in left_by_tree[tree]:
+            entry = home.get((tree, item["component_first_vertex"]))
+            if entry is not None:
+                by_class[entry["clearance_class"]].setdefault(tree, []).append(item)
+    near_zero = [_target(tree, item) for tree in sorted(by_class["near_zero"]) for item in by_class["near_zero"][tree]]
+    fresh = interleaved(by_class["clear"], fresh_per_tree, seed)
+    ordered = []
+    for part, targets in (("carried_over", carried), ("near_zero", near_zero), ("fresh", fresh)):
+        for target in targets:
+            key = (int(target["target_tree_index"]), int(target["component_first_vertex"]))
+            if key not in home:
+                raise ValueError(f"tree{key[0]} spur {key[1]} of the {part} part is not in the planner's search file")
+            ordered.append({**target, "list_part": part, "home_check": dict(home[key])})
+    keys = [(t["target_tree_index"], t["component_first_vertex"]) for t in ordered]
+    if len(set(keys)) != len(keys):
+        raise ValueError("a spur is in more than one part of the list")
     return ordered
 
 
@@ -90,7 +134,65 @@ def earlier_registers(evidence_dir, exclude):
     return spurs, digests
 
 
-def build(export_dir, per_tree, seed, max_radius_m, output_name):
+def build_continued(export_dir, fresh_per_tree, seed, max_radius_m, output_name, earlier_path, summary_path):
+    """The register of a second sweep that continues ``earlier_path``, whose sweep ``summary_path`` describes."""
+    earlier_path, summary_path = Path(earlier_path), Path(summary_path)
+    left, document = survey(export_dir, max_radius_m, output_name)
+    if earlier_path.name not in document["earlier_registers_sha256"]:
+        raise ValueError(f"{earlier_path.name} is not among the registers in docs/evidence")
+    earlier = json.loads(earlier_path.read_text())
+    summary = json.loads(summary_path.read_text())
+    started = {(int(row["tree"]), int(row["first_vertex"])) for row in summary["spurs"]}
+    listed = {(int(t["target_tree_index"]), int(t["component_first_vertex"])) for t in earlier["targets"]}
+    if not started <= listed:
+        raise ValueError("the summary names spurs the earlier register does not list")
+    search = home_tool.load_search()
+    inputs = home_tool.require_unchanged_geometry(search)
+    targets = continued(earlier["targets"], started, left, home_tool.predictions(search), fresh_per_tree, seed)
+    parts = {}
+    for target in targets:
+        part = parts.setdefault(target["list_part"], {"listed": 0, **dict.fromkeys(home_tool.CLASSES, 0)})
+        part["listed"] += 1
+        part[target["home_check"]["clearance_class"]] += 1
+        if target["home_check"]["visible_at_home"] is False:
+            part["not_visible_at_home"] = part.get("not_visible_at_home", 0) + 1
+    document.update(
+        scope=SCOPE + " A second sweep: it continues the first list and adds spurs the home check expects to start.",
+        selection_rule=(
+            f"Three parts, in this order. carried_over: every spur of {earlier_path.name} that the sweep "
+            f"summarised in {summary_path.name} never started, in that register's order. near_zero: every "
+            "spur left after the first register's own rule (jaw fit, not beneath the ground, in no register, "
+            f"that register included) whose home-pose clearance in {home_tool.SEARCH} is from 0 up to "
+            f"{home_tool.NEAR_ZERO_M} m, by tree then vertex. fresh: of the same spurs, those with at least "
+            f"{home_tool.NEAR_ZERO_M} m of clearance, shuffled per tree with seed '{seed}:preview:tree<N>' over "
+            f"the spurs ordered by component_first_vertex, the first {fresh_per_tree} of each tree, alternating "
+            "tree0, tree1. No spur with a clearance below zero is added; the carried-over part keeps its own."
+        ),
+        seed=seed,
+        fresh_per_tree=fresh_per_tree,
+        continues={
+            "register": {"path": f"docs/evidence/{earlier_path.name}", "sha256": pool_tool.sha256(earlier_path)},
+            "sweep_summary": {"path": f"docs/evidence/{summary_path.name}", "sha256": pool_tool.sha256(summary_path)},
+            "listed": len(listed),
+            "started": len(started),
+            "carried_over": len(listed) - len(started),
+        },
+        home_check={
+            "search": {"path": home_tool.SEARCH, "sha256": pool_tool.sha256(ROOT / home_tool.SEARCH)},
+            "rule": home_tool.RULE,
+            "near_zero_m": home_tool.NEAR_ZERO_M,
+            "geometry_unchanged": inputs["geometry_unchanged"],
+            "inputs_matched": {kind: len(inputs[kind]["matched"]) for kind in ("geometry", "home_pose")},
+        },
+        parts=parts,
+        target_count=len(targets),
+        targets=targets,
+    )
+    return document
+
+
+def survey(export_dir, max_radius_m, output_name):
+    """The never-recorded spurs per tree, and the register fields that say how they were arrived at."""
     trees = (0, 1)
     digests = pool_tool.verify_export(export_dir, trees)
     accepted_by_tree, populations = {}, {}
@@ -110,14 +212,31 @@ def build(export_dir, per_tree, seed, max_radius_m, output_name):
             in_an_earlier_register=len(pool & registered),
             never_recorded=len(left[tree]),
         )
-    targets = interleaved(left, per_tree, seed)
-    return {
+    fields = {
         "schema_version": SCHEMA_VERSION,
         "scope": SCOPE,
         "export_dir": str(export_dir),
         "export_sha256": digests,
         "enumerator_sha256": pool_tool.sha256(Path(pool_tool.__file__).resolve()),
         "selector_sha256": pool_tool.sha256(Path(__file__).resolve()),
+        "max_radius_m": max_radius_m,
+        "populations": populations,
+        "ground_screen": {"path": GROUND_SCREEN, "sha256": pool_tool.sha256(ROOT / GROUND_SCREEN)},
+        "earlier_registers_sha256": register_digests,
+    }
+    return left, fields
+
+
+def build(export_dir, per_tree, seed, max_radius_m, output_name):
+    left, fields = survey(export_dir, max_radius_m, output_name)
+    targets = interleaved(left, per_tree, seed)
+    return {
+        "schema_version": fields["schema_version"],
+        "scope": fields["scope"],
+        "export_dir": fields["export_dir"],
+        "export_sha256": fields["export_sha256"],
+        "enumerator_sha256": fields["enumerator_sha256"],
+        "selector_sha256": fields["selector_sha256"],
         "selection_rule": (
             "Measure every connected component of each tree's SPUR mesh; keep those with "
             f"0 < max_radius_m <= {max_radius_m}; drop every spur that {GROUND_SCREEN} puts beneath the ground and "
@@ -127,10 +246,10 @@ def build(export_dir, per_tree, seed, max_radius_m, output_name):
         ),
         "seed": seed,
         "targets_per_tree": per_tree,
-        "max_radius_m": max_radius_m,
-        "populations": populations,
-        "ground_screen": {"path": GROUND_SCREEN, "sha256": pool_tool.sha256(ROOT / GROUND_SCREEN)},
-        "earlier_registers_sha256": register_digests,
+        "max_radius_m": fields["max_radius_m"],
+        "populations": fields["populations"],
+        "ground_screen": fields["ground_screen"],
+        "earlier_registers_sha256": fields["earlier_registers_sha256"],
         "target_count": len(targets),
         "targets": targets,
     }
@@ -143,12 +262,29 @@ def main(argv=None):
     parser.add_argument("--per-tree", type=int, default=30)
     parser.add_argument("--seed", type=int, default=20261226)
     parser.add_argument("--max-radius-m", type=float, default=pool_tool.DEFAULT_MAX_RADIUS_M)
+    parser.add_argument("--continue-from", type=Path, help="An earlier preview register: build a second sweep's list")
+    parser.add_argument("--started-in", type=Path, help="The earlier sweep's summary, naming the spurs it started")
+    parser.add_argument("--fresh-per-tree", type=int, default=20)
     args = parser.parse_args(argv)
     if args.output.exists():
         parser.error(f"refusing to overwrite {args.output}")
-    document = build(args.export_dir, args.per_tree, args.seed, args.max_radius_m, args.output.name)
+    if (args.continue_from is None) != (args.started_in is None):
+        parser.error("--continue-from and --started-in go together")
+    if args.continue_from is not None:
+        document = build_continued(
+            args.export_dir,
+            args.fresh_per_tree,
+            args.seed,
+            args.max_radius_m,
+            args.output.name,
+            args.continue_from,
+            args.started_in,
+        )
+    else:
+        document = build(args.export_dir, args.per_tree, args.seed, args.max_radius_m, args.output.name)
     args.output.write_text(json.dumps(document, indent=2) + "\n")
-    print(json.dumps({k: document[k] for k in ("populations", "target_count", "selection_rule")}, indent=2))
+    shown = ("populations", "target_count", "selection_rule", "parts", "continues")
+    print(json.dumps({k: document[k] for k in shown if k in document}, indent=2))
     return 0
 
 

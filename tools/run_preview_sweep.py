@@ -11,9 +11,13 @@ The loop is the whole budget control, because the job is one allocation and is n
   * a spur gets its own process, its own output directory and its own time limit; a spur that fails or runs out
     of time is recorded and the next one starts;
   * no spur starts when the time left is under twice the slowest complete spur so far;
-  * if neither of the first two spurs leaves a complete preview, the preview-only switch is taken to be at
-    fault, and the rest run through the unmodified recorder at its 30-frame minimum, labelled
-    ``short_recording``. That path writes the same preview before its first frame.
+  * if neither of the first two spurs that count leaves a complete preview, the preview-only switch is taken
+    to be at fault, and the rest run through the unmodified recorder at its 30-frame minimum, labelled
+    ``short_recording``. That path writes the same preview before its first frame. Every spur counts except
+    one whose layout the recorder refused at start-up (the settled robot touches the orchard): that refusal
+    comes before the two modes differ, so it says nothing about the switch. A spur that runs out of time
+    always counts. The first sweep (job 22525766) counted refusals: its first two spurs were both refused,
+    and the preview-only mode was dropped without having run.
 
 Standard library only. Rewrites ``preview_sweep_results.json`` in the batch directory after every spur.
 """
@@ -35,15 +39,20 @@ from vision_experiment_assets import verify_assets
 
 #: Per mode: the longest one spur may take, and the time a spur is assumed to need before one has finished.
 MODES = {
-    "preview_only": {"timeout_s": 420.0, "first_estimate_s": 150.0},
+    # 180 s since December 27, 2026 (420 s before): the first sweep wrote its previews 29 to 32 s after launch.
+    "preview_only": {"timeout_s": 180.0, "first_estimate_s": 150.0},
     "short_recording": {"timeout_s": 660.0, "first_estimate_s": 330.0},
 }
 #: The unmodified recorder's shortest episode (it refuses fewer frames).
 SHORT_RECORDING_FRAMES = 30
 #: Kept back at the end of the allocation for the last write and the job script's own exit.
 EXIT_MARGIN_S = 75.0
-#: The first spurs that must leave a complete preview between them, or the fallback takes over.
+#: The first spurs past the start-up check that must leave a complete preview between them, or the fallback
+#: takes over.
 FALLBACK_AFTER_SPURS = 2
+#: The recorder's start-up check (hpc/inner/render_pruning_workflow.py): a layout whose settled robot touches
+#: the orchard harder than this is refused, in either mode, before anything else happens.
+STARTUP_CONTACT_LIMIT_N = 5.0
 PREVIEW_FILES = ("preview_wrist.png", "preview_depth.npy")
 RESULTS_NAME = "preview_sweep_results.json"
 
@@ -63,6 +72,9 @@ def preview_state(output, mode):
         "seed_pixel_xy": None,
         "oracle_visible": None,
         "clock": None,
+        "startup_contact_force_n": None,
+        "passed_startup_check": False,
+        "layout_refused": False,
     }
     try:
         report = json.loads((Path(output) / "report.json").read_text())
@@ -74,14 +86,22 @@ def preview_state(output, mode):
         reached = report.get("stage") == "preview_only"
     else:
         reached = "preview" in (report.get("artifact_inventory") or {})
+    force = report.get("startup_contact_force_n")
+    force = float(force) if isinstance(force, (int, float)) and not isinstance(force, bool) else None
+    complete = bool(files and reached and seed.get("pixel_xy") is not None)
     state.update(
+        startup_contact_force_n=force,
+        # The recorder writes the force before it decides, so the report says which side of the check it was.
+        # A preview is only ever written after the check.
+        passed_startup_check=bool(complete or (force is not None and force <= STARTUP_CONTACT_LIMIT_N)),
+        layout_refused=bool(not complete and force is not None and force > STARTUP_CONTACT_LIMIT_N),
         stage=report.get("stage"),
         task_outcome=report.get("task_outcome"),
         error=report.get("error"),
         seed_pixel_xy=seed.get("pixel_xy"),
         oracle_visible=(seed.get("visibility") or {}).get("visible"),
         clock=(report.get("preview_only") or {}).get("clock"),
-        complete=bool(files and reached and seed.get("pixel_xy") is not None),
+        complete=complete,
     )
     return state
 
@@ -112,6 +132,22 @@ def time_needed(mode, slowest_complete_s):
     if slowest_complete_s is None:
         return MODES[mode]["first_estimate_s"]
     return min(2.0 * slowest_complete_s, MODES[mode]["timeout_s"])
+
+
+def counts_for_fallback(spur):
+    """Whether a spur says anything about the preview-only switch: all but a layout refused at start-up.
+
+    A spur that ran out of time counts whatever its report says.
+    """
+    return bool(spur["timed_out"] or not spur["layout_refused"])
+
+
+def home_check_agreement(row, state):
+    """Whether the start-up check went the way the plan's home check said, or ``None`` where it cannot be told."""
+    predicted = (row.get("home_check") or {}).get("predicted")
+    if predicted not in ("refused", "starts") or state["startup_contact_force_n"] is None:
+        return None
+    return (predicted == "refused") == state["layout_refused"]
 
 
 def sweep(batch, end_unix_s, *, clock=time.time, run=launch, environment=None):
@@ -187,6 +223,14 @@ def sweep(batch, end_unix_s, *, clock=time.time, run=launch, environment=None):
                 "seed_pixel_xy": state["seed_pixel_xy"],
                 "oracle_visible": state["oracle_visible"],
                 "recorder_clock": state["clock"],
+                "startup_contact_force_n": state["startup_contact_force_n"],
+                "passed_startup_check": state["passed_startup_check"],
+                "layout_refused": state["layout_refused"],
+                # Written into the plan before the job: where the spur is in the list, and what the known-map
+                # planner's home-pose clearance said the start-up check would do. A count, never a grade.
+                "list_part": row.get("list_part"),
+                "home_check": row.get("home_check"),
+                "agrees_with_home_check": home_check_agreement(row, state),
             }
         )
         if state["complete"] and not timed_out:
@@ -194,18 +238,25 @@ def sweep(batch, end_unix_s, *, clock=time.time, run=launch, environment=None):
         print(
             f"PREVIEW {index} tree{row['target_tree_index']} v{row['component_first_vertex']} {mode} "
             f"wall={ended - started:.1f}s exit={code} timed_out={timed_out} complete={state['complete']} "
-            f"visible={state['oracle_visible']}",
+            f"visible={state['oracle_visible']} refused={state['layout_refused']}",
             flush=True,
         )
+        counted = [spur for spur in document["spurs"] if counts_for_fallback(spur)]
         if (
             mode == "preview_only"
-            and index + 1 == FALLBACK_AFTER_SPURS
-            and not any(spur["preview_complete"] for spur in document["spurs"])
+            and document["fallback"] is None
+            and len(counted) == FALLBACK_AFTER_SPURS
+            and counts_for_fallback(document["spurs"][-1])
+            and not any(spur["preview_complete"] and not spur["timed_out"] for spur in counted)
         ):
             mode = "short_recording"
             document["fallback"] = {
                 "from_index": index + 1,
-                "reason": f"none of the first {FALLBACK_AFTER_SPURS} spurs left a complete preview",
+                "reason": (
+                    f"none of the first {FALLBACK_AFTER_SPURS} spurs whose layout was not refused at start-up "
+                    "left a complete preview in time"
+                ),
+                "counted_indexes": [spur["index"] for spur in counted],
                 "frames": SHORT_RECORDING_FRAMES,
             }
         document["mode"] = mode
