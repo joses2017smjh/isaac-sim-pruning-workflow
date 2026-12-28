@@ -33,10 +33,14 @@ MIN_START_S = 120.0
 RESULTS_NAME = "env_speed_results.json"
 #: What one rung runs. A plan without an ``inner`` is the plain ladder: the environment alone.
 DEFAULT_INNER = "hpc/inner/measure_env_speed.sh"
-INNER = (DEFAULT_INNER, "hpc/inner/measure_runner_speed.sh")
+INNER = (DEFAULT_INNER, "hpc/inner/measure_runner_speed.sh", "hpc/inner/measure_step_response.sh")
 DEFAULT_LABEL = "Speed measurement of the training environment. No policy, no learning, no checkpoint."
 #: A rung's own settings, beyond its scene and copy count, and the variable each is handed over in.
-RUNG_SETTINGS = (("hold_steps", "PRUNING_SPEED_HOLD_STEPS"), ("iterations", "PRUNING_SPEED_ITERATIONS"))
+RUNG_SETTINGS = (
+    ("hold_steps", "PRUNING_SPEED_HOLD_STEPS"),
+    ("iterations", "PRUNING_SPEED_ITERATIONS"),
+    ("leg_steps", "PRUNING_SPEED_LEG_STEPS"),
+)
 
 
 def rung_label(index, rung):
@@ -118,6 +122,8 @@ def climb(batch, end_unix_s, *, clock=time.time, run=launch, environment=None):
         ok = bool(report.get("ok") is True and not timed_out)
         timed = report.get("timed") or {}
         hold = report.get("hold") or {}
+        response = report.get("step_response") or {}
+        motion = (report.get("iterations") or {}).get("motion") or {}
         document["rungs"].append(
             {
                 "index": index,
@@ -140,6 +146,13 @@ def climb(batch, end_unix_s, *, clock=time.time, run=launch, environment=None):
                 "hold_within_bounds": hold.get("within_bounds"),
                 "hold_largest_moved_m": hold.get("largest_moved_m"),
                 "hold_largest_turned_deg": hold.get("largest_turned_deg"),
+                # The step-response job only. A part that raised is named here; the rung still finished.
+                "soft_failures": report.get("soft_failures"),
+                "step_applied_in_every_copy": response.get("applied_in_every_copy"),
+                "step_orientation_held": response.get("orientation_held"),
+                "step_ratio_net_out": (response.get("ratio_net_out_all_commanded") or {}).get("median"),
+                "motion_along_ratio": motion.get("along_ratio_median_iteration"),
+                "build_profile_dumps": (report.get("build_profile") or {}).get("dumps"),
             }
         )
         print(

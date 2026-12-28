@@ -28,6 +28,7 @@ from isaaclab_pruning.policies.rsl_rl_runner import (  # noqa: E402
     PruningVecEnv,
     hold_check,
     ppo_config,
+    step_response,
     timed_iterations,
 )
 
@@ -92,15 +93,18 @@ class StandInEnv:
         return None
 
 
-def check(num_envs=16, iterations=3, hold_steps=20):
+def check(num_envs=16, iterations=3, hold_steps=20, leg_steps=10):
     from importlib import metadata
 
     torch.manual_seed(0)
     env = StandInEnv(num_envs)
     vector = PruningVecEnv(env)
     hold = hold_check(vector, hold_steps)
-    measured = timed_iterations(vector, iterations)
+    measured = timed_iterations(vector, iterations, motion=True)
     commands = torch.stack(env.commands)
+    # Known steps, on a stand-in of its own in which no episode ends: its tool goes exactly where it is told,
+    # so every figure of the step response has a known answer.
+    response = step_response(PruningVecEnv(StandInEnv(num_envs, max_episode_length=10**9, reach_m=0.0)), leg_steps)
     return {
         "label": "The rsl_rl runner on a stand-in environment, CPU. Not the task and not a trained policy.",
         "rsl_rl": metadata.version("rsl-rl-lib"),
@@ -108,6 +112,7 @@ def check(num_envs=16, iterations=3, hold_steps=20):
         "copies": num_envs,
         "hold": hold,
         "iterations": measured,
+        "step_response": response,
         "steps_seen_by_the_stand_in": int(commands.shape[0]),
         "steps_expected": hold_steps + iterations * ppo_config()["num_steps_per_env"],
         "policy_outputs_per_copy": ACTION_SIZE,
@@ -134,7 +139,8 @@ def main(argv=None):
     if args.output is not None and args.output.exists():
         parser.error(f"refusing to overwrite {args.output}")
     report = check(args.copies, args.iterations)
-    hold, measured = report["hold"], report["iterations"]
+    hold, measured, response = report["hold"], report["iterations"], report["step_response"]
+    motion = measured["motion"]
     ok = (
         measured["count"] == args.iterations
         and report["steps_seen_by_the_stand_in"] == report["steps_expected"]
@@ -148,6 +154,13 @@ def main(argv=None):
         and measured["actor_changed"]
         and measured["parameters_finite"]
         and not measured["checkpoint_written"]
+        # The stand-in follows every command exactly: all of each step is covered, along its own line.
+        and response["applied_in_every_copy"]
+        and response["orientation_held"]
+        and response["episodes_ended_during_a_round"] == 0
+        and abs(response["ratio_net_out_all_commanded"]["median"] - 1.0) < 1.0e-2
+        and motion["steps"] == args.iterations * ppo_config()["num_steps_per_env"]
+        and abs(motion["along_ratio_median_iteration"] - 1.0) < 1.0e-2
     )
     report["ok"] = bool(ok)
     text = json.dumps(report, indent=2, allow_nan=False)

@@ -11,8 +11,9 @@ to check on a CPU:
                   instead, bounded to the scripted approach's speed, and the orientation is held.
   PruningVecEnv   rsl_rl's vectorised-environment interface over the environment.
 
-``build_runner`` puts them together. ``hold_check`` and ``timed_iterations`` are the two measurements a
-simulator run makes with them. Importing this module trains nothing and needs neither rsl_rl nor Isaac.
+``build_runner`` puts them together. ``hold_check``, ``step_response`` and ``timed_iterations`` are the
+measurements a simulator run makes with them. Importing this module trains nothing and needs neither rsl_rl
+nor Isaac.
 The roadmap's gate stands: no learned policy is reported without the scripted and the oracle baseline
 (``policies.protocol.assert_ready_for_policy_claim``), and ``tools/train.py`` still refuses to start.
 """
@@ -39,6 +40,27 @@ OBSERVATION_GROUP = "policy"
 #: order or a command in the wrong frame, not to grade how well a zero step holds.
 HOLD_POSITION_BOUND_M = 0.02
 HOLD_ANGLE_BOUND_DEG = 5.0
+#: What ``step_response`` commands: a policy output per copy, dealt out in this order. Both signs of each axis,
+#: one copy in eight left alone, and one at half the output. Copies side by side get different commands, so a
+#: command that reached the wrong copy, or one copy's command sent to all, shows as motion along the wrong line.
+STEP_PATTERNS = (
+    ("+x", (1.0, 0.0, 0.0)),
+    ("-x", (-1.0, 0.0, 0.0)),
+    ("+y", (0.0, 1.0, 0.0)),
+    ("-y", (0.0, -1.0, 0.0)),
+    ("+z", (0.0, 0.0, 1.0)),
+    ("-z", (0.0, 0.0, -1.0)),
+    ("zero", (0.0, 0.0, 0.0)),
+    ("+x_half", (0.5, 0.0, 0.0)),
+)
+#: The two bounds of ``step_response``, fixed on December 27, 2026, before the tool's response to a step sent
+#: through the runner had been recorded in the simulator. A commanded copy counts as following its own command
+#: when its net motion is within about 26 degrees of the commanded line and along it. A copy that was commanded
+#: nothing counts as left alone when it stayed within a millimetre. The millimetre was chosen knowing the hold
+#: of job 22526655 (19 micrometres in 60 steps). How much of a commanded step the tool covers has no bound: it
+#: is the measurement.
+STEP_DIRECTION_COSINE_BOUND = 0.9
+STEP_ZERO_COPY_BOUND_M = 0.001
 #: Settings of the skrl file whose numbers are carried over, and where each goes.
 CARRIED = {
     "agent.rollouts": "num_steps_per_env",
@@ -349,11 +371,286 @@ def hold_check(vector_env, steps, sample_every=10):
     }
 
 
-def timed_iterations(vector_env, iterations, synchronize=None):
+def _turned_deg(quaternion, held):
+    """The angle between each copy's orientation and the held one, in degrees."""
+    alignment = (quaternion * held).sum(dim=-1).abs().clamp(max=1.0)
+    return torch.rad2deg(2.0 * torch.acos(alignment))
+
+
+def _spread(values):
+    """Median, smallest and largest of a tensor of figures, or ``None`` for an empty one."""
+    if values.numel() == 0:
+        return None
+    return {
+        "n": int(values.numel()),
+        "median": float(values.median()),
+        "min": float(values.min()),
+        "max": float(values.max()),
+    }
+
+
+def step_response(vector_env, leg_steps=30):
+    """Command known steps, a different one per copy, out and back, and record how the tool follows.
+
+    Each copy is dealt one of ``STEP_PATTERNS`` and given it for ``leg_steps`` control steps, then its negative
+    for as many. It goes through ``PruningVecEnv.step``, the path the runner uses. With fewer copies than
+    patterns the deal is repeated in rounds until every pattern has been commanded.
+
+    The command is ``measured position + step`` every control step, so the target is always one step ahead of
+    the tool, never further. What is reported, per pattern, over the copies that were dealt it:
+
+      ratio_net_out     distance covered along the commanded line in the out leg, over the distance commanded
+      ratio_first       the same for the first step alone
+      ratio_steady_out  the same over the last third of the out leg
+      ratio_net_back    the same for the back leg, along the reversed command
+      off_axis_out_m    net motion across the commanded line at the end of the out leg
+      direction_cosine  between the net motion of the out leg and the commanded line
+      return_error_m    distance from the start after the back leg
+      turned_deg        largest turn from the held orientation at any step
+      moved_m           for a copy that was commanded nothing: its largest distance from where it started
+
+    ``applied_in_every_copy`` is true when every commanded copy moved along its own command (cosine at least
+    ``STEP_DIRECTION_COSINE_BOUND``) and every uncommanded copy stayed within ``STEP_ZERO_COPY_BOUND_M``. A
+    copy whose episode ended during its round is counted and left out of every figure.
+
+    The robot's base is not rotated against the world in this environment, so this cannot tell a step applied
+    in the base frame from one applied along the world's axes. It does tell positions apart: the copies stand
+    at different places, and a command read as a world position would send all but the first far off.
+    """
+    env = vector_env.env
+    copies, device = int(vector_env.num_envs), vector_env.device
+    leg_steps = int(leg_steps)
+    if leg_steps < 3:
+        raise ValueError("a leg needs at least three steps")
+    names = [name for name, _ in STEP_PATTERNS]
+    outputs = torch.tensor([output for _, output in STEP_PATTERNS], device=device, dtype=torch.float32)
+    rounds = -(-len(STEP_PATTERNS) // copies)
+    held = vector_env._held_quaternion
+    max_step = float(vector_env.actions.max_step_m)
+    index = torch.arange(copies, device=device)
+    tail = max(1, leg_steps // 3)
+    kept = {key: [] for key in ("pattern", "size", "along", "first", "steady", "back", "off", "cosine")}
+    kept.update({key: [] for key in ("returned", "far", "turned", "ended")})
+    series, reward_finite = {}, True
+    started = time.perf_counter()
+    for round_index in range(rounds):
+        which = (index + round_index * copies) % len(STEP_PATTERNS)
+        output = outputs[which]
+        commanded = torch.clamp(output, -1.0, 1.0) * max_step
+        size = torch.linalg.vector_norm(commanded, dim=-1)
+        line = commanded / size.clamp(min=1e-12).unsqueeze(-1)
+        start = env._control_tool_pose_b().clone()
+        previous = start[:, :3].clone()
+        ended = torch.zeros(copies, dtype=torch.bool, device=device)
+        far = torch.zeros(copies, device=device)
+        turned = torch.zeros(copies, device=device)
+        along = []
+        out_end = previous
+        for sign in (1.0, -1.0):
+            for _ in range(leg_steps):
+                _, rewards, dones, _ = vector_env.step(sign * output)
+                reward_finite = reward_finite and bool(torch.isfinite(rewards).all().item())
+                ended |= dones.to(dtype=torch.bool)
+                pose = env._control_tool_pose_b()
+                # Along the line commanded in this leg: positive is following the command.
+                along.append(((pose[:, :3] - previous) * line).sum(dim=-1) * sign)
+                previous = pose[:, :3].clone()
+                far = torch.maximum(far, torch.linalg.vector_norm(pose[:, :3] - start[:, :3], dim=-1))
+                turned = torch.maximum(turned, _turned_deg(pose[:, 3:7], held))
+            if sign > 0:
+                out_end = previous.clone()
+        along = torch.stack(along)  # (2 * leg_steps, copies)
+        net = out_end - start[:, :3]
+        net_along = (net * line).sum(dim=-1)
+        kept["pattern"].append(which)
+        kept["size"].append(size)
+        kept["along"].append(net_along)
+        kept["first"].append(along[0])
+        kept["steady"].append(along[leg_steps - tail : leg_steps].mean(dim=0))
+        kept["back"].append(along[leg_steps:].sum(dim=0))
+        kept["off"].append(torch.linalg.vector_norm(net - net_along.unsqueeze(-1) * line, dim=-1))
+        kept["cosine"].append(net_along / torch.linalg.vector_norm(net, dim=-1).clamp(min=1e-12))
+        kept["returned"].append(torch.linalg.vector_norm(previous - start[:, :3], dim=-1))
+        kept["far"].append(far)
+        kept["turned"].append(turned)
+        kept["ended"].append(ended)
+        for number, name in enumerate(names):
+            members = (which == number) & ~ended
+            if name not in series and bool(members.any()) and float(size[members][0]) > 0.0:
+                # Each step's distance along the command over the commanded step: the median copy of the pattern.
+                ratios = along[:, members] / size[members].unsqueeze(0)
+                series[name] = [float(value) for value in ratios.median(dim=1).values]
+    data = {key: torch.cat(values) for key, values in kept.items()}
+    alive = ~data["ended"]
+    moving = alive & (data["size"] > 0)
+    still = alive & (data["size"] == 0)
+    scale = (data["size"] * leg_steps).clamp(min=1e-12)
+    by_pattern = {}
+    for number, name in enumerate(names):
+        members = alive & (data["pattern"] == number)
+        entry = {"policy_output": list(STEP_PATTERNS[number][1]), "copies": int(members.sum())}
+        entry["turned_deg"] = _spread(data["turned"][members])
+        if float(outputs[number].abs().sum()) == 0.0:
+            entry["moved_m"] = _spread(data["far"][members])
+        else:
+            entry["commanded_step_m"] = float(outputs[number].abs().max()) * max_step
+            entry["ratio_net_out"] = _spread((data["along"] / scale)[members])
+            entry["ratio_first"] = _spread((data["first"] / data["size"].clamp(min=1e-12))[members])
+            entry["ratio_steady_out"] = _spread((data["steady"] / data["size"].clamp(min=1e-12))[members])
+            entry["ratio_net_back"] = _spread((data["back"] / scale)[members])
+            entry["off_axis_out_m"] = _spread(data["off"][members])
+            entry["direction_cosine"] = _spread(data["cosine"][members])
+            entry["return_error_m"] = _spread(data["returned"][members])
+            entry["ratio_per_step_median_copy"] = series.get(name)
+        by_pattern[name] = entry
+    # A figure that is not a number fails its bound.
+    followed = moving & (data["along"] > 0) & (data["cosine"] >= STEP_DIRECTION_COSINE_BOUND)
+    left_alone = still & (data["far"] <= STEP_ZERO_COPY_BOUND_M)
+    held_ok = alive & (data["turned"] <= HOLD_ANGLE_BOUND_DEG)
+    commanded_n, uncommanded_n = int(moving.sum()), int(still.sum())
+    return {
+        "what": "known steps commanded through the runner's interface, a different one per copy, out and back",
+        "leg_steps": leg_steps,
+        "rounds": rounds,
+        "copies": copies,
+        "step_limit_m": max_step,
+        "wall_s": time.perf_counter() - started,
+        "direction_cosine_bound": STEP_DIRECTION_COSINE_BOUND,
+        "zero_copy_bound_m": STEP_ZERO_COPY_BOUND_M,
+        "angle_bound_deg": HOLD_ANGLE_BOUND_DEG,
+        "commanded": commanded_n,
+        "commanded_and_followed_their_own_command": int(followed.sum()),
+        "uncommanded": uncommanded_n,
+        "uncommanded_and_left_alone": int(left_alone.sum()),
+        "applied_in_every_copy": bool(
+            commanded_n > 0 and int(followed.sum()) == commanded_n and int(left_alone.sum()) == uncommanded_n
+        ),
+        "orientation_held": bool(int(alive.sum()) > 0 and int(held_ok.sum()) == int(alive.sum())),
+        "smallest_direction_cosine": float(data["cosine"][moving].min()) if commanded_n else None,
+        "largest_turned_deg": float(data["turned"][alive].max()) if int(alive.sum()) else None,
+        "ratio_net_out_all_commanded": _spread((data["along"] / scale)[moving]),
+        "episodes_ended_during_a_round": int(data["ended"].sum()),
+        "reward_finite": reward_finite,
+        "patterns": by_pattern,
+    }
+
+
+class MotionRecorder:
+    """What the tool does while the runner collects: commanded step against distance moved, every control step.
+
+    ``before`` is called with the policy's output just before a step and ``after`` with the step's ``dones``.
+    A copy whose episode ended in a step is left out of that step, because its tool was put back at the start.
+    It is left out of the step after as well, in case the pose read right after a reset is not yet the new
+    episode's. What that next step looked like is kept apart, in ``first_step_after_reset``: a jump there
+    would say the runner built its command on a pose from before the reset.
+
+    Reading the pose twice a step costs time, so a timing made with this on is labelled as such.
+    """
+
+    def __init__(self, vector_env, steps_per_iteration):
+        self.vector_env, self.env = vector_env, vector_env.env
+        self.steps_per_iteration = int(steps_per_iteration)
+        device, copies = vector_env.device, int(vector_env.num_envs)
+        self.origin = self.env._control_tool_pose_b()[:, :3].clone()
+        self.path = torch.zeros(copies, device=device)
+        self.far = torch.zeros(copies, device=device)
+        self.settling = torch.zeros(copies, device=device, dtype=torch.bool)
+        self.largest_far = torch.zeros((), device=device)
+        self.largest_turn = torch.zeros((), device=device)
+        self.resets = torch.zeros((), device=device, dtype=torch.long)
+        self.after_reset = {key: torch.zeros((), device=device) for key in ("count", "moved", "largest")}
+        self.rows, self.steps = [], 0
+        self._clear()
+
+    def _clear(self):
+        device = self.vector_env.device
+        self.sums = {key: torch.zeros((), device=device) for key in ("commanded", "moved", "along", "count")}
+        self.row_resets = torch.zeros((), device=device, dtype=torch.long)
+
+    def before(self, policy_output):
+        self.position = self.env._control_tool_pose_b()[:, :3].clone()
+        self.commanded = torch.clamp(policy_output.detach(), -1.0, 1.0) * float(self.vector_env.actions.max_step_m)
+
+    def after(self, dones):
+        pose = self.env._control_tool_pose_b()
+        ended = dones.to(dtype=torch.bool)
+        counted = ~ended & ~self.settling
+        nothing = torch.zeros_like(self.path)
+        moved = pose[:, :3] - self.position
+        size = torch.linalg.vector_norm(self.commanded, dim=-1)
+        along = (moved * self.commanded).sum(dim=-1) / size.clamp(min=1e-12)
+        distance = torch.linalg.vector_norm(moved, dim=-1)
+        self.sums["commanded"] += torch.where(counted, size, nothing).sum()
+        self.sums["moved"] += torch.where(counted, distance, nothing).sum()
+        self.sums["along"] += torch.where(counted, along, nothing).sum()
+        self.sums["count"] += counted.sum()
+        self.path += torch.where(counted, distance, nothing)
+        # The first step of a copy after its reset: counted nowhere above, and kept here.
+        first = self.settling & ~ended
+        self.after_reset["count"] += first.sum()
+        self.after_reset["moved"] += torch.where(first, distance, nothing).sum()
+        self.after_reset["largest"] = torch.maximum(
+            self.after_reset["largest"], torch.where(first, distance, nothing).max()
+        )
+        # A copy that was reset starts again from where it is once that first step is over.
+        restart = ended | self.settling
+        self.origin = torch.where(restart.unsqueeze(-1), pose[:, :3], self.origin)
+        self.resets += ended.sum()
+        self.row_resets += ended.sum()
+        self.far = torch.linalg.vector_norm(pose[:, :3] - self.origin, dim=-1)
+        self.largest_far = torch.maximum(self.largest_far, self.far.max())
+        turned = _turned_deg(pose[:, 3:7], self.vector_env._held_quaternion)
+        self.largest_turn = torch.maximum(self.largest_turn, torch.where(counted, turned, nothing).max())
+        self.settling = ended
+        self.steps += 1
+        if self.steps % self.steps_per_iteration == 0:
+            self.rows.append(self._row())
+            self._clear()
+
+    def _row(self):
+        count = max(float(self.sums["count"]), 1.0)
+        commanded = float(self.sums["commanded"])
+        return {
+            "copy_steps_counted": int(self.sums["count"]),
+            "copies_reset": int(self.row_resets),
+            "commanded_step_mean_m": commanded / count,
+            "moved_per_step_mean_m": float(self.sums["moved"]) / count,
+            "along_ratio": float(self.sums["along"]) / commanded if commanded > 0 else None,
+            "distance_from_start_median_m": float(self.far.median()),
+            "distance_from_start_largest_m": float(self.far.max()),
+        }
+
+    def report(self):
+        ratios = [row["along_ratio"] for row in self.rows if row["along_ratio"] is not None]
+        first = float(self.after_reset["count"])
+        return {
+            "what": "the tool's motion while the runner collected: per iteration, means over copies and steps",
+            "steps": self.steps,
+            "per_iteration": self.rows,
+            "along_ratio_median_iteration": statistics.median(ratios) if ratios else None,
+            "path_length_per_copy_mean_m": float(self.path.mean()),
+            "largest_distance_from_start_m": float(self.largest_far),
+            "largest_turned_deg": float(self.largest_turn),
+            "copies_reset": int(self.resets),
+            "first_step_after_reset": {
+                "copy_steps": int(first),
+                "moved_mean_m": float(self.after_reset["moved"]) / first if first else None,
+                "moved_largest_m": float(self.after_reset["largest"]) if first else None,
+                "note": "left out of every other figure; a step is at most the limit on each axis, so at most 1.73 "
+                "times the limit in all, and a much larger figure says the pose read right after a reset was not "
+                "yet the new episode's",
+            },
+            "along_ratio_note": "distance moved along each step's commanded direction over the commanded distance; "
+            "the policy's output is noise around its mean, so each step points a new way",
+        }
+
+
+def timed_iterations(vector_env, iterations, synchronize=None, motion=False):
     """Build the runner on ``vector_env``, run ``iterations`` of it, and report what they cost.
 
     ``synchronize`` waits for queued GPU work; it is called before the clock starts and before it stops. PPO
-    updates run, so the weights change. Nothing is evaluated and nothing is saved.
+    updates run, so the weights change. Nothing is evaluated and nothing is saved. With ``motion`` the tool's
+    position is read before and after every control step (``MotionRecorder``).
     """
     synchronize = synchronize or (lambda: None)
     steps_per_iteration = int(ppo_config()["num_steps_per_env"])
@@ -361,11 +658,23 @@ def timed_iterations(vector_env, iterations, synchronize=None):
     before = [parameter.detach().clone() for parameter in runner.alg.actor.parameters()]
     counted = {"steps": 0, "ended": torch.zeros((), device=vector_env.device, dtype=torch.long)}
     plain_step = vector_env.step
+    recording = {"recorder": MotionRecorder(vector_env, steps_per_iteration) if motion else None, "error": None}
+
+    def record(method, argument):
+        """The recording must not cost the iterations: its first error ends it and is kept."""
+        if recording["recorder"] is None or recording["error"] is not None:
+            return
+        try:
+            getattr(recording["recorder"], method)(argument)
+        except Exception as error:  # noqa: BLE001 - the timing is worth more than the recording
+            recording["error"] = repr(error)
 
     def counting_step(actions):
+        record("before", actions)
         result = plain_step(actions)
         counted["steps"] += 1
         counted["ended"] += result[2].sum()
+        record("after", result[2])
         return result
 
     vector_env.step = counting_step
@@ -382,6 +691,14 @@ def timed_iterations(vector_env, iterations, synchronize=None):
     environment_steps = copies * steps_per_iteration * len(times)
     later = [item["collect_s"] + item["learn_s"] for item in times[1:]]
     median_later = statistics.median(later) if later else None
+    motion_report = {}
+    if recording["recorder"] is not None:
+        try:
+            motion_report = {"motion": recording["recorder"].report()}
+        except Exception as error:  # noqa: BLE001
+            recording["error"] = recording["error"] or repr(error)
+        if recording["error"] is not None:
+            motion_report["motion_error"] = recording["error"]
     return {
         "count": len(times),
         "steps_per_copy_per_iteration": steps_per_iteration,
@@ -403,4 +720,6 @@ def timed_iterations(vector_env, iterations, synchronize=None):
         "parameters_finite": bool(all(torch.isfinite(parameter).all().item() for parameter in after)),
         "learning_rate_after": float(runner.alg.learning_rate),
         "checkpoint_written": runner.logger.writer is not None,
+        "motion_recorded": recording["recorder"] is not None,
+        **motion_report,
     }

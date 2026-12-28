@@ -52,6 +52,60 @@ RUNNER_LATER_RUNG = {"hold_steps": 60, "iterations": 10}
 RUNNER_RUNG_TIMEOUT_S = 900.0
 
 
+STEP_NOTE = "docs/MEASUREMENT_STEP_RESPONSE_2026-12-27.md"
+STEP_REQUIRED = (
+    *RUNNER_REQUIRED,
+    "hpc/inner/measure_step_response.sh",
+    "hpc/inner/measure_step_response.py",
+    "source/isaaclab_pruning/isaaclab_pruning/sim/build_profile.py",
+)
+#: Smallest first. 256 is the largest count the ladder built, and the one the runner's timing was made at.
+STEP_COPIES = (1, 16, 64, 256)
+#: Each leg of the step response: 30 control steps, 20 mm if every commanded step were covered in full.
+STEP_LEG_STEPS = 30
+STEP_FIRST_ITERATIONS, STEP_LATER_ITERATIONS = 3, 10
+
+
+def step_response_plan():
+    """The frozen plan of the step-response job: known steps through the runner, at a ladder of copy counts."""
+    rungs = [
+        {
+            "scene": "tree",
+            "copies": count,
+            "leg_steps": STEP_LEG_STEPS,
+            "iterations": STEP_FIRST_ITERATIONS if count == 1 else STEP_LATER_ITERATIONS,
+        }
+        for count in STEP_COPIES
+    ]
+    return {
+        "schema_version": 1,
+        "scope": (
+            "Known steps commanded through the PPO runner's interface on the training environment (B_tof, the "
+            "task's tree scene), a different one per copy, and the tool's motion recorded during PPO "
+            "iterations. A measurement of how commands are followed. Nothing is kept, evaluated or reported "
+            "about the policy, and it is not a claim that the task can be learned."
+        ),
+        "protocol": STEP_NOTE,
+        "maximum_gpu_minutes": JOB_MINUTES,
+        "max_concurrent_gpus": 1,
+        "env_speed": {
+            "one_allocation_minutes": JOB_MINUTES,
+            "array": False,
+            "observation_variant": "B_tof",
+            "inner": "hpc/inner/measure_step_response.sh",
+            "label": (
+                "Known steps commanded through the runner's interface, and the tool's motion during PPO "
+                "iterations. Nothing is kept, evaluated or reported about the policy."
+            ),
+            "rungs": rungs,
+            "control": None,
+            "rung_timeout_s": RUNNER_RUNG_TIMEOUT_S,
+            "stop": "at the first rung whose process does not reach its end",
+            "parts": "a part of a rung that raises is recorded and the rung goes on; see soft_failures",
+        },
+    }
+
+
 def speed_plan(copies=COPIES):
     """The frozen plan: the rungs in climbing order, the control rung, and the rules."""
     copies = [int(count) for count in copies]
@@ -230,8 +284,16 @@ def main():
         type=Path,
         help="Plan the runner's timing instead, at the copy counts this finished ladder's results allow",
     )
+    parser.add_argument("--step-response", action="store_true", help="Plan the step-response job instead")
     args = parser.parse_args()
-    plan, required = (None, REQUIRED) if args.runner_from is None else (runner_plan(args.runner_from), RUNNER_REQUIRED)
+    if args.step_response and args.runner_from is not None:
+        parser.error("--step-response and --runner-from are different jobs")
+    if args.step_response:
+        plan, required = step_response_plan(), STEP_REQUIRED
+    elif args.runner_from is not None:
+        plan, required = runner_plan(args.runner_from), RUNNER_REQUIRED
+    else:
+        plan, required = None, REQUIRED
     placement = None
     if args.partition or args.constraint:
         placement = {"partition": args.partition, "constraint": args.constraint, "minutes_per_task": None}

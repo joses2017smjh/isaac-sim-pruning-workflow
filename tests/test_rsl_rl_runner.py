@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import importlib.util
+import re
 import sys
 from pathlib import Path
 
@@ -200,3 +201,246 @@ def test_the_loop_runs_on_the_installed_trainer(check):
     assert report["steps_seen_by_the_stand_in"] == report["steps_expected"] == 74
     assert measured["actor_changed"] and measured["parameters_finite"] and not measured["checkpoint_written"]
     assert report["hold"]["within_bounds"] and report["hold"]["largest_moved_m"] == 0.0
+
+
+def _still(check, copies, **kwargs):
+    """A stand-in in which no episode ends: its tool goes exactly where it is told."""
+    return check.StandInEnv(copies, max_episode_length=10**9, reach_m=0.0, **kwargs)
+
+
+def test_a_tool_that_goes_where_it_is_told_covers_every_step_along_its_own_command(monkeypatch, check):
+    report = runner.step_response(_plain_interface(monkeypatch, _still(check, 16)), leg_steps=12)
+    assert report["rounds"] == 1 and report["copies"] == 16 and report["leg_steps"] == 12
+    assert (report["commanded"], report["uncommanded"]) == (14, 2)
+    assert report["commanded_and_followed_their_own_command"] == 14 and report["uncommanded_and_left_alone"] == 2
+    assert report["applied_in_every_copy"] and report["orientation_held"] and report["reward_finite"]
+    assert report["episodes_ended_during_a_round"] == 0
+    assert list(report["patterns"]) == ["+x", "-x", "+y", "-y", "+z", "-z", "zero", "+x_half"]
+    for name, entry in report["patterns"].items():
+        assert entry["copies"] == 2
+        if name == "zero":
+            assert entry["moved_m"]["max"] == 0.0 and "ratio_net_out" not in entry
+            continue
+        for figure in ("ratio_net_out", "ratio_first", "ratio_steady_out", "ratio_net_back"):
+            assert entry[figure]["min"] == pytest.approx(1.0, abs=2e-3) == entry[figure]["max"], (name, figure)
+        assert entry["direction_cosine"]["min"] == pytest.approx(1.0, abs=1e-4)
+        assert entry["off_axis_out_m"]["max"] < 1e-6 and entry["return_error_m"]["max"] < 1e-6
+        assert len(entry["ratio_per_step_median_copy"]) == 24
+        assert entry["ratio_per_step_median_copy"][0] == pytest.approx(1.0, abs=2e-3)
+    # Half the output is half the step.
+    assert report["patterns"]["+x_half"]["commanded_step_m"] == pytest.approx(report["step_limit_m"] / 2)
+    assert report["patterns"]["+x"]["commanded_step_m"] == pytest.approx(runner.SCRIPTED_APPROACH_SPEED_M_S / 60.0)
+    assert (report["direction_cosine_bound"], report["zero_copy_bound_m"]) == (0.9, 0.001)
+
+
+@pytest.mark.parametrize("copies, rounds", [(1, 8), (3, 3), (4, 2), (8, 1), (9, 1)])
+def test_with_fewer_copies_than_patterns_the_deal_is_repeated_until_each_was_commanded(
+    monkeypatch, check, copies, rounds
+):
+    env = _still(check, copies)
+    report = runner.step_response(_plain_interface(monkeypatch, env), leg_steps=3)
+    assert report["rounds"] == rounds and len(env.commands) == rounds * 6
+    assert all(entry["copies"] >= 1 for entry in report["patterns"].values())
+    assert sum(entry["copies"] for entry in report["patterns"].values()) == rounds * copies
+    assert report["applied_in_every_copy"]
+    with pytest.raises(ValueError, match="three steps"):
+        runner.step_response(_plain_interface(monkeypatch, _still(check, 2)), leg_steps=2)
+
+
+def test_the_step_response_reports_a_tool_that_covers_half_of_each_step(monkeypatch, check):
+    class Lagging(check.StandInEnv):
+        def step(self, command):
+            halfway = command.clone()
+            halfway[:, :3] = self.position + 0.5 * (command[:, :3] - self.position)
+            return super().step(halfway)
+
+    report = runner.step_response(_plain_interface(monkeypatch, Lagging(8, max_episode_length=10**9, reach_m=0.0)), 9)
+    assert report["applied_in_every_copy"]  # slow, but along its own line
+    assert report["ratio_net_out_all_commanded"]["median"] == pytest.approx(0.5, abs=2e-3)
+    assert report["patterns"]["-y"]["ratio_steady_out"]["median"] == pytest.approx(0.5, abs=2e-3)
+    assert report["patterns"]["-y"]["return_error_m"]["max"] < 1e-6
+
+
+def test_one_copys_command_sent_to_every_copy_is_seen(monkeypatch, check):
+    class Broadcast(check.StandInEnv):
+        """Moves every copy by the first copy's step."""
+
+        def step(self, command):
+            same = command.clone()
+            same[:, :3] = self.position + (command[0, :3] - self.position[0])
+            return super().step(same)
+
+    report = runner.step_response(
+        _plain_interface(monkeypatch, Broadcast(16, max_episode_length=10**9, reach_m=0.0)), 6
+    )
+    assert not report["applied_in_every_copy"]
+    # The two +x copies and the +x half copies moved along +x; nobody else followed, and nobody was left alone.
+    assert report["commanded_and_followed_their_own_command"] == 4 and report["uncommanded_and_left_alone"] == 0
+    assert report["smallest_direction_cosine"] == pytest.approx(-1.0, abs=1e-4)
+    assert report["patterns"]["zero"]["moved_m"]["max"] == pytest.approx(6 * report["step_limit_m"], rel=1e-3)
+
+
+def test_a_step_applied_along_the_wrong_axis_or_a_turning_tool_is_seen(monkeypatch, check):
+    class Swapped(check.StandInEnv):
+        def step(self, command):
+            wrong = command.clone()
+            step = command[:, :3] - self.position
+            wrong[:, :3] = self.position + step[:, [1, 0, 2]]
+            return super().step(wrong)
+
+    report = runner.step_response(_plain_interface(monkeypatch, Swapped(8, max_episode_length=10**9, reach_m=0.0)), 6)
+    assert not report["applied_in_every_copy"]
+    assert report["commanded_and_followed_their_own_command"] == 2  # the two z copies
+    assert report["patterns"]["+x"]["direction_cosine"]["max"] == pytest.approx(0.0, abs=1e-3)
+    assert report["patterns"]["+x"]["off_axis_out_m"]["median"] == pytest.approx(6 * report["step_limit_m"], rel=1e-3)
+
+    class Turning(check.StandInEnv):
+        stepped = False
+
+        def step(self, command):
+            self.stepped = True
+            return super().step(command)
+
+        def _control_tool_pose_b(self):
+            pose = super()._control_tool_pose_b().clone()
+            if self.stepped:
+                pose[:, 3:] = torch.tensor([0.0, 0.0, 0.0, 1.0])
+            return pose
+
+    report = runner.step_response(_plain_interface(monkeypatch, Turning(8, max_episode_length=10**9, reach_m=0.0)), 3)
+    assert report["applied_in_every_copy"] and not report["orientation_held"]
+    assert report["largest_turned_deg"] == pytest.approx(180.0)
+
+    class Broken(check.StandInEnv):
+        def _control_tool_pose_b(self):
+            return super()._control_tool_pose_b() * float("nan")
+
+    # A figure that is not a number fails its bound.
+    report = runner.step_response(_plain_interface(monkeypatch, Broken(8, max_episode_length=10**9, reach_m=0.0)), 3)
+    assert not report["applied_in_every_copy"] and not report["orientation_held"]
+
+
+def test_a_copy_whose_episode_ended_in_its_round_is_counted_and_left_out(monkeypatch, check):
+    env = check.StandInEnv(8, max_episode_length=5, reach_m=0.0)  # every copy times out on the fifth step
+    report = runner.step_response(_plain_interface(monkeypatch, env), leg_steps=4)
+    assert report["episodes_ended_during_a_round"] == 8 and report["commanded"] == 0
+    assert not report["applied_in_every_copy"] and report["ratio_net_out_all_commanded"] is None
+    assert report["patterns"]["+x"]["copies"] == 0 and report["patterns"]["+x"]["ratio_net_out"] is None
+
+
+def test_the_motion_recorder_sets_distance_moved_against_the_step_commanded(monkeypatch, check):
+    class Lagging(check.StandInEnv):
+        def step(self, command):
+            halfway = command.clone()
+            halfway[:, :3] = self.position + 0.5 * (command[:, :3] - self.position)
+            return super().step(halfway)
+
+    env = Lagging(4, max_episode_length=7, reach_m=0.0)
+    vector = _plain_interface(monkeypatch, env)
+    recorder = runner.MotionRecorder(vector, steps_per_iteration=5)
+    output = torch.tensor([[1.0, 0.0, 0.0], [0.0, -3.0, 0.0], [0.0, 0.0, 0.5], [0.0, 0.0, 0.0]])
+    limit = vector.actions.max_step_m
+    for _ in range(10):
+        recorder.before(output)
+        _, _, dones, _ = vector.step(output)
+        recorder.after(dones)
+    report = recorder.report()
+    assert report["steps"] == 10 and len(report["per_iteration"]) == 2
+    first, second = report["per_iteration"]
+    # Commanded: one full step, one clipped to a full step, one half step, one zero. Half of each is covered.
+    assert first["commanded_step_mean_m"] == pytest.approx(2.5 * limit / 4, rel=1e-3)
+    assert first["moved_per_step_mean_m"] == pytest.approx(1.25 * limit / 4, rel=1e-3)
+    assert first["along_ratio"] == pytest.approx(0.5, abs=2e-3)
+    assert first["distance_from_start_largest_m"] == pytest.approx(5 * 0.5 * limit, rel=1e-3)
+    assert (first["copy_steps_counted"], first["copies_reset"]) == (20, 0)
+    # Every copy timed out once, on the seventh step. That step is left out, and so is the one after it.
+    assert report["copies_reset"] == 4 and (second["copy_steps_counted"], second["copies_reset"]) == (12, 4)
+    assert second["along_ratio"] == pytest.approx(0.5, abs=2e-3)
+    assert report["path_length_per_copy_mean_m"] == pytest.approx(8 * 1.25 * limit / 4, rel=1e-3)
+    assert report["largest_distance_from_start_m"] == pytest.approx(6 * 0.5 * limit, rel=1e-3)
+    # The copy starts again where it is after that next step: two more steps from there.
+    assert second["distance_from_start_largest_m"] == pytest.approx(2 * 0.5 * limit, rel=1e-3)
+    after = report["first_step_after_reset"]
+    assert after["copy_steps"] == 4 and after["moved_mean_m"] == pytest.approx(1.25 * limit / 4, rel=1e-3)
+    assert after["moved_largest_m"] == pytest.approx(0.5 * limit, rel=1e-3)
+    assert report["largest_turned_deg"] == 0.0 and report["along_ratio_median_iteration"] == pytest.approx(
+        0.5, abs=2e-3
+    )
+
+
+def test_a_pose_that_is_stale_right_after_a_reset_shows_only_in_the_step_kept_apart(monkeypatch, check):
+    class Stale(check.StandInEnv):
+        """After a reset the pose read is still the old episode's, until the next step.
+
+        The tool has a top speed, as a real one does: it covers at most one step limit towards its command.
+        """
+
+        stale = None
+
+        def step(self, command):
+            self.stale = None
+            before = self.position.clone()
+            reachable = command.clone()
+            wanted = command[:, :3] - self.position
+            length = torch.linalg.vector_norm(wanted, dim=-1, keepdim=True).clamp(min=1e-12)
+            reachable[:, :3] = self.position + wanted * (runner.StepActions(self.step_dt).max_step_m / length).clamp(
+                max=1.0
+            )
+            result = super().step(reachable)
+            ended = result[2] | result[3]
+            if bool(ended.any()):
+                self.stale = torch.where(ended.unsqueeze(-1), before, self.position)
+            return result
+
+        def _control_tool_pose_b(self):
+            pose = super()._control_tool_pose_b().clone()
+            if self.stale is not None:
+                pose[:, :3] = self.stale
+            return pose
+
+    env = Stale(4, max_episode_length=4, reach_m=0.0)
+    vector = _plain_interface(monkeypatch, env)
+    recorder = runner.MotionRecorder(vector, steps_per_iteration=3)
+    limit = vector.actions.max_step_m
+    for _ in range(6):
+        output = torch.zeros((4, 3))
+        recorder.before(output)
+        _, _, dones, _ = vector.step(output)
+        recorder.after(dones)
+    report = recorder.report()
+    # The tool was commanded nothing and moved nothing in every counted step, whatever the reset did to it.
+    assert all(row["moved_per_step_mean_m"] == 0.0 for row in report["per_iteration"])
+    assert report["path_length_per_copy_mean_m"] == 0.0 and report["largest_distance_from_start_m"] == 0.0
+    # The jump is in the step kept apart, and it is larger than any step could be.
+    assert report["first_step_after_reset"]["copy_steps"] == 4
+    assert report["first_step_after_reset"]["moved_largest_m"] > limit
+
+
+def test_a_recorder_that_raises_costs_the_recording_and_not_the_iterations(monkeypatch, check):
+    pytest.importorskip("rsl_rl")
+
+    def broken(self, dones):
+        raise RuntimeError("no pose")
+
+    monkeypatch.setattr(runner.MotionRecorder, "after", broken)
+    torch.manual_seed(0)
+    measured = runner.timed_iterations(runner.PruningVecEnv(check.StandInEnv(8)), 2, motion=True)
+    assert measured["count"] == 2 and measured["control_steps"] == 64 and measured["actor_changed"]
+    assert measured["motion_recorded"] and measured["motion_error"] == "RuntimeError('no pose')"
+    assert measured["motion"]["steps"] == 0
+
+
+def test_the_loop_records_the_tools_motion_when_asked(check):
+    pytest.importorskip("rsl_rl")
+    report = check.check(num_envs=8, iterations=2, hold_steps=10, leg_steps=5)
+    measured = report["iterations"]
+    motion = measured["motion"]
+    assert measured["motion_recorded"] and "motion_error" not in measured
+    assert motion["steps"] == 64 and len(motion["per_iteration"]) == 2
+    assert motion["along_ratio_median_iteration"] == pytest.approx(1.0, abs=1e-2)
+    assert report["step_response"]["applied_in_every_copy"]
+    # Every figure the simulator script reads from the iterations is there.
+    script = (ROOT / "hpc/inner/measure_step_response.py").read_text()
+    read = set(re.findall(r'measured\.get\("([a-z_]+)"', script))
+    assert read >= {"control_steps", "wall_s", "environment_steps_per_s", "count", "parameters_finite"}
+    assert read <= set(measured), read - set(measured)
