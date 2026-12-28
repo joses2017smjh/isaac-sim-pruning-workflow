@@ -211,3 +211,9 @@ resubmitted. `tools/score_corrected_arm.py confirm` reads it:
 If both hold, the choice is **confirmed**. If one does not, it is **not
 confirmed**, and nothing is trained on it. If a rung is missing, it is **not
 measured**.
+
+**Two notes on the scorer (December 27, 2026, later that night).** The commit that
+recorded the result (`4c813a8`) also added `confirm` to it. Scoring the runs again
+with that version gave the same evidence file, byte for byte. `confirm` was then
+tried on the old arm's own GPU job, `22543978`, against the old arm's CPU run. It
+found every figure the same and the limits exceeded, as it should.

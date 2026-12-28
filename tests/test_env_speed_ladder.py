@@ -550,6 +550,8 @@ def test_a_robot_is_named_in_the_plan_and_handed_to_every_rung(tools, tmp_path):
     assert plan["env_speed"]["rungs"] == usual["env_speed"]["rungs"][:2]
     assert plan["maximum_gpu_minutes"] == plan["env_speed"]["one_allocation_minutes"] == queue.ROBOT_MINUTES == 10
     assert "robot" not in usual and usual["maximum_gpu_minutes"] == queue.JOB_MINUTES
+    root = Path(__file__).resolve().parents[1]
+    assert all((root / name).is_file() for name in queue.ROBOT_REQUIRED)
     # A robot left over in the submitting shell is dropped; the plan's own is passed on.
     inherited = {"PRUNING_USD": "/left/over.usda", "HOME": "/home/x"}
     rung = plan["env_speed"]["rungs"][0]

@@ -301,3 +301,12 @@ def test_the_gpu_check_can_say_yes_no_and_not_measured():
     many["step_response_held"]["patterns"]["+y"]["after_zero_m"]["max"] = 0.0031
     outcome, table = rule.confirm({1: gpu_rung(1), 16: many}, cpu)
     assert outcome == "not_confirmed" and not table["checks"]["holds_with_many_copies"]
+
+
+def test_the_gpu_check_reads_a_real_jobs_reports():
+    """The old arm's own job against its CPU run: the same figures, and over the limits with ``HeldSteps``."""
+    record = json.loads((ROOT / rule.GPU_RECORD).read_text())["rung_reports"]
+    rungs = {int(copies): report for copies, report in record.items()}
+    outcome, table = rule.confirm(rungs, RESULT["runs"]["default__zero"])
+    assert outcome == "not_confirmed" and len(table["rows"]) == 2 * 7 * 4 + 20
+    assert table["checks"] == {"same_as_the_cpu": True, "holds_with_many_copies": False}

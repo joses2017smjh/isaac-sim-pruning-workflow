@@ -74,6 +74,14 @@ STEP_FIRST_ITERATIONS, STEP_LATER_ITERATIONS = 3, 10
 #: is the fewest at which every pattern, the zero one too, is commanded in two copies at once.
 ROBOT_NOTE = "docs/MEASUREMENT_CORRECTED_ARM_2026-12-27.md"
 ROBOT_COPIES = (1, 16)
+ROBOT_REQUIRED = (
+    *STEP_REQUIRED,
+    ROBOT_NOTE,
+    "tools/queue_corrected_arm.py",
+    "tools/score_corrected_arm.py",
+    "docs/evidence/corrected_arm_asset_2026-12-27.json",
+    "docs/evidence/corrected_arm_step_test_2026-12-27.json",
+)
 #: An RTX 8000 took 101 s and 98 s for these two rungs with the default arm (job 22543978), plus the start of the job.
 ROBOT_MINUTES = 10
 
@@ -335,7 +343,7 @@ def main():
         parser.error("--step-response and --runner-from are different jobs")
     if args.step_response:
         plan = step_response_plan() if args.robot is None else robot_check_plan(args.robot)
-        required = STEP_REQUIRED if args.robot is None else (*STEP_REQUIRED, ROBOT_NOTE, "tools/queue_corrected_arm.py")
+        required = STEP_REQUIRED if args.robot is None else ROBOT_REQUIRED
     elif args.runner_from is not None:
         plan, required = runner_plan(args.runner_from), RUNNER_REQUIRED
     else:
