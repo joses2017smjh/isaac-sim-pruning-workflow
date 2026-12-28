@@ -1240,3 +1240,4 @@ No GPU. The user approved the preparation only.
 |---|---|---|
 | `22563215` | [Forecast](docs/EVAL_PROTOCOL_ARM_REPEATS_2026-12-28.md#the-forecast--december-28-2026-before-any-run) of 91 recorded layouts from the old and the corrected arm's rest pose, 23 tasks, code `65a31a9` | 12 tasks finished on `dgxh-1`. 11 failed at once on `cn-a12` and `cn-b04`, where the simulator's Python does not start without its container |
 | `22563387` | The 11 failed tasks again, same code, newer nodes only | All finished. [Forecast](docs/evidence/arm_repeats_forecast_2026-12-28.json) |
+| `22563722` | CPU: a new search for planned approaches from the corrected arm's rest pose, over the planner's pool of 442 spurs, 48 tasks, code `b54095b` | Submitted December 28, 14:11 |

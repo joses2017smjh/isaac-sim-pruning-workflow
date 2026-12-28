@@ -62,8 +62,14 @@ def preview_plan(targets, note=NOTE, minutes=JOB_MINUTES, robot=None):
         for key in ("list_part", "home_check"):
             if key in target:
                 run[key] = target[key]
+    scope = (
+        "Starts on another robot than the default one, for a protocol's repeats: the start pose only, nothing "
+        "commanded. A row marked smoke is never scored. Not a success rate, and no network is trained or tested on it."
+    )
     plan.update(
-        scope=(
+        scope=scope
+        if robot
+        else (
             "Preview sweep of never-recorded spurs: the start pose only, one preview per spur, as many as fit in "
             "one allocation. A measurement of cost per spur and of how many previews are usable. Not graded, not "
             "a success rate, and no network is trained or tested on it here."

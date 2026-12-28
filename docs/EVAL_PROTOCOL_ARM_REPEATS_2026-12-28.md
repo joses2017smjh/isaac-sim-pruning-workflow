@@ -223,3 +223,28 @@ still has to rest within 3 mm of the corrected arm's pose.
 One of the five recorded runs on tree1 19145 used another tracker. The scorer compares
 with the four that share the repeat's setting. All five were refused before any
 tracker ran.
+
+## Order, and what the scorer reports — December 28, 2026, before any run
+
+**The previews come first, and they are a gate.** No full run is submitted unless the
+unscored preview on tree1 15004 shows all four of these:
+
+1. the recorder reached the end of its start and wrote it;
+2. its report names the corrected arm;
+3. the tool rests within 3 mm of where the forecast puts it;
+4. nothing touches wood at the start.
+
+The recorder then moves this arm for the first time in a full run that counts. The
+first full run is looked at before the others are sent.
+
+**Why a tracker stopped.** The scorer now reports the first frame the tracker refused,
+and why. An earlier version today reported the tracker's last state. That says only
+that the spur is lost, also in runs that passed, because the jaw covers the spur while
+it closes. In all nine recorded runs that fell short of 140 elements, the first
+refusal reads `jaw_mask_occluded`.
+
+**What "forecast fits" means.** It is about the path alone. The planner cannot see the
+tracker, so a clear path also fits a run the tracker stopped.
+
+**The time limit** is 45 minutes for each full run, as on December 16. The queue tool's
+printed estimate of 17 minutes a run is from September and is too low.

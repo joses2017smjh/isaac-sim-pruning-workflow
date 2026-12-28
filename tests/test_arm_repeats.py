@@ -527,7 +527,67 @@ def test_a_start_decides_a_spur_that_was_always_refused(
     }
     (tmp_path / "report.json").write_text(json.dumps(report))
     unit = _forecast("not_visible_at_start")["units"][0]
-    found = score.score_preview({}, row, tmp_path, originals, unit)
+    found = score.score_preview(row, tmp_path, originals, unit)
     assert (found["verdict"], found.get("start"), found.get("forecast_fits")) == (verdict, start, fits)
     with pytest.raises(ValueError, match="always refused"):
-        score.score_preview({}, row, tmp_path, [_run(tools, _strategy(tools, "baseline"), 0, 1)], unit)
+        score.score_preview(row, tmp_path, [_run(tools, _strategy(tools, "baseline"), 0, 1)], unit)
+
+
+def test_a_preview_batch_is_scored_from_its_folder(tools, tmp_path, monkeypatch):
+    spec = importlib.util.spec_from_file_location("queue_preview_sweep", ROOT / "tools/queue_preview_sweep.py")
+    preview = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(preview)
+    plan_tool, score = tools["plan_arm_repeats"], tools["score_arm_repeats"]
+    run_label = tools["run_vision_experiment"].run_label
+    targets = [
+        {"target_tree_index": 0, "component_first_vertex": 7, "list_part": "smoke"},
+        {"target_tree_index": 0, "component_first_vertex": 1, "list_part": "repeat"},
+    ]
+    plan = {**preview.preview_plan(targets, plan_tool.PROTOCOL, 10, ROBOT), "code_revision": "c"}
+    assert "never-recorded" not in plan["scope"] and "never-recorded" in preview.preview_plan(targets)["scope"]
+    unit = {**_forecast("not_visible_at_start")["units"][0], "layout": "tree0_1/straight"}
+    forecast = {
+        "chosen_by_part_2": "tree0_1/straight",
+        "units": [{**unit, "first_vertex": 7, "layout": "tree0_7/straight"}, unit],
+    }
+    originals = [_run(tools, _strategy(tools, "baseline"), 0, 1, outcome="refused_at_start", reason="startup_contact")]
+    monkeypatch.setattr(score, "verify_snapshot", lambda *args: None)
+
+    def ask(smoke_z=0.0301, **changes):
+        for index, row in enumerate(plan["runs"]):
+            output = tmp_path / "previews" / run_label(index, row)
+            output.mkdir(parents=True, exist_ok=True)
+            report = {
+                "stage": "preview_only",
+                "startup_contact_force_n": 0.0,
+                "initial_tool_pose_wxyz": [[0.0, 0.0, 0.0301 if index else smoke_z, 1.0, 0.0, 0.0, 0.0]],
+                "provenance": {"robot_name": ROBOT["name"], "asset_id": ROBOT["asset_id"]},
+                "vision_initialization": {"visibility": {"visible": False}},
+            }
+            (output / "report.json").write_text(json.dumps(report))
+        (tmp_path / "plan.json").write_text(json.dumps(plan))
+        return score.score([], {"chosen": []}, {**forecast, **changes}, originals, previews=[tmp_path])
+
+    found = ask()
+    assert [row["layout"] for row in found["rows"]] == ["tree0_1/straight"]  # the smoke run gets no verdict
+    assert found["tally"] == {"unchanged": 0, "changed": 1, "not_measured": 0}
+    assert found["smoke"][0]["passed"] is True and ask(smoke_z=0.0)["smoke"][0]["passed"] is False
+    with pytest.raises(ValueError, match="not registered as a preview"):
+        ask(chosen_by_part_2=None)
+
+
+def test_why_the_tracker_stopped_is_the_first_refusal_and_not_the_last_state(tools):
+    score = tools["score_arm_repeats"]
+
+    def frame(index, state, kept=None, closing=0.0):
+        seen = {"state": state, "jaw_mask_patch_unmasked": kept}
+        return {"index": index, "visual_jaw_closure_progress": closing, "live_vision": {"measurement": seen}}
+
+    frames = [frame(66, "tracking", 150), frame(67, "jaw_mask_occluded", 120), frame(68, "tracking_lost")]
+    assert score.first_tracker_refusal(frames) == {
+        "frame": 67,
+        "state": "jaw_mask_occluded",
+        "patch_elements_left": 120,
+        "jaw_was_closing": False,
+    }
+    assert score.first_tracker_refusal(frames[:1]) is None
