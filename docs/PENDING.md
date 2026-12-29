@@ -8,6 +8,10 @@ and results in the [roadmap](ROADMAP.md).
 - **Found: the targets are pieces of shoots** ([audit](AUDIT_SPUR_PIECES_2026-12-28.md)). 709 pieces, 239 shoots.
   Two confirmed results were judged again and hold. **Open:** new studies have to draw and split whole shoots, and
   a second branch finder needs a target that a picture shows: the axis of the shoot, and a cut rule on top.
+- **Done, on CPU: [how long a stop takes when messages are late](EVAL_PROTOCOL_REAL_TIME_2026-12-28.md).** The gate has no
+  word for "stop", so late messages make its hold up to a second late. **For the user to decide:** whether the arm's own
+  side obeys the hold button directly (`stop_at_the_arm`) by default. **Open:** a gate that passes over a bundle with a
+  hole, because one lost message in a thousand ended 9 of 20 runs.
 - **Done, on pictures: [a map point instead of the truth](EVAL_PROTOCOL_MAP_SEED_2026-12-28.md).** Geometry is enough to
   start from a map that is 2 cm off. **Open:** a closed-loop protocol (roll of the jaw without the true axis, camera placed
   from the map), then a GPU budget. Training a network for this is not proposed: the bar is 93.5%.

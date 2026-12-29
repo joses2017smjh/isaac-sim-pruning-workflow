@@ -983,7 +983,9 @@
     "CommandWatch.AskedToStopItStopsWhereTheArmIsAndNotWhereACommandSays",
     "CommandWatch.AStopBeforeTheFirstCommandCounts"
    ],
-   "evidence": []
+   "evidence": [
+    "docs/evidence/real_time_2026-12-28.json"
+   ]
   }
  ],
  "failure_modes": [

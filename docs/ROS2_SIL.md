@@ -1098,6 +1098,25 @@ sbatch hpc/slurm/arm_side_rehearsal.sbatch <clean clone> <output folder>
 python3 tools/rehearse_arm_side.py --join <output folder>/part_*.json --output <evidence file>
 ```
 
+### December 28: how long a stop takes when nothing waits for an answer
+
+In the live loop the simulator waits for each verdict, so a late message only makes the run slower. A real arm does not
+wait. Here the arm's controller, the gate and the servo ran on a wall clock, with a relay between them that delays or
+loses messages ([protocol and result](EVAL_PROTOCOL_REAL_TIME_2026-12-28.md)).
+
+- **Through the gate** a stop took 131 ms (median) with messages on time and 1,035 ms with messages 200 ms late. The gate
+  has no message for "stop". It holds by sending the pose from the bundle it has just judged, which is where the arm was.
+- **At the arm:** with `stop_at_the_arm: true` the controller also listens to `/pruning/operator/hold` and
+  `/pruning/safety/decision`, and stops where it stands. That took the button's own delay and at most 11 ms more. It is
+  off by default.
+- **One lost message in a thousand** ended 9 of 20 undisturbed runs, because the gate waits for it exactly as long as the
+  arm waits for the gate.
+
+```bash
+sbatch hpc/slurm/real_time_rehearsal.sbatch <clean clone> <output folder>
+python3 tools/rehearse_real_time.py --join <output folder>/part_*.json --output <evidence file>
+```
+
 ## Running it
 
 Everything runs in an Apptainer image built from the official ROS 2 Humble
@@ -1280,10 +1299,10 @@ Those are different numbers and neither is a latency claim.
   that either is correct.
 - The jaw-presence input is a gate rule tested on readings computed offline. No
   simulated or physical sensor produces it, and no live run has used it.
-- The same holds for the jaw reading (ranges): it is checked on readings cast
-  offline from recorded poses, with exact geometry and no sensor noise. Nothing
-  publishes `/pruning/jaw/ranges` in a live run, and its limits were chosen on
-  recordings, not on hardware.
+- The jaw reading (ranges) has been [published by a simulated sensor in a live
+  run](#december-26-a-simulated-sensor-publishes-the-reading-in-a-live-run). That
+  sensor casts rays on exact geometry. Its limits were chosen on recordings, not
+  on hardware, and no physical sensor has produced it.
 
 ## C++ component
 

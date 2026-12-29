@@ -71,3 +71,49 @@ judges bundles in order and waits 0.25 s for a missing message, which is the arm
   reliable topics used here, which turns a loss into a delay.
 - **The simulator.** The loop with rendered pictures on a wall clock needs a GPU and is not part of this page.
 - **A certified stop.** The button is a message like any other. An emergency stop of a robot cuts the power.
+
+# Result — December 28, 2026
+
+**All six statements hold.** 880 runs, no errors, one job (`22569712`, on `cn-r-4`, CPU only) from a clean clone of
+`b295bf4`, the commit that registered this page ([evidence](evidence/real_time_2026-12-28.json)).
+
+| | Measured | |
+|---|---|---|
+| T1 | `gate`, clean: median 131 ms, longest 178 ms | holds |
+| T2 | `gate`, 200 ms late: median 1,035 ms, five times the delay | holds |
+| T3 | `arm`: at most 11.4 ms more than the longest possible delay, at every level without loss | holds |
+| T4 | `arm`: all 183 pressed runs came to rest, and no way was longer than its distance | holds |
+| T5 | At 1% loss 1 of 20 undisturbed `gate` runs finished. Without loss 140 of 140 | holds |
+| T6 | `arm`: without loss 140 of 140 undisturbed runs finished | holds |
+
+**Time from the press to rest**, in milliseconds, 20 runs a cell unless a run was stopped before the press:
+
+| Messages | Through the gate: median | longest | Stop at the arm: median | longest |
+|---|---:|---:|---:|---:|
+| on time | 131 | 178 | 5 | 10 |
+| 50 ms late | 336 | 370 | 59 | 61 |
+| 100 ms late | 452 | 521 | 108 | 111 |
+| 200 ms late | 1,035 | 1,071 | 208 | 211 |
+| up to 50 ms late, by chance | 292 | 338 | 29 | 58 |
+| up to 100 ms late, by chance | 413 | 530 | 36 | 100 |
+| up to 200 ms late, by chance | 805 | 963 | 106 | 200 |
+
+**Why the gate's way takes so long.** It has no word for "stop". Its hold is a pose: the one in the bundle it has just
+judged. When bundles are late, that is where the arm was some time ago, so the arm drives back to it, is seen there late,
+and is sent somewhere else again. At 200 ms the arm went up to 4.3 mm back over its own way. With the switch on, the arm
+stops where it stands and takes no more commands, so only the button's own delay is left.
+
+**Losing messages is worse than getting them late.** One message in a thousand lost ended 9 of 20 undisturbed runs. At one
+in a hundred 19 of 20 ended, and at one in twenty all of them. Nearly every time it was the arm's own deadline: the gate
+waits up to 0.25 s for the missing message, and the arm waits exactly as long for the gate. Each of the two limits is
+sensible alone, and together they leave no room. The switch changes nothing here: the same runs ended with it on and off.
+
+**What follows**
+
+- By the rule written above, `stop_at_the_arm` is what I would recommend for anything that moves. It stays off until the
+  user decides.
+- The next thing to build is a gate that passes over a bundle with a hole when a newer whole one is there. It needs a
+  protocol of its own, because it changes when the gate speaks.
+
+The limits listed under "What this cannot show" stand. The arm here has no mass, so the times are what the messages cost,
+without the way a real arm needs to brake.
