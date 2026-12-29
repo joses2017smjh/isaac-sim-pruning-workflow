@@ -515,6 +515,11 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       short jaw and other wood. 6 mm would have stopped 8175's real cut again
       (spur 7.1 mm off centre). Same spurs, new runs; not new geometry.
       [Protocol and result](EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md#result--december-16-2026).
+- [x] Whether the drawn jaws would have hit other wood (December 28, CPU):
+      in 10 of 104 recorded cuts, all on tree0 8235 and 8175. The planner's cut
+      poses leave them clear for 155 of 169 spurs
+      ([measurement](MEASUREMENT_JAW_CLEARANCE_2026-12-28.md)). Jaws that
+      collide are still open.
 - [x] A ground check for planned paths (December 26, CPU), the item the
       ground audit left open. `tools/check_path_ground.py` follows the
       planner's straight path for all 444 pool spurs and its planned path

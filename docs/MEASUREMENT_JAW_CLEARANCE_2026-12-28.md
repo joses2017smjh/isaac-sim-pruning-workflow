@@ -1,0 +1,74 @@
+# Measurement: would the jaws have hit other wood? (December 28, 2026)
+
+Roadmap P2.5, the part that needs no simulator. **A measurement on known outcomes, not a test:** nothing was predicted
+first.
+
+## Why
+
+The cutter's jaws are only drawn. They are two boxes of 6 x 25 x 30 mm that nothing in the simulator can touch, so a
+recorded cut may have passed through a branch without anyone noticing. The arm's own body does collide.
+
+## How
+
+`tools/measure_jaw_clearance.py`. Where the jaws are in each recorded frame follows from the tool's pose and the closure
+(`perception/jaw_self_mask.py`, the model that is checked against the pictures). They are set against the orchard's own
+geometry, with wires and posts and without the piece that is cut:
+
+- **every recorded run that closed on its spur**, 104 runs on 11 spurs, from 10 cm before the spur to the end of the
+  closing;
+- **the cut poses the known-map planner found**, for all 169 spurs (87 shoots) it found one for, open, half closed and
+  closed.
+
+A jaw *overlaps* when wood is 1 mm or more inside it. The boxes are 6 mm thick, so 3.0 mm is the most there can be: the wood
+goes right through.
+
+## Found
+
+[Evidence](evidence/jaw_clearance_2026-12-28.json).
+
+**In 10 of 104 cuts the jaws passed through other wood.** All ten are on two spurs, and on those two it is every cut.
+
+| Spur | Runs | Overlap | With | Nearest wood of other shoots, wires, branches |
+|---|---|---|---|---|
+| tree0 8235 | 8 | **8** | another shoot and a branch | inside the jaw |
+| tree0 8175 | 2 | **2** | another shoot | inside the jaw |
+| tree0 530 | 4 | 0 | | 7 mm |
+| tree1 14884 | 11 | 0 | | 37 mm |
+| tree0 12261 | 3 | 0 | | 40 mm |
+| tree1 36786 | 2 | 0 | | 60 mm |
+| tree1 14944 | 44 | 0 | | 79 mm |
+| tree0 21386, tree1 15004, tree0 12321, tree0 28610 | 30 | 0 | | 85 mm or more |
+
+All ten are recorded as complete. **So of the eight spurs with a complete run, a real cutter of this
+size would have had a free way to six.** The recorded outcomes are not changed: they say what the simulator did, and the
+checks never asked about this.
+
+**The jaw reading catches one of the two.** That rule looks across the gap between the jaws. On 8235 the wood stands in the
+gap, and the gate held before the jaw moved. On 8175 it accepted the cut at its limit of 8 mm: the other shoot is not in the
+gap but where the jaw itself has to go.
+
+**A planned cut mostly fits.** At the planner's first pose the jaws are clear of all other wood for **155 of 169** spurs.
+The planner keeps the arm's body away from wood. The jaws it only uses to know what they hide from the camera. Choosing
+among the up to three poses it keeps helps two more.
+
+| If the jaws were larger on every side by | 0 mm | 5 mm | 10 mm | 20 mm | 30 mm |
+|---|---|---|---|---|---|
+| Still clear at the first pose, of 169 | 155 | 149 | 146 | 136 | 127 |
+
+The spur's own shoot is left out of that table, since the jaws have to be close to it. Counted by itself it is in the way
+for 9 of the 169.
+
+## What follows
+
+- **A plan should be refused when the jaws do not fit.** This is a check on the map, before the arm moves. It would have
+  refused 8235 and 8175.
+- **Nothing that runs during a cut checks it.** The jaw reading sees only the gap, and the contact sensors are on the arm.
+  Where the map is wrong, nobody would notice.
+- **Still open, and needs a GPU budget:** jaws that collide, so that a run stops by itself when they hit something.
+
+## What this cannot show
+
+- **A real cutter.** Its shape is not known here; the last table is a guess at how much a larger one would matter.
+- **Wood that gives way.** A thin shoot may just bend aside.
+- **How many spurs of an orchard can be reached.** The 169 are the ones the planner found a pose for, and that already asks
+  for room around the arm.
