@@ -37,9 +37,10 @@ while read -r TREE VERTEX START_NAME JOINTS ERROR; do
   [[ $JOINTS == - ]] || START+=(--env PRUNING_START_JOINTS_RAD="$JOINTS")
   apptainer exec --cleanenv --home "$HOME_DIR:/home/run" --bind "/nfs/hpc/share/$USER" "${SCRATCH[@]}" \
     --pwd "$HOME_DIR" --env PRUNING_ROOT="$PRUNING_ROOT" --env BENCH_OUT="$OUT/$NAME.json" --env OMP_NUM_THREADS=4 \
+    --env OMNI_CRASHREPORTER_ENABLED=0 --env OMNI_TELEMETRY_DISABLE_ANONYMOUS_DATA=1 \
     --env PYTHONDONTWRITEBYTECODE=1 --env OMNI_KIT_ACCEPT_EULA=YES --env WARP_CACHE_PATH="$HOME_DIR/warp" \
     --env PRUNING_TARGET_TREE="$TREE" --env PRUNING_COMPONENT_VERTEX="$VERTEX" "${START[@]}" \
     --env SLURM_JOB_ID="$SLURM_JOB_ID" --env SLURMD_NODENAME="$SLURMD_NODENAME" \
-    "$SIF" timeout 300 "$PY" "$PRUNING_ROOT/hpc/inner/check_start_pose.py" > "$OUT/$NAME.log" 2>&1 < /dev/null || true
+    "$SIF" timeout -k 15 300 "$PY" "$PRUNING_ROOT/hpc/inner/check_start_pose.py" > "$OUT/$NAME.log" 2>&1 < /dev/null || true
   grep "^START " "$OUT/$NAME.log" || echo "START $NAME left no result"
 done < "$HOME_DIR/todo"

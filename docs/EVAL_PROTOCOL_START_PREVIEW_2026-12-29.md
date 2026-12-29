@@ -88,3 +88,20 @@ which would have ended every preview.
 - **How the arm gets to the start**, and whether the cut can be reached from there.
 - **A real map.** The whole tree is known, up to a shift.
 - **A rate for an orchard.** Part B takes only spurs that home cannot start, from two trees.
+
+## Added on December 29, before anything was judged
+
+Part A was started from `2f41849` as job `22572066`. Three things happened that this page had not thought of.
+
+- **Isaac crashed in 24 of 628 launches**, within about a second and before a tree was loaded. One more ended without a
+  message. The trace is the same each
+  time: a plugin reads an environment variable while another thread changes them. It has nothing to do with the start that
+  was asked for. None of the 131 earlier previews on a GPU ended this way, so the smoke rule stays.
+- **One start hung**, and `timeout` could not end it. It held 32 other starts back. I ended it by hand after 15 minutes, and
+  it counts as a start without a result.
+- **Each crash sent a report to Isaac's maker**, with a small dump and the command line. When I saw that, I stopped the shard.
+  The scripts now switch the reports and the usage data off, and end a program that ignores its time limit.
+
+The starts without a result were run once more, as registered (job `22572240`), on any node but the one with most crashes.
+The starts that had not been run, and the one that was running when I stopped the shard, get their first run with the
+changed script. The change touches neither the scene nor the arm.

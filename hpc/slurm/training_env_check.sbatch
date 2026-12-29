@@ -25,7 +25,8 @@ SCRATCH=()
 echo "node $(hostname) job $SLURM_JOB_ID code $(git -C "$PRUNING_ROOT" rev-parse HEAD)"
 apptainer exec --cleanenv --home "$HOME_DIR:/home/run" --bind "/nfs/hpc/share/$USER" "${SCRATCH[@]}" --pwd "$HOME_DIR" \
   --env PRUNING_ROOT="$PRUNING_ROOT" --env PRUNING_SPLIT="${3:-train}" --env BENCH_OUT="$OUT" --env OMP_NUM_THREADS=6 --env PYTHONDONTWRITEBYTECODE=1 \
+  --env OMNI_CRASHREPORTER_ENABLED=0 --env OMNI_TELEMETRY_DISABLE_ANONYMOUS_DATA=1 \
   --env OMNI_KIT_ACCEPT_EULA=YES --env WARP_CACHE_PATH="$HOME_DIR/warp" \
   --env SLURM_JOB_ID="$SLURM_JOB_ID" --env SLURMD_NODENAME="$SLURMD_NODENAME" "${ROBOT[@]}" \
-  "$SIF" timeout 2520 "$PY" "$PRUNING_ROOT/hpc/inner/check_training_env.py" > "$OUT.log" 2>&1 || true
+  "$SIF" timeout -k 15 2520 "$PY" "$PRUNING_ROOT/hpc/inner/check_training_env.py" > "$OUT.log" 2>&1 || true
 grep "^ENV " "$OUT.log"

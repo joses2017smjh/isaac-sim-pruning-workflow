@@ -1,6 +1,8 @@
 #!/bin/bash
 # Run inside an existing, explicitly selected Slurm GPU allocation via srun.
 set -euo pipefail
+# Isaac sends crash dumps and anonymous usage data to its maker unless it is told not to. A dump names the user's folders.
+export OMNI_CRASHREPORTER_ENABLED=0 OMNI_TELEMETRY_DISABLE_ANONYMOUS_DATA=1
 : "${SLURM_JOB_ID:?requires an allocated Slurm job}"
 : "${SLURM_STEP_ID:?requires a separate srun step}"
 export BHL_STACK=v60

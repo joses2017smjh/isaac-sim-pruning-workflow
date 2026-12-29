@@ -1,5 +1,7 @@
 #!/bin/bash
 set -euo pipefail
+# Isaac sends crash dumps and anonymous usage data to its maker unless it is told not to. A dump names the user's folders.
+export OMNI_CRASHREPORTER_ENABLED=0 OMNI_TELEMETRY_DISABLE_ANONYMOUS_DATA=1
 cd "$PRUNING_ROOT"
 # Resolve the promoted asset explicitly so both report paths retain provenance. PRUNING_ROBOT names another robot of
 # config/robot/ur5e_pruner.yaml; without it the run uses the default one. An unknown name prints nothing, and the
