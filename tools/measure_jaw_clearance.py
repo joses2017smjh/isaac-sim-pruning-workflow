@@ -113,7 +113,8 @@ def _load():
     _STATE["export"] = kmp.stream_export(kmp.EXPORT_DEFAULT, kmp.ISAAC_PYTHON_DEFAULT, {})
 
 
-def one_run(row):
+def opened(row):
+    """A recorded run: the orchard, the wood around, the shoot of its spur, and each frame before the piece is free."""
     from isaaclab_pruning.perception.jaw_self_mask import jaw_boxes
 
     kmp, export, pieces = _STATE["kmp"], _STATE["export"], _STATE["pieces"]
@@ -127,23 +128,68 @@ def one_run(row):
     tree = scene.get("target_tree_index", 1 if str(scene.get("tree_path", "")).endswith("Tree1") else 0)
     move, turn = kmp.placement_from_report(report)
     own = pieces[f"tree{tree}_{min(vertices)}"][0]
-    wood = Wood(kmp.Orchard(export, move, turn, tree, vertices, dense=False), target, own, pieces)
-    legs, across = {"way_in": {}, "closing": {}}, 0
+    orchard = kmp.Orchard(export, move, turn, tree, vertices, dense=False)
+    roll, radius = float(scene["visual_proxy_roll_rad"]), float(scene["target"]["radius_m"])
+    near = []
     for frame in frames:
         cut = (frame.get("live_vision") or {}).get("cut") or {}
         closure = cut.get("closure_progress")
         if closure is None or cut.get("detached") or cut.get("phase") == "retreat":
             continue
         pose = np.asarray(frame["tool_pose_wxyz"], float)
-        boxes = jaw_boxes(pose, float(scene["visual_proxy_roll_rad"]), closure, float(scene["target"]["radius_m"]))
-        if np.linalg.norm(np.mean([box[0] for box in boxes], axis=0) - target) > NEAR_M:
-            continue
+        boxes = jaw_boxes(pose, roll, closure, radius)
+        away = np.linalg.norm(np.mean([box[0] for box in boxes], axis=0) - target)
+        if away <= NEAR_M:
+            near.append((closure, pose, boxes, away))
+    return orchard, Wood(orchard, target, own, pieces), own, near, (roll, radius)
+
+
+def one_run(row):
+    _, wood, own, near, _ = opened(row)
+    legs, across = {"way_in": {}, "closing": {}}, 0
+    for closure, _, boxes, _ in near:
         leg = "closing" if closure > 0 else "way_in"
         gaps = wood.clearance(boxes)
         legs[leg] = merged(legs[leg], gaps)
         across += wood.across_the_gap(boxes) and not overlapped(in_mm(gaps))
     out = {"run": row["run"], "spur": row["spur"].replace(" ", "_"), "shoot": own, "category": row["category"]}
     return {**out, **{leg: in_mm(gaps) for leg, gaps in legs.items()}, "clear_with_wood_across_the_gap": int(across)}
+
+
+def beams_of(row, at_most_m=0.03):
+    """What the nine beams across the jaw gap hit at the cut pose, last frame of each closure, and how they are read."""
+    from isaaclab_pruning.sensors.jaw_beam_grid import beam_segments
+    from isaaclab_pruning.task.jaw_reading import SPUR, JawReadingConfig, beam_kind
+
+    orchard, wood, own, near, (roll, radius) = opened(row)
+    rule, last = JawReadingConfig(), {}
+    for closure, pose, boxes, away in near:
+        if away < at_most_m:
+            last[round(closure, 3)] = (closure, pose, boxes)
+    rows = []
+    for key, (closure, pose, boxes) in sorted(last.items()):
+        starts, way, gap = beam_segments(pose, roll, closure, radius)
+        ways = np.broadcast_to(way, starts.shape)
+        first, mesh, triangle = orchard.cast(starts, ways)
+        back = orchard.cast(starts + ways * gap, -ways)[0]
+        beams = []
+        for k in np.flatnonzero(first < gap):
+            name, piece = orchard.describe(mesh[k], triangle[k])
+            shoot = _STATE["pieces"].get(f"{name.split('_')[0]}_{piece}", (name,))[0]
+            beams.append({
+                "beam": int(k),
+                "on": "the spur" if int(mesh[k]) == orchard.target_k else shoot,
+                "off_the_middle_mm": round(500 * float(first[k] - back[k]), 1),
+                "thickness_mm": round(1000 * float(gap - back[k] - first[k]), 1),
+                "read_as": beam_kind(float(first[k]), float(back[k]), gap, radius, rule),
+            })  # fmt: skip
+        read = [beam["read_as"] for beam in beams]
+        rows.append({
+            "run": row["run"], "own_shoot": own, "closure": key, "gap_mm": round(1000 * gap, 1),
+            "jaws_mm": in_mm(wood.clearance(boxes)), "beams": beams,
+            "accepted": read.count(SPUR) >= rule.min_spur_beams and set(read) == {SPUR},
+        })  # fmt: skip
+    return rows
 
 
 def one_spur(item):
@@ -230,9 +276,16 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--first", type=int, help="only so many of each, to try it out")
+    parser.add_argument("--beams", help="only the runs on this spur, e.g. tree0_8175: what the jaw's beams hit there")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     rows = [row for row in json.loads(TAXONOMY.read_text())["rows"] if row["category"] in CLOSED]
+    if args.beams:
+        _load()
+        found = [one for row in rows if row["spur"].replace(" ", "_") == args.beams for one in beams_of(row)]
+        lines = ",\n".join("  " + json.dumps(one) for one in found)
+        args.output.write_text(f'{{\n "schema_version": 1,\n "kind": "jaw_beams",\n "rows": [\n{lines}\n ]\n}}\n')
+        return 0
     units = json.loads(SEARCH.read_text())["units"]
     planned = [(key, unit) for key, unit in sorted(units.items()) if (unit.get("search") or {}).get("kept")]
     with ProcessPoolExecutor(args.workers, initializer=_load) as pool:

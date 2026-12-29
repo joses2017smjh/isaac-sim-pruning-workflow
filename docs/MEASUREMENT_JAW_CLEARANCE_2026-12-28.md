@@ -43,9 +43,15 @@ All ten are recorded as complete. **So of the eight spurs with a complete run, a
 size would have had a free way to six.** The recorded outcomes are not changed: they say what the simulator did, and the
 checks never asked about this.
 
-**The jaw reading catches one of the two.** That rule looks across the gap between the jaws. On 8235 the wood stands in the
-gap, and the gate held before the jaw moved. On 8175 it accepted the cut at its limit of 8 mm: the other shoot is not in the
-gap but where the jaw itself has to go.
+**The jaw reading catches one of the two.** That rule looks across the gap between the jaws. On 8235 the gate held before
+the jaw moved. On 8175 the other shoot is in the gap too, and one of the nine beams hits it. But it is 13 mm thick and 6 mm
+off the middle, so the rule takes it for the spur and accepts the cut
+([every beam](evidence/jaw_clearance_8175_beams_2026-12-29.json)). The rule's own
+[protocol](EVAL_PROTOCOL_JAW_READING_2026-11-25.md) names this limit: it cannot tell other wood from the target when that
+wood is thin and near the middle. This is a recorded cut in which that happened.
+
+*Corrected on December 29.* This page first said that on 8175 the gap was free and the other shoot stood where the jaw has
+to go. I had concluded that from the rule's answer and had not looked at the beams. The counts on this page do not change.
 
 **A planned cut mostly fits.** At the planner's first pose the jaws are clear of all other wood for **155 of 169** spurs.
 The planner keeps the arm's body away from wood. The jaws it only uses to know what they hide from the camera. Choosing
@@ -62,8 +68,8 @@ for 9 of the 169.
 
 - **A plan should be refused when the jaws do not fit.** This is a check on the map, before the arm moves. It would have
   refused 8235 and 8175.
-- **Nothing that runs during a cut checks it.** The jaw reading sees only the gap, and the contact sensors are on the arm.
-  Where the map is wrong, nobody would notice.
+- **Nothing that runs during a cut is sure to notice it.** The jaw reading can take other wood for the spur, and the
+  contact sensors are on the arm. Where the map is wrong, the cut may go through.
 - **Still open, and needs a GPU budget:** jaws that collide, so that a run stops by itself when they hit something.
 
 ## What this cannot show

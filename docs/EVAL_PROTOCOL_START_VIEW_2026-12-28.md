@@ -106,3 +106,8 @@ in 41, on another shoot in 22, on a branch in 7, and on the right shoot but more
 
 As registered, the next step is one preview job in the simulator on spurs the home pose cannot start. It needs a GPU
 budget and has not run.
+
+### Added on December 29: one number above was not registered
+
+"In at least 7 of 8 draws", 176 pieces against 61, is a count I chose after the run because it is easier to picture. It
+decides nothing. The registered comparison is S5: 76% against 33% of draws.

@@ -67,3 +67,13 @@ def test_the_recorded_result_repeats_from_its_own_rows():
         pytest.skip("not measured yet")
     document = json.loads(path.read_text())
     assert json.loads(json.dumps(jaws.summary(document["runs"], document["spurs"]))) == document["summary"]
+
+
+def test_on_8175_the_jaw_reading_takes_another_shoot_for_the_spur():
+    """The page says so, because an earlier version of it said that the gap was free there."""
+    rows = json.loads((ROOT / "docs/evidence/jaw_clearance_8175_beams_2026-12-29.json").read_text())["rows"]
+    assert len({row["run"] for row in rows}) == 2 and all(row["accepted"] for row in rows)
+    for row in rows:
+        other = [beam for beam in row["beams"] if beam["on"] not in ("the spur", row["own_shoot"])]
+        assert [beam["read_as"] for beam in other] == ["spur"]
+        assert row["closure"] == 0 or jaws.overlapped(row["jaws_mm"]) == ["another shoot"]
