@@ -171,3 +171,32 @@ python tools/tracking_benchmark.py --trackers baseline reference prior depth_r2_
 python tools/score_tracking_benchmark.py choose-2 --split <split> --parts <directory>/part_*.json --output <choice>
 python tools/score_tracking_benchmark.py verdict --tracker <the choice> --split <split> --parts ... --output <verdict>
 ```
+
+# The choice of round 2, and what I expect — December 28, 2026, before the held-out run
+
+**The rule chose `prior_dense_depth`:** the camera's own motion as the start of the
+search, a grid of extra points on the branch, and the depth of the nearest surface
+([choice](evidence/tracking_benchmark_round2_choice_2026-12-28.json)). On the
+development half:
+
+| Tracker | Good spurs of 30 | Wrong | Hidden accepted | Better / worse | Qualifies |
+|---|---:|---:|---:|---|---|
+| reference (today's tracker) | 13.48 | 4.14 | 3.00 | | |
+| camera motion | 20.65 | 2.00 | 3.00 | 9 / 1 | yes |
+| nearest surface | 19.70 | 4.14 | 3.00 | 7 / 0 | yes |
+| both | 20.58 | 1.50 | 2.00 | 9 / 2 | yes |
+| both, 21-pixel window | 21.14 | 2.50 | 3.00 | 9 / 2 | no: wrong more often on tree0 11727 |
+| **both, extra points** | **22.90** | **2.00** | **2.00** | **13 / 1** | **yes** |
+| both, extra points, 21-pixel window | 22.47 | 4.00 | 3.00 | 12 / 1 | no: wrong more often on tree0 11727 |
+
+- **The depth rule adds nothing here once the camera's motion and the extra points are
+  in.** Without it the same tracker had the same 22.90 good spurs in round 1. The rule
+  still picks the joined one, because only joined trackers were candidates.
+- The trackers that were in both rounds made the same decision on every frame. Their
+  errors differ by at most 0.0000000000000002 m.
+
+**What I expect on the held-out half.** Conditions 1 and 2 should hold. Condition 3 may
+fail even if the tracker is as good as it looks: with no spur worse, the test needs at
+least 5 better, and with one worse it needs 7. The recorded stops leave about seven
+spurs where a tracker could do better. On the corrected arm's runs I expect no loss on
+the three that finished. Whether it holds tree1 14884 I cannot say.
