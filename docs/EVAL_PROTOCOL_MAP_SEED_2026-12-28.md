@@ -89,3 +89,41 @@ too large, and the hidden targets.
 - The scoring path ran on two previews of recorded shoots, which belong to neither group. Not scored.
 - That smoke run found the recorded radius to be wrong for bent pieces. The truth was changed to cylinders before
   anything here was fixed, and the development half was scored again.
+
+## Result (December 28, 2026)
+
+**All five statements hold**, so a map point can stand in for the truth at the start of a run.
+[Evidence](evidence/map_seed_2026-12-28.json), code as in the commit that registered this page (`d194670`). 55 previews
+of 39 shoots, 12 mm map error per axis:
+
+| | Statement | Development half | **Unseen shoots** | |
+|---|---|---|---|---|
+| M1 | good in at least 80% | 94.1% | **93.5%** [88, 98] | holds |
+| M2 | wrong in at most 5% | 0.4% | **1.2%** [0.3, 2.4] | holds |
+| M3 | radius over 3 mm too small in at most 5% | 0.0% | **1.0%** | holds |
+| M4 | sensor errors cost at most 5 points | 0.1 | **1.2** | holds |
+| M5 | ahead of the unchanged network, exact depth | +44 [32, 56] | **+44** [34, 55] | holds |
+
+Good seeds, by map error (depth with errors; exact for the network):
+
+| Map error, per axis | 5 mm | **12 mm** | 20 mm | 30 mm |
+|---|---|---|---|---|
+| geometry | 96.4% | **93.5%** | 90.4% | 78.8% |
+| nearest surface, no rules | 96.8% | **92.4%** | 87.1% | 75.5% |
+| network, unchanged | 56.8% | **50.3%** | 43.6% | 38.9% |
+
+**What the numbers say:**
+
+- **Most of it is the nearest surface.** At 12 mm the two rules on thickness and shape add one point, which is within
+  chance. They matter for the wrong wood when the map is poor: 5.8% instead of 9.8% at 30 mm.
+- **The network finds the right shoot nearly as often** (90.9%), and loses on the direction, which is off by 13 degrees
+  in the median against 3. Its radius is 3 mm too small. It learned from far views, where a shoot is a few pixels wide.
+- **The seed is not the point that was meant.** It lies 9 mm along the shoot from it in the median, and 24 mm or more
+  in one of ten.
+- **Hidden targets** (not judged, 13 previews of 10 shoots): in 65% of the draws another part of the right shoot could
+  be taken, never the wrong wood, and the rest was refused. That is a start for the milestone on hidden seeds.
+
+**What follows.** A closed-loop protocol may be written. It has to set the roll of the jaw without the true axis and to
+place the camera from the map point. A run needs an approved GPU budget. A network for this task has to beat 93.5%, so
+training one on close-ups is not proposed now. It could still earn its place where geometry has nothing to say: *which*
+shoot to cut, and what is behind leaves. Neither is in this orchard.

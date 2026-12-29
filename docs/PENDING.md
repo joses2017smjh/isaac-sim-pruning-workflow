@@ -8,6 +8,11 @@ and results in the [roadmap](ROADMAP.md).
 - **Found: the targets are pieces of shoots** ([audit](AUDIT_SPUR_PIECES_2026-12-28.md)). 709 pieces, 239 shoots.
   Two confirmed results were judged again and hold. **Open:** new studies have to draw and split whole shoots, and
   a second branch finder needs a target that a picture shows: the axis of the shoot, and a cut rule on top.
+- **Done, on pictures: [a map point instead of the truth](EVAL_PROTOCOL_MAP_SEED_2026-12-28.md).** Geometry is enough to
+  start from a map that is 2 cm off. **Open:** a closed-loop protocol (roll of the jaw without the true axis, camera placed
+  from the map), then a GPU budget. Training a network for this is not proposed: the bar is 93.5%.
+- **Found: a bent piece is recorded as too thick** ([addendum](AUDIT_SPUR_PIECES_2026-12-28.md#added-later-the-same-evening-a-bent-piece-is-recorded-as-too-thick)).
+  21 of 88 recorded targets. **Open:** whether to correct the export, which needs a protocol.
 - **Done, on recordings: [images that arrive late](EVAL_PROTOCOL_LATE_IMAGES_2026-12-28.md).** A stalled camera is
   noticed by nothing. The rule against it exists and is off. Its live test is not proposed, by the protocol's own line.
 - **Done, on recordings: [a camera that is not perfect](EVAL_PROTOCOL_SENSOR_ERRORS_2026-12-28.md).** Missing depth is
