@@ -18,6 +18,9 @@ and results in the [roadmap](ROADMAP.md).
 - **Done, on pictures: [a map point instead of the truth](EVAL_PROTOCOL_MAP_SEED_2026-12-28.md).** Geometry is enough to
   start from a map that is 2 cm off. **Open:** a closed-loop protocol (roll of the jaw without the true axis, camera placed
   from the map), then a GPU budget. Training a network for this is not proposed: the bar is 93.5%.
+- **Done, by geometry: [where the arm should start](EVAL_PROTOCOL_START_VIEW_2026-12-28.md#result--december-28-2026).**
+  A start chosen from the map works for 176 of 257 spurs, the fixed pose for 61. **Open, needs a GPU budget:** one
+  preview job, about 30 minutes, on spurs the fixed pose cannot start.
 - **Found: a bent piece is recorded as too thick** ([addendum](AUDIT_SPUR_PIECES_2026-12-28.md#added-later-the-same-evening-a-bent-piece-is-recorded-as-too-thick)).
   21 of 88 recorded targets. **Open:** whether to correct the export, which needs a protocol.
 - **Done, on recordings: [images that arrive late](EVAL_PROTOCOL_LATE_IMAGES_2026-12-28.md).** A stalled camera is

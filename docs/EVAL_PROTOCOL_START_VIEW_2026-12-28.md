@@ -73,3 +73,36 @@ development group): there is wood on all sides.
 - **Whether the cut can be reached from there.** A new start means a new direction to come from.
 - **The whole tree is known**, up to a shift. A real map also has wrong shapes and missing twigs.
 - **Two trees**, and a target always at the same distance from the arm's base.
+
+## Result — December 28, 2026
+
+[Evidence](evidence/start_view_2026-12-28.json), code as in the commit that registered this page (`e689f2c`), 257 pieces
+of 132 shoots. **All five statements hold.**
+
+| | Statement | Found | |
+|---|---|---|---|
+| S1 | A start for at least 60% | **83%** [77, 89] | holds |
+| S2 | Clear in at least 97% | **100%**, 1,736 of 1,736 | holds |
+| S3 | A good seed in at least 85% | **91.6%** [88, 95] | holds |
+| S4 | On wrong wood in at most 5% | **3.3%** [1.9, 4.9] | holds |
+| S5 | More good starts than from home | 76% against 33%, **+43 points** [35, 50] | holds |
+
+**From the fixed pose 61 of the 257 pieces start well in at least 7 of 8 draws. From a chosen one 176 do.**
+
+- The home pose is not clear for 166 pieces. 131 of them get a start.
+- The turn is small: none for 74 pieces, 15 degrees for 104, 30 for 32, 45 for 7. For 57 pieces the rule keeps the
+  home pose as it is.
+- The smallest room in the true tree was 8.0 mm, and 95 of 100 starts had 28 mm or more.
+- October called 15 of the clear ones hidden. 14 get a start, and good starts go from 36% to 81%.
+
+**The gain is larger than in development (+20), and the home pose is the reason, not the rule.** The development group
+holds the spurs that have recorded runs, so the home pose had to work for some of them. The test group has none. The
+chosen starts are about as good in both: 72% and 76%.
+
+**What still goes wrong** in the 1,736 draws from a chosen start: the seed is refused in 49, it lies on a wire or post
+in 41, on another shoot in 22, on a branch in 7, and on the right shoot but more than 15 degrees off in 69.
+
+**40 pieces get no start**, 36 of them on tree1. For 35 the home pose is not clear either.
+
+As registered, the next step is one preview job in the simulator on spurs the home pose cannot start. It needs a GPU
+budget and has not run.

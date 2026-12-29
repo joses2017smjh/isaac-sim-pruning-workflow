@@ -619,6 +619,11 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       started, none refused, 36 usable, so 81 usable previews in all
       ([result](MEASUREMENT_PREVIEW_SWEEP_3_2026-12-27.md#result--december-27-2026)).
       17 of the 57 are left. No second finder is registered.
+      **December 28, by geometry:** the fixed start pose is the reason most
+      spurs cannot be started. A start chosen from the map works in 76% of draws
+      against 33% on 257 spurs without a recorded run
+      ([result](EVAL_PROTOCOL_START_VIEW_2026-12-28.md#result--december-28-2026)).
+      No simulator run has started from one yet.
 - [x] A jerk term in the reward, on a toy (registered and run December 16):
       a small policy on a fast cut-approach task with exact positions, cloned
       from a scripted demonstrator and fine-tuned with a group-relative update
