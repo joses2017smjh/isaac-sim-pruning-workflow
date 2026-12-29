@@ -69,3 +69,43 @@ rule on. CI repeats the certain ones on every push, with a longer deadline at th
   Here a message is lost for good, as when a sensor's driver skips one.
 - **An arm without mass, and no wood.** Nothing can be hit, so what a stop one bundle later costs is calculated above and
   not measured.
+
+# Result — December 28, 2026
+
+**Four of five statements hold, and H5 fails. By the rule above the switch stays off.** 880 runs, no errors, one job
+(`22570896`, on `cn-e32`, CPU only) from a clean clone of `c737264`, the commit that registered this page
+([evidence](evidence/holes_2026-12-28.json)).
+
+| | Found | |
+|---|---|---|
+| H1 | At 0.1% loss **20 of 20** finish with the rule on, 11 with it off | holds |
+| H2 | At 1% loss **14 of 20**, against 1 | holds |
+| H3 | Without loss 140 of 140, with the rule on and off | holds |
+| H4 | All 204 pressed runs came to rest | holds |
+| **H5** | At six of seven levels at most 2.7 ms longer. With messages up to 200 ms late by chance: 806 against 764 ms, **42 ms longer** | **fails** |
+
+| Undisturbed runs that finished, of 20 | Rule off | Rule on |
+|---|---|---|
+| 0.1% lost | 11 | **20** |
+| 1% lost | 1 | **14** |
+| 5% lost | 0 | 0 |
+| 50 to 100 ms late and 0.1% lost | 10 | **20** |
+
+All six runs that still ended at 1% were ended by the arm's deadline. That is what two holes in a row do.
+
+**The rule does what it was built for**, for a network that loses a message now and then. At 5% it is no help, as
+expected.
+
+### Looked at afterwards, not registered
+
+**The 42 ms do not seem to come from the rule.**
+
+- In 13 of the 20 stops at that level it passed over nothing, so it did nothing. The three largest differences, 100, 140
+  and 140 ms, are among those 13. In the 7 stops where it did pass over a bundle, the middle one is 0 ms longer.
+- The [study before this one](EVAL_PROTOCOL_REAL_TIME_2026-12-28.md) ran the same level with the same seeds and no rule.
+  Its median was 805 ms, and here it is 764, both without the rule. So two jobs with the same setting differ by 40 ms, and
+  a single stop by up to 180 ms.
+
+The limit of 30 ms was tighter than the bench can repeat at this level. I should have measured that before choosing it.
+**The verdict stays as registered all the same.** A second test needs its own page: a limit taken from how well the bench
+repeats itself, new seeds, and the same setting run twice as a control.

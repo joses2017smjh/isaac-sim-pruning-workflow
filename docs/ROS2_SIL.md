@@ -1111,6 +1111,10 @@ loses messages ([protocol and result](EVAL_PROTOCOL_REAL_TIME_2026-12-28.md)).
   off by default.
 - **One lost message in a thousand** ended 9 of 20 undisturbed runs, because the gate waits for it exactly as long as the
   arm waits for the gate.
+- **With `pass_over_holes: true`** the C++ gate goes on past one incomplete bundle when a later one is whole
+  ([protocol and result](EVAL_PROTOCOL_HOLES_2026-12-28.md)). Then 20 of 20 runs finish at one lost message in a
+  thousand, and 14 of 20 at one in a hundred. It never passes over two in a row, and a contact or a short range that did
+  arrive still holds. It is off by default: one registered statement about the stop time failed.
 
 ```bash
 sbatch hpc/slurm/real_time_rehearsal.sbatch <clean clone> <output folder>

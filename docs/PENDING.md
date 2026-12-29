@@ -13,8 +13,10 @@ and results in the [roadmap](ROADMAP.md).
   change place and more than a straight way in. No training is proposed before that.
 - **Done, on CPU: [how long a stop takes when messages are late](EVAL_PROTOCOL_REAL_TIME_2026-12-28.md).** The gate has no
   word for "stop", so late messages make its hold up to a second late. **For the user to decide:** whether the arm's own
-  side obeys the hold button directly (`stop_at_the_arm`) by default. **Open:** a gate that passes over a bundle with a
-  hole, because one lost message in a thousand ended 9 of 20 runs.
+  side obeys the hold button directly (`stop_at_the_arm`) by default.
+- **Done, on CPU: [a gate that passes over a bundle with a hole](EVAL_PROTOCOL_HOLES_2026-12-28.md#result--december-28-2026).**
+  At one lost message in a thousand 20 of 20 runs finish, 11 without it. It stays off, because one of five statements
+  failed: a stop took 42 ms longer at one level. **Open:** a second test with a limit the bench can resolve.
 - **Done, on pictures: [a map point instead of the truth](EVAL_PROTOCOL_MAP_SEED_2026-12-28.md).** Geometry is enough to
   start from a map that is 2 cm off. **Open:** a closed-loop protocol (roll of the jaw without the true axis, camera placed
   from the map), then a GPU budget. Training a network for this is not proposed: the bar is 93.5%.

@@ -834,7 +834,9 @@
     "HoleRule.ARangeThatDidComeStillStops",
     "HoleRule.NotPastABrokenMessage"
    ],
-   "evidence": []
+   "evidence": [
+    "docs/evidence/holes_2026-12-28.json"
+   ]
   }
  ],
  "arm_side": [
