@@ -23,7 +23,8 @@ and results in the [roadmap](ROADMAP.md).
 - **Done, by geometry: [where the arm should start](EVAL_PROTOCOL_START_VIEW_2026-12-28.md#result--december-28-2026).**
   A start chosen from the map is good in 76% of draws, from the fixed pose in 33%. **Registered on December
   29:** [the same in the simulator](EVAL_PROTOCOL_START_PREVIEW_2026-12-29.md), 653 starts on a CPU and one approved
-  preview job of 30 GPU-minutes.
+  preview job of 30 GPU-minutes. The CPU part held: 196 of 197 chosen starts are accepted, and 85% of the spurs can be
+  started, against 45% from home.
 - **Found: the drawn jaws went through other wood in 10 of 104 cuts**, all on tree0 8235 and 8175
   ([measurement](MEASUREMENT_JAW_CLEARANCE_2026-12-28.md)). On 8175 the jaw reading takes the other shoot for the spur.
   **Open:** the planner should refuse a pose the jaws do not

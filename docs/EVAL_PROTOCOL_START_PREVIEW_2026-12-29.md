@@ -105,3 +105,22 @@ Part A was started from `2f41849` as job `22572066`. Three things happened that 
 The starts without a result were run once more, as registered (job `22572240`), on any node but the one with most crashes.
 The starts that had not been run, and the one that was running when I stopped the shard, get their first run with the
 changed script. The change touches neither the scene nor the arm.
+
+## Result of Part A
+
+Jobs `22572066`, `22572240` and `22572332`, no GPU, [every start](evidence/chosen_starts_arm_2026-12-29.json). Of 653 starts
+651 have a result. Two crashed in both launches and count as not started.
+
+| | Statement | Measured | |
+|---|---|---|---|
+| A1 | The simulator accepts at least 97% of the chosen starts | 196 of 197 | holds |
+| A2 | In all of those the arm rests within 0.5 degrees of the start | 0.000 degrees off at most | holds |
+| A3 | More spurs can be started than from home, every shoot counts once | 85% against 45%, +39 points [30, 48] | holds |
+
+- The arm touched nothing at any time in the 196 accepted starts. The one that is missing is a crash, not a refusal.
+- **It is the place, not the way down.** At home with its weight carried the arm can start for 46%, against 45% without.
+- For 223 of 228 spurs the simulator decides at home as the study's geometry had said.
+
+A start is set, not driven to. So A2 says that the arm stays where it is put, and nothing about how it gets there.
+
+A1 and A2 hold, so Part B is submitted.
