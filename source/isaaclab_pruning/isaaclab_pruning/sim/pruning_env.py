@@ -319,6 +319,7 @@ def make_pruning_env_cls():  # noqa: C901 - class is built lazily behind the Isa
                     quaternion_wxyz_to_matrix(eef_pose[:, 3:7])[:, :, 0],
                     self.target.position_w,
                     self.target.axis_w,
+                    self.target.length_m,
                     self._arm_collision(),
                 )
             mouth, failure = cutter_boxes_from_spec(

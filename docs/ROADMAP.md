@@ -265,8 +265,9 @@ Hard gate: do not report a learned policy without scripted and oracle baselines.
       of the arm's reach, all copies shared it, and what it called a success was
       not a cut. It now has real spurs within reach, the cut rule of the recorded
       runs, and a policy that is told a map point instead of the truth
-      ([measurement](MEASUREMENT_TRAINING_ENV_2026-12-28.md)). Still open: a
-      registered environment id, and any training.
+      ([measurement](MEASUREMENT_TRAINING_ENV_2026-12-28.md)). A script that
+      remembers its range readings is the bar a policy has to clear. Still open:
+      a registered environment id, and any training.
 - [ ] Evaluate a native Lab 3 port before adding further compatibility shims.
       The current pinned-stack smoke passes with the existing surface shims;
       it is not evidence of compatibility with arbitrary future Lab releases.

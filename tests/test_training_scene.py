@@ -85,6 +85,7 @@ def test_the_jaws_would_close_at_the_same_step_as_in_a_recorded_run():
             torch.tensor([[1.0, 0.0, 0.0]], dtype=torch.float64).expand(copies, 3),
             torch.zeros((copies, 3), dtype=torch.float64),
             torch.tensor(axis),
+            torch.zeros(copies),  # the recorded runs measure to one point
             torch.tensor(touched[step]),
         )
         alive &= ~touched[step]  # a recorded run ends at a touch; an episode here only starts to count again
@@ -119,7 +120,8 @@ def test_the_first_success_test_of_the_environment_calls_almost_no_cut_a_success
         mouth_box=mouth,
         failure_box=failure,
     ).success
-    new = CutReady(copies, DT, "cpu").update(torch.zeros_like(place), across, place, axis, torch.zeros(copies))
+    none = torch.zeros(copies)  # no length: to the point the recorded runs measure to
+    new = CutReady(copies, DT, "cpu").update(torch.zeros_like(place), across, place, axis, none, none)
     accepted = new.near & new.perpendicular
     assert accepted.sum() > 200 and old.sum() > 200
     assert float(old[accepted].float().mean()) < 0.02
@@ -129,11 +131,21 @@ def test_the_first_success_test_of_the_environment_calls_almost_no_cut_a_success
 def test_a_new_episode_starts_to_count_again_only_where_it_begins():
     rule, still = CutReady(2, DT, "cpu"), torch.zeros((2, 3))
     across, along = torch.tensor([[1.0, 0.0, 0.0]] * 2), torch.tensor([[0.0, 1.0, 0.0]] * 2)
-    contact = torch.zeros(2, dtype=torch.bool)
+    contact, length = torch.zeros(2, dtype=torch.bool), torch.full((2,), 0.05)
     for _ in range(LIMITS.stable_frames - 1):
-        assert not rule.update(still, across, still, along, contact).success.any()
+        assert not rule.update(still, across, still, along, length, contact).success.any()
     rule.restart(torch.tensor([1]))
-    assert rule.update(still, across, still, along, contact).success.tolist() == [True, False]
+    assert rule.update(still, across, still, along, length, contact).success.tolist() == [True, False]
+
+
+def test_a_cut_anywhere_on_the_piece_is_the_right_one():
+    along = torch.tensor([[0.0, 1.0, 0.0]] * 4)
+    mouth = torch.tensor([[0.0, 0.024, 0.0], [0.011, 0.02, 0.0], [0.013, 0.0, 0.0], [0.0, 0.038, 0.0]])
+    state = CutReady(4, DT, "cpu").update(
+        mouth, torch.tensor([[1.0, 0.0, 0.0]] * 4), torch.zeros((4, 3)), along, torch.full((4,), 0.05), torch.zeros(4)
+    )
+    torch.testing.assert_close(state.distance_m, torch.tensor([0.0, 0.011, 0.013, 0.013]))
+    assert state.near.tolist() == [True, True, False, False]
 
 
 @pytest.fixture

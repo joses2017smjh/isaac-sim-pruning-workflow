@@ -4,6 +4,10 @@
 it, nothing dangerous is touched, and all of this holds for some steps in a row while the tool hardly moves. This is the
 same rule with the same numbers, in tensors, and a test compares the two.
 
+One thing is wider here. A target is a piece of a spur, about 50 mm long, and a cut anywhere on it is the right cut. So
+the distance is measured to the piece and not to its centre. A policy that is told an inexact place could not do better
+than luck along the branch, because nothing it can sense tells it where along a round piece of wood it is.
+
 The environment's first success test (``task/success.py``) used two boxes from an older cutter model instead. Its
 "failure" box covers the tool point, so it called the very pose the recorded runs cut at a failure.
 """
@@ -45,13 +49,12 @@ class CutReady:
         self.count[copies] = 0
         self._before[copies] = torch.nan
 
-    def update(self, mouth_w, closing_axis_w, target_w, branch_axis_w, contact):
-        distance = torch.linalg.vector_norm(target_w - mouth_w, dim=-1)
-        across = torch.sum(
-            torch.nn.functional.normalize(branch_axis_w, dim=-1)
-            * torch.nn.functional.normalize(closing_axis_w, dim=-1),
-            dim=-1,
-        )
+    def update(self, mouth_w, closing_axis_w, target_w, branch_axis_w, branch_length_m, contact):
+        axis = torch.nn.functional.normalize(branch_axis_w, dim=-1)
+        away = mouth_w - target_w
+        along = torch.sum(away * axis, dim=-1).clamp(-0.5 * branch_length_m, 0.5 * branch_length_m)
+        distance = torch.linalg.vector_norm(away - along.unsqueeze(-1) * axis, dim=-1)
+        across = torch.sum(axis * torch.nn.functional.normalize(closing_axis_w, dim=-1), dim=-1)
         error_deg = torch.rad2deg(torch.asin(across.abs().clamp(max=1.0)))
         speed = torch.linalg.vector_norm(mouth_w - self._before, dim=-1) / self.control_dt_s
         slow = ~(speed > self.limits.max_stable_speed_m_s)  # the first step has no speed and counts, as in the rule

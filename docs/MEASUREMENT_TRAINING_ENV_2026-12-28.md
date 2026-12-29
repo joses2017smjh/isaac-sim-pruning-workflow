@@ -41,6 +41,10 @@ learned to stop about 6 cm short.
   12 mm of the cut point, jaws across the branch within 15 degrees, nothing
   touched, slower than 25 mm/s, three steps in a row. A test runs 60 random tool
   paths through both versions of the rule and wants the same step each time.
+  **One thing is wider:** the 12 mm count from the piece of spur, about 50 mm
+  long, and not from its centre. A cut anywhere on it is the right cut, and along
+  a round piece of wood no sensor can tell where it is. Measured to the centre,
+  the best possible policy would end at 68%.
 - **The policy is told a map point**, 12 mm off per axis (19 mm on average),
   drawn once per episode. The true place goes to the critic only, which exists
   in training and not on a robot.
@@ -51,16 +55,23 @@ The old scene stays the default for the checks that were written for it.
 
 ## How it is checked
 
-`hpc/inner/check_training_env.py` gives every training target one copy. A script
-then steps the tool straight to a point, through the same interface a policy
-uses. It does this twice: to the true target, and to the map point.
+`hpc/inner/check_training_env.py` gives every training target four copies, 48 in
+all. A script steps the tool to a place 250 mm in front of the told one and then
+straight in, through the same interface a policy uses. It does this three times,
+with the same map errors:
 
-- If the first walk does not cut, the task cannot be done and training is
-  pointless.
-- If the second one cuts as often as the first, there is nothing to learn.
+1. **to the true place.** If this does not cut, the task cannot be done.
+2. **to the told place.** If this cuts as often, there is nothing to learn. By the
+   size of the map error it should cut in 39% of all draws.
+3. **to the told place, moved onto the wood the range sensors saw on the way**
+   (`baselines/range_memory.py`). This is the bar for a learned policy.
 
-With this map error the told point lies within 12 mm of the true one in 20% of
-all draws.
+**Why the third script remembers.** The two range sensors stand 47 mm to each
+side of the tool and look straight ahead. Cast on this tree, about 4 of their 128
+rays hit the spur between 200 and 80 mm before the tool, and almost none in the
+last 40 mm. A policy that only reacts to its latest reading is blind at the
+moment it has to be exact. The script keeps all points from the way in and lays
+a line through the ones near the told place. A learned policy needs a memory too.
 
 ## What this does not say
 

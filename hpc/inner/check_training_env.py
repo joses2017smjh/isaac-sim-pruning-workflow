@@ -1,12 +1,15 @@
 """Can the training task be done, with what a policy may do? And is the policy kept from the true target?
 
-The simulator's physics on a CPU, one copy for every target of a split, no pictures and nothing learned
+The simulator's physics on a CPU, four copies for every target of a split, no pictures and nothing learned
 (docs/MEASUREMENT_TRAINING_ENV_2026-12-28.md). The parts, each written to the report as it ends:
 
   targets   where each copy's target is, against the tree in the simulator and against the arm
   told      what the policy is told, and when that changes
-  walk      a script steps the tool straight to a point through the policy's own interface, until the first episode of
-            every copy is over: once to the true target, once to the told one
+  walk      a script steps the tool to a point through the policy's own interface, until the first episode of every copy
+            is over. It goes to a place 250 mm in front of the told one and then straight in. Where the arm cannot get
+            to that place it goes in from where it came to a stop. Three times, with the same map errors: to the true
+            target, to the told one, and to the told one moved onto the wood that the range sensors saw on the way
+            (baselines/range_memory.py)
   trainer   one iteration of the trainer, to see that its parts fit. It is no result about a policy.
 
 Environment: PRUNING_ROOT, BENCH_OUT (the report), and the PRUNING_USD* variables of the training robot.
@@ -21,7 +24,9 @@ import time
 import traceback
 from pathlib import Path
 
-WALK_S = 45.0
+TRIES, WALK_S = 4, 55.0
+#: Where the straight way in begins, and where the sensors have seen what they will see.
+BEFORE_M, DECIDE_M = 0.250, 0.085
 report = {
     "schema_version": 1,
     "kind": "training_env_check",
@@ -51,6 +56,9 @@ try:
 
     from pxr import Usd, UsdGeom
 
+    from isaaclab_pruning.baselines.range_memory import corrected
+    from isaaclab_pruning.baselines.tof_servo import deproject_tof
+    from isaaclab_pruning.geometry.cutter import quaternion_wxyz_to_matrix
     from isaaclab_pruning.policies.protocol import load_training_protocol
     from isaaclab_pruning.policies.rsl_rl_runner import (
         PRIVILEGED_GROUP,
@@ -66,7 +74,7 @@ try:
 
     apply_lab3()
     scene = load_training_scene()
-    copies = len(TargetTable(scene, "train", "cpu").names)
+    copies = TRIES * len(TargetTable(scene, "train", "cpu").names)
 
     cfg = PruningEnvCfg(observation_variant="B_tof")
     cfg.num_envs = cfg.scene.num_envs = report["copies"] = copies
@@ -81,9 +89,9 @@ try:
     report["build_s"] = round(time.time() - started, 1)
 
     def one_target_each():
-        """Every copy gets a target of its own, so that each is tried once."""
+        """Every target gets the same number of copies."""
         env.reset()
-        env.target_index[:] = torch.arange(copies)
+        env.target_index[:] = torch.arange(copies) % len(env.target_table.names)
         env._ensure_target()
 
     def millimetres(vectors):
@@ -98,10 +106,11 @@ try:
         if record and record.HasAuthoredValue():
             copy = int(str(prim.GetPath()).split("/env_")[1].split("/")[0])
             placed[copy, record.Get()] = cache.GetLocalToWorldTransform(prim).ExtractTranslation()
-    records = [name.split(" ", 1)[1] for name in env.target_table.names]
+    names = [env.target_table.names[index] for index in env.target_index.tolist()]
+    records = [name.split(" ", 1)[1] for name in names]
     in_stage = torch.tensor([list(placed[copy, record]) for copy, record in enumerate(records)], dtype=true.dtype)
     report["targets"] = {
-        "names": env.target_table.names,
+        "names": names,
         "off_the_spur_in_the_simulator_mm": millimetres(true - in_stage),
         "start_distance_mm": millimetres(true - tool),
         "contact_at_start": env._arm_collision().tolist(),
@@ -126,45 +135,76 @@ try:
     }
 
     base = torch.tensor(scene.base_position_m, dtype=true.dtype)
-    for name in ("true", "told"):
-        flush(f"walk_{name}")
+    one_target_each()
+    errors = env.goal.offset.clone()
+    from_tool = [(side, 0.0, 0.14444246761 - 0.1601525) for side in (0.04685226669, -0.04685226669)]
+
+    def points_seen(pose):
+        """What the two sensors measure now, in the frame of the robot's base."""
+        ranges, valid = (env.tof0, env.tof1), (env.tof0_valid, env.tof1_valid)
+        found = torch.cat([deproject_tof(r, v, place) for r, v, place in zip(ranges, valid, from_tool)], dim=1)
+        return found @ quaternion_wxyz_to_matrix(pose[:, 3:7]).transpose(1, 2) + pose[:, None, :3]
+
+    for kind in ("true", "told", "remembered"):
+        flush(f"walk_{kind}")
         began = time.time()
         vector = PruningVecEnv(env, actions=HeldSteps(control_dt_s=float(env.step_dt)))
         one_target_each()
-        goal = env.target.position_w - origins - base
-        if name == "told":
-            goal = goal + env.goal.offset
-        steps = vector.actions
-        rows = [None] * copies
-        touched, nearest = torch.zeros(copies, dtype=torch.bool), torch.full((copies,), torch.inf)
+        env.goal.offset[:] = errors
+        steps, true_b = vector.actions, env.target.position_w - origins - base
+        told_b = true_b + errors
+        goal = (true_b if kind == "true" else told_b).clone()
+        ahead_w = quaternion_wxyz_to_matrix(env._control_tool_pose_b()[:, 3:7])[:, :, 2]
+        entered, a_second_ago = torch.zeros(copies, dtype=torch.bool), torch.full((copies, 3), torch.inf)
+        seen, moved = [[] for _ in range(copies)], [None] * copies
+        rows, touched = [None] * copies, torch.zeros(copies, dtype=torch.bool)
         for step in range(int(WALK_S / env.step_dt)):
             pose = env._control_tool_pose_b()
-            ahead = goal - pose[:, :3] - steps.observation(pose) * steps.reach_m
-            output = ahead / steps.max_step_m
-            output = output / output.abs().amax(dim=-1, keepdim=True).clamp(min=1.0)
-            _, _, done, _ = vector.step(output)
-            state = env._cut_success() if not done.any() else None
+            left = torch.sum((told_b - pose[:, :3]) * ahead_w, dim=-1)
+            if kind == "remembered" and step % 4 == 0:
+                points = points_seen(pose)
+                for copy in range(copies):
+                    if moved[copy] is None:
+                        mine = points[copy]
+                        seen[copy].append(mine[torch.isfinite(mine).all(dim=-1)])
+                        if entered[copy] and left[copy] < DECIDE_M:
+                            place = corrected(torch.cat(seen[copy]).numpy(), told_b[copy].numpy())
+                            goal[copy] = torch.as_tensor(place, dtype=goal.dtype)
+                            moved[copy] = round(1e3 * float(torch.linalg.vector_norm(goal[copy] - told_b[copy])), 2)
+            first = told_b - BEFORE_M * ahead_w
+            entered |= torch.linalg.vector_norm(first - pose[:, :3], dim=-1) < 0.010
+            if step % 60 == 0:
+                entered |= torch.linalg.vector_norm(a_second_ago - pose[:, :3], dim=-1) < 0.001
+                a_second_ago = pose[:, :3].clone()
+            aim = torch.where(entered.unsqueeze(-1), goal, first)
+            output = (aim - pose[:, :3] - steps.observation(pose) * steps.reach_m) / steps.max_step_m
+            _, _, done, _ = vector.step(output / output.abs().amax(dim=-1, keepdim=True).clamp(min=1.0))
             running = torch.tensor([row is None for row in rows])
-            if state is not None:
-                nearest = torch.where(running, torch.minimum(nearest, state.distance_m), nearest)
-                touched |= running & ~state.collision_free
+            if not done.any():  # a copy that was just reset has no state of this step
+                touched |= running & ~env._cut_success().collision_free
             for copy in torch.nonzero(done.bool() & running).flatten().tolist():
-                rows[copy] = {"cut": bool(step + 1 < env.max_episode_length), "seconds": round(step * env.step_dt, 2)}
+                rows[copy] = {"cut": True, "seconds": round(step * float(env.step_dt), 2)}
             if all(rows):
                 break
-        report[f"walk_{name}"] = {
+        aside = goal - true_b
+        half = 0.5 * env.target_table.length[torch.arange(copies) % len(env.target_table.names)]
+        axis = env.target_table.axis[torch.arange(copies) % len(env.target_table.names)]
+        along = torch.sum(aside * axis, dim=-1).clamp(-half, half)
+        report[f"walk_{kind}"] = {
             "wall_s": round(time.time() - began, 1),
             "steps": step + 1,
+            "cuts": sum(row is not None for row in rows),
             "copies": [
                 {
-                    "target": env.target_table.names[copy],
+                    "target": names[copy],
+                    "map_off_mm": round(1e3 * float(torch.linalg.vector_norm(errors[copy])), 2),
+                    "moved_mm": moved[copy],
+                    "goal_off_the_piece_mm": millimetres((aside - along.unsqueeze(-1) * axis)[copy : copy + 1])[0],
                     **(rows[copy] or {"cut": False, "seconds": None}),
-                    "nearest_mm": round(1e3 * float(nearest[copy]), 2),
-                    "touched_before": bool(touched[copy]),
+                    "touched": bool(touched[copy]),
                 }
                 for copy in range(copies)
             ],
-            "cuts": sum(bool(row and row["cut"]) for row in rows),
         }
         flush()
 
