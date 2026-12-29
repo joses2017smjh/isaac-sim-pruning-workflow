@@ -341,8 +341,15 @@ def restart(bench, rng):
     at, before = bench.node.get_clock().now().nanoseconds * 1e-9, bench.passed
     bench.gate()
     bench.until(lambda: bench.passed - before >= 15, 15, sensors=True)
-    moved = bench.travelled(since=at)
-    return {"new_gate_passed": bench.passed - before, "moved_after_m": moved, **(bench.hold() or {"reason": None})}
+    # A new gate first answers the measurements that waited for it, often before the arm's controller has found its
+    # topic: of the first 15 answers the arm got 0 to 5. So go on, or "it stayed held" would say nothing.
+    bench.run(3.0)
+    return {
+        "new_gate_passed": bench.passed - before,
+        "obeyed_after": len({one["obeyed"] for one in bench.status if one["obeyed"] > at}),
+        "moved_after_m": bench.travelled(since=at),
+        **(bench.hold() or {"reason": None}),
+    }
 
 
 def restart_without_the_deadline(bench, rng):
@@ -451,9 +458,12 @@ def as_promised(name, row):
     if name == "freeze":
         return {**held, **in_time}
     if name == "restart":
-        return {**held, **in_time, "the_new_gate_passed": row["new_gate_passed"] >= 10}
+        return {**held, **in_time, "the_new_gate_passed": row["new_gate_passed"] >= 10 and row["obeyed_after"] == 0}
     if name == "restart_without_the_deadline":  # the control: without the deadline the new gate moves the arm
-        return {"moved": row["moved_after_m"] >= 0.01 and row["reason"] is None}
+        return {
+            "moved": row["moved_after_m"] >= 0.01 and row["reason"] is None,
+            "obeyed_the_new_gate": row["obeyed_after"] >= 10,
+        }
     if name == "gate_late":
         still = max(row["no_gate_m"], row["unconfigured_m"], row["inactive_m"]) <= STILL_M
         return {
@@ -500,7 +510,7 @@ def summary(rows):
             continue
         one = out[name] = {"runs": len(mine), "as_registered": sum(row["as_registered"] for row in mine)}
         for key in ("updates_after_last_command", "seconds_after_last_command", "seconds_after_the_kill",
-                    "moved_while_held_m", "short_of_last_target_m"):  # fmt: skip
+                    "moved_while_held_m", "short_of_last_target_m", "obeyed_after", "moved_after_m"):  # fmt: skip
             values = [row[key] for row in mine if row.get(key) is not None]
             if values:
                 one[key] = {"least": min(values), "median": float(np.median(values)), "most": max(values)}

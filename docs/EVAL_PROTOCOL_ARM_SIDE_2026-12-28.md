@@ -91,3 +91,42 @@ bags gave every recorded verdict with the managed gate.
   kinematics or a Cartesian controller has to stand in between, and would need its own checks.
 - **A run in Isaac Sim.** Its loop waits for each answer, so its clock stands still while the
   gate is silent, and a deadline in seconds means nothing there.
+
+# Addendum — December 28, 2026, evening: before any scored run
+
+Two things happened after this page was committed (`2014a94`). No scored run has started yet.
+
+**The first job stopped before any run.** Job `22566676` built the packages and passed the 9
+unit tests. It then stopped at the gate bags, after 1 min 41 s, because ROS could not make its
+log folder: Apptainer had ignored the home folder that my job script set. None of the 100 runs
+started, and no bag was compared.
+
+The rule above says that a run that breaks counts as failed and is not repeated. I wrote it for
+the 100 runs and did not think of a job that stops before the first of them. I read it as not
+applying here, because there is no result that a second job could replace. Anyone who reads it
+more strictly should count this protocol as failed at the first try.
+
+**A trial then showed that `restart` could pass for the wrong reason.** To test the repaired
+script I ran all ten scenarios once more with the trial seed 7. Nine were as registered. The
+control was not: without the deadline the arm moved 5.5 mm, and 10 mm are asked for.
+
+A new gate first answers the measurements that waited for it, all at once. Often the arm's
+controller has not found the new gate's topic by then. In six trials with the seeds 7 to 12,
+the gate had passed 15 cycles and the arm had obeyed between 0 and 5 of them. So with the
+deadline on, "the arm stayed held although the new gate passed 10 cycles" could be true with no
+command ever reaching the arm.
+
+| | As registered | Now |
+|---|---|---|
+| `restart` and its control, how long | until the new gate passed 15 cycles | 3 s longer |
+| `restart` | held, in time, the new gate passed 10 | also: the arm obeys none of the new gate's commands |
+| the control | the arm moves at least 1 cm | also: the arm obeys at least 10 of them |
+
+No limit is looser, and the seeds are the same. The gate and the arm's side are as they were. The
+job script now sets the home folder and can be tried with other seeds.
+
+**What I have seen with these changes.** The whole script ran once with the trial seeds 7, 8 and 9,
+in job `22566853`: 30 of 30 runs as registered. In the three controls the arm obeyed 32 to 36 of the
+new gate's commands and moved 62 to 76 mm. So I now expect the scored run to hold in full.
+
+**Once the next job has started, whatever happens to it is the result.**
