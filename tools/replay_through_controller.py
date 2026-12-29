@@ -72,6 +72,7 @@ def follow(path, repairs):
     truth = backproject([[u, v]], [plain[v, u]], camera, transform)[0]
     started = demo.initialize(rgb, depth, seed, camera_matrix=camera, world_from_optical=transform, tool_pose_wxyz=tool)
     out = {"repairs": repairs, "started": started["state"], "differs_at": None, "jaw_differs_at": None}
+    out.update(closing_started=False, largest_error_while_closing_m=None)
     evidence = demo.observe(rgb, depth, camera, transform, 0.0, tool)
     for frame in frames:
         index = frame["index"]
@@ -99,6 +100,10 @@ def follow(path, repairs):
             out["differs_at"] = index
         if evidence["measurement"].get("state") == "tracking":
             out["last_error_m"] = float(np.linalg.norm(evidence["measurement"]["target_position_world_m"] - truth))
+            if frame["visual_jaw_closure_progress"] > 0:
+                worst = max(out["largest_error_while_closing_m"] or 0.0, out["last_error_m"])
+                out["largest_error_while_closing_m"] = worst
+        out["closing_started"] = out["closing_started"] or evidence["cut"]["phase"] == "closing"
         if evidence["cut"]["phase"] in ("stopped", "retreat") or recorded["cut"]["phase"] in ("stopped", "retreat"):
             break
     measured, hold = evidence["measurement"], evidence["closure_hold"] or {}
@@ -125,14 +130,47 @@ def score(run, repairs, root=RUNS):
     return {"run": run, "recorded_cut": recorded, "default": default, "repaired": repaired}
 
 
+def verdict(rows, spurs=3, runs=8, wrong_m=0.010):
+    """Part A of docs/EVAL_PROTOCOL_TRACKER_LIVE_2026-12-28.md over every row that was not skipped."""
+    rows = [row for row in rows if "skipped" not in row]
+    off = [r["run"] for r in rows if (r["default"]["differs_at"], r["default"]["jaw_differs_at"]) != (None, None)]
+    closing = [row for row in rows if row["repaired"]["closing_started"]]
+    followed = [row for row in closing if row["repaired"]["jaw_differs_at"] is None]
+    unfinished = [row["run"] for row in followed if row["repaired"]["cut"] != "retreat"]
+    wrong = [r["run"] for r in rows if (r["repaired"]["largest_error_while_closing_m"] or 0.0) > wrong_m]
+    names = {row["run"].split("_source_")[1].split("_planned")[0] for row in followed}
+    enough = len(followed) >= runs and len(names) >= spurs
+    return {
+        "runs": len(rows),
+        "A1_default_is_the_recording": not off,
+        "A2_every_closure_is_finished": enough and not unfinished,
+        "A3_no_wrong_point_while_closing": not wrong,
+        "passes": not off and enough and not unfinished and not wrong,
+        "closing_started": len(closing),
+        "followed": len(followed),
+        "followed_spurs": sorted(names),
+        "not_the_recording": off,
+        "unfinished": unfinished,
+        "wrong": wrong,
+        "not_followed": [row["run"] for row in closing if row not in followed],
+    }
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--runs", type=Path, required=True, help="A JSON list of runs with the jaw mask and the hold")
+    parser.add_argument("--runs", type=Path, help="A JSON list of runs with the jaw mask and the hold")
+    parser.add_argument("--join", type=Path, nargs="+", help="Parts of one replay to join and judge instead")
     parser.add_argument("--repairs", default="live_v1")
     parser.add_argument("--shard", default="1/1")
     parser.add_argument("--runs-root", type=Path, default=RUNS)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
+    if args.join:
+        rows = sorted((r for path in args.join for r in json.loads(path.read_text())["rows"]), key=lambda r: r["run"])
+        document = {"repairs": args.repairs, "verdict": verdict(rows), "rows": rows}
+        args.output.write_text(json.dumps(document, indent=1) + "\n")
+        print(json.dumps(document["verdict"], indent=1))
+        return 0
     part, parts = (int(value) for value in args.shard.split("/"))
     rows = [score(run, args.repairs, args.runs_root) for run in json.loads(args.runs.read_text())[part - 1 :: parts]]
     args.output.write_text(json.dumps({"repairs": args.repairs, "rows": rows}, indent=1) + "\n")
