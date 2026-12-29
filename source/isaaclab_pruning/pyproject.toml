@@ -24,6 +24,8 @@ dev = [
     # The success-rate aggregation runs through sql/*.sql, so the test suite
     # needs DuckDB to exercise the real path rather than a stand-in.
     "duckdb>=1.0",
+    # Nearest-point queries in tools/audit_spur_pieces.py and tools/renderer_gap_like_for_like.py.
+    "scipy>=1.10",
 ]
 demo = [
     "torch>=2.2",
