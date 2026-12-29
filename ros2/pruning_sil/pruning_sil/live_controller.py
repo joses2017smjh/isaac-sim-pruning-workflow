@@ -93,6 +93,7 @@ def build_controller(config):
         depth_appearance_arm=config["depth_appearance_arm"],
         tracker_repairs=config.get("tracker_repairs"),  # not in a recording from before December 28, 2026
         closing_point=config.get("closing_point", "surface"),  # the same
+        same_picture_is_old=config.get("same_picture_is_old", False),  # the same
     )
 
 

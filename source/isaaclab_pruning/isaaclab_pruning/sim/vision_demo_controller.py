@@ -43,6 +43,7 @@ from isaaclab_pruning.perception.visual_servo import (
     VisualServoTracker,
     bounded_visual_servo_translation,
 )
+from isaaclab_pruning.sim.late_images import Capture
 from isaaclab_pruning.task.simulated_cut import (
     CutConfig,
     CutObservation,
@@ -209,6 +210,7 @@ class VisionPruningDemo:
         depth_appearance_arm="strict",
         tracker_repairs=None,
         closing_point="surface",
+        same_picture_is_old=False,
     ):
         if closing_point not in CLOSING_POINTS:
             raise ValueError(f"closing_point must be one of {tuple(CLOSING_POINTS)}")
@@ -225,8 +227,9 @@ class VisionPruningDemo:
                 raise ValueError("tracker_repairs and depth_appearance are two trackers; choose one")
             if REPAIR_SETS[tracker_repairs].jaw_rule != "count" and not jaw_self_mask:
                 raise ValueError(f"the jaw rule of {tracker_repairs} needs jaw_self_mask")
-        if not all(isinstance(flag, bool) for flag in (jaw_self_mask, closure_hold, depth_appearance)):
-            raise ValueError("jaw_self_mask, closure_hold and depth_appearance must be bool")
+        flags = (jaw_self_mask, closure_hold, depth_appearance, same_picture_is_old)
+        if not all(isinstance(flag, bool) for flag in flags):
+            raise ValueError("jaw_self_mask, closure_hold, depth_appearance and same_picture_is_old must be bool")
         if depth_appearance_arm not in DEPTH_APPEARANCE_ARMS:
             raise ValueError(f"depth_appearance_arm must be one of {DEPTH_APPEARANCE_ARMS}")
         if depth_appearance_arm != "strict" and not depth_appearance:
@@ -245,6 +248,11 @@ class VisionPruningDemo:
         self.planned_quat = None
         self.standoff_point_w = None
         self.closing_point = closing_point
+        # Default off. A picture equal to the last one in every pixel is taken as that picture: with its time, its
+        # camera pose and its jaw, whatever its stamp says. The age check then stops a camera that has stalled.
+        self.same_picture_is_old = same_picture_is_old
+        self.last_picture = None
+        self.same_pictures = 0
         self.closing_advance_m = (CLOSING_POINTS[closing_point] or 0.0) * self.radius
         self.closing_point_remaining_m = None
         self.retreat_phase = None
@@ -327,18 +335,38 @@ class VisionPruningDemo:
         }
         return mask, record
 
-    def observe(self, rgb, depth, camera_matrix, world_from_optical, time_s, tool_pose_wxyz, hazard_contact=False):
+    def observe(
+        self,
+        rgb,
+        depth,
+        camera_matrix,
+        world_from_optical,
+        time_s,
+        tool_pose_wxyz,
+        hazard_contact=False,
+        capture=None,
+    ):
+        """One control cycle. ``tool_pose_wxyz`` and ``time_s`` are now. An image that was taken earlier comes with its
+        ``late_images.Capture``, and ``world_from_optical`` is then the camera's pose at that time as well."""
         # The closure progress the runner rendered into this frame is the cut step from the previous
         # observation; the cutter advances it only further down, so it must be read first.
         rendered_progress = self.cut_step.closure_progress if self.cut_step else 0.0
+        image_time_s, image_pose_wxyz = float(time_s), tool_pose_wxyz
+        if self.same_picture_is_old:
+            capture, world_from_optical = self._first_seen(
+                rgb, capture or Capture(image_time_s, tuple(tool_pose_wxyz), rendered_progress), world_from_optical
+            )
+        if capture is not None:
+            image_time_s, image_pose_wxyz = float(capture.time_s), capture.tool_pose_wxyz
+            rendered_progress = float(capture.closure_progress)
         if self.jaw_self_mask:
             mask, self.jaw_record = self._jaw_self_mask(
-                tool_pose_wxyz, rendered_progress, camera_matrix, world_from_optical, np.shape(rgb)[:2]
+                image_pose_wxyz, rendered_progress, camera_matrix, world_from_optical, np.shape(rgb)[:2]
             )
             self.measurement = self.tracker.update(rgb, depth, camera_matrix, world_from_optical, exclusion_mask=mask)
         elif self.depth_appearance:
             # J's jaw silhouette: the same self-model as the mask (rendered pose and progress, roll, radius).
-            boxes = frame_jaw_boxes(tool_pose_wxyz, self.jaw_roll_rad, rendered_progress, self.radius)
+            boxes = frame_jaw_boxes(image_pose_wxyz, self.jaw_roll_rad, rendered_progress, self.radius)
             self.depth_record = {
                 "closure_progress_used": float(rendered_progress),
                 "jaw_boxes_known": boxes is not None,
@@ -346,7 +374,7 @@ class VisionPruningDemo:
             self.measurement = self.tracker.update(rgb, depth, camera_matrix, world_from_optical, jaw_boxes=boxes)
         else:
             self.measurement = self.tracker.update(rgb, depth, camera_matrix, world_from_optical)
-        self.measurement_time = float(time_s)
+        self.measurement_time = image_time_s
         self.observations += 1
         self.hazard_contact = bool(hazard_contact)
         mouth, closing_axis = tool_mouth_geometry(tool_pose_wxyz, self.mouth_offset, self.closing_axis_tool)
@@ -354,7 +382,7 @@ class VisionPruningDemo:
         target = self.measurement.get("target_position_world_m")
         observation = CutObservation(
             time_s=float(time_s),
-            vision_timestamp_s=float(time_s),
+            vision_timestamp_s=image_time_s,
             target_id=self.target_id,
             target_semantic="branch",
             vision_valid=valid,
@@ -379,6 +407,14 @@ class VisionPruningDemo:
             self.closure_pose = np.asarray(tool_pose_wxyz, dtype=float).copy()
         self.cut_without_hold_step = self.cutter_without_hold.update(honest)
         return self.evidence()
+
+    def _first_seen(self, rgb, capture, world_from_optical):
+        """How this picture was taken; for one that is the last one again, how that one was."""
+        if self.last_picture is not None and np.array_equal(rgb, self.last_picture[0]):
+            self.same_pictures += 1
+        else:
+            self.last_picture = (np.array(rgb), capture, world_from_optical)
+        return self.last_picture[1:]
 
     def _closure_hold(self, observation, tool_pose_wxyz, time_s):
         """The observation the cutter receives, and the per-frame hold record.
@@ -405,7 +441,7 @@ class VisionPruningDemo:
                 observation,
                 target_position_w=reference.target_position_w,
                 vision_valid=True,
-                vision_timestamp_s=time_s,
+                vision_timestamp_s=observation.vision_timestamp_s,
                 vision_source="closure_hold",
                 held_target_timestamp_s=reference.vision_timestamp_s,
             )
@@ -615,6 +651,8 @@ class VisionPruningDemo:
                 "advance_m": self.closing_advance_m,
                 "remaining_m": self.closing_point_remaining_m,
             }
+        if self.same_picture_is_old:
+            evidence["same_picture_is_old"] = {"enabled": True, "pictures_given_again": self.same_pictures}
         if self.closure_hold:
             evidence["closure_hold"] = self.hold_record
             step = self.cut_without_hold_step

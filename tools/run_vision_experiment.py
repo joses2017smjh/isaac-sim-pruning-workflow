@@ -81,6 +81,10 @@ def run_environment(plan, row, batch, output, inherited):
             env["PRUNING_TRACKER_REPAIRS"] = str(strategy["tracker_repairs"])
         if strategy.get("closing_point") is not None:
             env["PRUNING_CLOSING_POINT"] = str(strategy["closing_point"])
+        if strategy.get("late_images") is not None:
+            env["PRUNING_LATE_IMAGES"] = str(strategy["late_images"])
+        if "same_picture_is_old" in strategy:
+            env["PRUNING_SAME_PICTURE_IS_OLD"] = "1" if strategy["same_picture_is_old"] else "0"
         if "depth_appearance" in strategy:
             arm = strategy.get("depth_appearance_arm", "strict")
             if arm not in ("strict", "agreement"):
@@ -221,6 +225,7 @@ def configuration_matches(report, row, plan):
                 matches = matches and (report.get(flag) or {}).get("enabled") is not True
         matches = matches and tracker_repairs_match(report, wanted.get("tracker_repairs"))
         matches = matches and closing_point_matches(report, wanted.get("closing_point"))
+        matches = matches and late_images_match(report, wanted)
         # The ToF mesh list: the recorder lists the ground meshes only when the switch was on.
         ground_paths = (report.get("blender_scene") or {}).get("tof_ground_mesh_paths")
         matches = matches and (bool(ground_paths) if wanted.get("tof_ground") else not ground_paths)
@@ -284,6 +289,15 @@ def closing_point_matches(report, wanted):
     recorded = (report.get("closing_point") or {}).get("name", "surface")
     ran = ((report.get("final_live_vision") or {}).get("closing_point") or {}).get("name", "surface")
     return recorded == ran == (wanted or "surface")
+
+
+def late_images_match(report, wanted):
+    """Whether the run had the image fault and the same-picture rule of its row. A row that says nothing had neither."""
+    fault = (report.get("late_images") or {}).get("fault")
+    named = "0" if fault is None else f"{fault['kind']}:{fault['cycles']}:{fault['stamp']}"
+    rule = bool((report.get("same_picture_is_old") or {}).get("enabled", False))
+    ran = bool(((report.get("final_live_vision") or {}).get("same_picture_is_old") or {}).get("enabled", False))
+    return named == str(wanted.get("late_images") or "0") and rule == ran == bool(wanted.get("same_picture_is_old"))
 
 
 def robot_matches(provenance, wanted):

@@ -218,6 +218,9 @@ def _live_gate_fixture(range_m, *, permit_detach=True):
         "depth": np.ones((2, 2)),
         "camera_matrix": np.eye(3),
         "optical_transform": lambda *args: np.eye(4),
+        # Without PRUNING_LATE_IMAGES the recorder's helper hands on what it is given.
+        "as_given": lambda rgb, depth, transform, *state: ((rgb, depth, None, transform), {}),
+        "proxy_closure": 0.0,
         "camera_position": np.zeros(3),
         "camera_rotation": np.eye(3),
         "tool": np.array([0, 0, 0, 1, 0, 0, 0]),
@@ -424,6 +427,47 @@ def test_renderer_reads_the_closing_point_strictly_and_defaults_to_the_old_one()
     calls = [node for node in ast.walk(ast.parse(inspect.getsource(_runner().main))) if isinstance(node, ast.Call)]
     demo_call = next(call for call in calls if getattr(call.func, "id", None) == "VisionPruningDemo")
     assert "closing_point" in {keyword.arg for keyword in demo_call.keywords}
+
+
+def test_renderer_reads_the_image_fault_and_the_same_picture_rule_strictly_and_defaults_them_off():
+    from isaaclab_pruning.sim.late_images import ImageFault
+
+    body = _main_body()
+    start = next(
+        index
+        for index, node in enumerate(body)
+        if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == "image_fault" for t in node.targets)
+    )
+
+    def read(environ, blender_mode=True):
+        namespace = {
+            "os": SimpleNamespace(environ=environ),
+            "blender_mode": blender_mode,
+            "ImageFault": ImageFault,
+        }
+        _execute_capture_nodes(body[start : start + 4], namespace)
+        return namespace["image_fault"], namespace["same_picture_is_old"]
+
+    assert read({}) == (None, "0") == read({}, blender_mode=False)
+    assert read({"PRUNING_LATE_IMAGES": "delay:2:now"}) == (ImageFault("delay", 2, "now"), "0")
+    assert read({"PRUNING_SAME_PICTURE_IS_OLD": "1"}) == (None, "1")
+    for environ, blender in (
+        ({"PRUNING_LATE_IMAGES": "2"}, True),
+        ({"PRUNING_SAME_PICTURE_IS_OLD": "yes"}, True),
+        ({"PRUNING_LATE_IMAGES": "delay:2:now"}, False),
+        ({"PRUNING_SAME_PICTURE_IS_OLD": "1"}, False),
+    ):
+        with pytest.raises(ValueError):
+            read(environ, blender)
+    source = inspect.getsource(_runner().main)
+    calls = [node for node in ast.walk(ast.parse(source)) if isinstance(node, ast.Call)]
+    demo_call = next(call for call in calls if getattr(call.func, "id", None) == "VisionPruningDemo")
+    assert "same_picture_is_old" in {keyword.arg for keyword in demo_call.keywords}
+    # The controller sees nothing but what as_given hands it, at the start and in every frame.
+    observed = [call for call in calls if getattr(call.func, "attr", None) == "observe" and call.args]
+    observed = [call for call in observed if getattr(call.func.value, "id", None) == "demo"]
+    assert len(observed) == 2
+    assert all(isinstance(call.args[0], ast.Starred) and call.args[0].value.id == "image" for call in observed)
 
 
 def test_renderer_reads_the_repairs_and_the_early_end_strictly_and_defaults_them_off():

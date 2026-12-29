@@ -169,6 +169,7 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
     )
     from isaaclab_pruning.perception.repair_sets import REPAIR_SETS, registered_repairs
     from isaaclab_pruning.sim.capture_end import capture_end, final_since, last_frame_to_record
+    from isaaclab_pruning.sim.late_images import ImageFault, LateImages
     from isaaclab_pruning.sim.render_quality import CaptureQuality, apply_capture_quality, settings_readback
     from isaaclab_pruning.sim.vision_demo_controller import CLOSING_POINTS, ApproachStrategy, closing_axis_tool_at
     from isaaclab_pruning.task.simulated_cut import CLOSURE_HOLD_WAIVED_CHECKS
@@ -208,6 +209,14 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
     closing_point = os.environ.get("PRUNING_CLOSING_POINT", "surface")
     if closing_point not in CLOSING_POINTS or (closing_point != "surface" and not blender_mode):
         raise ValueError(f"PRUNING_CLOSING_POINT must be one of {tuple(CLOSING_POINTS)} and needs blender_vision")
+    # Test fault, default off: images that reach the controller late (isaaclab_pruning.sim.late_images). And the
+    # labelled arm that takes a picture equal to the last one as that one. The ROS 2 loop has the second only.
+    image_fault = ImageFault.parse(os.environ.get("PRUNING_LATE_IMAGES", "0"))
+    same_picture_is_old = os.environ.get("PRUNING_SAME_PICTURE_IS_OLD", "0")
+    if same_picture_is_old not in ("0", "1"):
+        raise ValueError("PRUNING_SAME_PICTURE_IS_OLD must be 0 or 1")
+    if not blender_mode and (image_fault or same_picture_is_old == "1"):
+        raise ValueError("PRUNING_LATE_IMAGES and PRUNING_SAME_PICTURE_IS_OLD need PRUNING_RENDER_MODE=blender_vision")
     # Labelled arm, default off: a named set of tracker repairs (isaaclab_pruning.perception.repair_sets).
     tracker_repairs = os.environ.get("PRUNING_TRACKER_REPAIRS", "0")
     if tracker_repairs != "0" and tracker_repairs not in REPAIR_SETS:
@@ -234,6 +243,8 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
         raise ValueError("PRUNING_ROS2_LOOP needs PRUNING_RENDER_MODE=blender_vision")
     if ros2_loop == "0" and ros2_delay_steps:
         raise ValueError("PRUNING_ROS2_DELAY_STEPS applies only with PRUNING_ROS2_LOOP=1")
+    if ros2_loop == "1" and image_fault:
+        raise ValueError("PRUNING_LATE_IMAGES is not built for the ROS 2 loop")
     if ros2_loop == "1" and end_after_final:
         raise ValueError("PRUNING_END_AFTER_FINAL_FRAMES has not been tried with the ROS 2 loop")
     # The simulated jaw-range sensor, default off (isaaclab_pruning.sensors.jaw_range_sensor). With the ROS 2
@@ -378,6 +389,11 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
             "share_of_radius_beyond_the_tracked_point": CLOSING_POINTS[closing_point],
             "scope": "Where the approach ends; the cut check and its 8 mm around the tracked point are unchanged",
         }
+        report["late_images"] = {
+            "fault": None if image_fault is None else asdict(image_fault),
+            "scope": "What the controller is given. The saved images are the ones on time",
+        }
+        report["same_picture_is_old"] = {"enabled": same_picture_is_old == "1"}
         report["closure_hold"] = {
             "enabled": closure_hold == "1",
             "label": (
@@ -811,6 +827,7 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
                 depth_appearance_arm=depth_appearance_arm,
                 tracker_repairs=None if tracker_repairs == "0" else tracker_repairs,
                 closing_point=closing_point,
+                same_picture_is_old=same_picture_is_old == "1",
             )
             report["tracker_config"] = demo.evidence()["tracker_config"]
             report["blender_scene"] = env.blender_scene.evidence
@@ -885,6 +902,7 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
                     "depth_appearance_arm": depth_appearance_arm,
                     "tracker_repairs": None if tracker_repairs == "0" else tracker_repairs,
                     "closing_point": closing_point,
+                    "same_picture_is_old": same_picture_is_old == "1",
                     "fps": fps,
                     "output_dir": str(output),
                 }
@@ -1132,14 +1150,20 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
             if ros_bridge is not None:
                 # The preview: the tool at its start pose with the jaw drawn open.
                 demo.next_sensors = initial_sensors = ros_sensor_snapshot(initial_tool[0].detach().cpu().numpy(), 0.0)
-            report["initial_live_vision"] = demo.observe(
-                preview_rgb,
-                preview_depth,
-                camera_matrix,
-                optical_transform(position, rotation),
-                0.0,
-                initial_tool[0].detach().cpu().numpy(),
+            late_images = None if image_fault is None else LateImages(image_fault, 1.0 / fps)
+
+            def as_given(rgb, depth, transform, time_s, tool_pose, closure):
+                """The image the controller gets: this one, or with PRUNING_LATE_IMAGES an older one."""
+                if late_images is None:
+                    return (rgb, depth, camera_matrix, transform), {}
+                rgb, depth, transform, capture = late_images(rgb, depth, transform, time_s, tool_pose, closure)
+                return (rgb, depth, camera_matrix, transform), {"capture": capture}
+
+            initial_pose = initial_tool[0].detach().cpu().numpy()
+            image, capture = as_given(
+                preview_rgb, preview_depth, optical_transform(position, rotation), 0.0, initial_pose, 0.0
             )
+            report["initial_live_vision"] = demo.observe(*image, 0.0, initial_pose, **capture)
             if ros_bridge is not None:
                 report["vision_initialization"]["tracker"] = demo.initialization
                 first = demo.last_result or {}
@@ -1348,15 +1372,16 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
                         demo.stop(sim_stop_reason)
                     # The jaw reading belongs to this capture: the measured pose and the closure drawn in it.
                     demo.next_sensors = frame_sensors = ros_sensor_snapshot(tool, proxy_closure)
-                live_vision = demo.observe(
+                now_s = (index + 1) / fps
+                image, capture = as_given(
                     wrist.copy(),
                     depth.copy(),
-                    camera_matrix,
                     optical_transform(camera_position, camera_rotation),
-                    (index + 1) / fps,
+                    now_s,
                     tool,
-                    hazard_contact=contact_force_n > 5.0,
+                    proxy_closure,
                 )
+                live_vision = demo.observe(*image, now_s, tool, hazard_contact=contact_force_n > 5.0, **capture)
                 if demo.cut_step.detach_event:
                     detach_requested = env.blender_scene.detach()
                 if demo.cut_step.phase == "stopped" and stopped_reason is None:

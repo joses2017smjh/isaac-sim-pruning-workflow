@@ -1415,6 +1415,42 @@ def test_a_run_must_show_the_closing_point_its_row_names(scripts):
         assert not matches(report, "middle")
 
 
+def test_a_run_gets_and_must_show_the_image_fault_and_the_same_picture_rule_of_its_row(tmp_path, scripts):
+    launcher, run = scripts
+    quat = [-0.4821, 0.0582, 0.6579, 0.5756]
+    targets = [{"target_tree_index": 0, "component_first_vertex": 21386, "planned_final_tool_quat_wxyz": quat}]
+    plan = launcher.experiment_plan(targets, "source", "raw", "planned_pose_jaw_hold_ground")
+    row = plan["runs"][0]
+    stale = {"PRUNING_LATE_IMAGES": "delay:3:now", "PRUNING_SAME_PICTURE_IS_OLD": "1"}
+    plain = run.run_environment(plan, row, tmp_path, tmp_path / "out", stale)
+    assert not set(stale) & set(plain)
+    asked = {"late_images": "stall:36:now", "same_picture_is_old": True}
+    faulty = {**row, "strategy": {**row["strategy"], **asked}}
+    assert run.run_environment(plan, faulty, tmp_path, tmp_path / "out", stale) == {
+        **plain,
+        "PRUNING_LATE_IMAGES": "stall:36:now",
+        "PRUNING_SAME_PICTURE_IS_OLD": "1",
+    }
+
+    def report(fault=None, rule=False, ran=None):
+        final = {"same_picture_is_old": {"enabled": True}} if (rule if ran is None else ran) else {}
+        return {
+            "late_images": {"fault": fault},
+            "same_picture_is_old": {"enabled": rule},
+            "final_live_vision": final,
+        }
+
+    stall = {"kind": "stall", "cycles": 36, "stamp": "now"}
+    matches = run.late_images_match
+    assert matches({}, {}) and matches(report(), {})  # {}: a recording from before December 28, 2026
+    assert matches(report(stall, True), asked)
+    assert matches(report(stall), {"late_images": "stall:36:now"})
+    for shown in ({}, report(), report(stall), report(None, True), report({**stall, "stamp": "true"}, True)):
+        assert not matches(shown, asked)
+    assert not matches(report(stall, True, ran=False), asked)
+    assert not matches(report(stall), {}) and not matches(report(None, True), {})
+
+
 def test_a_run_must_show_the_repairs_its_row_names_and_the_length_its_plan_allows(scripts):
     from isaaclab_pruning.perception.jaw_self_mask import registered_closure_hold, registered_jaw_self_mask
     from isaaclab_pruning.perception.repair_sets import registered_repairs
