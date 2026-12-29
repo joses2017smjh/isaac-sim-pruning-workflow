@@ -7,7 +7,7 @@
 #SBATCH --mem=32G
 #SBATCH --time=00:45:00
 # The simulator's physics on a CPU: no GPU is asked for. hpc/inner/check_training_env.py is the run.
-#   sbatch hpc/slurm/training_env_check.sbatch <clone> <report.json>
+#   sbatch hpc/slurm/training_env_check.sbatch <clone> <report.json> [train|held_out]
 set -euo pipefail
 export PRUNING_ROOT="${1:?requires a clone}" BHL_STACK=v60
 OUT="${2:?requires a report file}"
@@ -24,7 +24,7 @@ SCRATCH=()
 [[ -d "/scratch/$USER" ]] && SCRATCH=(--bind "/scratch/$USER")
 echo "node $(hostname) job $SLURM_JOB_ID code $(git -C "$PRUNING_ROOT" rev-parse HEAD)"
 apptainer exec --cleanenv --home "$HOME_DIR:/home/run" --bind "/nfs/hpc/share/$USER" "${SCRATCH[@]}" --pwd "$HOME_DIR" \
-  --env PRUNING_ROOT="$PRUNING_ROOT" --env BENCH_OUT="$OUT" --env OMP_NUM_THREADS=6 --env PYTHONDONTWRITEBYTECODE=1 \
+  --env PRUNING_ROOT="$PRUNING_ROOT" --env PRUNING_SPLIT="${3:-train}" --env BENCH_OUT="$OUT" --env OMP_NUM_THREADS=6 --env PYTHONDONTWRITEBYTECODE=1 \
   --env OMNI_KIT_ACCEPT_EULA=YES --env WARP_CACHE_PATH="$HOME_DIR/warp" \
   --env SLURM_JOB_ID="$SLURM_JOB_ID" --env SLURMD_NODENAME="$SLURMD_NODENAME" "${ROBOT[@]}" \
   "$SIF" timeout 2520 "$PY" "$PRUNING_ROOT/hpc/inner/check_training_env.py" > "$OUT.log" 2>&1 || true

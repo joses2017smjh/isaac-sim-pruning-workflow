@@ -264,10 +264,13 @@ Hard gate: do not report a learned policy without scripted and oracle baselines.
       **Found and fixed the same day:** the environment's only target was out
       of the arm's reach, all copies shared it, and what it called a success was
       not a cut. It now has real spurs within reach, the cut rule of the recorded
-      runs, and a policy that is told a map point instead of the truth
+      runs (measured to the piece of spur, not to its centre), and a policy that
+      is told a map point instead of the truth
       ([measurement](MEASUREMENT_TRAINING_ENV_2026-12-28.md)). A script that
-      remembers its range readings is the bar a policy has to clear. Still open:
-      a registered environment id, and any training.
+      remembers its range readings cut 48 of 48, as many as with the truth, so
+      this scene leaves a policy nothing to win. It can also be learned by heart.
+      No training is proposed on it. Still open: a scene whose targets move and
+      that needs more than a straight way in.
 - [ ] Evaluate a native Lab 3 port before adding further compatibility shims.
       The current pinned-stack smoke passes with the existing surface shims;
       it is not evidence of compatibility with arbitrary future Lab releases.

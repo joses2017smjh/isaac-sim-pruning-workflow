@@ -8,6 +8,9 @@ and results in the [roadmap](ROADMAP.md).
 - **Found: the targets are pieces of shoots** ([audit](AUDIT_SPUR_PIECES_2026-12-28.md)). 709 pieces, 239 shoots.
   Two confirmed results were judged again and hold. **Open:** new studies have to draw and split whole shoots, and
   a second branch finder needs a target that a picture shows: the axis of the shoot, and a cut rule on top.
+- **Done, on CPU: [the training environment repaired](MEASUREMENT_TRAINING_ENV_2026-12-28.md).** A script that remembers
+  its range readings cuts as often as one that knows the truth. **Open:** a scene worth training on, with targets that
+  change place and more than a straight way in. No training is proposed before that.
 - **Done, on CPU: [how long a stop takes when messages are late](EVAL_PROTOCOL_REAL_TIME_2026-12-28.md).** The gate has no
   word for "stop", so late messages make its hold up to a second late. **For the user to decide:** whether the arm's own
   side obeys the hold button directly (`stop_at_the_arm`) by default. **Open:** a gate that passes over a bundle with a

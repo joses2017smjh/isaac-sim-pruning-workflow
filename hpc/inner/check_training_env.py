@@ -12,7 +12,8 @@ The simulator's physics on a CPU, four copies for every target of a split, no pi
             (baselines/range_memory.py)
   trainer   one iteration of the trainer, to see that its parts fit. It is no result about a policy.
 
-Environment: PRUNING_ROOT, BENCH_OUT (the report), and the PRUNING_USD* variables of the training robot.
+Environment: PRUNING_ROOT, BENCH_OUT (the report), PRUNING_SPLIT (train, or held_out without the trainer), and the
+PRUNING_USD* variables of the training robot.
 """
 
 from __future__ import annotations
@@ -25,11 +26,13 @@ import traceback
 from pathlib import Path
 
 TRIES, WALK_S = 4, 55.0
+SPLIT = os.environ.get("PRUNING_SPLIT", "train")
 #: Where the straight way in begins, and where the sensors have seen what they will see.
 BEFORE_M, DECIDE_M = 0.250, 0.085
 report = {
     "schema_version": 1,
     "kind": "training_env_check",
+    "split": SPLIT,
     "ok": False,
     "phase": "launch",
     "asset_id": os.environ.get("PRUNING_ASSET_ID"),
@@ -74,13 +77,13 @@ try:
 
     apply_lab3()
     scene = load_training_scene()
-    copies = TRIES * len(TargetTable(scene, "train", "cpu").names)
+    copies = TRIES * len(TargetTable(scene, SPLIT, "cpu").names)
 
     cfg = PruningEnvCfg(observation_variant="B_tof")
     cfg.num_envs = cfg.scene.num_envs = report["copies"] = copies
     cfg.sim.device = "cpu"
     cfg.goal_error_per_axis_m = load_training_protocol().goal_error_per_axis_m
-    enable_training_scene(cfg, "train")
+    enable_training_scene(cfg, SPLIT)
 
     flush("construct")
     started = time.time()
@@ -208,24 +211,25 @@ try:
         }
         flush()
 
-    flush("trainer")
-    runner = build_runner(env)
-    before = [parameter.detach().clone() for parameter in runner.alg.actor.parameters()]
-    runner.learn(num_learning_iterations=1)
-    after = list(runner.alg.actor.parameters())
+    if SPLIT == "train":
+        flush("trainer")
+        runner = build_runner(env)
+        before = [parameter.detach().clone() for parameter in runner.alg.actor.parameters()]
+        runner.learn(num_learning_iterations=1)
+        after = list(runner.alg.actor.parameters())
 
-    def inputs(model):
-        return int(next(p for p in model.parameters() if p.ndim == 2).shape[1])
+        def inputs(model):
+            return int(next(p for p in model.parameters() if p.ndim == 2).shape[1])
 
-    report["trainer"] = {
-        "actor_inputs": inputs(runner.alg.actor),
-        "critic_inputs": inputs(runner.alg.critic),
-        "actor_groups": [
-            group for group in ("policy", STEP_TARGET_GROUP) if group in runner.cfg["obs_groups"]["actor"]
-        ],
-        "actor_changed": any(not torch.equal(a, b) for a, b in zip(before, after)),
-        "parameters_finite": all(bool(torch.isfinite(p).all()) for p in after),
-    }
+        report["trainer"] = {
+            "actor_inputs": inputs(runner.alg.actor),
+            "critic_inputs": inputs(runner.alg.critic),
+            "actor_groups": [
+                group for group in ("policy", STEP_TARGET_GROUP) if group in runner.cfg["obs_groups"]["actor"]
+            ],
+            "actor_changed": any(not torch.equal(a, b) for a, b in zip(before, after)),
+            "parameters_finite": all(bool(torch.isfinite(p).all()) for p in after),
+        }
     report["ok"] = True
     flush("done")
 except Exception as error:  # noqa: BLE001 - the failure is the result; keep it beside the phase it happened in.

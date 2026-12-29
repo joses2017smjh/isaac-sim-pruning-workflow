@@ -37,7 +37,8 @@ learned to stop about 6 cm short.
   (`tools/choose_training_targets.py`). Two whole shoots are held out.
 - **Each copy has its own target**, drawn anew for every episode, and everything
   the policy sees is measured from its own copy's origin.
-- **Success is the rule of the recorded runs** (`task/cut_ready.py`): within
+- **Success is the rule of the recorded runs, wider along the spur**
+  (`task/cut_ready.py`): within
   12 mm of the cut point, jaws across the branch within 15 degrees, nothing
   touched, slower than 25 mm/s, three steps in a row. A test runs 60 random tool
   paths through both versions of the rule and wants the same step each time.
@@ -73,11 +74,44 @@ last 40 mm. A policy that only reacts to its latest reading is blind at the
 moment it has to be exact. The script keeps all points from the way in and lays
 a line through the ones near the told place. A learned policy needs a memory too.
 
+## Result: a script already does all of it
+
+One job (`22570244`), CPU only, from a clean clone of `90410a5`
+([evidence](evidence/training_env_2026-12-28.json)). Every target stands on its
+spur in the simulator, nothing was touched, and one iteration of the trainer ran.
+
+| The tool goes to | Cut | How far that place is from the piece, median and most |
+|---|---:|---:|
+| the true place | **48 of 48** | 0 |
+| the told place | **13 of 48** | 15.6 mm, 34.6 mm |
+| the told place, moved onto what the sensors saw | **48 of 48** | 2.0 mm, 5.9 mm |
+
+- **The task can be done**, by every target and in 14 to 37 seconds.
+- **There is no room above the script.** It cuts as often as with the truth. By
+  the test written above, this scene has nothing for a policy to learn that a
+  line through a few remembered points does not give.
+- **The told place** cut 13 times and 19 were expected. That few or fewer happen
+  in one of 16 such samples, so 48 draws do not contradict the 39%.
+- In a trial before this run one spur failed in all three walks: the place
+  250 mm in front of it is too close to the arm's own base. The script now goes
+  in from where it got stuck, and that spur is among the 48.
+
+**A second reason not to train on this scene: it can be learned by heart.** There
+are 12 fixed places, 49 mm or more apart, and the told place names the right one
+in 99% of draws. A policy could remember 12 true places and never look at a
+sensor. It would score full marks here and nothing anywhere else.
+
+**So no training is proposed, and no GPU time.** A scene worth training on needs
+two things this one lacks: true places that change from episode to episode, and
+something that a line through points cannot do, such as wood in the way, a spur
+that moves, or a tool that has to turn. The first can be built and checked on a
+CPU.
+
 ## What this does not say
 
 - **It is one tree**, with thin wood (3 mm radius for most spurs) and ten shoots.
-  It is enough to find out whether anything can be learned, not whether it holds
-  elsewhere. The tree is on the project's list of trees that are never used to
+  Whether the script holds elsewhere is not measured. The two held-out shoots have
+  not been tried. The tree is on the project's list of trees that are never used to
   judge anything.
 - **Spurs do not collide** with the arm in this scene. Only trunk and branches do.
 - **Success says that the jaws would start to close.** The recorded runs are
