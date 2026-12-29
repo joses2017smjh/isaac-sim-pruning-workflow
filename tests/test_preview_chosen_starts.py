@@ -1,0 +1,243 @@
+"""A preview from another start than home: the recorder's switch, the job loop's early stop, and the two judges."""
+
+from __future__ import annotations
+
+import ast
+import contextlib
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "source/isaaclab_pruning")]
+
+import preview_chosen_starts as starts  # noqa: E402
+import queue_preview_sweep as queue  # noqa: E402
+import run_preview_sweep as loop  # noqa: E402
+import run_vision_experiment as runner  # noqa: E402
+
+from isaaclab_pruning.sim import start_pose  # noqa: E402
+from isaaclab_pruning.sim.start_pose import ChosenStart  # noqa: E402
+
+JOINTS = "0.1,-0.7,1.2,-0.5,-0.7,0"
+
+
+def test_without_the_variables_a_recording_is_as_it_always_was():
+    assert ChosenStart.from_environment({}, preview_only=False) is None
+
+
+def test_the_recorder_does_not_load_torch_before_the_simulator_because_of_it():
+    code = "import sys; import isaaclab_pruning.sim.start_pose; sys.exit('torch' in sys.modules)"
+    environment = {**os.environ, "PYTHONPATH": str(ROOT / "source/isaaclab_pruning")}
+    assert subprocess.run([sys.executable, "-c", code], env=environment, check=False).returncode == 0
+
+
+def test_a_start_is_read_and_is_for_previews_only():
+    asked = {"PRUNING_START_JOINTS_RAD": JOINTS, "PRUNING_MAP_ERROR_M": "0.01,0,-0.02"}
+    assert ChosenStart.from_environment(asked, True) == ChosenStart(
+        (0.1, -0.7, 1.2, -0.5, -0.7, 0.0), (0.01, 0.0, -0.02)
+    )
+    at_home = ChosenStart.from_environment({"PRUNING_MAP_ERROR_M": "0.01,0,0"}, True)
+    assert at_home.joints_rad is None and at_home.map_error_m == (0.01, 0.0, 0.0)
+    for one in asked:
+        with pytest.raises(ValueError, match="previews only"):
+            ChosenStart.from_environment({one: asked[one]}, preview_only=False)
+
+
+@pytest.mark.parametrize("joints", ("1,2,3", "a,0,0,0,0,0", "nan,0,0,0,0,0", "9,0,0,0,0,0", ""))
+def test_a_start_that_is_none_is_refused(joints):
+    with pytest.raises(ValueError, match="PRUNING_START_JOINTS_RAD"):
+        ChosenStart.from_environment({"PRUNING_START_JOINTS_RAD": joints}, True)
+
+
+def test_the_weight_is_carried_for_every_joint_when_the_simulator_names_them_with_a_slice():
+    """Isaac Lab gives ``slice(None)`` for all joints. The first version read that as a list and stopped the run."""
+    torch = pytest.importorskip("torch")
+
+    class Robot:
+        num_base_dofs, num_joints = 0, 6
+        data = type("Data", (), {"gravity_compensation_forces": torch.arange(6.0)[None]})
+
+        def set_joint_effort_target(self, torque, joint_ids):
+            self.sent = torque, joint_ids
+
+    robot = Robot()
+    start_pose.carry_the_weight(robot, slice(None), lambda value: value)
+    assert robot.sent[0].tolist() == [[0, 1, 2, 3, 4, 5]] and robot.sent[1] == slice(None)
+
+
+def constants(path):
+    """The literal assignments of a file that cannot be imported without the simulator."""
+    found = {}
+    for node in ast.parse((ROOT / path).read_text()).body:
+        if isinstance(node, ast.Assign):
+            targets, values = node.targets[0], node.value
+            pairs = zip(targets.elts, values.elts) if isinstance(targets, ast.Tuple) else [(targets, values)]
+            for name, value in pairs:
+                with contextlib.suppress(ValueError, AttributeError):
+                    found[name.id] = ast.literal_eval(value)
+    return found
+
+
+def test_the_check_without_a_gpu_uses_the_recorders_own_numbers():
+    recorder, check = constants("hpc/inner/render_pruning_workflow.py"), constants("hpc/inner/check_start_pose.py")
+    assert check["HOME_JOINTS_RAD"] == recorder["INITIAL_JOINT_POSITION_RAD"]
+    assert check["TARGET_POSITION_M"] == recorder["TARGET_POSITION_M"]
+    text = (ROOT / "hpc/inner/render_pruning_workflow.py").read_text()
+    for part in ("base_height = 0.70", "yaw_degrees=150.0", "for _ in range(120):", "if initial_contact_n > 5.0:"):
+        assert part in text
+    assert [check[name] for name in ("BASE_HEIGHT_M", "YAW_DEGREES", "SETTLE_STEPS", "CONTACT_LIMIT_N")] == [
+        0.7,
+        150,
+        120,
+        5,
+    ]
+    assert starts.CONTACT_N == loop.STARTUP_CONTACT_LIMIT_N == check["CONTACT_LIMIT_N"]
+
+
+def register():
+    return json.loads(starts.REGISTER.read_text())
+
+
+def test_the_job_runs_under_its_own_protocol_and_every_row_carries_its_start(tmp_path):
+    listed = register()
+    assert queue.rules_for(listed) == (queue.CHOSEN_STARTS_PROTOCOL, 30)
+    plan = queue.preview_plan(listed["targets"], *queue.rules_for(listed))
+    assert [bool(row.get("smoke")) for row in plan["runs"]] == [True] * 2 + [False] * 58
+    row = plan["runs"][2]
+    env = runner.run_environment(plan, row, tmp_path, tmp_path / "out", {})
+    read = ChosenStart.from_environment(env, env["PRUNING_PREVIEW_ONLY"] == "1")
+    assert list(read.joints_rad) == row["chosen_start"]["joints_rad"]
+    assert list(read.map_error_m) == row["chosen_start"]["map_error_m"]
+    with pytest.raises(ValueError, match="only a preview"):
+        runner.run_environment(plan, {**row, "preview_only": False}, tmp_path, tmp_path / "out", {})
+
+
+def test_the_list_is_what_the_study_and_the_seed_give():
+    rows, listed = starts.study(), register()["targets"][2:]
+    refused = {f"tree{row['target_tree_index']}_{row['component_first_vertex']}" for row in listed[:17]}
+    names = [f"tree{row['target_tree_index']}_{row['component_first_vertex']}" for row in listed]
+    assert names == [row["target"] for row in starts.picked(rows, refused)]
+    assert len({row["shoot"] for row in listed}) == 58 and all(row["home_room_mm"] < 5 for row in listed)
+    assert json.loads(starts.STARTS.read_text())["starts"] == starts.starts_to_check(rows)
+
+
+def sweep(tmp_path, monkeypatch, reports):
+    """The job loop over smoke, smoke and two scored spurs; ``reports`` is what the recorder leaves for each."""
+    targets = register()["targets"][:4]
+    plan = queue.preview_plan(targets, *queue.rules_for(register()))
+    (tmp_path / "plan.json").write_text(json.dumps({**plan, "code_revision": "x", "external_assets_sha256": {}}))
+    monkeypatch.setattr(loop, "verify_snapshot", lambda *a: None)
+    monkeypatch.setattr(loop, "verify_assets", lambda *a: None)
+    left = iter(reports)
+
+    def run(command, env, timeout_s, log_path):
+        report = next(left)
+        if report:
+            for name in loop.PREVIEW_FILES:
+                (log_path.parent / name).write_bytes(b"x")
+            (log_path.parent / "report.json").write_text(json.dumps(report))
+        return 0, False
+
+    return loop.sweep(tmp_path, 3000.0, clock=lambda: 1000.0, run=run, environment={})
+
+
+def preview(row, moved_m=0.0, turned=0.0):
+    told = row["expected"]
+    tool = [told["tool_position_m"][0] + moved_m, *told["tool_position_m"][1:], 1, 0, 0, 0]
+    turn = [[value + turned for value in line] for line in told["camera_turn_in_tool"]]
+    camera = {"wrist_position_in_tool_m": told["camera_in_tool_m"], "wrist_rotation_in_tool_ros": turn}
+    seed = {"pixel_xy": [240, 160], "visibility": {"visible": True}}
+    report = {"stage": "preview_only", "startup_contact_force_n": 0.0, "vision_initialization": seed}
+    return {**report, "initial_tool_pose_wxyz": [tool], "camera": camera}
+
+
+def test_the_job_goes_on_after_two_good_smoke_spurs(tmp_path, monkeypatch):
+    rows = register()["targets"][:4]
+    # A scored spur without a picture is a result and stops nothing.
+    found = sweep(tmp_path, monkeypatch, [preview(rows[0]), preview(rows[1]), None, preview(rows[3])])
+    assert found["stopped"] == {"reason": "list_exhausted"} and found["fallback"] is None
+    assert [spur["preview_complete"] for spur in found["spurs"]] == [True, True, False, True]
+
+
+@pytest.mark.parametrize("wrong, says", (({"moved_m": 0.01}, "tool rests 10.0 mm"), ({"turned": 0.02}, "camera")))
+def test_the_job_stops_at_a_smoke_spur_that_is_not_where_the_plan_says(tmp_path, monkeypatch, wrong, says):
+    found = sweep(tmp_path, monkeypatch, [preview(register()["targets"][0], **wrong)])
+    assert len(found["spurs"]) == 1 and found["stopped"]["reason"] == "smoke" and says in found["stopped"]["problem"]
+
+
+def test_the_job_stops_at_a_smoke_spur_without_a_picture(tmp_path, monkeypatch):
+    found = sweep(tmp_path, monkeypatch, [None])
+    assert found["stopped"] == {"reason": "smoke", "at_index": 0, "problem": "no preview"}
+
+
+def report(refused=False, off=0.0, ok=True):
+    one = {"ok": ok, "refused": refused, "startup_contact_force_n": 9.0 * refused, "largest_joint_error_deg": off}
+    return {**one, "largest_contact_on_the_way_n": 9.0 * refused}
+
+
+def test_the_arm_is_judged_by_shoot_and_a_missing_run_is_no_start():
+    room = {"home": [{"room_mm": -5.0}]}
+    rows = [{"target": f"tree0_{k}", "shoot": f"s{k}", "start": {}, **room} for k in range(40)]
+    rows.append({"target": "tree0_99", "shoot": "s99", **room})  # no chosen start
+    reports = {(row["target"], start): report(refused=True) for row in rows for start in ("home", "home_held")}
+    reports.update({(row["target"], "chosen"): report() for row in rows[:40]})
+    summary, _ = starts.judge_arm(reports, rows)
+    assert all(summary["statements"].values()) and summary["starts_where_chosen"]["mean"] == pytest.approx(40 / 41)
+    assert summary["home_as_the_model_said"] == {"spurs": 41, "of": 41}
+    for k in range(2):
+        del reports[f"tree0_{k}", "chosen"]
+    reports["tree0_5", "chosen"] = report(off=0.7)
+    summary, _ = starts.judge_arm(reports, rows)
+    assert list(summary["statements"].values()) == [False, False, True] and summary["without_a_result"] == 2
+
+
+def test_the_picture_judge_leaves_out_smoke_and_counts_a_missing_picture_as_not_good(tmp_path, monkeypatch):
+    """The geometry is replaced. With the orchard's own, and modelled pictures, the judge gave back the study's rows."""
+    import numpy as np
+
+    from isaaclab_pruning.perception import map_seed
+
+    listed = register()
+    plan = queue.preview_plan(listed["targets"][:5], *queue.rules_for(listed))
+    (tmp_path / "plan.json").write_text(json.dumps(plan))
+    names = [f"tree{row['target_tree_index']}_{row['component_first_vertex']}" for row in listed["targets"][:5]]
+    spurs = []
+    for k in range(5):
+        (tmp_path / str(k)).mkdir()
+        camera = {"wrist_position_in_tool_m": [0, 0, 0], "wrist_rotation_in_tool_ros": np.eye(3).tolist()}
+        start = {"map_error_m": [0.01, 0, 0], "told_target_w_m": [0, 0, 1], "joints_at_rest_rad": [0] * 6}
+        report = {"initial_tool_pose_wxyz": [[0, 0, 0, 1, 0, 0, 0]], "camera": camera, "chosen_start": start}
+        (tmp_path / str(k) / "report.json").write_text(json.dumps(report))
+        np.save(tmp_path / str(k) / "preview_depth.npy", np.full((4, 4), 0.401 if k < 4 else 0.41, np.float32))
+        spur = {"index": k, "output": str(k), "preview_complete": k != 3, "error": None, "oracle_visible": True}
+        spurs.append({**spur, "passed_startup_check": k != 3})
+    (tmp_path / "preview_sweep_results.json").write_text(json.dumps({"spurs": spurs}))
+
+    class Place:
+        def __init__(self, *given):
+            pass
+
+        def depth(self, joints, shift):
+            assert shift[0] == 0.01
+            return np.full((4, 4), 0.4, np.float32)
+
+    class Planner:
+        K_CAM = np.eye(3)
+        quat_wxyz_to_R = staticmethod(lambda quat: np.eye(3))
+
+    on = {"on": "right", "angle_deg": 3.0}
+    monkeypatch.setattr(starts.view, "Place", Place)
+    monkeypatch.setattr(starts.view, "Judge", lambda wood, shoot: lambda place, where, facing, found: dict(on))
+    monkeypatch.setattr(starts.sms, "read_wood", lambda: (None, None, {name: ("shoot", None) for name in names}))
+    monkeypatch.setattr(map_seed, "seed_from_map", lambda depth, camera, told: {"told": told})
+    arm = [{"target": name, "chosen": {"starts": True}} for name in names]
+    summary, rows = starts.judge_pictures(tmp_path, (Planner, None, None, None), arm)
+    assert [row["target"] for row in rows] == names[2:] and summary["pictures"] == 2
+    assert [row["good"] for row in rows] == [True, False, True] and rows[1]["on"] == "no picture"
+    assert [row.get("depth_off_mm") for row in rows] == [1.0, None, 10.0] and summary["start_as_part_a_said"] == 2
+    assert not summary["enough_pictures"]

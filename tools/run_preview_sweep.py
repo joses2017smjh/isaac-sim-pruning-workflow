@@ -106,6 +106,26 @@ def preview_state(output, mode):
     return state
 
 
+#: How far a start may be from where the plan says the tool and its camera are. The job stops at the first smoke spur
+#: that is further off: nothing after it could be read as planned.
+PLACE_M, CAMERA_M, CAMERA_TURN = 0.002, 0.001, 0.005
+
+
+def not_as_planned(row, output):
+    """Why a complete preview from a chosen start is not where the plan says, or ``None``."""
+    report = json.loads((Path(output) / "report.json").read_text())
+    told, camera = row["expected"], report["camera"]
+    rest = max(abs(a - b) for a, b in zip(report["initial_tool_pose_wxyz"][0][:3], told["tool_position_m"]))
+    mount = max(abs(a - b) for a, b in zip(camera["wrist_position_in_tool_m"], told["camera_in_tool_m"]))
+    pairs = zip(sum(camera["wrist_rotation_in_tool_ros"], []), sum(told["camera_turn_in_tool"], []))
+    turn = max(abs(a - b) for a, b in pairs)
+    if rest > PLACE_M:
+        return f"the tool rests {1000 * rest:.1f} mm from where it was sent"
+    if mount > CAMERA_M or turn > CAMERA_TURN:
+        return f"the camera is {1000 * mount:.1f} mm and {turn:.3f} (largest matrix element) from where it should be"
+    return None
+
+
 def launch(command, env, timeout_s, log_path):
     """Run one recorder in its own process group. Returns ``(exit code, timed out)``.
 
@@ -241,6 +261,18 @@ def sweep(batch, end_unix_s, *, clock=time.time, run=launch, environment=None):
             f"visible={state['oracle_visible']} refused={state['layout_refused']}",
             flush=True,
         )
+        if row.get("smoke"):
+            # Unscored spurs at the head of a list of chosen starts. One that fails stops the job: the unmodified
+            # recorder cannot start there, so there is no fallback, and the rest would fail the same way.
+            problem = not_as_planned(row, output) if state["complete"] else (state["error"] or "no preview")
+            document["spurs"][-1]["smoke_problem"] = problem
+            if problem:
+                document["stopped"] = {"reason": "smoke", "at_index": index, "problem": problem}
+                write()
+                break
+        if row.get("chosen_start") is not None:
+            write()
+            continue
         counted = [spur for spur in document["spurs"] if counts_for_fallback(spur)]
         if (
             mode == "preview_only"

@@ -21,8 +21,9 @@ and results in the [roadmap](ROADMAP.md).
   start from a map that is 2 cm off. **Open:** a closed-loop protocol (roll of the jaw without the true axis, camera placed
   from the map), then a GPU budget. Training a network for this is not proposed: the bar is 93.5%.
 - **Done, by geometry: [where the arm should start](EVAL_PROTOCOL_START_VIEW_2026-12-28.md#result--december-28-2026).**
-  A start chosen from the map is good in 76% of draws, from the fixed pose in 33%. **Open, needs a GPU budget:** one
-  preview job, about 30 minutes, on spurs the fixed pose cannot start.
+  A start chosen from the map is good in 76% of draws, from the fixed pose in 33%. **Registered on December
+  29:** [the same in the simulator](EVAL_PROTOCOL_START_PREVIEW_2026-12-29.md), 653 starts on a CPU and one approved
+  preview job of 30 GPU-minutes.
 - **Found: the drawn jaws went through other wood in 10 of 104 cuts**, all on tree0 8235 and 8175
   ([measurement](MEASUREMENT_JAW_CLEARANCE_2026-12-28.md)). On 8175 the jaw reading takes the other shoot for the spur.
   **Open:** the planner should refuse a pose the jaws do not

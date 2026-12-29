@@ -171,6 +171,7 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
     from isaaclab_pruning.sim.capture_end import capture_end, final_since, last_frame_to_record
     from isaaclab_pruning.sim.late_images import ImageFault, LateImages
     from isaaclab_pruning.sim.render_quality import CaptureQuality, apply_capture_quality, settings_readback
+    from isaaclab_pruning.sim.start_pose import HOME_TOOL_POSE_WXYZ, ChosenStart, carry_the_weight
     from isaaclab_pruning.sim.vision_demo_controller import CLOSING_POINTS, ApproachStrategy, closing_axis_tool_at
     from isaaclab_pruning.task.simulated_cut import CLOSURE_HOLD_WAIVED_CHECKS
 
@@ -280,6 +281,8 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
         raise ValueError(
             "PRUNING_PREVIEW_ONLY needs PRUNING_RENDER_MODE=blender_vision and runs without the ROS 2 loop"
         )
+    # Another start than the home pose, for a preview only (isaaclab_pruning.sim.start_pose). Default: none.
+    chosen_start = ChosenStart.from_environment(os.environ, preview_only == "1")
     preview_clock = {"recorder_start_unix_s": time_module.time()}
     planned_quat = os.environ.get("PRUNING_PLANNED_TOOL_QUAT")
     approach = ApproachStrategy(
@@ -502,6 +505,10 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
         # CPU URDF FK places this fixture 0.35 m along the reviewed tool +Z
         # from the nonsingular initial posture. Spawn before Warp mesh caches.
         target_position = np.array(TARGET_POSITION_M)
+        # Where the arm is told the target is. The tree stands somewhere else if the map has an error.
+        told_position = target_position.copy()
+        if chosen_start:
+            target_position = target_position + np.array(chosen_start.map_error_m)
 
         def material(stage, path, color):
             mat = UsdShade.Material.Define(stage, path)
@@ -693,6 +700,8 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
             def _apply_action(self):
                 if getattr(self, "settling", False):
                     self.robot.set_joint_position_target(as_torch(self.robot.data.default_joint_pos))
+                    if chosen_start and chosen_start.joints_rad:
+                        carry_the_weight(self.robot, self.robot_entity_cfg.joint_ids, as_torch)
                 else:
                     super()._apply_action()
 
@@ -733,7 +742,8 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
         )
         if len(arm_joints) != 6:
             raise RuntimeError(f"Expected six explicit UR joint defaults; found {arm_joints}.")
-        for suffix, value in zip(joint_names, INITIAL_JOINT_POSITION_RAD):
+        start_joints = (chosen_start and chosen_start.joints_rad) or INITIAL_JOINT_POSITION_RAD
+        for suffix, value in zip(joint_names, start_joints):
             name = next(name for name in arm_joints if name.endswith(suffix))
             cfg.robot_cfg.init_state.joint_pos[name] = value
         report["initial_joint_position_rad"] = dict(cfg.robot_cfg.init_state.joint_pos)
@@ -777,6 +787,20 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
         report["approach_delta_root_m"] = approach_delta_b.tolist()
         report["commanded_standoff_position_w_m"] = standoff_position_w.tolist()
         report["initial_tool_pose_wxyz"] = initial_tool.detach().cpu().tolist()
+        # The camera and the jaws are fixed to the tool once, for the pose the tool has at the start. A chosen start
+        # keeps them as they are at home.
+        fixed_at = (initial_tool[0] if not chosen_start else initial_tool.new_tensor(HOME_TOOL_POSE_WXYZ)).clone()
+        mount_position_w = fixed_at[:3].detach().cpu().numpy()
+        mount_rotation_w = matrix_from_quat(quaternion_wxyz_to_xyzw(fixed_at[None, 3:7]))[0].detach().cpu().numpy()
+        if chosen_start:
+            report["chosen_start"] = {
+                "joints_asked_rad": list(start_joints),
+                "weight_carried": bool(chosen_start.joints_rad),
+                "joints_at_rest_rad": as_torch(env.robot.data.joint_pos)[0, env.robot_entity_cfg.joint_ids].tolist(),
+                "map_error_m": list(chosen_start.map_error_m),
+                "told_target_w_m": told_position.tolist(),
+                "camera_and_jaws_fixed_at_tool_pose_wxyz": list(HOME_TOOL_POSE_WXYZ),
+            }
         demo = None
         if blender_mode:
             from isaaclab_pruning.sim.blender_demo_scene import choose_camera_mount
@@ -791,14 +815,14 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
             if initial_contact_n > 5.0:
                 raise RuntimeError(f"Orchard layout rejected: startup robot contact {initial_contact_n:.3f} N > 5 N")
             report["initial_piece_pose_wxyz"] = env.blender_scene.initialize_physics_tracking()
-            proxy_closing_w = np.cross(tool_rotation_w[:, 2], np.asarray(env.blender_scene.target_axis_w))
+            proxy_closing_w = np.cross(mount_rotation_w[:, 2], np.asarray(env.blender_scene.target_axis_w))
             proxy_closing_w /= np.linalg.norm(proxy_closing_w)
-            proxy_closing_tool = tool_rotation_w.T @ proxy_closing_w
+            proxy_closing_tool = mount_rotation_w.T @ proxy_closing_w
             wrist_mount, mount_choice = choose_camera_mount(
                 proxy_closing_tool,
-                initial_tool[0, :3].detach().cpu().numpy(),
-                tool_rotation_w,
-                target_position,
+                mount_position_w,
+                mount_rotation_w,
+                told_position,
                 env.blender_scene.target_axis_w,
                 rule=mount_side_rule,
             )
@@ -1021,7 +1045,7 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
         )
         depth_ann = rep.AnnotatorRegistry.get_annotator("distance_to_image_plane")
         depth_ann.attach(wrist_product)
-        target_position_tool = tool_rotation_w.T @ (target_position - initial_tool[0, :3].detach().cpu().numpy())
+        target_position_tool = mount_rotation_w.T @ (told_position - mount_position_w)
         if blender_mode:
             # Aim the fixed exterior camera at the midpoint of the approach
             # depth so both initial and near-mouth views remain in its FOV.

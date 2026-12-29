@@ -111,3 +111,22 @@ budget and has not run.
 
 "In at least 7 of 8 draws", 176 pieces against 61, is a count I chose after the run because it is easier to picture. It
 decides nothing. The registered comparison is S5: 76% against 33% of draws.
+
+### Added on December 29: the ground
+
+The study asked for room to the wood, the pedestal and the floor of the cell, and not to the orchard's own ground, which
+rises or sinks with the place of the spur. By the [ground screen](GROUND_AUDIT_2026-11-25.md) of November the arm at home is
+beneath that ground for 29 of the 257 spurs. 20 of them were given a start here, and it is beneath the ground in all 20.
+Such a start is not one.
+
+Without the 29 spurs, 228 of 118 shoots are left, and **the five statements still hold**:
+
+| | All 257, as registered | Without the 29 |
+|---|---|---|
+| S1 a start | 83% | 85% |
+| S2 clear | 100% | 100% |
+| S3 a good seed | 91.6% | 92.0% |
+| S4 on wrong wood | 3.3% | 3.6% |
+| S5 good starts, chosen against home | 76% against 33%, +43 [35, 50] | 78% against 36%, +43 [34, 51] |
+
+No start that is above the ground at home went beneath it by turning. The next step leaves the 29 out.

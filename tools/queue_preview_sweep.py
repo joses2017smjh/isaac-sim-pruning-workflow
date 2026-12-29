@@ -31,6 +31,9 @@ SECOND_NOTE = "docs/MEASUREMENT_PREVIEW_SWEEP_2_2026-12-27.md"
 #: The third sweep: the spurs left that are clear and visible in the model. Approved at 30 minutes.
 THIRD_NOTE = "docs/MEASUREMENT_PREVIEW_SWEEP_3_2026-12-27.md"
 THIRD_MINUTES = 30
+#: Starts chosen from a map, for spurs the home pose cannot start. Approved at 30 minutes on December 29, 2026.
+CHOSEN_STARTS_PROTOCOL = "docs/EVAL_PROTOCOL_START_PREVIEW_2026-12-29.md"
+CHOSEN_STARTS_MINUTES = 30
 #: The start of a repeat on the corrected arm, where the start alone decides the result.
 ARM_REPEATS_MINUTES = 10
 #: Worst case per spur: the fallback's 30 frames at the 2.2 MB a frame of a 200-frame run, rounded up.
@@ -47,6 +50,8 @@ def rules_for(register):
     """``(note, minutes)`` a register's sweep runs under."""
     if register.get("robot"):
         return sweep_tool.ARM_REPEATS_PROTOCOL, ARM_REPEATS_MINUTES
+    if register.get("chosen_starts"):
+        return CHOSEN_STARTS_PROTOCOL, CHOSEN_STARTS_MINUTES
     if register.get("sweep") == 3:
         return THIRD_NOTE, THIRD_MINUTES
     return (SECOND_NOTE if "continues" in register else NOTE), JOB_MINUTES
@@ -59,9 +64,18 @@ def preview_plan(targets, note=NOTE, minutes=JOB_MINUTES, robot=None):
         run["preview_only"] = True
         # A register that says where a spur is in its list, and what the known-map planner's home-pose
         # clearance expects of the start-up check, has both written into the plan before the job.
-        for key in ("list_part", "home_check"):
+        for key in ("list_part", "home_check", "chosen_start", "expected", "smoke"):
             if key in target:
                 run[key] = target[key]
+    if any("chosen_start" in target for target in targets):
+        plan.update(
+            scope="Previews from starts chosen from a map (Part B of the protocol): the start pose only, nothing "
+            "commanded. A smoke row is never scored, and one that is not where the plan says stops the job.",
+            protocol=note,
+            maximum_gpu_minutes=minutes,
+            preview_sweep={"one_allocation_minutes": minutes, "array": False, "resubmitted": "never"},
+        )
+        return plan
     scope = (
         "Starts on another robot than the default one, for a protocol's repeats: the start pose only, nothing "
         "commanded. A row marked smoke is never scored. Not a success rate, and no network is trained or tested on it."

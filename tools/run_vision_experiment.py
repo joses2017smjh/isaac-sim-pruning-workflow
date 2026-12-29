@@ -125,6 +125,14 @@ def run_environment(plan, row, batch, output, inherited):
         if "ros2_loop" in row:
             raise ValueError("a preview-only row cannot run the ROS 2 live loop")
         env["PRUNING_PREVIEW_ONLY"] = "1"
+    # Where the arm waits instead of at home, and how wrong the map was from which that was chosen. The recorder takes
+    # it for a preview only.
+    if row.get("chosen_start") is not None:
+        if not row.get("preview_only"):
+            raise ValueError("only a preview can start from a chosen pose")
+        if row["chosen_start"]["joints_rad"] is not None:
+            env["PRUNING_START_JOINTS_RAD"] = ",".join(repr(float(v)) for v in row["chosen_start"]["joints_rad"])
+        env["PRUNING_MAP_ERROR_M"] = ",".join(repr(float(v)) for v in row["chosen_start"]["map_error_m"])
     return env
 
 
