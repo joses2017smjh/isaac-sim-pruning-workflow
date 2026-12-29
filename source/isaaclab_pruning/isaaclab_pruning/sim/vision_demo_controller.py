@@ -67,6 +67,15 @@ def demo_cut_config(target_id):
 
 APPROACH_MODES = ("straight", "tool_axis_standoff", "horizontal_standoff", "planned_pose_standoff")
 STANDOFF_REACHED_M = 0.005
+#: Where the mouth is when the jaw may start. "surface" stops at the first pose the cut check accepts, up to 8 mm short
+#: of the tracked surface point: the branch then lies near the jaw's tips. "middle" goes on along the planned axis to
+#: this share of the branch's radius beyond that point. The camera looks at the branch from the side, so the point it
+#: tracks is not the one nearest the tool, and half a radius further is where the branch's own axis was within about
+#: 2 mm. The cut check still measures from the tracked point: half a radius is at most 6 mm of its 8 mm.
+CLOSING_POINTS = {"surface": None, "middle": 0.5}
+CLOSING_POINT_REACHED_M = 0.001
+#: The jaw starts after four cycles below 25 mm/s. A step that keeps the arm slower would let it start on the way.
+CLOSING_POINT_STEP_M = 0.004
 ORIENTATION_REACHED_DEG = 1.0
 
 
@@ -178,6 +187,8 @@ class VisionPruningDemo:
 
     ``tracker_repairs``: the name of a set in ``perception.repair_sets``, or None for the default tracker. A set whose
     jaw rule reads the visible part of the patch needs ``jaw_self_mask``, or that rule would never act.
+
+    ``closing_point``: one of ``CLOSING_POINTS``. It moves the end of the planned approach and nothing else.
     """
 
     def __init__(
@@ -197,7 +208,16 @@ class VisionPruningDemo:
         depth_appearance=False,
         depth_appearance_arm="strict",
         tracker_repairs=None,
+        closing_point="surface",
     ):
+        if closing_point not in CLOSING_POINTS:
+            raise ValueError(f"closing_point must be one of {tuple(CLOSING_POINTS)}")
+        if closing_point != "surface" and (
+            approach is None
+            or approach.mode != "planned_pose_standoff"
+            or abs(approach.max_step_m - CLOSING_POINT_STEP_M) > 1e-9
+        ):
+            raise ValueError(f"closing_point {closing_point} needs the planned approach with 4 mm steps")
         if tracker_repairs is not None:
             if tracker_repairs not in REPAIR_SETS:
                 raise ValueError(f"tracker_repairs must be None or one of {tuple(REPAIR_SETS)}")
@@ -224,6 +244,9 @@ class VisionPruningDemo:
         self.approach_phase = "straight" if self.approach.mode == "straight" else "standoff"
         self.planned_quat = None
         self.standoff_point_w = None
+        self.closing_point = closing_point
+        self.closing_advance_m = (CLOSING_POINTS[closing_point] or 0.0) * self.radius
+        self.closing_point_remaining_m = None
         self.retreat_phase = None
         self.mouth_offset = DEMO_MOUTH_OFFSET_TOOL_M
         self.closing_axis_tool = tuple(closing_axis_tool)
@@ -422,7 +445,8 @@ class VisionPruningDemo:
             norm = float(np.linalg.norm(delta))
             command[:3] += delta * min(1.0, self.max_step / max(norm, 1e-12))
             return command, "retreat" if norm > 0.003 else "complete", {"state": "retreat", "remaining_m": norm}
-        if self.cut_step.phase == "closing" or self.cut_step.certificate.ready_to_close:
+        closing = self.cut_step.phase == "closing"
+        if closing or (self.cut_step.certificate.ready_to_close and self._at_closing_point(pose)):
             return command, "simulated_closure" if self.cut_step.phase == "closing" else "align", {"state": "hold"}
         if self.approach.mode == "planned_pose_standoff":
             return self._planned_command(pose, now_s)
@@ -467,6 +491,17 @@ class VisionPruningDemo:
         position = np.asarray(mouth, dtype=float) - quat_to_matrix(quat) @ np.asarray(self.mouth_offset, dtype=float)
         return np.concatenate((position, np.asarray(quat, dtype=float)))
 
+    def _at_closing_point(self, pose):
+        """Whether the approach is over; with "surface" it is as soon as the cut check accepts the pose."""
+        if self.closing_point == "surface":
+            return True
+        if self.planned_quat is None:
+            return False
+        target = np.asarray(self.measurement["target_position_world_m"], dtype=float)
+        goal = target + self.closing_advance_m * quat_to_matrix(self.planned_quat)[:, 2]
+        self.closing_point_remaining_m = float(np.linalg.norm(goal - self._mouth(pose[:3], pose[3:])))
+        return self.closing_point_remaining_m <= CLOSING_POINT_REACHED_M
+
     def _planned_command(self, pose, now_s):
         mouth = self._mouth(pose[:3], pose[3:])
         if self.planned_quat is None:
@@ -494,7 +529,8 @@ class VisionPruningDemo:
             self.standoff_point_w = (target - self.approach.standoff_m * axis).tolist()
             self.approach_axis_w = axis.tolist()
         orientation_error = quat_angle_deg(pose[3:], self.planned_quat)
-        goal = np.asarray(self.standoff_point_w) if self.approach_phase == "standoff" else target
+        end = target + self.closing_advance_m * axis if self.closing_advance_m else target
+        goal = np.asarray(self.standoff_point_w) if self.approach_phase == "standoff" else end
         error = goal - mouth
         distance = float(np.linalg.norm(error))
         delta = error * min(1.0, self.max_step / distance) if distance > 0 else np.zeros(3)
@@ -573,6 +609,12 @@ class VisionPruningDemo:
         if self.tracker_repairs is not None:
             # Read back from the tracker that runs, not from the name.
             evidence["tracker_repairs"] = {"name": self.tracker_repairs, **asdict(self.tracker.repairs)}
+        if self.closing_point != "surface":
+            evidence["closing_point"] = {
+                "name": self.closing_point,
+                "advance_m": self.closing_advance_m,
+                "remaining_m": self.closing_point_remaining_m,
+            }
         if self.closure_hold:
             evidence["closure_hold"] = self.hold_record
             step = self.cut_without_hold_step

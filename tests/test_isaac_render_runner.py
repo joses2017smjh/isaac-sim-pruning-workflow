@@ -397,6 +397,35 @@ def test_renderer_reads_both_jaw_flags_strictly_and_defaults_them_off():
     assert read({}, blender_mode=False) == ("0", "0")
 
 
+def test_renderer_reads_the_closing_point_strictly_and_defaults_to_the_old_one():
+    from isaaclab_pruning.sim.vision_demo_controller import CLOSING_POINTS
+
+    body = _main_body()
+    start = next(
+        index
+        for index, node in enumerate(body)
+        if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == "closing_point" for t in node.targets)
+    )
+
+    def read(environ, blender_mode=True):
+        namespace = {
+            "os": SimpleNamespace(environ=environ),
+            "blender_mode": blender_mode,
+            "CLOSING_POINTS": CLOSING_POINTS,
+        }
+        _execute_capture_nodes(body[start : start + 2], namespace)
+        return namespace["closing_point"]
+
+    assert read({}) == "surface" == read({}, blender_mode=False)
+    assert read({"PRUNING_CLOSING_POINT": "middle"}) == "middle"
+    for environ, blender in (({"PRUNING_CLOSING_POINT": "1"}, True), ({"PRUNING_CLOSING_POINT": "middle"}, False)):
+        with pytest.raises(ValueError, match="PRUNING_CLOSING_POINT"):
+            read(environ, blender)
+    calls = [node for node in ast.walk(ast.parse(inspect.getsource(_runner().main))) if isinstance(node, ast.Call)]
+    demo_call = next(call for call in calls if getattr(call.func, "id", None) == "VisionPruningDemo")
+    assert "closing_point" in {keyword.arg for keyword in demo_call.keywords}
+
+
 def test_renderer_reads_the_repairs_and_the_early_end_strictly_and_defaults_them_off():
     from isaaclab_pruning.perception.repair_sets import REPAIR_SETS
 

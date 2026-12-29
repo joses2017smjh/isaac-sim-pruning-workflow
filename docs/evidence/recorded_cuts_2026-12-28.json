@@ -1,0 +1,750 @@
+{
+ "schema_version": 1,
+ "kind": "recorded_cuts",
+ "what": "Every recorded run with one matching detach event, at that frame. mouth_to_point_m: the mouth to the surface point under the seed pixel. mouth_across_m: the part of it across the branch's axis; the rest is along the branch. tracked_point_off_m: the tracked point to the same surface point. farther: the runs whose mouth is more than tolerance_m from the point.",
+ "tolerance_m": 0.012,
+ "farther": [
+  "control-rerun-a-20261125/run_00_source_tree0_v21386_planned_pose_jaw_hold_ctl",
+  "control-rerun-b-20261125/run_00_source_tree0_v21386_planned_pose_jaw_hold_ctl",
+  "control-rerun-c-20261125/run_00_source_tree0_v21386_planned_pose_jaw_hold_ctl",
+  "delay-episode-20261125/run_01_source_tree1_v14944_baseline_ros2_delay6",
+  "delay-episode-20261125/run_02_source_tree1_v14944_baseline_ros2_delay4",
+  "delay-episode-20261125/run_03_source_tree1_v14944_baseline_ros2_delay6",
+  "delay-episode-20261125/run_05_source_tree1_v14944_baseline_ros2_delay6",
+  "fresh-hold-tree0-20261216/run_03_source_tree0_v21386_planned_pose_jaw_hold_ground",
+  "hold-sweep-20261006/run_14_source_tree0_v21386_planned_pose_jaw_hold_sweep",
+  "ros2-loop-delay-20261105/run_03_source_tree1_v14944_baseline_ros2_delay6",
+  "ros2-loop-delay-20261105/run_07_source_tree1_v14944_baseline_ros2_delay6",
+  "ros2-loop-delay-20261105/run_11_source_tree1_v14944_baseline_ros2_delay6"
+ ],
+ "rows": [
+  {
+   "run": "agree-eve-r1-20261003/run_00_evening_tree1_v14944_baseline_depth_agreement",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.002892630366434977,
+   "mouth_across_m": 0.0028716601300665546,
+   "tracked_point_off_m": 0.0017719269528117402
+  },
+  {
+   "run": "agree-eve-r2-20261003/run_00_evening_tree1_v14944_baseline_depth_agreement",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.002987108344057375,
+   "mouth_across_m": 0.002941834339967081,
+   "tracked_point_off_m": 0.0021875767270051966
+  },
+  {
+   "run": "agree-eve-r3-20261003/run_00_evening_tree1_v14944_baseline_depth_agreement",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.003027629451609892,
+   "mouth_across_m": 0.0029530204734239647,
+   "tracked_point_off_m": 0.0018929160945705848
+  },
+  {
+   "run": "agree-eve-r4-20261003/run_00_evening_tree1_v14944_baseline_depth_agreement",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.0030301101338992753,
+   "mouth_across_m": 0.003028273714630803,
+   "tracked_point_off_m": 0.0022814170730693934
+  },
+  {
+   "run": "arm-repeats-planned-20261228/run_00_source_tree0_v12261_planned_pose_jaw_hold_ground_light_frames_v1",
+   "spur": "tree0_SPUR_component_12261",
+   "mouth_to_point_m": 0.008392757476058952,
+   "mouth_across_m": 0.0077343310493885944,
+   "tracked_point_off_m": 0.005205129962465908
+  },
+  {
+   "run": "arm-repeats-planned-20261228/run_01_source_tree0_v21386_planned_pose_jaw_hold_ground_light_frames_v1",
+   "spur": "tree0_SPUR_component_21386",
+   "mouth_to_point_m": 0.007822193796769216,
+   "mouth_across_m": 0.006196065176359533,
+   "tracked_point_off_m": 0.0077504668059109475
+  },
+  {
+   "run": "arm-repeats-straight-20261228/run_00_source_tree0_v8235_baseline_ground_light_frames_v1",
+   "spur": "tree0_SPUR_component_8235",
+   "mouth_to_point_m": 0.005335486032185574,
+   "mouth_across_m": 0.005201020542309195,
+   "tracked_point_off_m": 0.004172701333976237
+  },
+  {
+   "run": "control-rerun-a-20261125/run_00_source_tree0_v21386_planned_pose_jaw_hold_ctl",
+   "spur": "tree0_SPUR_component_21386",
+   "mouth_to_point_m": 0.013222860312055927,
+   "mouth_across_m": 0.006725933482248591,
+   "tracked_point_off_m": 0.013343711001223219
+  },
+  {
+   "run": "control-rerun-b-20261125/run_00_source_tree0_v21386_planned_pose_jaw_hold_ctl",
+   "spur": "tree0_SPUR_component_21386",
+   "mouth_to_point_m": 0.015180080728455522,
+   "mouth_across_m": 0.00709364186025218,
+   "tracked_point_off_m": 0.01573364831883631
+  },
+  {
+   "run": "control-rerun-c-20261125/run_00_source_tree0_v21386_planned_pose_jaw_hold_ctl",
+   "spur": "tree0_SPUR_component_21386",
+   "mouth_to_point_m": 0.015328386261367729,
+   "mouth_across_m": 0.007103934723257986,
+   "tracked_point_off_m": 0.01585786067806077
+  },
+  {
+   "run": "control-rerun-tof-ground-20261125/run_00_source_tree1_v14944_planned_pose_jaw_hold_ctl_tof_ground",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.00518573488461744,
+   "mouth_across_m": 0.004287827348784401,
+   "tracked_point_off_m": 0.001791717440307193
+  },
+  {
+   "run": "delay-episode-20261125/run_00_source_tree1_v14944_baseline_ros2_delay4",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.011886494407417868,
+   "mouth_across_m": 0.0044963797536869445,
+   "tracked_point_off_m": 0.011964342006197077
+  },
+  {
+   "run": "delay-episode-20261125/run_01_source_tree1_v14944_baseline_ros2_delay6",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.01378236138628094,
+   "mouth_across_m": 0.005160064896742389,
+   "tracked_point_off_m": 0.013558110630440915
+  },
+  {
+   "run": "delay-episode-20261125/run_02_source_tree1_v14944_baseline_ros2_delay4",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.012646489919381734,
+   "mouth_across_m": 0.004742510818614959,
+   "tracked_point_off_m": 0.012675504684224308
+  },
+  {
+   "run": "delay-episode-20261125/run_03_source_tree1_v14944_baseline_ros2_delay6",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.01270053531987551,
+   "mouth_across_m": 0.0050614012171401835,
+   "tracked_point_off_m": 0.012183434352692955
+  },
+  {
+   "run": "delay-episode-20261125/run_04_source_tree1_v14944_baseline_ros2_delay4",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.011978134059432924,
+   "mouth_across_m": 0.00450546683400512,
+   "tracked_point_off_m": 0.011703545522728818
+  },
+  {
+   "run": "delay-episode-20261125/run_05_source_tree1_v14944_baseline_ros2_delay6",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.012746495301962065,
+   "mouth_across_m": 0.005048040997407948,
+   "tracked_point_off_m": 0.01213348179386676
+  },
+  {
+   "run": "depth-loop-eve-r1-20261001/run_01_evening_tree1_v15004_baseline_depth_appearance",
+   "spur": "tree1_SPUR_component_15004",
+   "mouth_to_point_m": 0.004061996543930157,
+   "mouth_across_m": 0.003377434644378985,
+   "tracked_point_off_m": 0.0033081409369268007
+  },
+  {
+   "run": "depth-loop-eve-r2-20261001/run_01_evening_tree1_v15004_baseline_depth_appearance",
+   "spur": "tree1_SPUR_component_15004",
+   "mouth_to_point_m": 0.004195347669958262,
+   "mouth_across_m": 0.003405139182779643,
+   "tracked_point_off_m": 0.0035211679846453444
+  },
+  {
+   "run": "depth-loop-mor-r1-20261001/run_00_morning_tree1_v15004_baseline_depth_appearance",
+   "spur": "tree1_SPUR_component_15004",
+   "mouth_to_point_m": 0.004988907847104974,
+   "mouth_across_m": 0.00438866428628997,
+   "tracked_point_off_m": 0.0026120003683742345
+  },
+  {
+   "run": "depth-loop-mor-r2-20261001/run_00_morning_tree1_v15004_baseline_depth_appearance",
+   "spur": "tree1_SPUR_component_15004",
+   "mouth_to_point_m": 0.005151815064195366,
+   "mouth_across_m": 0.004444867769543222,
+   "tracked_point_off_m": 0.003111150716464174
+  },
+  {
+   "run": "depth-loop-src-20261001/run_00_source_tree1_v14944_baseline_depth_appearance",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.0046017313839048545,
+   "mouth_across_m": 0.0035478393036902866,
+   "tracked_point_off_m": 0.0013847899231815212
+  },
+  {
+   "run": "depth-loop-src-20261001/run_01_source_tree1_v15004_baseline_depth_appearance",
+   "spur": "tree1_SPUR_component_15004",
+   "mouth_to_point_m": 0.005820007660958472,
+   "mouth_across_m": 0.0049792963330318,
+   "tracked_point_off_m": 0.0033613881884117193
+  },
+  {
+   "run": "fresh-hold-tree0-20261216/run_00_source_tree0_v8175_planned_pose_jaw_hold_ground",
+   "spur": "tree0_SPUR_component_8175",
+   "mouth_to_point_m": 0.0093980638384877,
+   "mouth_across_m": 0.007192100202481189,
+   "tracked_point_off_m": 0.007543361951254952
+  },
+  {
+   "run": "fresh-hold-tree0-20261216/run_01_source_tree0_v12261_planned_pose_jaw_hold_ground",
+   "spur": "tree0_SPUR_component_12261",
+   "mouth_to_point_m": 0.006893945267629326,
+   "mouth_across_m": 0.006789542319615195,
+   "tracked_point_off_m": 0.005652566217697178
+  },
+  {
+   "run": "fresh-hold-tree0-20261216/run_02_source_tree0_v12321_planned_pose_jaw_hold_ground",
+   "spur": "tree0_SPUR_component_12321",
+   "mouth_to_point_m": 0.005352775765268557,
+   "mouth_across_m": 0.005262457920775806,
+   "tracked_point_off_m": 0.0038054997788341633
+  },
+  {
+   "run": "fresh-hold-tree0-20261216/run_03_source_tree0_v21386_planned_pose_jaw_hold_ground",
+   "spur": "tree0_SPUR_component_21386",
+   "mouth_to_point_m": 0.01248943483204151,
+   "mouth_across_m": 0.00704726610217885,
+   "tracked_point_off_m": 0.012428279984764996
+  },
+  {
+   "run": "fresh-hold-tree0-20261216/run_04_source_tree0_v28610_planned_pose_jaw_hold_ground",
+   "spur": "tree0_SPUR_component_28610",
+   "mouth_to_point_m": 0.005929643924767746,
+   "mouth_across_m": 0.005818885626870935,
+   "tracked_point_off_m": 0.0027832572530220334
+  },
+  {
+   "run": "fresh-hold-tree1-20261216/run_00_source_tree1_v14944_planned_pose_jaw_hold_ground",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.005049962894601185,
+   "mouth_across_m": 0.004252058333985563,
+   "tracked_point_off_m": 0.001689041816951819
+  },
+  {
+   "run": "fresh-hold-tree1-20261216/run_01_source_tree1_v15004_planned_pose_jaw_hold_ground",
+   "spur": "tree1_SPUR_component_15004",
+   "mouth_to_point_m": 0.00609730919030815,
+   "mouth_across_m": 0.005754123427508306,
+   "tracked_point_off_m": 0.0035989429606590323
+  },
+  {
+   "run": "fresh-hold-tree1-20261216/run_02_source_tree1_v36786_planned_pose_jaw_hold_ground",
+   "spur": "tree1_SPUR_component_36786",
+   "mouth_to_point_m": 0.005226814542240343,
+   "mouth_across_m": 0.004508506100424057,
+   "tracked_point_off_m": 0.0013982501378341735
+  },
+  {
+   "run": "fresh-straight-20261216/run_00_source_tree0_v8235_baseline_ground",
+   "spur": "tree0_SPUR_component_8235",
+   "mouth_to_point_m": 0.0052444772146100545,
+   "mouth_across_m": 0.005090201644248626,
+   "tracked_point_off_m": 0.003750449908356272
+  },
+  {
+   "run": "fresh-straight-20261216/run_01_source_tree1_v14884_baseline_ground",
+   "spur": "tree1_SPUR_component_14884",
+   "mouth_to_point_m": 0.007784079101595966,
+   "mouth_across_m": 0.0020595130954647756,
+   "tracked_point_off_m": 0.0054664575804873805
+  },
+  {
+   "run": "hold-gen-ctl-20261004/run_00_source_tree0_v530_planned_pose_jaw_hold_gen",
+   "spur": "tree0_SPUR_component_530",
+   "mouth_to_point_m": 0.0038619302317175106,
+   "mouth_across_m": 0.0024123960290200683,
+   "tracked_point_off_m": 0.004953323557709507
+  },
+  {
+   "run": "hold-gen-ctl-20261004/run_01_source_tree1_v14944_planned_pose_jaw_hold_gen",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.005780508278785997,
+   "mouth_across_m": 0.004476733054426058,
+   "tracked_point_off_m": 0.002818454622131447
+  },
+  {
+   "run": "hold-sweep-20261006/run_04_source_tree0_v8175_planned_pose_jaw_hold_sweep",
+   "spur": "tree0_SPUR_component_8175",
+   "mouth_to_point_m": 0.009548176916370757,
+   "mouth_across_m": 0.006759810647326268,
+   "tracked_point_off_m": 0.008395086575407787
+  },
+  {
+   "run": "hold-sweep-20261006/run_08_source_tree0_v12261_planned_pose_jaw_hold_sweep",
+   "spur": "tree0_SPUR_component_12261",
+   "mouth_to_point_m": 0.006804909883677592,
+   "mouth_across_m": 0.006724726201444784,
+   "tracked_point_off_m": 0.005269027220624786
+  },
+  {
+   "run": "hold-sweep-20261006/run_09_source_tree0_v12321_planned_pose_jaw_hold_sweep",
+   "spur": "tree0_SPUR_component_12321",
+   "mouth_to_point_m": 0.005348389571096712,
+   "mouth_across_m": 0.005256629011732726,
+   "tracked_point_off_m": 0.0039509641972630795
+  },
+  {
+   "run": "hold-sweep-20261006/run_14_source_tree0_v21386_planned_pose_jaw_hold_sweep",
+   "spur": "tree0_SPUR_component_21386",
+   "mouth_to_point_m": 0.01284269093870232,
+   "mouth_across_m": 0.007104468342006992,
+   "tracked_point_off_m": 0.012366173969841725
+  },
+  {
+   "run": "hold-sweep-20261006/run_16_source_tree0_v28610_planned_pose_jaw_hold_sweep",
+   "spur": "tree0_SPUR_component_28610",
+   "mouth_to_point_m": 0.005968024248151309,
+   "mouth_across_m": 0.005854079569751699,
+   "tracked_point_off_m": 0.0028625214028587926
+  },
+  {
+   "run": "hold-sweep-20261006/run_27_source_tree1_v36786_planned_pose_jaw_hold_sweep",
+   "spur": "tree1_SPUR_component_36786",
+   "mouth_to_point_m": 0.00503775103406531,
+   "mouth_across_m": 0.0036256408701812073,
+   "tracked_point_off_m": 0.0055410920020005135
+  },
+  {
+   "run": "hold-sweep-ctl-20261006/run_01_source_tree1_v14944_planned_pose_jaw_hold_sweep",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.0051062319560363865,
+   "mouth_across_m": 0.004278261420676607,
+   "tracked_point_off_m": 0.0018063694998913678
+  },
+  {
+   "run": "jaw-hold-a-20261001/run_00_source_tree0_v530_planned_pose_jaw_hold",
+   "spur": "tree0_SPUR_component_530",
+   "mouth_to_point_m": 0.003939094293445788,
+   "mouth_across_m": 0.002352458424410337,
+   "tracked_point_off_m": 0.004764990828795465
+  },
+  {
+   "run": "jaw-hold-b-20261001/run_00_source_tree0_v530_planned_pose_jaw_hold",
+   "spur": "tree0_SPUR_component_530",
+   "mouth_to_point_m": 0.0043032232042048086,
+   "mouth_across_m": 0.002585761521613342,
+   "tracked_point_off_m": 0.005394353164081666
+  },
+  {
+   "run": "jaw-hold-b-20261001/run_01_source_tree1_v14944_planned_pose_jaw_hold",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.005046525824701336,
+   "mouth_across_m": 0.0042551422237227425,
+   "tracked_point_off_m": 0.001695189707689696
+  },
+  {
+   "run": "jaw-hold-c-20261001/run_00_source_tree0_v530_planned_pose_jaw_hold",
+   "spur": "tree0_SPUR_component_530",
+   "mouth_to_point_m": 0.00431129999928917,
+   "mouth_across_m": 0.0025029582887513393,
+   "tracked_point_off_m": 0.005154067568621898
+  },
+  {
+   "run": "jaw-hold-c-20261001/run_01_source_tree1_v15004_planned_pose_jaw_hold",
+   "spur": "tree1_SPUR_component_15004",
+   "mouth_to_point_m": 0.006444481238191481,
+   "mouth_across_m": 0.005957454570937071,
+   "tracked_point_off_m": 0.0044242230882396575
+  },
+  {
+   "run": "jaw-reading-live-20261226/run_00_source_tree1_v14944_baseline_ground_ros2_delay0_jaw8mm",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.004695385688067915,
+   "mouth_across_m": 0.0035841498962904186,
+   "tracked_point_off_m": 0.0015476382459471774
+  },
+  {
+   "run": "jaw-reading-smoke-20261226/run_00_source_tree1_v14884_baseline_ground_ros2_delay0_jaw8mm",
+   "spur": "tree1_SPUR_component_14884",
+   "mouth_to_point_m": 0.008216589287737806,
+   "mouth_across_m": 0.002008351551943568,
+   "tracked_point_off_m": 0.0032053929399662806
+  },
+  {
+   "run": "jaw-shadow-eve-b-r1-20260930/run_00_evening_tree1_v14944_jaw_no_shadow",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.0032838362393797765,
+   "mouth_across_m": 0.0032576892423096418,
+   "tracked_point_off_m": 0.003040659525591361
+  },
+  {
+   "run": "jaw-shadow-eve-b-r1-20260930/run_01_evening_tree1_v15004_jaw_no_shadow",
+   "spur": "tree1_SPUR_component_15004",
+   "mouth_to_point_m": 0.0037151946485166204,
+   "mouth_across_m": 0.0037095265967661004,
+   "tracked_point_off_m": 0.0006603980739178412
+  },
+  {
+   "run": "jaw-shadow-eve-b-r2-20260930/run_00_evening_tree1_v14944_jaw_no_shadow",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.0032569292520918313,
+   "mouth_across_m": 0.003240462043596971,
+   "tracked_point_off_m": 0.0030414615421187215
+  },
+  {
+   "run": "jaw-shadow-eve-b-r2-20260930/run_01_evening_tree1_v15004_jaw_no_shadow",
+   "spur": "tree1_SPUR_component_15004",
+   "mouth_to_point_m": 0.003758033548805477,
+   "mouth_across_m": 0.003748844882593595,
+   "tracked_point_off_m": 0.0006858687878402589
+  },
+  {
+   "run": "jaw-shadow-mor-b-r1-20260930/run_00_morning_tree1_v15004_jaw_no_shadow",
+   "spur": "tree1_SPUR_component_15004",
+   "mouth_to_point_m": 0.005103441952037504,
+   "mouth_across_m": 0.004428515002562609,
+   "tracked_point_off_m": 0.0029987912176200277
+  },
+  {
+   "run": "jaw-shadow-mor-b-r2-20260930/run_00_morning_tree1_v15004_jaw_no_shadow",
+   "spur": "tree1_SPUR_component_15004",
+   "mouth_to_point_m": 0.00500443433797461,
+   "mouth_across_m": 0.004409324309237091,
+   "tracked_point_off_m": 0.0027068322927919523
+  },
+  {
+   "run": "lighting-20260919/run_00_source_raw",
+   "spur": "tree0_SPUR_component_8235",
+   "mouth_to_point_m": 0.005894108033619187,
+   "mouth_across_m": 0.005741654293085158,
+   "tracked_point_off_m": 0.004242178209409336
+  },
+  {
+   "run": "lighting-20260919/run_01_source_clahe",
+   "spur": "tree0_SPUR_component_8235",
+   "mouth_to_point_m": 0.005756305107642895,
+   "mouth_across_m": 0.005597485668039572,
+   "tracked_point_off_m": 0.003910967135434678
+  },
+  {
+   "run": "lighting-20260919/run_02_morning_raw",
+   "spur": "tree0_SPUR_component_8235",
+   "mouth_to_point_m": 0.00772230163954262,
+   "mouth_across_m": 0.00610894581303161,
+   "tracked_point_off_m": 0.006163911894345817
+  },
+  {
+   "run": "lighting-20260919/run_03_morning_clahe",
+   "spur": "tree0_SPUR_component_8235",
+   "mouth_to_point_m": 0.007643757611848039,
+   "mouth_across_m": 0.0069540998517245356,
+   "tracked_point_off_m": 0.006321076960658966
+  },
+  {
+   "run": "lighting-20260919/run_04_evening_raw",
+   "spur": "tree0_SPUR_component_8235",
+   "mouth_to_point_m": 0.006253505163061274,
+   "mouth_across_m": 0.0035551146391317877,
+   "tracked_point_off_m": 0.0035790942266705774
+  },
+  {
+   "run": "lighting-20260919/run_05_evening_clahe",
+   "spur": "tree0_SPUR_component_8235",
+   "mouth_to_point_m": 0.008642938097217315,
+   "mouth_across_m": 0.006205225738357404,
+   "tracked_point_off_m": 0.00630267834267744
+  },
+  {
+   "run": "live-options-smoke-20261226/run_00_source_tree1_v14884_baseline_ground_ros2_delay0_jaw8mm_tofeach4",
+   "spur": "tree1_SPUR_component_14884",
+   "mouth_to_point_m": 0.010031905566793144,
+   "mouth_across_m": 0.005736365281404469,
+   "tracked_point_off_m": 0.00524696145492473
+  },
+  {
+   "run": "perc-both-tree1-20260926/run_00_source_tree1_v14884_similarity_mount",
+   "spur": "tree1_SPUR_component_14884",
+   "mouth_to_point_m": 0.008105063545058503,
+   "mouth_across_m": 0.002118295951572303,
+   "tracked_point_off_m": 0.006044468189085429
+  },
+  {
+   "run": "perc-both-tree1-20260926/run_01_source_tree1_v14944_similarity_mount",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.006549225061313786,
+   "mouth_across_m": 0.0035754981722216942,
+   "tracked_point_off_m": 0.0030184422440719546
+  },
+  {
+   "run": "perc-both-tree1-20260926/run_02_source_tree1_v15004_similarity_mount",
+   "spur": "tree1_SPUR_component_15004",
+   "mouth_to_point_m": 0.005323827130774759,
+   "mouth_across_m": 0.0049149802307749705,
+   "tracked_point_off_m": 0.002316691020021733
+  },
+  {
+   "run": "perc-similarity-tree1-20260926/run_00_source_tree1_v14884_similarity_tracker",
+   "spur": "tree1_SPUR_component_14884",
+   "mouth_to_point_m": 0.008055672711235296,
+   "mouth_across_m": 0.002146783448610148,
+   "tracked_point_off_m": 0.0036284768100563356
+  },
+  {
+   "run": "perc-similarity-tree1-20260926/run_01_source_tree1_v14944_similarity_tracker",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.006584824774407776,
+   "mouth_across_m": 0.003593305576551962,
+   "tracked_point_off_m": 0.0032182263760993724
+  },
+  {
+   "run": "perc-similarity-tree1-20260926/run_02_source_tree1_v15004_similarity_tracker",
+   "spur": "tree1_SPUR_component_15004",
+   "mouth_to_point_m": 0.00528426944194324,
+   "mouth_across_m": 0.004894000248027001,
+   "tracked_point_off_m": 0.0022356967341780488
+  },
+  {
+   "run": "planned-pose-gpu-r1-20260929/run_02_source_tree1_v14944_planned_pose",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.0050952072662869725,
+   "mouth_across_m": 0.004257359819530558,
+   "tracked_point_off_m": 0.0016357635697255598
+  },
+  {
+   "run": "planned-pose-gpu-r1-20260929/run_03_source_tree1_v15004_planned_pose",
+   "spur": "tree1_SPUR_component_15004",
+   "mouth_to_point_m": 0.005608587978897203,
+   "mouth_across_m": 0.00543237634117662,
+   "tracked_point_off_m": 0.0027779387496067484
+  },
+  {
+   "run": "planned-pose-gpu-r2-20260929/run_02_source_tree1_v14944_planned_pose",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.005103435680896043,
+   "mouth_across_m": 0.004262670234831967,
+   "tracked_point_off_m": 0.0018120289329043406
+  },
+  {
+   "run": "planned-pose-gpu-r2-20260929/run_03_source_tree1_v15004_planned_pose",
+   "spur": "tree1_SPUR_component_15004",
+   "mouth_to_point_m": 0.006087025252877274,
+   "mouth_across_m": 0.005745374172961764,
+   "tracked_point_off_m": 0.0035830242883530886
+  },
+  {
+   "run": "planned-pose-gpu-r3-20260929/run_02_source_tree1_v14944_planned_pose",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.005086666463219656,
+   "mouth_across_m": 0.004255161370545996,
+   "tracked_point_off_m": 0.0017457545135702154
+  },
+  {
+   "run": "planned-pose-gpu-r3-20260929/run_03_source_tree1_v15004_planned_pose",
+   "spur": "tree1_SPUR_component_15004",
+   "mouth_to_point_m": 0.006412777529498055,
+   "mouth_across_m": 0.005939470489077977,
+   "tracked_point_off_m": 0.004199979546547804
+  },
+  {
+   "run": "ros2-loop-delay-20261105/run_00_source_tree1_v14944_baseline_ros2_delay0",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.004592987725066091,
+   "mouth_across_m": 0.003568020365140932,
+   "tracked_point_off_m": 0.0014007531783480991
+  },
+  {
+   "run": "ros2-loop-delay-20261105/run_01_source_tree1_v14944_baseline_ros2_delay2",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.00955146265009287,
+   "mouth_across_m": 0.005726588232935353,
+   "tracked_point_off_m": 0.007253014089236288
+  },
+  {
+   "run": "ros2-loop-delay-20261105/run_02_source_tree1_v14944_baseline_ros2_delay4",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.011250342225257753,
+   "mouth_across_m": 0.004410257895463047,
+   "tracked_point_off_m": 0.010748273456425289
+  },
+  {
+   "run": "ros2-loop-delay-20261105/run_03_source_tree1_v14944_baseline_ros2_delay6",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.013152687944698703,
+   "mouth_across_m": 0.005139283532005289,
+   "tracked_point_off_m": 0.012834838231064677
+  },
+  {
+   "run": "ros2-loop-delay-20261105/run_04_source_tree1_v14944_baseline_ros2_delay0",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.0046391109918009895,
+   "mouth_across_m": 0.0035708552756132253,
+   "tracked_point_off_m": 0.0014891310539386655
+  },
+  {
+   "run": "ros2-loop-delay-20261105/run_05_source_tree1_v14944_baseline_ros2_delay2",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.009191485889309818,
+   "mouth_across_m": 0.0029059091178849257,
+   "tracked_point_off_m": 0.008068845188463408
+  },
+  {
+   "run": "ros2-loop-delay-20261105/run_06_source_tree1_v14944_baseline_ros2_delay4",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.010842121196321497,
+   "mouth_across_m": 0.00427691941229004,
+   "tracked_point_off_m": 0.010315983197144498
+  },
+  {
+   "run": "ros2-loop-delay-20261105/run_07_source_tree1_v14944_baseline_ros2_delay6",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.012990962533053653,
+   "mouth_across_m": 0.005118297186803665,
+   "tracked_point_off_m": 0.012331489889608041
+  },
+  {
+   "run": "ros2-loop-delay-20261105/run_08_source_tree1_v14944_baseline_ros2_delay0",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.005199146408047697,
+   "mouth_across_m": 0.003596508750697366,
+   "tracked_point_off_m": 0.0020803910639297105
+  },
+  {
+   "run": "ros2-loop-delay-20261105/run_09_source_tree1_v14944_baseline_ros2_delay2",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.010066106439753652,
+   "mouth_across_m": 0.0031197590594662637,
+   "tracked_point_off_m": 0.009048960821976607
+  },
+  {
+   "run": "ros2-loop-delay-20261105/run_10_source_tree1_v14944_baseline_ros2_delay4",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.010767823687897532,
+   "mouth_across_m": 0.004262758625707354,
+   "tracked_point_off_m": 0.009767197764134051
+  },
+  {
+   "run": "ros2-loop-delay-20261105/run_11_source_tree1_v14944_baseline_ros2_delay6",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.013175799200348025,
+   "mouth_across_m": 0.0051435451616108786,
+   "tracked_point_off_m": 0.0128155080307984
+  },
+  {
+   "run": "ros2-loop-smoke-20261105/run_00_source_tree1_v14944_baseline_ros2_delay0",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.00662192990707262,
+   "mouth_across_m": 0.0038631239241043217,
+   "tracked_point_off_m": 0.004109761021766905
+  },
+  {
+   "run": "tof-per-sensor-live-20261226/run_00_source_tree1_v14944_baseline_ground_ros2_delay0_jaw8mm_tofeach4",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.005743431773630298,
+   "mouth_across_m": 0.0038359487777660756,
+   "tracked_point_off_m": 0.0030294834731969186
+  },
+  {
+   "run": "tree1-listed-baseline-20260923/run_00_source_tree1_v14884_baseline",
+   "spur": "tree1_SPUR_component_14884",
+   "mouth_to_point_m": 0.008158279903298085,
+   "mouth_across_m": 0.0020279994330449224,
+   "tracked_point_off_m": 0.003821708697474241
+  },
+  {
+   "run": "tree1-listed-baseline-20260923/run_01_source_tree1_v14944_baseline",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.004506966603130755,
+   "mouth_across_m": 0.0035296477256963068,
+   "tracked_point_off_m": 0.0012508440366551566
+  },
+  {
+   "run": "tree1-listed-baseline-20260923/run_02_source_tree1_v15004_baseline",
+   "spur": "tree1_SPUR_component_15004",
+   "mouth_to_point_m": 0.006119145868553494,
+   "mouth_across_m": 0.005176298232791312,
+   "tracked_point_off_m": 0.003599998441630722
+  },
+  {
+   "run": "tree1-listed-evening-20260926/run_00_evening_tree1_v14884_baseline",
+   "spur": "tree1_SPUR_component_14884",
+   "mouth_to_point_m": 0.003597260856340568,
+   "mouth_across_m": 0.0019305762128211251,
+   "tracked_point_off_m": 0.0028404123878622498
+  },
+  {
+   "run": "tree1-listed-morning-20260926/run_00_morning_tree1_v14884_baseline",
+   "spur": "tree1_SPUR_component_14884",
+   "mouth_to_point_m": 0.008391665236172624,
+   "mouth_across_m": 0.0018418609066582158,
+   "tracked_point_off_m": 0.006800182660628779
+  },
+  {
+   "run": "tree1-listed-morning-20260926/run_01_morning_tree1_v14944_baseline",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.005714807694275918,
+   "mouth_across_m": 0.003315304569275284,
+   "tracked_point_off_m": 0.0029070901779335552
+  },
+  {
+   "run": "tree1-listed-repeat-r1-20260926/run_00_source_tree1_v14884_baseline",
+   "spur": "tree1_SPUR_component_14884",
+   "mouth_to_point_m": 0.007565429915262293,
+   "mouth_across_m": 0.002014591734029043,
+   "tracked_point_off_m": 0.004898890581411899
+  },
+  {
+   "run": "tree1-listed-repeat-r1-20260926/run_01_source_tree1_v14944_baseline",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.005772997171072307,
+   "mouth_across_m": 0.0038547320970215913,
+   "tracked_point_off_m": 0.003120470331552461
+  },
+  {
+   "run": "tree1-listed-repeat-r1-20260926/run_02_source_tree1_v15004_baseline",
+   "spur": "tree1_SPUR_component_15004",
+   "mouth_to_point_m": 0.005527292190231737,
+   "mouth_across_m": 0.004947701640475219,
+   "tracked_point_off_m": 0.002872239430553155
+  },
+  {
+   "run": "tree1-listed-repeat-r2-20260926/run_00_source_tree1_v14884_baseline",
+   "spur": "tree1_SPUR_component_14884",
+   "mouth_to_point_m": 0.00814747981035734,
+   "mouth_across_m": 0.0020026846695861077,
+   "tracked_point_off_m": 0.005582523676784128
+  },
+  {
+   "run": "tree1-listed-repeat-r2-20260926/run_01_source_tree1_v14944_baseline",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.004666108314834153,
+   "mouth_across_m": 0.003580842187516749,
+   "tracked_point_off_m": 0.001537295174332976
+  },
+  {
+   "run": "tree1-listed-repeat-r2-20260926/run_02_source_tree1_v15004_baseline",
+   "spur": "tree1_SPUR_component_15004",
+   "mouth_to_point_m": 0.00504698325759488,
+   "mouth_across_m": 0.004644707341322582,
+   "tracked_point_off_m": 0.0020546022288647162
+  },
+  {
+   "run": "tree1-listed-repeat-r3-20260926/run_00_source_tree1_v14884_baseline",
+   "spur": "tree1_SPUR_component_14884",
+   "mouth_to_point_m": 0.009756095796348865,
+   "mouth_across_m": 0.005743996248402372,
+   "tracked_point_off_m": 0.0037639754090574265
+  },
+  {
+   "run": "tree1-listed-repeat-r3-20260926/run_01_source_tree1_v14944_baseline",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.0049829010795392386,
+   "mouth_across_m": 0.003460772394574185,
+   "tracked_point_off_m": 0.0014781540386287206
+  },
+  {
+   "run": "tree1-listed-repeat-r3-20260926/run_02_source_tree1_v15004_baseline",
+   "spur": "tree1_SPUR_component_15004",
+   "mouth_to_point_m": 0.005056223230624051,
+   "mouth_across_m": 0.004655358979869107,
+   "tracked_point_off_m": 0.002086314260134175
+  },
+  {
+   "run": "tree1-seeded30-20260926/run_15_source_tree1_v14944_baseline",
+   "spur": "tree1_SPUR_component_14944",
+   "mouth_to_point_m": 0.004651968559000288,
+   "mouth_across_m": 0.0035904176523381317,
+   "tracked_point_off_m": 0.0014780539459961143
+  }
+ ]
+}

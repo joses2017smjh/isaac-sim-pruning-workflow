@@ -8,7 +8,7 @@ from collections import deque
 import numpy as np
 import pytest
 
-from isaaclab_pruning.sim.vision_demo_controller import VisionPruningDemo
+from isaaclab_pruning.sim.vision_demo_controller import CLOSING_POINTS, ApproachStrategy, VisionPruningDemo
 
 POSE = np.array([1.0, 2.0, 3.0, 1.0, 0.0, 0.0, 0.0])
 MOUTH = np.array([1.0, 2.0, 3.07])
@@ -818,6 +818,70 @@ def test_the_repaired_tracker_gets_through_a_closure_under_the_hold():
     assert "jaw_mask_occluded" in states and evidence["closure_hold"]["held"] is True
     # Never the jaw's distance (0.105 m here) while it says it is tracking the wall at 0.12 m.
     assert all(one["depth_m"] == pytest.approx(0.12) for one in seen if one["state"] == "tracking")
+
+
+PLANNED = ApproachStrategy(mode="planned_pose_standoff", standoff_m=0.06)
+
+
+def approach_with_a_lagging_arm(closing_point, ahead_m, radius=0.0065, gain=1.0, miss_m=0.0):
+    """The planned approach on an arm that answers like the recorded one, up to the cut or a stop.
+
+    The recorded arm covers 3.8 mm of every 4 mm step and coasts 1.6 and then 0.13 mm after it is told to hold. These
+    three numbers give the response below, in metres per cycle. ``miss_m`` moves the tracked point once the jaw closes.
+    """
+    target = MOUTH + [0.0, 0.0, ahead_m]
+    options = dict(branch_axis_w=(0, 1, 0), branch_radius_m=radius, approach=PLANNED, closing_point=closing_point)
+    controller = demo(**options)
+    pose, moved, before, mouths = POSE.copy(), 0.0, 0.0, []
+    for step in range(80):
+        closing = controller.cut_step is not None and controller.cut_step.phase == "closing"
+        controller.tracker.responses.append(tracking(target + [miss_m if closing else 0.0, 0.0, 0.0]))
+        evidence = observe(controller, step / 10, pose)
+        mouths.append((evidence["cut"]["phase"], 1e3 * float(pose[2] + 0.07 - target[2])))
+        if evidence["cut"]["phase"] in ("retreat", "stopped"):
+            break
+        command, _, _ = controller.command(pose, step / 10)
+        asked = float(command[2] - pose[2])
+        moved = gain * (0.55 * asked + 0.32 * before) + 0.08 * moved
+        before = asked
+        pose[2] += moved
+    return evidence, [mm for phase, mm in mouths if phase == "closing"]
+
+
+def test_the_default_end_stops_short_of_the_branch_and_says_nothing_new():
+    evidence, closing = approach_with_a_lagging_arm("surface", 0.0905)
+    assert evidence["cut"]["phase"] == "retreat" and "closing_point" not in evidence
+    assert -8.0 < closing[0] < -2.0  # short of the surface point, as in every recorded cut
+
+
+@pytest.mark.parametrize("ahead_m", [0.085, 0.0865, 0.088, 0.0895])
+@pytest.mark.parametrize("radius", [0.003, 0.0065, 0.012])
+@pytest.mark.parametrize("gain", [0.85, 1.0, 1.1])
+def test_the_middle_is_reached_before_the_jaw_starts_and_the_arm_then_rests(ahead_m, radius, gain):
+    evidence, closing = approach_with_a_lagging_arm("middle", ahead_m, radius, gain)
+    assert evidence["cut"]["phase"] == "retreat"
+    middle = 1e3 * CLOSING_POINTS["middle"] * radius
+    assert abs(closing[0] - middle) < 1.1
+    assert max(closing) - min(closing) < 0.5  # what the closure hold allows (HOLD_MAX_TRANSLATION_M)
+    # The jaw starts when the arm is slow enough. ``remaining_m`` is from the last cycle before that.
+    recorded = evidence["closing_point"]
+    assert recorded["name"] == "middle" and recorded["advance_m"] == pytest.approx(0.5 * radius)
+    assert recorded["remaining_m"] < 0.0015
+
+
+def test_the_middle_leaves_the_cut_check_as_it_is():
+    here, there = (demo(approach=PLANNED, closing_point=name) for name in CLOSING_POINTS)
+    assert here.cutter.config == there.cutter.config and here.tracker.config == there.tracker.config
+    evidence, _ = approach_with_a_lagging_arm("middle", 0.0865, miss_m=0.009)
+    assert evidence["cut"]["phase"] == "stopped"
+
+
+def test_the_middle_needs_the_approach_it_was_measured_on():
+    with pytest.raises(ValueError, match="one of"):
+        demo(closing_point="centre", approach=PLANNED)
+    for approach in (None, ApproachStrategy(), ApproachStrategy("planned_pose_standoff", 0.06, max_step_m=0.002)):
+        with pytest.raises(ValueError, match="planned approach with 4 mm steps"):
+            demo(closing_point="middle", approach=approach)
 
 
 class DepthRecordingTracker(StubTracker):

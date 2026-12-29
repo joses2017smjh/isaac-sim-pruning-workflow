@@ -267,6 +267,20 @@ STRATEGIES = {
         "tracker_repairs": "live_v1",
         "frames": 200,
     },
+    # planned_pose_jaw_hold_ground that goes on until the branch is in the middle of the jaws, and nothing else.
+    # Only ever compared with planned_pose_jaw_hold_ground runs of the same batch pair, never pooled with them.
+    "planned_pose_jaw_hold_ground_middle": {
+        "name": "planned_pose_jaw_hold_ground_middle",
+        "mode": "planned_pose_standoff",
+        "standoff_m": 0.06,
+        "max_step_m": 0.004,
+        "max_rotation_deg": 1.5,
+        "jaw_self_mask": True,
+        "closure_hold": True,
+        "tof_ground": True,
+        "closing_point": "middle",
+        "frames": 200,
+    },
     # The depth-aware appearance check D_strict + J (perception/depth_appearance.py) on three existing approaches.
     # It changes the 0.35 appearance gate's rule, so its results are never pooled with unchanged-gate runs. The
     # jaw keeps casting its shadow; nothing else changes.

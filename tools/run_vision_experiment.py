@@ -79,6 +79,8 @@ def run_environment(plan, row, batch, output, inherited):
             env["PRUNING_CLOSURE_HOLD"] = "1" if strategy["closure_hold"] else "0"
         if strategy.get("tracker_repairs") is not None:
             env["PRUNING_TRACKER_REPAIRS"] = str(strategy["tracker_repairs"])
+        if strategy.get("closing_point") is not None:
+            env["PRUNING_CLOSING_POINT"] = str(strategy["closing_point"])
         if "depth_appearance" in strategy:
             arm = strategy.get("depth_appearance_arm", "strict")
             if arm not in ("strict", "agreement"):
@@ -218,6 +220,7 @@ def configuration_matches(report, row, plan):
                 # A row that does not ask for the arm must not have run with it.
                 matches = matches and (report.get(flag) or {}).get("enabled") is not True
         matches = matches and tracker_repairs_match(report, wanted.get("tracker_repairs"))
+        matches = matches and closing_point_matches(report, wanted.get("closing_point"))
         # The ToF mesh list: the recorder lists the ground meshes only when the switch was on.
         ground_paths = (report.get("blender_scene") or {}).get("tof_ground_mesh_paths")
         matches = matches and (bool(ground_paths) if wanted.get("tof_ground") else not ground_paths)
@@ -274,6 +277,13 @@ def tracker_repairs_match(report, wanted):
         return block.get("enabled") is not True and ran is None
     expected = json.loads(json.dumps(_registered_tracker_repairs(wanted)))
     return block.get("enabled") is True and block.get("constants") == expected and ran == expected
+
+
+def closing_point_matches(report, wanted):
+    """Whether the approach ended where the row says. A row that says nothing must not have run with another end."""
+    recorded = (report.get("closing_point") or {}).get("name", "surface")
+    ran = ((report.get("final_live_vision") or {}).get("closing_point") or {}).get("name", "surface")
+    return recorded == ran == (wanted or "surface")
 
 
 def robot_matches(provenance, wanted):

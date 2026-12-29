@@ -170,7 +170,7 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
     from isaaclab_pruning.perception.repair_sets import REPAIR_SETS, registered_repairs
     from isaaclab_pruning.sim.capture_end import capture_end, final_since, last_frame_to_record
     from isaaclab_pruning.sim.render_quality import CaptureQuality, apply_capture_quality, settings_readback
-    from isaaclab_pruning.sim.vision_demo_controller import ApproachStrategy, closing_axis_tool_at
+    from isaaclab_pruning.sim.vision_demo_controller import CLOSING_POINTS, ApproachStrategy, closing_axis_tool_at
     from isaaclab_pruning.task.simulated_cut import CLOSURE_HOLD_WAIVED_CHECKS
 
     root = Path(os.environ["PRUNING_ROOT"])
@@ -204,6 +204,10 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
     if depth_appearance != "0" and (not blender_mode or "1" in (jaw_self_mask, closure_hold)):
         raise ValueError("PRUNING_DEPTH_APPEARANCE needs blender_vision and runs without the jaw self-mask or hold")
     depth_appearance_arm = "agreement" if depth_appearance == "agreement" else "strict"
+    # Labelled arm, default off: where the mouth is when the jaw starts (vision_demo_controller.CLOSING_POINTS).
+    closing_point = os.environ.get("PRUNING_CLOSING_POINT", "surface")
+    if closing_point not in CLOSING_POINTS or (closing_point != "surface" and not blender_mode):
+        raise ValueError(f"PRUNING_CLOSING_POINT must be one of {tuple(CLOSING_POINTS)} and needs blender_vision")
     # Labelled arm, default off: a named set of tracker repairs (isaaclab_pruning.perception.repair_sets).
     tracker_repairs = os.environ.get("PRUNING_TRACKER_REPAIRS", "0")
     if tracker_repairs != "0" and tracker_repairs not in REPAIR_SETS:
@@ -368,6 +372,11 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
             "enabled": tracker_repairs != "0",
             "constants": None if tracker_repairs == "0" else registered_repairs(tracker_repairs),
             "scope": "Another tracker in front of the same gates; the camera pose it uses is exact in the simulator",
+        }
+        report["closing_point"] = {
+            "name": closing_point,
+            "share_of_radius_beyond_the_tracked_point": CLOSING_POINTS[closing_point],
+            "scope": "Where the approach ends; the cut check and its 8 mm around the tracked point are unchanged",
         }
         report["closure_hold"] = {
             "enabled": closure_hold == "1",
@@ -801,6 +810,7 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
                 depth_appearance=depth_appearance != "0",
                 depth_appearance_arm=depth_appearance_arm,
                 tracker_repairs=None if tracker_repairs == "0" else tracker_repairs,
+                closing_point=closing_point,
             )
             report["tracker_config"] = demo.evidence()["tracker_config"]
             report["blender_scene"] = env.blender_scene.evidence
@@ -874,6 +884,7 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
                     "depth_appearance": depth_appearance != "0",
                     "depth_appearance_arm": depth_appearance_arm,
                     "tracker_repairs": None if tracker_repairs == "0" else tracker_repairs,
+                    "closing_point": closing_point,
                     "fps": fps,
                     "output_dir": str(output),
                 }

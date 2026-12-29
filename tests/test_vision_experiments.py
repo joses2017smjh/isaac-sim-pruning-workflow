@@ -781,6 +781,7 @@ def test_jaw_hold_strategy_forwards_both_flags_and_the_capture_must_show_them(tm
             "planned_pose_jaw_hold_sweep",
             "planned_pose_jaw_hold_ground",
             "planned_pose_jaw_hold_ground_live_v1",
+            "planned_pose_jaw_hold_ground_middle",
             *HOLD_GEN_STRATEGIES,
             *CONTROL_RERUN_STRATEGIES,
         ):
@@ -1383,6 +1384,35 @@ def test_the_live_tracker_comparison_differs_in_the_tracker_alone(tmp_path, scri
     for bad in (0, -1, 201, 2.5):
         with pytest.raises(ValueError):
             launcher.add_recording_options({"frames": 200}, bad)
+
+
+def test_the_closing_point_arm_differs_in_the_end_of_the_approach_alone(tmp_path, scripts):
+    launcher, run = scripts
+    names = ("planned_pose_jaw_hold_ground", "planned_pose_jaw_hold_ground_middle")
+    plain, middle = ({k: v for k, v in launcher.STRATEGIES[name].items() if k != "name"} for name in names)
+    assert middle == {**plain, "closing_point": "middle"}
+    # The path check followed another end, so it must not speak for this one.
+    assert launcher.modelled_path(plain) == "planned" and launcher.modelled_path(middle) is None
+    quat = [-0.4821, 0.0582, 0.6579, 0.5756]
+    targets = [{"target_tree_index": 0, "component_first_vertex": 21386, "planned_final_tool_quat_wxyz": quat}]
+    environments = []
+    for name in names:
+        plan = launcher.experiment_plan(targets, "source", "raw", name)
+        stale = {"PRUNING_CLOSING_POINT": "other"}
+        environments.append(run.run_environment(plan, plan["runs"][0], tmp_path, tmp_path / "out", stale))
+    assert "PRUNING_CLOSING_POINT" not in environments[0]
+    assert environments[1] == {**environments[0], "PRUNING_CLOSING_POINT": "middle"}
+
+
+def test_a_run_must_show_the_closing_point_its_row_names(scripts):
+    matches = scripts[1].closing_point_matches
+    ran = {"final_live_vision": {"closing_point": {"name": "middle"}}}
+    here, there = {"closing_point": {"name": "surface"}}, {"closing_point": {"name": "middle"}}
+    assert matches({}, None) and matches(here, None)  # {}: a recording from before December 28, 2026
+    assert matches({**there, **ran}, "middle")
+    assert not matches({**there, **ran}, None) and not matches({**here, **ran}, None)
+    for report in ({}, here, there, ran, {**here, **ran}):
+        assert not matches(report, "middle")
 
 
 def test_a_run_must_show_the_repairs_its_row_names_and_the_length_its_plan_allows(scripts):
