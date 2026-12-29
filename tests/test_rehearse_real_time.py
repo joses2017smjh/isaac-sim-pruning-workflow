@@ -93,3 +93,18 @@ def test_the_summary_keeps_runs_apart_that_ended_before_the_press():
     }
     assert found["press/gate"]["stopped_before"] == {"arm: no_command": 1}
     assert found["undisturbed/gate"]["stopped_by"] == {"arm: no_command": 1}
+
+
+def test_a_run_says_where_a_stop_is_obeyed_whatever_the_controllers_default_is(monkeypatch):
+    monkeypatch.setattr(real_time.arm_side.Bench, "arm", lambda self: dict(self.arm_parameters))
+    bench = real_time.LateBench.__new__(real_time.LateBench)
+    for at_the_arm, said in ((True, "true"), (False, "false")):
+        bench.arm_parameters, bench.stop_at_the_arm = {}, at_the_arm
+        assert bench.arm() == {"stop_at_the_arm": said}
+
+
+def test_the_arm_obeys_a_stop_itself_unless_it_is_told_otherwise():
+    """Decided by the user on December 29, 2026. In the shipped settings, and in the code if there are none."""
+    package = ROOT / "ros2/pruning_arm_control"
+    assert "    stop_at_the_arm: true\n" in (package / "config/controllers.yaml").read_text()
+    assert 'auto_declare<bool>("stop_at_the_arm", true);' in (package / "src/gated_tool_controller.cpp").read_text()

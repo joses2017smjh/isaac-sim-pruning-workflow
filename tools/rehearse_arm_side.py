@@ -47,14 +47,14 @@ def stamp_of(ns):
 class Bench:
     """One run: the processes, the made-up sensors and what the arm's controller says in every update."""
 
-    def __init__(self, install, folder, deadline_s=None, gate_parameters=None):
+    def __init__(self, install, folder, deadline_s=None, gate_parameters=None, arm_parameters=None):
         import rclpy
         from geometry_msgs.msg import PoseStamped, WrenchStamped
         from pruning_sil_msgs.msg import ArmStatus, ControllerProposal, SafetyDecision, TargetEstimate
         from sensor_msgs.msg import Image, JointState
 
         self.rclpy, self.install, self.folder = rclpy, Path(install), Path(folder)
-        self.deadline_s, self.arm_parameters = deadline_s, {}
+        self.deadline_s, self.arm_parameters = deadline_s, dict(arm_parameters or {})
         self.gate_parameters = {**GATE_PARAMETERS, **(gate_parameters or {})}
         self.types = {"pose": PoseStamped, "jaw": JointState, "wrench": WrenchStamped, "image": Image}
         self.types.update(target=TargetEstimate, proposal=ControllerProposal)
@@ -487,9 +487,10 @@ def as_promised(name, row):
     return {**held, "for_the_command": row.get("reason") == "unusable_command"}
 
 
-def play(name, seed, install, keep=None, any_speed=False):
+def play(name, seed, install, keep=None, any_speed=False, arm_parameters=None):
     with tempfile.TemporaryDirectory(prefix="arm-side.") as folder:
-        bench = Bench(install, keep or folder, deadline_s=1000.0 if name == "restart_without_the_deadline" else None)
+        deadline_s = 1000.0 if name == "restart_without_the_deadline" else None
+        bench = Bench(install, keep or folder, deadline_s, arm_parameters=arm_parameters)
         try:
             row = SCENARIOS[name](bench, random.Random(seed))
         except (AssertionError, RuntimeError) as problem:
@@ -529,6 +530,9 @@ def main(argv=None):
     parser.add_argument("--seed", type=int, default=20261228)
     parser.add_argument("--shard", default="1/1")
     parser.add_argument("--any-speed", action="store_true", help="for CI: do not ask that a hold came in time")
+    parser.add_argument(
+        "--stop-only-through-the-gate", action="store_true", help="as in the registered run: stop_at_the_arm off"
+    )
     parser.add_argument("--keep", type=Path, help="a folder for the logs and every status message; one run only")
     parser.add_argument("--join", type=Path, nargs="+")
     parser.add_argument("--output", type=Path)
@@ -546,15 +550,16 @@ def main(argv=None):
     names = list(SCENARIOS) if args.scenario == "all" else [args.scenario]
     k, n = map(int, args.shard.split("/"))
     todo = [(name, args.seed + index) for index in range(args.repeats) for name in names][k - 1 :: n]
-    rows = []
+    rows, changed = [], {"stop_at_the_arm": "false"} if args.stop_only_through_the_gate else {}
     for name, seed in todo:
         if args.keep:
             args.keep.mkdir(parents=True, exist_ok=True)
-        rows.append(play(name, seed, args.install, args.keep, args.any_speed))
+        rows.append(play(name, seed, args.install, args.keep, args.any_speed, changed))
         print(json.dumps(rows[-1]), flush=True)
     if args.output:
         limits = {"most_updates": MOST_UPDATES, "most_seconds": MOST_SECONDS, "still_m": STILL_M}
         head = {"schema_version": 1, "kind": "arm_side_rehearsal", "registered": limits, "host": os.uname().nodename}
+        head["arm_parameters"] = changed
         args.output.write_text(json.dumps({**head, "rows": rows}, indent=1) + "\n")
     return not all(row["as_registered"] for row in rows)
 

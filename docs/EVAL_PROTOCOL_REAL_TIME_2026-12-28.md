@@ -117,3 +117,12 @@ sensible alone, and together they leave no room. The switch changes nothing here
 
 The limits listed under "What this cannot show" stand. The arm here has no mass, so the times are what the messages cost,
 without the way a real arm needs to brake.
+
+### Added on December 29: the switch is now on
+
+The user decided for `stop_at_the_arm`, and it is on in the controller's settings and in its code. The rehearsals name the
+switch in both directions now, so the runs called "through the gate" above still go through the gate when they are repeated.
+
+Nothing else was to change, so all ten scenarios of the [arm-side protocol](EVAL_PROTOCOL_ARM_SIDE_2026-12-28.md) ran again
+with the new default, three times each, with other seeds: **30 of 30 end as they should**
+([runs](evidence/stop_at_the_arm_default_2026-12-29.json)). That is a check of a changed default, not a new result.

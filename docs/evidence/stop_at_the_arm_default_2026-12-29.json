@@ -1,0 +1,830 @@
+{
+ "schema_version": 1,
+ "kind": "arm_side_rehearsal",
+ "registered": {
+  "most_updates": 30,
+  "most_seconds": 0.3,
+  "still_m": 1e-06
+ },
+ "host": "cn-e07.hpc.engr.oregonstate.edu",
+ "arm_parameters": {},
+ "summary": {
+  "complete": {
+   "runs": 3,
+   "as_registered": 3
+  },
+  "kill_approach": {
+   "runs": 3,
+   "as_registered": 3,
+   "updates_after_last_command": {
+    "least": 25,
+    "median": 26.0,
+    "most": 26
+   },
+   "seconds_after_last_command": {
+    "least": 0.25005364418029785,
+    "median": 0.2599937915802002,
+    "most": 0.2599976062774658
+   },
+   "seconds_after_the_kill": {
+    "least": 0.24164390563964844,
+    "median": 0.24642467498779297,
+    "most": 0.2512929439544678
+   },
+   "moved_while_held_m": {
+    "least": 0.0,
+    "median": 0.0,
+    "most": 0.0
+   },
+   "short_of_last_target_m": {
+    "least": 0.0013134428627716785,
+    "median": 0.001320009073553216,
+    "most": 0.0014606722215365839
+   }
+  },
+  "kill_closing": {
+   "runs": 3,
+   "as_registered": 3,
+   "updates_after_last_command": {
+    "least": 25,
+    "median": 25.0,
+    "most": 26
+   },
+   "seconds_after_last_command": {
+    "least": 0.2500011920928955,
+    "median": 0.2500624656677246,
+    "most": 0.25999999046325684
+   },
+   "seconds_after_the_kill": {
+    "least": 0.22208714485168457,
+    "median": 0.2393336296081543,
+    "most": 0.2516045570373535
+   },
+   "moved_while_held_m": {
+    "least": 0.0,
+    "median": 0.0,
+    "most": 0.0
+   },
+   "short_of_last_target_m": {
+    "least": 9.727150620905678e-06,
+    "median": 2.022997179042252e-05,
+    "most": 2.7129223249044987e-05
+   }
+  },
+  "freeze": {
+   "runs": 3,
+   "as_registered": 3,
+   "updates_after_last_command": {
+    "least": 25,
+    "median": 25.0,
+    "most": 26
+   },
+   "seconds_after_last_command": {
+    "least": 0.2500002384185791,
+    "median": 0.25000786781311035,
+    "most": 0.2599935531616211
+   },
+   "moved_while_held_m": {
+    "least": 0.0,
+    "median": 0.0,
+    "most": 0.0
+   },
+   "short_of_last_target_m": {
+    "least": 0.00136527929382569,
+    "median": 0.0014078315566121713,
+    "most": 0.0014593835835695276
+   }
+  },
+  "restart": {
+   "runs": 3,
+   "as_registered": 3,
+   "updates_after_last_command": {
+    "least": 25,
+    "median": 25.0,
+    "most": 26
+   },
+   "seconds_after_last_command": {
+    "least": 0.2500021457672119,
+    "median": 0.2500147819519043,
+    "most": 0.2599945068359375
+   },
+   "moved_while_held_m": {
+    "least": 0.0,
+    "median": 0.0,
+    "most": 0.0
+   },
+   "short_of_last_target_m": {
+    "least": 0.0013652526264027603,
+    "median": 0.0014593073079033833,
+    "most": 0.001461161338201046
+   },
+   "obeyed_after": {
+    "least": 0,
+    "median": 0.0,
+    "most": 0
+   },
+   "moved_after_m": {
+    "least": 0.0,
+    "median": 0.0,
+    "most": 0.0
+   }
+  },
+  "restart_without_the_deadline": {
+   "runs": 3,
+   "as_registered": 3,
+   "obeyed_after": {
+    "least": 32,
+    "median": 32.0,
+    "most": 40
+   },
+   "moved_after_m": {
+    "least": 0.06134545749247234,
+    "median": 0.07260970660856353,
+    "most": 0.07446882710825986
+   }
+  },
+  "gate_late": {
+   "runs": 3,
+   "as_registered": 3
+  },
+  "controller_late": {
+   "runs": 3,
+   "as_registered": 3
+  },
+  "gate_stopped": {
+   "runs": 3,
+   "as_registered": 3,
+   "updates_after_last_command": {
+    "least": 25,
+    "median": 25.0,
+    "most": 26
+   },
+   "seconds_after_last_command": {
+    "least": 0.2500181198120117,
+    "median": 0.25007200241088867,
+    "most": 0.25993871688842773
+   },
+   "moved_while_held_m": {
+    "least": 0.0,
+    "median": 0.0,
+    "most": 0.0
+   },
+   "short_of_last_target_m": {
+    "least": 0.0013174045338829043,
+    "median": 0.0014589983517417776,
+    "most": 0.0014591736611328232
+   }
+  },
+  "broken_command": {
+   "runs": 3,
+   "as_registered": 3,
+   "updates_after_last_command": {
+    "least": 1,
+    "median": 10.0,
+    "most": 10
+   },
+   "seconds_after_last_command": {
+    "least": 0.009943485260009766,
+    "median": 0.09993934631347656,
+    "most": 0.1000051498413086
+   },
+   "moved_while_held_m": {
+    "least": 0.0,
+    "median": 0.0,
+    "most": 0.0
+   },
+   "short_of_last_target_m": {
+    "least": 0.0038271839537611582,
+    "median": 0.003968648074339463,
+    "most": 0.006976143312709328
+   }
+  }
+ },
+ "as_registered": true,
+ "rows": [
+  {
+   "scenario": "broken_command",
+   "seed": 7,
+   "reason": "unusable_command",
+   "updates_after_last_command": 1,
+   "seconds_after_last_command": 0.009943485260009766,
+   "moved_while_held_m": 0.0,
+   "jaw_moved_while_held": 0.0,
+   "short_of_last_target_m": 0.006976143312709328,
+   "jaw": 0.0,
+   "seconds_watched": 1.4900543689727783,
+   "ended": false,
+   "status_messages": 273,
+   "updates": 273,
+   "conditions": {
+    "held": true,
+    "stayed": true,
+    "for_the_command": true
+   },
+   "as_registered": true
+  },
+  {
+   "scenario": "broken_command",
+   "seed": 8,
+   "reason": "unusable_command",
+   "updates_after_last_command": 10,
+   "seconds_after_last_command": 0.09993934631347656,
+   "moved_while_held_m": 0.0,
+   "jaw_moved_while_held": 0.0,
+   "short_of_last_target_m": 0.003968648074339463,
+   "jaw": 0.0,
+   "seconds_watched": 1.490002155303955,
+   "ended": false,
+   "status_messages": 262,
+   "updates": 262,
+   "conditions": {
+    "held": true,
+    "stayed": true,
+    "for_the_command": true
+   },
+   "as_registered": true
+  },
+  {
+   "scenario": "broken_command",
+   "seed": 9,
+   "reason": "unusable_command",
+   "updates_after_last_command": 10,
+   "seconds_after_last_command": 0.1000051498413086,
+   "moved_while_held_m": 0.0,
+   "jaw_moved_while_held": 0.0,
+   "short_of_last_target_m": 0.0038271839537611582,
+   "jaw": 0.0,
+   "seconds_watched": 1.4899976253509521,
+   "ended": false,
+   "status_messages": 303,
+   "updates": 303,
+   "conditions": {
+    "held": true,
+    "stayed": true,
+    "for_the_command": true
+   },
+   "as_registered": true
+  },
+  {
+   "scenario": "complete",
+   "seed": 7,
+   "cut_and_back": true,
+   "furthest_m": 0.11999946247729561,
+   "held": false,
+   "gate_holds": 0,
+   "status_messages": 765,
+   "updates": 765,
+   "conditions": {
+    "cut_and_back": true,
+    "never_held": true
+   },
+   "as_registered": true
+  },
+  {
+   "scenario": "complete",
+   "seed": 8,
+   "cut_and_back": true,
+   "furthest_m": 0.11999913892641179,
+   "held": false,
+   "gate_holds": 0,
+   "status_messages": 737,
+   "updates": 737,
+   "conditions": {
+    "cut_and_back": true,
+    "never_held": true
+   },
+   "as_registered": true
+  },
+  {
+   "scenario": "complete",
+   "seed": 9,
+   "cut_and_back": true,
+   "furthest_m": 0.11999913850727255,
+   "held": false,
+   "gate_holds": 0,
+   "status_messages": 751,
+   "updates": 751,
+   "conditions": {
+    "cut_and_back": true,
+    "never_held": true
+   },
+   "as_registered": true
+  },
+  {
+   "scenario": "controller_late",
+   "seed": 7,
+   "passed_before": 15,
+   "arm_at_start_m": 0.0,
+   "first_command_after_start_s": 0.09775948524475098,
+   "moved_after_start_m": 0.030206098565872582,
+   "held": false,
+   "status_messages": 87,
+   "updates": 87,
+   "conditions": {
+    "nothing_moved_before": true,
+    "no_old_command": true,
+    "moved_after": true
+   },
+   "as_registered": true
+  },
+  {
+   "scenario": "controller_late",
+   "seed": 8,
+   "passed_before": 15,
+   "arm_at_start_m": 0.0,
+   "first_command_after_start_s": 0.09588122367858887,
+   "moved_after_start_m": 0.030203188654168888,
+   "held": false,
+   "status_messages": 87,
+   "updates": 87,
+   "conditions": {
+    "nothing_moved_before": true,
+    "no_old_command": true,
+    "moved_after": true
+   },
+   "as_registered": true
+  },
+  {
+   "scenario": "controller_late",
+   "seed": 9,
+   "passed_before": 15,
+   "arm_at_start_m": 0.0,
+   "first_command_after_start_s": 0.0980978012084961,
+   "moved_after_start_m": 0.030207648064096995,
+   "held": false,
+   "status_messages": 86,
+   "updates": 86,
+   "conditions": {
+    "nothing_moved_before": true,
+    "no_old_command": true,
+    "moved_after": true
+   },
+   "as_registered": true
+  },
+  {
+   "scenario": "freeze",
+   "seed": 7,
+   "at": 1798534578.233039,
+   "gate_passes_after_it_went_on": 25,
+   "reason": "no_command",
+   "updates_after_last_command": 25,
+   "seconds_after_last_command": 0.25000786781311035,
+   "moved_while_held_m": 0.0,
+   "jaw_moved_while_held": 0.0,
+   "short_of_last_target_m": 0.0014078315566121713,
+   "jaw": 0.0,
+   "seconds_watched": 2.3199961185455322,
+   "ended": false,
+   "status_messages": 396,
+   "updates": 396,
+   "conditions": {
+    "held": true,
+    "stayed": true,
+    "in_time": true,
+    "for_the_deadline": true
+   },
+   "as_registered": true
+  },
+  {
+   "scenario": "freeze",
+   "seed": 8,
+   "at": 1798534591.0016565,
+   "gate_passes_after_it_went_on": 25,
+   "reason": "no_command",
+   "updates_after_last_command": 26,
+   "seconds_after_last_command": 0.2599935531616211,
+   "moved_while_held_m": 0.0,
+   "jaw_moved_while_held": 0.0,
+   "short_of_last_target_m": 0.00136527929382569,
+   "jaw": 0.0,
+   "seconds_watched": 2.2400593757629395,
+   "ended": false,
+   "status_messages": 362,
+   "updates": 362,
+   "conditions": {
+    "held": true,
+    "stayed": true,
+    "in_time": true,
+    "for_the_deadline": true
+   },
+   "as_registered": true
+  },
+  {
+   "scenario": "freeze",
+   "seed": 9,
+   "at": 1798534597.7372591,
+   "gate_passes_after_it_went_on": 25,
+   "reason": "no_command",
+   "updates_after_last_command": 25,
+   "seconds_after_last_command": 0.2500002384185791,
+   "moved_while_held_m": 0.0,
+   "jaw_moved_while_held": 0.0,
+   "short_of_last_target_m": 0.0014593835835695276,
+   "jaw": 0.0,
+   "seconds_watched": 2.3200039863586426,
+   "ended": false,
+   "status_messages": 399,
+   "updates": 399,
+   "conditions": {
+    "held": true,
+    "stayed": true,
+    "in_time": true,
+    "for_the_deadline": true
+   },
+   "as_registered": true
+  },
+  {
+   "scenario": "gate_late",
+   "seed": 7,
+   "no_gate_m": 0.0,
+   "unconfigured_m": 0.0,
+   "inactive_m": 0.0,
+   "inactive_senders": 0,
+   "passed_before_activation": 0,
+   "state_before": "waiting",
+   "moved_after_activation_m": 0.03020533612811861,
+   "first_command_after_activation_s": 0.07865214347839355,
+   "status_messages": 547,
+   "updates": 547,
+   "conditions": {
+    "nothing_moved_before": true,
+    "moved_after": true
+   },
+   "as_registered": true
+  },
+  {
+   "scenario": "gate_late",
+   "seed": 8,
+   "no_gate_m": 0.0,
+   "unconfigured_m": 0.0,
+   "inactive_m": 0.0,
+   "inactive_senders": 0,
+   "passed_before_activation": 0,
+   "state_before": "waiting",
+   "moved_after_activation_m": 0.030207094092215843,
+   "first_command_after_activation_s": 9.250640869140625e-05,
+   "status_messages": 537,
+   "updates": 537,
+   "conditions": {
+    "nothing_moved_before": true,
+    "moved_after": true
+   },
+   "as_registered": true
+  },
+  {
+   "scenario": "gate_late",
+   "seed": 9,
+   "no_gate_m": 0.0,
+   "unconfigured_m": 0.0,
+   "inactive_m": 0.0,
+   "inactive_senders": 0,
+   "passed_before_activation": 0,
+   "state_before": "waiting",
+   "moved_after_activation_m": 0.03020698392878955,
+   "first_command_after_activation_s": 8.392333984375e-05,
+   "status_messages": 537,
+   "updates": 537,
+   "conditions": {
+    "nothing_moved_before": true,
+    "moved_after": true
+   },
+   "as_registered": true
+  },
+  {
+   "scenario": "gate_stopped",
+   "seed": 7,
+   "activated_again": false,
+   "passed_after": 0,
+   "reason": "no_command",
+   "updates_after_last_command": 25,
+   "seconds_after_last_command": 0.2500181198120117,
+   "moved_while_held_m": 0.0,
+   "jaw_moved_while_held": 0.0,
+   "short_of_last_target_m": 0.0014591736611328232,
+   "jaw": 0.0,
+   "seconds_watched": 1.8499808311462402,
+   "ended": false,
+   "status_messages": 326,
+   "updates": 326,
+   "conditions": {
+    "held": true,
+    "stayed": true,
+    "in_time": true,
+    "for_the_deadline": true,
+    "not_activated_again": true
+   },
+   "as_registered": true
+  },
+  {
+   "scenario": "gate_stopped",
+   "seed": 8,
+   "activated_again": false,
+   "passed_after": 0,
+   "reason": "no_command",
+   "updates_after_last_command": 25,
+   "seconds_after_last_command": 0.25007200241088867,
+   "moved_while_held_m": 0.0,
+   "jaw_moved_while_held": 0.0,
+   "short_of_last_target_m": 0.0014589983517417776,
+   "jaw": 0.0,
+   "seconds_watched": 1.7599272727966309,
+   "ended": false,
+   "status_messages": 316,
+   "updates": 316,
+   "conditions": {
+    "held": true,
+    "stayed": true,
+    "in_time": true,
+    "for_the_deadline": true,
+    "not_activated_again": true
+   },
+   "as_registered": true
+  },
+  {
+   "scenario": "gate_stopped",
+   "seed": 9,
+   "activated_again": false,
+   "passed_after": 0,
+   "reason": "no_command",
+   "updates_after_last_command": 26,
+   "seconds_after_last_command": 0.25993871688842773,
+   "moved_while_held_m": 0.0,
+   "jaw_moved_while_held": 0.0,
+   "short_of_last_target_m": 0.0013174045338829043,
+   "jaw": 0.0,
+   "seconds_watched": 1.750004768371582,
+   "ended": false,
+   "status_messages": 371,
+   "updates": 371,
+   "conditions": {
+    "held": true,
+    "stayed": true,
+    "in_time": true,
+    "for_the_deadline": true,
+    "not_activated_again": true
+   },
+   "as_registered": true
+  },
+  {
+   "scenario": "kill_approach",
+   "seed": 7,
+   "seconds_after_the_kill": 0.24642467498779297,
+   "reason": "no_command",
+   "updates_after_last_command": 26,
+   "seconds_after_last_command": 0.2599976062774658,
+   "moved_while_held_m": 0.0,
+   "jaw_moved_while_held": 0.0,
+   "short_of_last_target_m": 0.001320009073553216,
+   "jaw": 0.0,
+   "seconds_watched": 1.2500004768371582,
+   "ended": false,
+   "status_messages": 276,
+   "updates": 276,
+   "conditions": {
+    "held": true,
+    "stayed": true,
+    "in_time": true,
+    "for_the_deadline": true
+   },
+   "as_registered": true
+  },
+  {
+   "scenario": "kill_approach",
+   "seed": 8,
+   "seconds_after_the_kill": 0.24164390563964844,
+   "reason": "no_command",
+   "updates_after_last_command": 26,
+   "seconds_after_last_command": 0.2599937915802002,
+   "moved_while_held_m": 0.0,
+   "jaw_moved_while_held": 0.0,
+   "short_of_last_target_m": 0.0013134428627716785,
+   "jaw": 0.0,
+   "seconds_watched": 1.2599983215332031,
+   "ended": false,
+   "status_messages": 265,
+   "updates": 265,
+   "conditions": {
+    "held": true,
+    "stayed": true,
+    "in_time": true,
+    "for_the_deadline": true
+   },
+   "as_registered": true
+  },
+  {
+   "scenario": "kill_approach",
+   "seed": 9,
+   "seconds_after_the_kill": 0.2512929439544678,
+   "reason": "no_command",
+   "updates_after_last_command": 25,
+   "seconds_after_last_command": 0.25005364418029785,
+   "moved_while_held_m": 0.0,
+   "jaw_moved_while_held": 0.0,
+   "short_of_last_target_m": 0.0014606722215365839,
+   "jaw": 0.0,
+   "seconds_watched": 1.2400121688842773,
+   "ended": false,
+   "status_messages": 301,
+   "updates": 301,
+   "conditions": {
+    "held": true,
+    "stayed": true,
+    "in_time": true,
+    "for_the_deadline": true
+   },
+   "as_registered": true
+  },
+  {
+   "scenario": "kill_closing",
+   "seed": 7,
+   "seconds_after_the_kill": 0.2516045570373535,
+   "reason": "no_command",
+   "updates_after_last_command": 26,
+   "seconds_after_last_command": 0.25999999046325684,
+   "moved_while_held_m": 0.0,
+   "jaw_moved_while_held": 0.0,
+   "short_of_last_target_m": 2.7129223249044987e-05,
+   "jaw": 0.47004827299999996,
+   "seconds_watched": 1.239989995956421,
+   "ended": false,
+   "status_messages": 535,
+   "updates": 535,
+   "conditions": {
+    "held": true,
+    "stayed": true,
+    "in_time": true,
+    "for_the_deadline": true
+   },
+   "as_registered": true
+  },
+  {
+   "scenario": "kill_closing",
+   "seed": 8,
+   "seconds_after_the_kill": 0.22208714485168457,
+   "reason": "no_command",
+   "updates_after_last_command": 25,
+   "seconds_after_last_command": 0.2500624656677246,
+   "moved_while_held_m": 0.0,
+   "jaw_moved_while_held": 0.0,
+   "short_of_last_target_m": 2.022997179042252e-05,
+   "jaw": 0.47999742700000003,
+   "seconds_watched": 1.269956111907959,
+   "ended": false,
+   "status_messages": 536,
+   "updates": 536,
+   "conditions": {
+    "held": true,
+    "stayed": true,
+    "in_time": true,
+    "for_the_deadline": true
+   },
+   "as_registered": true
+  },
+  {
+   "scenario": "kill_closing",
+   "seed": 9,
+   "seconds_after_the_kill": 0.2393336296081543,
+   "reason": "no_command",
+   "updates_after_last_command": 25,
+   "seconds_after_last_command": 0.2500011920928955,
+   "moved_while_held_m": 0.0,
+   "jaw_moved_while_held": 0.0,
+   "short_of_last_target_m": 9.727150620905678e-06,
+   "jaw": 0.5599875650000001,
+   "seconds_watched": 1.2600047588348389,
+   "ended": false,
+   "status_messages": 553,
+   "updates": 553,
+   "conditions": {
+    "held": true,
+    "stayed": true,
+    "in_time": true,
+    "for_the_deadline": true
+   },
+   "as_registered": true
+  },
+  {
+   "scenario": "restart",
+   "seed": 7,
+   "new_gate_passed": 45,
+   "obeyed_after": 0,
+   "moved_after_m": 0.0,
+   "reason": "no_command",
+   "updates_after_last_command": 25,
+   "seconds_after_last_command": 0.2500021457672119,
+   "moved_while_held_m": 0.0,
+   "jaw_moved_while_held": 0.0,
+   "short_of_last_target_m": 0.001461161338201046,
+   "jaw": 0.0,
+   "seconds_watched": 4.739933490753174,
+   "ended": false,
+   "status_messages": 622,
+   "updates": 622,
+   "conditions": {
+    "held": true,
+    "stayed": true,
+    "in_time": true,
+    "for_the_deadline": true,
+    "the_new_gate_passed": true
+   },
+   "as_registered": true
+  },
+  {
+   "scenario": "restart",
+   "seed": 8,
+   "new_gate_passed": 45,
+   "obeyed_after": 0,
+   "moved_after_m": 0.0,
+   "reason": "no_command",
+   "updates_after_last_command": 25,
+   "seconds_after_last_command": 0.2500147819519043,
+   "moved_while_held_m": 0.0,
+   "jaw_moved_while_held": 0.0,
+   "short_of_last_target_m": 0.0014593073079033833,
+   "jaw": 0.0,
+   "seconds_watched": 5.040049076080322,
+   "ended": false,
+   "status_messages": 641,
+   "updates": 641,
+   "conditions": {
+    "held": true,
+    "stayed": true,
+    "in_time": true,
+    "for_the_deadline": true,
+    "the_new_gate_passed": true
+   },
+   "as_registered": true
+  },
+  {
+   "scenario": "restart",
+   "seed": 9,
+   "new_gate_passed": 52,
+   "obeyed_after": 0,
+   "moved_after_m": 0.0,
+   "reason": "no_command",
+   "updates_after_last_command": 26,
+   "seconds_after_last_command": 0.2599945068359375,
+   "moved_while_held_m": 0.0,
+   "jaw_moved_while_held": 0.0,
+   "short_of_last_target_m": 0.0013652526264027603,
+   "jaw": 0.0,
+   "seconds_watched": 5.610081195831299,
+   "ended": false,
+   "status_messages": 730,
+   "updates": 730,
+   "conditions": {
+    "held": true,
+    "stayed": true,
+    "in_time": true,
+    "for_the_deadline": true,
+    "the_new_gate_passed": true
+   },
+   "as_registered": true
+  },
+  {
+   "scenario": "restart_without_the_deadline",
+   "seed": 7,
+   "new_gate_passed": 45,
+   "obeyed_after": 32,
+   "moved_after_m": 0.07260970660856353,
+   "reason": null,
+   "status_messages": 621,
+   "updates": 621,
+   "conditions": {
+    "moved": true,
+    "obeyed_the_new_gate": true
+   },
+   "as_registered": true
+  },
+  {
+   "scenario": "restart_without_the_deadline",
+   "seed": 8,
+   "new_gate_passed": 45,
+   "obeyed_after": 32,
+   "moved_after_m": 0.07446882710825986,
+   "reason": null,
+   "status_messages": 620,
+   "updates": 620,
+   "conditions": {
+    "moved": true,
+    "obeyed_the_new_gate": true
+   },
+   "as_registered": true
+  },
+  {
+   "scenario": "restart_without_the_deadline",
+   "seed": 9,
+   "new_gate_passed": 44,
+   "obeyed_after": 40,
+   "moved_after_m": 0.06134545749247234,
+   "reason": null,
+   "status_messages": 681,
+   "updates": 681,
+   "conditions": {
+    "moved": true,
+    "obeyed_the_new_gate": true
+   },
+   "as_registered": true
+  }
+ ]
+}

@@ -1107,8 +1107,9 @@ loses messages ([protocol and result](EVAL_PROTOCOL_REAL_TIME_2026-12-28.md)).
 - **Through the gate** a stop took 131 ms (median) with messages on time and 1,035 ms with messages 200 ms late. The gate
   has no message for "stop". It holds by sending the pose from the bundle it has just judged, which is where the arm was.
 - **At the arm:** with `stop_at_the_arm: true` the controller also listens to `/pruning/operator/hold` and
-  `/pruning/safety/decision`, and stops where it stands. That took the button's own delay and at most 11 ms more. It is
-  off by default.
+  `/pruning/safety/decision`, and stops where it stands. That took the button's own delay and at most 11 ms more. **On by
+  default since December 29, 2026**, as the user decided. A hold that was pressed before the start counts, and only a new
+  start of the controller ends it. In the simulator's own loop nothing changes: it does not use this controller.
 - **One lost message in a thousand** ended 9 of 20 undisturbed runs, because the gate waits for it exactly as long as the
   arm waits for the gate.
 - **With `pass_over_holes: true`** the C++ gate goes on past one incomplete bundle when a later one is whole

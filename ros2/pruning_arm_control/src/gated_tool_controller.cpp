@@ -3,8 +3,9 @@
 // It is the only sender to the arm. What it does without a command is in command_watch.hpp. The gate sends the pose
 // and the jaw as two messages with one stamp; a command counts when both are there, so half a command is no command.
 //
-// With stop_at_the_arm it also listens to the operator's hold and to the gate's decision itself, and stops where the arm
-// is in that update. Without it a hold is a pose the gate sends: where the arm was when the judged bundle was measured.
+// With stop_at_the_arm, which is on unless a file says otherwise, it also listens to the operator's hold and to the
+// gate's decision itself, and stops where the arm is in that update. Without it a hold is a pose the gate sends: where
+// the arm was when the judged bundle was measured.
 //
 // The tool's pose is commanded directly, as seven numbers. That is not one of ros2_control's usual joint interfaces:
 // on a real arm a Cartesian controller or the driver's inverse kinematics has to stand between this and the joints.
@@ -71,7 +72,7 @@ public:
     auto_declare<double>("deadline_s", 0.25);
     auto_declare<double>("max_age_s", 0.35);
     auto_declare<std::string>("world_frame", "world");
-    auto_declare<bool>("stop_at_the_arm", false);
+    auto_declare<bool>("stop_at_the_arm", true);
     return CallbackReturn::SUCCESS;
   }
 

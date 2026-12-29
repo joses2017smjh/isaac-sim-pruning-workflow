@@ -1005,7 +1005,7 @@
   {
    "id": "AR-09",
    "title": "Asked to stop",
-   "requirement": "With the switch for it on, the arm is held as soon as a person asks for it or the gate decides to hold, whatever command comes with it.",
+   "requirement": "The arm is held as soon as a person asks for it or the gate decides to hold, whatever command comes with it, unless its switch is off.",
    "hazard": "H7",
    "reasons": [
     "kStopAsked"

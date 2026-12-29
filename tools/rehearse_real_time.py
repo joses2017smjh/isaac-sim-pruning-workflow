@@ -127,8 +127,8 @@ class LateBench(arm_side.Bench):
         self.button = LateLink(self, self.node.create_publisher(OperatorHold, "/pruning/operator/hold", latched), False)
 
     def arm(self):
-        if self.stop_at_the_arm:
-            self.arm_parameters["stop_at_the_arm"] = "true"
+        # Said both ways, so that a run through the gate stays one whatever the controller's own default is.
+        self.arm_parameters["stop_at_the_arm"] = "true" if self.stop_at_the_arm else "false"
         return super().arm()
 
     def deliver(self):

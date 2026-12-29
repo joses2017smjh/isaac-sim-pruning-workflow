@@ -18,7 +18,7 @@ uint8 NO_COMMAND=1
 uint8 UNUSABLE_COMMAND=2
 uint8 COMMAND_BACK_IN_TIME=3
 uint8 UNUSABLE_ARM=4
-# Only with the parameter stop_at_the_arm.
+# Only with the parameter stop_at_the_arm, which is on by default.
 uint8 STOP_ASKED=5
 uint8 reason
 
