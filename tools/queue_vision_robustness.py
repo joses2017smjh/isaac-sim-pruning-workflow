@@ -252,6 +252,21 @@ STRATEGIES = {
         "tof_ground": True,
         "frames": 200,
     },
+    # planned_pose_jaw_hold_ground with the repaired tracker (perception/repair_sets.py, live_v1), and nothing else.
+    # The tracker and its jaw rule change what the gates are given, so this is a different system: it is only ever
+    # compared with planned_pose_jaw_hold_ground runs of the same batch pair, never pooled with them.
+    "planned_pose_jaw_hold_ground_live_v1": {
+        "name": "planned_pose_jaw_hold_ground_live_v1",
+        "mode": "planned_pose_standoff",
+        "standoff_m": 0.06,
+        "max_step_m": 0.004,
+        "max_rotation_deg": 1.5,
+        "jaw_self_mask": True,
+        "closure_hold": True,
+        "tof_ground": True,
+        "tracker_repairs": "live_v1",
+        "frames": 200,
+    },
     # The depth-aware appearance check D_strict + J (perception/depth_appearance.py) on three existing approaches.
     # It changes the 0.35 appearance gate's rule, so its results are never pooled with unchanged-gate runs. The
     # jaw keeps casting its shadow; nothing else changes.
@@ -320,6 +335,7 @@ HOLD_GEN_PROTOCOL = "docs/EVAL_PROTOCOL_HOLD_GENERALIZATION_2026-10-04.md"
 HOLD_SWEEP_PROTOCOL = "docs/EVAL_PROTOCOL_HOLD_SWEEP_2026-10-06.md"
 CONTROL_RERUN_PROTOCOL = "docs/EVAL_PROTOCOL_CONTROL_RERUN_2026-11-25.md"
 FRESH_CLOSURES_PROTOCOL = "docs/EVAL_PROTOCOL_FRESH_CLOSURES_2026-12-16.md"
+TRACKER_LIVE_PROTOCOL = "docs/EVAL_PROTOCOL_TRACKER_LIVE_2026-12-28.md"
 STRATEGY_PROTOCOLS = {
     "planned_pose": "docs/EVAL_PROTOCOL_PLANNED_APPROACH_2026-09-27.md",
     "jaw_no_shadow": "docs/EVAL_PROTOCOL_JAW_SHADOW_2026-09-30.md",
@@ -337,6 +353,7 @@ STRATEGY_PROTOCOLS = {
     "planned_pose_jaw_hold_ctl_tof_ground": CONTROL_RERUN_PROTOCOL,
     "planned_pose_jaw_hold_ground": FRESH_CLOSURES_PROTOCOL,
     "baseline_ground": FRESH_CLOSURES_PROTOCOL,
+    "planned_pose_jaw_hold_ground_live_v1": TRACKER_LIVE_PROTOCOL,
 }
 
 #: Keys a strategy row may carry and their baseline values; a row that omits
@@ -425,6 +442,7 @@ PATH_NEUTRAL_FIELDS = frozenset(
         "tof_ground",
         "depth_appearance",
         "depth_appearance_arm",
+        "tracker_repairs",
     }
 )
 
@@ -621,6 +639,17 @@ def experiment_plan(targets=None, daylight="source", photometric_normalization="
     }
 
 
+def add_recording_options(plan, end_after_final_frames=None, time_sections=False):
+    """State in the plan how its recordings end and whether they time their frames. They apply to every row."""
+    if end_after_final_frames is not None:
+        if not isinstance(end_after_final_frames, int) or not 1 <= end_after_final_frames <= plan["frames"]:
+            raise ValueError("end_after_final_frames must be a number of frames within the plan's length")
+        plan["end_after_final_frames"] = end_after_final_frames
+    if time_sections:
+        plan["time_sections"] = True
+    return plan
+
+
 def unpresentable_targets(targets, manifest, max_radius_m=0.012):
     """Targets the renderer would refuse by construction, before recording anything.
 
@@ -736,6 +765,7 @@ def queue_batch(
     share_du_file=None,
     placement=None,
     robot=None,
+    recording=None,
 ):
     root = root.resolve()
     extra_options = placement_options(placement)
@@ -744,7 +774,9 @@ def queue_batch(
     if _git(root, "diff", "HEAD", "--name-only").strip():
         raise ValueError("Commit tracked changes before freezing experiments; untracked work is preserved")
     revision = _git(root, "rev-parse", "HEAD").decode().strip()
-    plan = experiment_plan(targets, daylight, normalization, strategy, robot)
+    plan = add_recording_options(
+        experiment_plan(targets, daylight, normalization, strategy, robot), **(recording or {})
+    )
     if target_provenance:
         plan["target_register"] = target_provenance
     plan["code_revision"] = revision
@@ -827,6 +859,10 @@ def main():
     parser.add_argument("--constraint", help="Override the script's feature constraint, e.g. 'a40|rtx8000'")
     parser.add_argument("--minutes-per-task", type=int, help="Override the per-task time limit")
     parser.add_argument(
+        "--end-after-final", type=int, help="End a recording this many frames after its run stopped or came home"
+    )
+    parser.add_argument("--time-sections", action="store_true", help="Record how long each part of a frame took")
+    parser.add_argument(
         "--allow-beneath-ground",
         action="store_true",
         help="Run a target that the ground screen or the path check puts beneath the ground; refused otherwise",
@@ -840,6 +876,7 @@ def main():
             "minutes_per_task": args.minutes_per_task,
         }
 
+    recording = {"end_after_final_frames": args.end_after_final, "time_sections": args.time_sections}
     robot = None
     if args.robot is not None:
         robot = {"name": args.robot, "asset_id": named_robot(args.root, args.robot)["asset_id"]}
@@ -867,9 +904,11 @@ def main():
             share_du_file=args.share_du_file,
             placement=placement,
             robot=robot,
+            recording=recording,
         )
     else:
         result = experiment_plan(targets, args.daylight, args.photometric_normalization, args.strategy, robot)
+        add_recording_options(result, **recording)
         if placement is not None:
             result["placement"] = placement
             result["sbatch_placement_options"] = placement_options(placement)

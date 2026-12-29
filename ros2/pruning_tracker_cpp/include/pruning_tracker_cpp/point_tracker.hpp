@@ -54,6 +54,7 @@ struct TrackerConfig
   bool jaw_count_and_match = false;
   int jaw_match_min_elements = 90;
   double jaw_match_min_correlation = 0.90;
+  bool exclude_jaw_pixels = false;
 
   /// Throws std::invalid_argument on a value the Python classes refuse.
   void validate() const;

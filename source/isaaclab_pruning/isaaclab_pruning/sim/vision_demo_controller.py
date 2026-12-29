@@ -36,6 +36,8 @@ from isaaclab_pruning.perception.jaw_self_mask import (
     pose_change,
     proxy_roll_rad,
 )
+from isaaclab_pruning.perception.repair_sets import REPAIR_SETS
+from isaaclab_pruning.perception.tracker_repairs import RepairedTracker
 from isaaclab_pruning.perception.visual_servo import (
     VisualServoConfig,
     VisualServoTracker,
@@ -173,6 +175,9 @@ class VisionPruningDemo:
     reference's target labelled ``vision_source='closure_hold'``; a second,
     unchanged cutter receives the honest observation every frame and is recorded
     as ``cut_without_hold``. Both default to off.
+
+    ``tracker_repairs``: the name of a set in ``perception.repair_sets``, or None for the default tracker. A set whose
+    jaw rule reads the visible part of the patch needs ``jaw_self_mask``, or that rule would never act.
     """
 
     def __init__(
@@ -191,7 +196,15 @@ class VisionPruningDemo:
         closure_hold=False,
         depth_appearance=False,
         depth_appearance_arm="strict",
+        tracker_repairs=None,
     ):
+        if tracker_repairs is not None:
+            if tracker_repairs not in REPAIR_SETS:
+                raise ValueError(f"tracker_repairs must be None or one of {tuple(REPAIR_SETS)}")
+            if depth_appearance:
+                raise ValueError("tracker_repairs and depth_appearance are two trackers; choose one")
+            if REPAIR_SETS[tracker_repairs].jaw_rule != "count" and not jaw_self_mask:
+                raise ValueError(f"the jaw rule of {tracker_repairs} needs jaw_self_mask")
         if not all(isinstance(flag, bool) for flag in (jaw_self_mask, closure_hold, depth_appearance)):
             raise ValueError("jaw_self_mask, closure_hold and depth_appearance must be bool")
         if depth_appearance_arm not in DEPTH_APPEARANCE_ARMS:
@@ -231,6 +244,8 @@ class VisionPruningDemo:
         self.tracker = (
             DepthAppearanceTracker(tracker_config, arm=depth_appearance_arm)
             if depth_appearance
+            else RepairedTracker(tracker_config, REPAIR_SETS[tracker_repairs])
+            if tracker_repairs is not None
             else VisualServoTracker(tracker_config)
         )
         self.cutter = SimulatedCutController(demo_cut_config(self.target_id))
@@ -248,6 +263,7 @@ class VisionPruningDemo:
         self.closure_hold = closure_hold
         self.depth_appearance = depth_appearance
         self.depth_appearance_arm = depth_appearance_arm if depth_appearance else None
+        self.tracker_repairs = tracker_repairs
         self.jaw_roll_rad = proxy_roll_rad(self.closing_axis_tool) if (jaw_self_mask or depth_appearance) else None
         self.jaw_record = None
         self.depth_record = None
@@ -554,6 +570,9 @@ class VisionPruningDemo:
             evidence["jaw_self_mask"] = self.jaw_record
         if self.depth_appearance:
             evidence["depth_appearance"] = self.depth_record
+        if self.tracker_repairs is not None:
+            # Read back from the tracker that runs, not from the name.
+            evidence["tracker_repairs"] = {"name": self.tracker_repairs, **asdict(self.tracker.repairs)}
         if self.closure_hold:
             evidence["closure_hold"] = self.hold_record
             step = self.cut_without_hold_step

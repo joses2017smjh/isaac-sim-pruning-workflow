@@ -91,6 +91,7 @@ def build_controller(config):
         closure_hold=bool(config["closure_hold"]),
         depth_appearance=bool(config["depth_appearance"]),
         depth_appearance_arm=config["depth_appearance_arm"],
+        tracker_repairs=config.get("tracker_repairs"),  # not in a recording from before December 28, 2026
     )
 
 

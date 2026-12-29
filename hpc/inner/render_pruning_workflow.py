@@ -21,6 +21,8 @@ from pathlib import Path
 
 WRIST_POSITION_IN_TOOL_M = (0.0, -0.09, -0.025)
 RENDER_UPDATES_PER_FRAME = 4
+#: The parts of a frame that PRUNING_TIME_SECTIONS=1 times, in the order they happen.
+SECTIONS = ("decide", "physics", "pose", "render", "save", "observe")
 INITIAL_JOINT_POSITION_RAD = (0.0, -0.65, 1.20, -0.55, -0.70, 0.0)
 TARGET_POSITION_M = (0.25123947, 0.63413405, 0.81517712)
 
@@ -165,6 +167,8 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
         registered_closure_hold,
         registered_jaw_self_mask,
     )
+    from isaaclab_pruning.perception.repair_sets import REPAIR_SETS, registered_repairs
+    from isaaclab_pruning.sim.capture_end import capture_end, final_since, last_frame_to_record
     from isaaclab_pruning.sim.render_quality import CaptureQuality, apply_capture_quality, settings_readback
     from isaaclab_pruning.sim.vision_demo_controller import ApproachStrategy, closing_axis_tool_at
     from isaaclab_pruning.task.simulated_cut import CLOSURE_HOLD_WAIVED_CHECKS
@@ -200,6 +204,21 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
     if depth_appearance != "0" and (not blender_mode or "1" in (jaw_self_mask, closure_hold)):
         raise ValueError("PRUNING_DEPTH_APPEARANCE needs blender_vision and runs without the jaw self-mask or hold")
     depth_appearance_arm = "agreement" if depth_appearance == "agreement" else "strict"
+    # Labelled arm, default off: a named set of tracker repairs (isaaclab_pruning.perception.repair_sets).
+    tracker_repairs = os.environ.get("PRUNING_TRACKER_REPAIRS", "0")
+    if tracker_repairs != "0" and tracker_repairs not in REPAIR_SETS:
+        raise ValueError(f"PRUNING_TRACKER_REPAIRS must be 0 or one of {tuple(REPAIR_SETS)}")
+    if tracker_repairs != "0" and (not blender_mode or jaw_self_mask != "1" or depth_appearance != "0"):
+        raise ValueError("PRUNING_TRACKER_REPAIRS needs blender_vision and the jaw self-mask, without depth appearance")
+    # Default off (0). N ends the capture N frames after the run's state is final: stopped, or home again after the cut.
+    # Neither is ever left again, so the frames that are saved would show an arm at rest.
+    end_after_final = int(os.environ.get("PRUNING_END_AFTER_FINAL_FRAMES", "0"))
+    if end_after_final < 0:
+        raise ValueError("PRUNING_END_AFTER_FINAL_FRAMES must be 0 or a number of frames")
+    # Default off. Writes how long each part of a frame took into its record; for finding out where a run's time goes.
+    time_sections = os.environ.get("PRUNING_TIME_SECTIONS", "0")
+    if time_sections not in ("0", "1"):
+        raise ValueError("PRUNING_TIME_SECTIONS must be 0 or 1")
     # ROS 2 live loop, default off: the controller and the C++ safety gate run as ROS 2 nodes, and the arm
     # moves only on the gated command. The first PRUNING_ROS2_DELAY_STEPS control steps of each frame still
     # apply the previous command: message delay modelled in simulated time (hpc/inner/ros2_loop_bridge.py).
@@ -211,6 +230,8 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
         raise ValueError("PRUNING_ROS2_LOOP needs PRUNING_RENDER_MODE=blender_vision")
     if ros2_loop == "0" and ros2_delay_steps:
         raise ValueError("PRUNING_ROS2_DELAY_STEPS applies only with PRUNING_ROS2_LOOP=1")
+    if ros2_loop == "1" and end_after_final:
+        raise ValueError("PRUNING_END_AFTER_FINAL_FRAMES has not been tried with the ROS 2 loop")
     # The simulated jaw-range sensor, default off (isaaclab_pruning.sensors.jaw_range_sensor). With the ROS 2
     # loop, every sensor bundle also carries the beam grid's reading across the jaw gap, and the C++ gate is
     # started with its jaw reading on at the stated centre limit. The limit has no default here: a run that
@@ -342,6 +363,11 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
             else f"{SIMULATOR_DEPTH_LABEL} {ARM_LABELS[depth_appearance_arm]}",
             "jaw_silhouette_source": "the jaw self-mask's model: rendered tool pose and progress, roll, scene radius",
             "scope": "Changes the 0.35 appearance gate's rule; results are never pooled with unchanged-gate runs",
+        }
+        report["tracker_repairs"] = {
+            "enabled": tracker_repairs != "0",
+            "constants": None if tracker_repairs == "0" else registered_repairs(tracker_repairs),
+            "scope": "Another tracker in front of the same gates; the camera pose it uses is exact in the simulator",
         }
         report["closure_hold"] = {
             "enabled": closure_hold == "1",
@@ -774,6 +800,7 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
                 closure_hold=closure_hold == "1",
                 depth_appearance=depth_appearance != "0",
                 depth_appearance_arm=depth_appearance_arm,
+                tracker_repairs=None if tracker_repairs == "0" else tracker_repairs,
             )
             report["tracker_config"] = demo.evidence()["tracker_config"]
             report["blender_scene"] = env.blender_scene.evidence
@@ -846,6 +873,7 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
                     "closure_hold": closure_hold == "1",
                     "depth_appearance": depth_appearance != "0",
                     "depth_appearance_arm": depth_appearance_arm,
+                    "tracker_repairs": None if tracker_repairs == "0" else tracker_repairs,
                     "fps": fps,
                     "output_dir": str(output),
                 }
@@ -1161,7 +1189,9 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
         previous_action = hold.clone()
         first_overview = None
         max_overview_change = 0.0
+        final_frame = None
         for index in range(frame_count):
+            section_clock = [time_module.monotonic()]
             phase, scheduled_offset = episode_command(index, frame_count)
             progress = scheduled_offset[1] / 0.25
             offset = approach_delta_b * progress
@@ -1212,8 +1242,10 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
             render_generation_before_physics = env.sim.render_generation
             delayed = ros_bridge is not None and hold_reason is None and ros2_delay_steps > 0
             applied_wall_ns = time_module.time_ns()
+            section_clock.append(time_module.monotonic())
             for step in range(steps_per_frame):
                 env.step(previous_action if delayed and step < ros2_delay_steps else action)
+            section_clock.append(time_module.monotonic())
             previous_action = action
             automatic_render_calls = env.sim.render_generation - render_generation_before_physics
             if demo:
@@ -1244,7 +1276,9 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
                 env.blender_scene.update_tool_proxy(tool, proxy_closure)
             capture_step_before = int(env.sim.get_physics_step_count())
             capture_time_before = float(timeline.get_current_time())
+            section_clock.append(time_module.monotonic())
             capture_frozen_pose()
+            section_clock.append(time_module.monotonic())
             capture_step_after = int(env.sim.get_physics_step_count())
             capture_time_after = float(timeline.get_current_time())
             overview = np.asarray(overview_rgb.get_data())[..., :3]
@@ -1264,6 +1298,7 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
             Image.fromarray(close.astype(np.uint8)).save(frame_dir / f"close_{index:05d}.png")
             Image.fromarray(wrist.astype(np.uint8)).save(frame_dir / f"wrist_{index:05d}.png")
             np.save(frame_dir / f"depth_{index:05d}.npy", depth)
+            section_clock.append(time_module.monotonic())
             if first_overview is None:
                 first_overview = overview.astype(np.float32)
             max_overview_change = max(
@@ -1392,6 +1427,11 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
                 tracker = (live_vision or {}).get("measurement", {})
                 pixel = tracker.get("pixel_xy") if tracker.get("state") == "tracking" else None
                 record["learned_depth_shadow"] = shadow.observe(index, wrist, depth, pixel)
+            if time_sections == "1":
+                section_clock.append(time_module.monotonic())
+                record["wall_s"] = dict(
+                    zip(SECTIONS, (b - a for a, b in zip(section_clock, section_clock[1:])), strict=True)
+                )
             records.append(record)
             if index in (0, frame_count // 2, frame_count - 1) and hasattr(env, "control_state"):
                 report.setdefault("control_snapshots", {})[str(index)] = env.control_state()
@@ -1401,6 +1441,11 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
                     f"CAPTURE {index + 1}/{frame_count} phase={phase} tool={tool[:3]} error={error_m:.4f}m", flush=True
                 )
                 flush()
+            final_frame = final_since(final_frame, phase, index) if demo else None
+            if end_after_final and index == last_frame_to_record(final_frame, end_after_final, frame_count):
+                break
+        if end_after_final:
+            report["capture_end"] = capture_end(final_frame, end_after_final, frame_count, len(records), phase)
         positions = np.asarray([record["tool_position_m"] for record in records])
         displacements = np.linalg.norm(positions - positions[0], axis=1)
         distances = np.asarray([record["target_distance_m"] for record in records])
@@ -1415,7 +1460,9 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
                 "median_range_span_m": max(medians) - min(medians) if medians else 0.0,
             }
         checks = {
-            "frames_complete": len(records) == frame_count,
+            "frames_complete": len(records)
+            == 1
+            + (last_frame_to_record(final_frame, end_after_final, frame_count) if end_after_final else frame_count - 1),
             "overview_nonblank": min(record["rgb_std"] for record in records) > 3.0,
             "close_nonblank": min(record["close_rgb_std"] for record in records) > 3.0,
             "wrist_nonblank": min(record["wrist_rgb_std"] for record in records) > 3.0,

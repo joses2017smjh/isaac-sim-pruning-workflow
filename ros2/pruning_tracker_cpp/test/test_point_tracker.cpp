@@ -130,6 +130,34 @@ TEST(PointTracker, TheJawsPixelsStopItUnlessTheRestStillMatches)
   EXPECT_EQ(started(config, wall(0)).update(covered).state, "jaw_mask_occluded");
 }
 
+TEST(PointTracker, APointUnderTheJawIsCoveredAndNotAtTheJawsDistance)
+{
+  auto config = repaired();
+  config.jaw_count_and_match = true;
+  config.jaw_match_min_elements = 30;
+  config.jaw_match_min_correlation = 0.86;
+  auto covered = wall(0);
+  covered.mask = cv::Mat::zeros(kRows, kCols, CV_8U);
+  const cv::Rect jaw(0, 90, kCols, kRows - 90);  // from the tracked pixel's row on
+  covered.mask(jaw) = 255;
+  covered.depth(jaw) = 0.9F * static_cast<float>(kWall);
+  const auto fooled = started(config, wall(0)).update(covered);
+  ASSERT_EQ(fooled.state, "tracking");
+  EXPECT_NEAR((*fooled.target_world_m)[2], 0.9 * kWall, 1e-6);
+  config.exclude_jaw_pixels = true;
+  const auto seen = started(config, wall(0)).update(covered);
+  EXPECT_EQ(seen.state, "jaw_mask_occluded");
+  EXPECT_FALSE(seen.target_world_m);
+  // Two rows further down the point is free, and the jaw in its window is not read.
+  covered.mask(cv::Rect(0, 90, kCols, 2)) = 0;
+  covered.depth(cv::Rect(0, 90, kCols, 2)) = kWall;
+  const auto beside = started(config, wall(0)).update(covered);
+  ASSERT_EQ(beside.state, "tracking");
+  EXPECT_NEAR((*beside.target_world_m)[2], kWall, 1e-6);
+  config.exclude_jaw_pixels = false;
+  EXPECT_EQ(started(config, wall(0)).update(covered).detail, "pixel_not_on_nearest_surface");
+}
+
 TEST(PointTracker, ReadsTheNearSurfaceAtAThinBranchsEdge)
 {
   auto scene = wall(0);
@@ -164,7 +192,7 @@ TEST(PointTracker, RefusesSettingsAndPicturesItCannotUse)
 TEST(ConfigByName, EveryNameSetsItsOwnField)
 {
   const tracker::TrackerConfig before;
-  EXPECT_EQ(tracker::config_names().size(), 30U);
+  EXPECT_EQ(tracker::config_names().size(), 31U);
   for (const auto & name : tracker::config_names()) {
     tracker::TrackerConfig config;
     const double old = tracker::get_by_name(before, name), value = old == 0.0 ? 1.0 : 2.0 * old;

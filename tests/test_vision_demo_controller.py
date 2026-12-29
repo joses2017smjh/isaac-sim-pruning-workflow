@@ -756,6 +756,70 @@ def test_real_tracker_mask_and_hold_on_a_synthetic_closure(closure_hold):
         assert len(states) == first_occluded + 1
 
 
+def test_named_repairs_are_another_tracker_and_the_default_is_untouched():
+    from isaaclab_pruning.perception.repair_sets import REPAIR_SETS, registered_repairs
+    from isaaclab_pruning.perception.tracker_repairs import RepairedTracker
+    from isaaclab_pruning.perception.visual_servo import VisualServoTracker
+
+    plain = VisionPruningDemo("branch_7", (0, 0, 1), 0.004, POSE, jaw_self_mask=True)
+    assert type(plain.tracker) is VisualServoTracker and "tracker_repairs" not in plain.evidence()
+    named = VisionPruningDemo("branch_7", (0, 0, 1), 0.004, POSE, jaw_self_mask=True, tracker_repairs="live_v1")
+    assert type(named.tracker) is RepairedTracker and named.tracker.config == plain.tracker.config
+    assert named.tracker.repairs == REPAIR_SETS["live_v1"]
+    # Reported from the tracker that runs, equal to the registered constants after a trip through JSON.
+    assert json.loads(json.dumps(named.evidence()))["tracker_repairs"] == registered_repairs("live_v1")
+    with pytest.raises(ValueError, match="needs jaw_self_mask"):
+        VisionPruningDemo("branch_7", (0, 0, 1), 0.004, POSE, tracker_repairs="live_v1")
+    with pytest.raises(ValueError, match="one of"):
+        VisionPruningDemo("branch_7", (0, 0, 1), 0.004, POSE, jaw_self_mask=True, tracker_repairs="confirmed")
+    with pytest.raises(ValueError):
+        VisionPruningDemo("branch_7", (0, 0, 1), 0.004, POSE, depth_appearance=True, tracker_repairs="live_v1")
+
+
+def test_the_live_set_is_written_out_and_not_what_the_defaults_happen_to_be():
+    from isaaclab_pruning.perception.repair_sets import registered_repairs
+
+    assert registered_repairs("live_v1") == {
+        "name": "live_v1",
+        "motion_prior": True,
+        "lk_window_px": 15,
+        "dense_points": True,
+        "dense_spacing_px": 4,
+        "depth_rule": "nearest_cluster",
+        "cluster_radius_px": 2,
+        "cluster_gap_m": 0.010,
+        "pixel_centre": 0.5,
+        "jaw_rule": "count_and_match",
+        "jaw_match_min_elements": 30,
+        "jaw_match_min_correlation": 0.86,
+        "exclude_jaw_pixels": True,
+    }
+
+
+def test_the_repaired_tracker_gets_through_a_closure_under_the_hold():
+    pytest.importorskip("cv2")
+    radius = 0.002
+    controller = VisionPruningDemo(
+        "branch_7", (0, 1, 0), radius, POSE, jaw_self_mask=True, closure_hold=True, tracker_repairs="live_v1"
+    )
+    rgb, depth = _synthetic_frame(0.0, radius)
+    seed = [240 + 320 * 0.006 / 0.12, 160.0]
+    controller.initialize(rgb, depth, seed, camera_matrix=CAMERA, world_from_optical=jaw_camera(), tool_pose_wxyz=POSE)
+    seen = []
+    for step in range(10):
+        progress = controller.cut_step.closure_progress if controller.cut_step else 0.0
+        rgb, depth = _synthetic_frame(progress, radius)
+        evidence = controller.observe(rgb, depth, CAMERA, jaw_camera(), step / 10, POSE)
+        seen.append(evidence["measurement"])
+        if evidence["cut"]["phase"] in ("stopped", "retreat"):
+            break
+    assert evidence["cut"]["phase"] == "retreat" and evidence["cut"]["detach_event"]
+    states = [one["state"] for one in seen]
+    assert "jaw_mask_occluded" in states and evidence["closure_hold"]["held"] is True
+    # Never the jaw's distance (0.105 m here) while it says it is tracking the wall at 0.12 m.
+    assert all(one["depth_m"] == pytest.approx(0.12) for one in seen if one["state"] == "tracking")
+
+
 class DepthRecordingTracker(StubTracker):
     """Records the jaw boxes each update received; refuses the self-mask, as the registered variant does."""
 

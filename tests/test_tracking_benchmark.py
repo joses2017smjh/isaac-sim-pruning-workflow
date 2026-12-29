@@ -177,6 +177,58 @@ def test_fewer_visible_elements_need_a_match(kept_rows, rule, same, state):
     assert tracker.update(second[0], second[1], CAMERA, second[2], exclusion_mask=mask)["state"] == state
 
 
+def covered_views(jaw_depth=0.27):
+    """The wall twice. In the second view the robot's jaw has come up from below, as far as the tracked pixel."""
+    first, second = wall(0.0), wall(0.0005)
+    masks = [np.zeros(SHAPE, bool), np.zeros(SHAPE, bool)]
+    masks[1][80:, :] = True  # the tracked pixel is in row 80 or 81, so 6 of the patch's 13 rows are left
+    near = second[1].copy()
+    near[masks[1]] = jaw_depth
+    return first, (second[0], near, second[2]), masks
+
+
+@pytest.mark.parametrize("excluded", [False, True])
+def test_a_point_under_the_robots_own_jaw_is_covered_and_not_at_the_jaws_depth(excluded):
+    first, second, masks = covered_views()
+    repairs = RepairConfig(
+        motion_prior=True,
+        dense_points=True,
+        depth_rule="nearest_cluster",
+        jaw_rule="count_and_match",
+        jaw_match_min_elements=30,
+        jaw_match_min_correlation=0.86,
+        exclude_jaw_pixels=excluded,
+    )
+    tracker = RepairedTracker(SETTINGS, repairs)
+    assert tracker.initialize(first[0], (120.0, 80.0), first[1], exclusion_mask=masks[0])["state"] == "initialized"
+    assert tracker.update(first[0], first[1], CAMERA, first[2], exclusion_mask=masks[0])["state"] == "tracking"
+    seen = tracker.update(second[0], second[1], CAMERA, second[2], exclusion_mask=masks[1])
+    assert seen["jaw_mask_patch_unmasked_measured"] >= 30
+    if excluded:
+        assert seen["state"] == "jaw_mask_occluded" and seen["target_position_world_m"] is None
+    else:  # what the switch is for: a good track, at the jaw's distance
+        assert seen["state"] == "tracking" and seen["depth_m"] == pytest.approx(0.27)
+
+
+def test_the_jaws_pixels_are_no_depth_and_change_nothing_where_there_are_none():
+    depth = np.full((21, 21), 0.300)
+    depth[12:, :] = 0.270  # the jaw, two pixels below the point
+    for excluded, reason in ((False, "pixel_not_on_nearest_surface"), (True, None)):
+        repairs = RepairConfig(depth_rule="nearest_cluster", exclude_jaw_pixels=excluded)
+        tracker = RepairedTracker(SETTINGS, repairs)
+        tracker._previous_gray, tracker._mask_previous = np.zeros(depth.shape, np.uint8), depth < 0.29
+        z, details = tracker._depth_sample(depth, (10, 10))
+        assert details["depth_reason"] == reason and (z is None or z == pytest.approx(0.300))
+    assert np.isfinite(depth).all()  # the caller's picture is left alone
+    views, answers = [wall(0.0), wall(0.0005)], []
+    for excluded in (False, True):
+        tracker = RepairedTracker(SETTINGS, RepairConfig(depth_rule="nearest_cluster", exclude_jaw_pixels=excluded))
+        empty = np.zeros(SHAPE, bool)
+        tracker.initialize(views[0][0], (120.0, 80.0), views[0][1], exclusion_mask=empty)
+        answers.append([tracker.update(a, b, CAMERA, c, exclusion_mask=empty) for a, b, c in views])
+    assert answers[0] == answers[1]
+
+
 # ------------------------------------------------------------------------------------------------ the benchmark
 def frame(index, state="tracking", closing=0.0, phase="align", **seen):
     measured = {"state": state, "reason": None if state == "tracking" else "x", **seen}

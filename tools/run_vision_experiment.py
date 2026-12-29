@@ -41,6 +41,11 @@ def run_environment(plan, row, batch, output, inherited):
     # robot, the one all recorded runs before December 28, 2026 used. The launcher script looks the name up.
     if row.get("robot") is not None:
         env["PRUNING_ROBOT"] = str(row["robot"]["name"])
+    # How the recording ends and what it times apply to every row of a plan, so no comparison can differ in them.
+    if plan.get("end_after_final_frames"):
+        env["PRUNING_END_AFTER_FINAL_FRAMES"] = str(int(plan["end_after_final_frames"]))
+    if plan.get("time_sections"):
+        env["PRUNING_TIME_SECTIONS"] = "1"
     # A target-sweep plan names its spur explicitly. A lighting plan omits both
     # keys and keeps the renderer's own defaults, so older frozen plans are
     # unaffected. The pair is always set together or not at all.
@@ -72,6 +77,8 @@ def run_environment(plan, row, batch, output, inherited):
             env["PRUNING_JAW_SELF_MASK"] = "1" if strategy["jaw_self_mask"] else "0"
         if "closure_hold" in strategy:
             env["PRUNING_CLOSURE_HOLD"] = "1" if strategy["closure_hold"] else "0"
+        if strategy.get("tracker_repairs") is not None:
+            env["PRUNING_TRACKER_REPAIRS"] = str(strategy["tracker_repairs"])
         if "depth_appearance" in strategy:
             arm = strategy.get("depth_appearance_arm", "strict")
             if arm not in ("strict", "agreement"):
@@ -156,11 +163,18 @@ def _registered_jaw_arms(depth_appearance_arm="strict"):
     )
 
 
+def _registered_tracker_repairs(name):
+    _registered_jaw_arms()  # puts the frozen source on the path when this file runs outside the package
+    from isaaclab_pruning.perception.repair_sets import registered_repairs
+
+    return registered_repairs(name)
+
+
 def configuration_matches(report, row, plan):
     """Confirm the capture really used the frozen condition, including the target."""
     matches = (
         report.get("photometric_normalization") == row["photometric_normalization"]
-        and report.get("frame_count") == plan["frames"]
+        and recording_length_matches(report, plan)
         and report.get("blender_scene", {}).get("daylight", {}).get("preset") == row["daylight"]
     )
     if "component_first_vertex" in row:
@@ -203,6 +217,7 @@ def configuration_matches(report, row, plan):
             else:
                 # A row that does not ask for the arm must not have run with it.
                 matches = matches and (report.get(flag) or {}).get("enabled") is not True
+        matches = matches and tracker_repairs_match(report, wanted.get("tracker_repairs"))
         # The ToF mesh list: the recorder lists the ground meshes only when the switch was on.
         ground_paths = (report.get("blender_scene") or {}).get("tof_ground_mesh_paths")
         matches = matches and (bool(ground_paths) if wanted.get("tof_ground") else not ground_paths)
@@ -235,6 +250,30 @@ def configuration_matches(report, row, plan):
         and tof_per_sensor_matches(loop, wanted_loop.get("tof_sensor_missing_frames"), live="ros2_loop" in row)
         and answer_wait_matches(loop, wanted_loop.get("answer_wait_s"))
     )
+
+
+def recording_length_matches(report, plan):
+    """Whether the recording has the length the plan allows: all its frames, or the registered early end."""
+    block, after = report.get("capture_end"), plan.get("end_after_final_frames")
+    if not after:
+        return block is None and report.get("frame_count") == plan["frames"]
+    _registered_jaw_arms()  # puts the frozen source on the path when this file runs outside the package
+    from isaaclab_pruning.sim.capture_end import ended_as_planned
+
+    return bool(block) and ended_as_planned(block, int(after), plan["frames"], report.get("frame_count"))
+
+
+def tracker_repairs_match(report, wanted):
+    """Whether the run used the named set of tracker repairs, or none if the row names none.
+
+    Two records must agree with the set in the frozen source: the recorder's block, and what the tracker that ran
+    reported about itself. A row that names no set must show neither."""
+    block = report.get("tracker_repairs") or {}
+    ran = (report.get("final_live_vision") or {}).get("tracker_repairs")
+    if wanted is None:
+        return block.get("enabled") is not True and ran is None
+    expected = json.loads(json.dumps(_registered_tracker_repairs(wanted)))
+    return block.get("enabled") is True and block.get("constants") == expected and ran == expected
 
 
 def robot_matches(provenance, wanted):

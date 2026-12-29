@@ -14,6 +14,9 @@ exactly its answers. Each switch replaces one step:
   pixel_centre     0.5: a pixel's ray goes through its centre, as in the renderer, the jaw's mask and the depth check.
                    The default tracker sends it through the pixel's corner, 0.26 to 0.59 mm per axis to the side.
   jaw_rule         "count_and_match": fewer visible patch elements are enough when those that are visible still match
+  exclude_jaw_pixels  the robot's own jaw is never read as the branch's depth, and a tracked pixel that lies under it is
+                   covered by the jaw, however much of the patch around it is visible. Without it the point can follow
+                   the closing jaw and take the jaw's distance for the branch's.
 
 Every other check of the default tracker stays: forward-backward error, coherent motion, appearance, the jump of the
 target in the world, and confidence.
@@ -42,6 +45,7 @@ class RepairConfig:
     jaw_rule: str = "count"
     jaw_match_min_elements: int = 90
     jaw_match_min_correlation: float = 0.90
+    exclude_jaw_pixels: bool = False
 
     def __post_init__(self):
         if self.depth_rule not in ("window", "nearest_cluster") or self.jaw_rule not in ("count", "count_and_match"):
@@ -206,6 +210,11 @@ class RepairedTracker(VisualServoTracker):
 
     # -------------------------------------------------------------------------------------------------- depth
     def _depth_sample(self, depth, pixel):
+        # At this point _mask_previous is the mask of the frame being measured.
+        if self.repairs.exclude_jaw_pixels and self._mask_previous is not None and depth is not None:
+            values = np.asarray(depth)
+            if values.size == self._mask_previous.size:
+                depth = np.where(self._mask_previous, np.nan, values.reshape(self._mask_previous.shape))
         if self.repairs.depth_rule == "window":
             return super()._depth_sample(depth, pixel)
         depth = np.asarray(depth)
@@ -240,6 +249,11 @@ class RepairedTracker(VisualServoTracker):
     def _masked_appearance(self, gray, next_pixel):
         correlation, info = super()._masked_appearance(gray, next_pixel)
         kept, rules = info["jaw_mask_patch_unmasked"], self.repairs
+        covered = self._mask_pixel_flags(next_pixel, self._mask_current)["jaw_mask_pixel_in_mask"]
+        if rules.exclude_jaw_pixels and covered:
+            # The default rule then stops with its own state for "the jaw covers it".
+            info.update(jaw_mask_patch_unmasked_measured=kept, jaw_mask_patch_unmasked=0)
+            return correlation, info
         if rules.jaw_rule == "count_and_match" and kept < self.config.min_unmasked_patch_elements:
             info["jaw_mask_patch_unmasked_measured"] = kept
             info["jaw_mask_match_correlation"] = correlation

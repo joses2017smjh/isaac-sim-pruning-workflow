@@ -780,6 +780,7 @@ def test_jaw_hold_strategy_forwards_both_flags_and_the_capture_must_show_them(tm
             "planned_pose_jaw_hold",
             "planned_pose_jaw_hold_sweep",
             "planned_pose_jaw_hold_ground",
+            "planned_pose_jaw_hold_ground_live_v1",
             *HOLD_GEN_STRATEGIES,
             *CONTROL_RERUN_STRATEGIES,
         ):
@@ -1347,3 +1348,84 @@ def test_the_recorder_states_the_per_sensor_limit_and_the_wait_it_ran_with():
     assert 'float(os.environ.get("PRUNING_ROS2_WAIT_S", str(ANSWER_WAIT_S)))' in recorder
     assert '"answer_wait_s": answer_wait_s,' in recorder
     assert '"120"' not in recorder
+
+
+LIVE_TRACKER_PAIR = ("planned_pose_jaw_hold_ground", "planned_pose_jaw_hold_ground_live_v1")
+
+
+def test_the_live_tracker_comparison_differs_in_the_tracker_alone(tmp_path, scripts):
+    launcher, run = scripts
+    plain, repaired = ({k: v for k, v in launcher.STRATEGIES[n].items() if k != "name"} for n in LIVE_TRACKER_PAIR)
+    assert repaired == {**plain, "tracker_repairs": "live_v1"}
+    # The path check follows the same path for both.
+    assert launcher.modelled_path(repaired) == launcher.modelled_path(plain) == "planned"
+    targets = [
+        {
+            "target_tree_index": 0,
+            "component_first_vertex": 21386,
+            "planned_final_tool_quat_wxyz": [-0.4821, 0.0582, 0.6579, 0.5756],
+        }
+    ]
+    environments = []
+    for name in LIVE_TRACKER_PAIR:
+        plan = launcher.add_recording_options(launcher.experiment_plan(targets, "source", "raw", name), 10, True)
+        stale = {"PRUNING_TRACKER_REPAIRS": "other", "PRUNING_END_AFTER_FINAL_FRAMES": "3"}
+        environments.append(run.run_environment(plan, plan["runs"][0], tmp_path, tmp_path / "out", stale))
+    before, after = environments
+    assert "PRUNING_TRACKER_REPAIRS" not in before
+    assert after == {**before, "PRUNING_TRACKER_REPAIRS": "live_v1"}
+    assert before["PRUNING_END_AFTER_FINAL_FRAMES"] == "10" and before["PRUNING_TIME_SECTIONS"] == "1"
+    # A plan without the options says nothing about them, as every plan before December 28, 2026.
+    quiet = launcher.add_recording_options(launcher.experiment_plan(targets, "source", "raw", LIVE_TRACKER_PAIR[0]))
+    assert quiet == launcher.experiment_plan(targets, "source", "raw", LIVE_TRACKER_PAIR[0])
+    env = run.run_environment(quiet, quiet["runs"][0], tmp_path, tmp_path / "out", stale)
+    assert not {"PRUNING_END_AFTER_FINAL_FRAMES", "PRUNING_TIME_SECTIONS", "PRUNING_TRACKER_REPAIRS"} & set(env)
+    for bad in (0, -1, 201, 2.5):
+        with pytest.raises(ValueError):
+            launcher.add_recording_options({"frames": 200}, bad)
+
+
+def test_a_run_must_show_the_repairs_its_row_names_and_the_length_its_plan_allows(scripts):
+    from isaaclab_pruning.perception.jaw_self_mask import registered_closure_hold, registered_jaw_self_mask
+    from isaaclab_pruning.perception.repair_sets import registered_repairs
+    from isaaclab_pruning.sim.capture_end import capture_end
+
+    launcher, run = scripts
+    quat = [-0.4821, 0.0582, 0.6579, 0.5756]
+    targets = [{"target_tree_index": 0, "component_first_vertex": 21386, "planned_final_tool_quat_wxyz": quat}]
+    plans = [launcher.experiment_plan(targets, "source", "raw", name) for name in LIVE_TRACKER_PAIR]
+
+    def report(block=None, ran=None, frames=200, end=None):
+        jaw = {"enabled": True, "constants": registered_jaw_self_mask()}
+        out = _jaw_hold_report(
+            "tree0_SPUR_component_21386", quat, jaw, {"enabled": True, "thresholds": registered_closure_hold()}
+        )
+        out["blender_scene"]["tof_ground_mesh_paths"] = ["/World/Orchard/ground/ground_mesh"]
+        out["frame_count"] = frames
+        if block is not None:
+            out["tracker_repairs"] = block
+        if ran is not None:
+            out["final_live_vision"] = {"tracker_repairs": ran}
+        if end is not None:
+            out["capture_end"] = end
+        return json.loads(json.dumps(out))
+
+    constants = registered_repairs("live_v1")
+    on, off = {"enabled": True, "constants": constants}, {"enabled": False, "constants": None}
+    matches = run.configuration_matches
+    plain, repaired = (plan["runs"][0] for plan in plans)
+    assert matches(report(), plain, plans[0]) and matches(report(off), plain, plans[0])
+    assert matches(report(on, constants), repaired, plans[1])
+    other = {**constants, "jaw_match_min_elements": 90}
+    for block, ran in ((None, None), (off, None), (on, None), (on, other), ({**on, "constants": other}, constants)):
+        assert not matches(report(block, ran), repaired, plans[1])
+    # A row that names no repairs must not have run with them, whichever of the two records shows it.
+    assert not matches(report(on, constants), plain, plans[0]) and not matches(report(off, constants), plain, plans[0])
+
+    end = capture_end(60, 10, 200, 71, "stopped_failure")
+    allowed = launcher.add_recording_options(dict(plans[0]), 10)
+    assert matches(report(frames=71, end=end), plain, allowed)
+    assert not matches(report(frames=71, end=end), plain, plans[0])  # the plan did not ask for it
+    assert not matches(report(frames=71), plain, allowed)  # cut short without the option
+    assert not matches(report(), plain, allowed)  # the option did not run
+    assert not matches(report(frames=70, end=end), plain, allowed)

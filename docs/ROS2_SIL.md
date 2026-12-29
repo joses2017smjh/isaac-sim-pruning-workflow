@@ -978,6 +978,8 @@ given as a pixel, and does not start again on its own.
 
 **In CI:** the unit tests, the same comparison on two made-up scenes, and a sweep that
 changes each of the 30 settings in the C++ tracker alone. All 30 changes are noticed.
+A 31st setting, `exclude_jaw_pixels`, came later the same day and is off by default. It has
+been compared on the made-up scenes only, not on the recordings.
 The live runs' image has no OpenCV headers, so their build leaves this package out.
 
 ### December 28: the arm's own side, a deadline that needs nobody else

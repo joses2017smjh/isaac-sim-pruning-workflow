@@ -422,6 +422,8 @@ double PointTracker::appearance(const cv::Mat & gray, cv::Point2f next, bool & t
       kept >= config_.jaw_match_min_elements && correlation >= config_.jaw_match_min_correlation;
     too_few_visible = !still_matches;
   }
+  // A point under the robot's own jaw is covered, however much of the patch around it is visible.
+  if (config_.exclude_jaw_pixels && in_mask(current_mask_, next)) {too_few_visible = true;}
   return correlation;
 }
 
@@ -438,7 +440,13 @@ PointTracker::Depth PointTracker::depth_sample(const cv::Mat & depth, cv::Point2
     out.refused = "window_outside_image";
     return out;
   }
-  return config_.nearest_cluster_depth ? depth_of_nearest_cluster(depth, x, y) : depth_in_window(depth, x, y);
+  cv::Mat own = depth;
+  if (config_.exclude_jaw_pixels && !previous_mask_.empty()) {
+    // The jaw's distance is never the branch's. previous_mask_ is the mask of the frame being measured here.
+    own = depth.clone();
+    own.setTo(std::numeric_limits<float>::quiet_NaN(), previous_mask_);
+  }
+  return config_.nearest_cluster_depth ? depth_of_nearest_cluster(own, x, y) : depth_in_window(own, x, y);
 }
 
 PointTracker::Depth PointTracker::depth_in_window(const cv::Mat & depth, int x, int y) const

@@ -397,6 +397,54 @@ def test_renderer_reads_both_jaw_flags_strictly_and_defaults_them_off():
     assert read({}, blender_mode=False) == ("0", "0")
 
 
+def test_renderer_reads_the_repairs_and_the_early_end_strictly_and_defaults_them_off():
+    from isaaclab_pruning.perception.repair_sets import REPAIR_SETS
+
+    body = _main_body()
+    start = next(
+        index
+        for index, node in enumerate(body)
+        if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == "tracker_repairs" for t in node.targets)
+    )
+    nodes = body[start : start + 7]
+    assert [type(node).__name__ for node in nodes] == ["Assign", "If", "If", "Assign", "If", "Assign", "If"]
+
+    def read(environ, blender_mode=True, mask="1", depth="0"):
+        namespace = {
+            "os": SimpleNamespace(environ=environ),
+            "blender_mode": blender_mode,
+            "jaw_self_mask": mask,
+            "depth_appearance": depth,
+            "REPAIR_SETS": REPAIR_SETS,
+        }
+        _execute_capture_nodes(nodes, namespace)
+        return namespace["tracker_repairs"], namespace["end_after_final"], namespace["time_sections"]
+
+    assert read({}) == ("0", 0, "0") and read({}, blender_mode=False, mask="0") == ("0", 0, "0")
+    asked = {
+        "PRUNING_TRACKER_REPAIRS": "live_v1",
+        "PRUNING_END_AFTER_FINAL_FRAMES": "10",
+        "PRUNING_TIME_SECTIONS": "1",
+    }
+    assert read(asked) == ("live_v1", 10, "1")
+    for name, bad in (
+        ("PRUNING_TRACKER_REPAIRS", "1"),
+        ("PRUNING_TRACKER_REPAIRS", ""),
+        ("PRUNING_END_AFTER_FINAL_FRAMES", "-1"),
+        ("PRUNING_END_AFTER_FINAL_FRAMES", "soon"),
+        ("PRUNING_TIME_SECTIONS", "yes"),
+    ):
+        with pytest.raises(ValueError):
+            read({name: bad})
+    for other in ({"mask": "0"}, {"depth": "1"}, {"blender_mode": False}):
+        with pytest.raises(ValueError, match="needs blender_vision and the jaw self-mask"):
+            read({"PRUNING_TRACKER_REPAIRS": "live_v1"}, **other)
+    calls = [node for node in ast.walk(ast.parse(inspect.getsource(_runner().main))) if isinstance(node, ast.Call)]
+    demo_call = next(call for call in calls if getattr(call.func, "id", None) == "VisionPruningDemo")
+    keywords = {keyword.arg: ast.unparse(keyword.value) for keyword in demo_call.keywords}
+    assert keywords["tracker_repairs"] == "None if tracker_repairs == '0' else tracker_repairs"
+
+
 def test_renderer_passes_the_flags_and_the_preview_camera_and_pose_to_the_controller():
     calls = [node for node in ast.walk(ast.parse(inspect.getsource(_runner().main))) if isinstance(node, ast.Call)]
     demo_call = next(call for call in calls if getattr(call.func, "id", None) == "VisionPruningDemo")

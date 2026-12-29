@@ -44,6 +44,7 @@ const std::map<std::string, Field> & fields()
     {"jaw_count_and_match", &TrackerConfig::jaw_count_and_match},
     {"jaw_match_min_elements", &TrackerConfig::jaw_match_min_elements},
     {"jaw_match_min_correlation", &TrackerConfig::jaw_match_min_correlation},
+    {"exclude_jaw_pixels", &TrackerConfig::exclude_jaw_pixels},
   };
   return table;
 }

@@ -35,6 +35,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "source/isaaclab_pruning"))
 
+from isaaclab_pruning.perception.repair_sets import REPAIR_SETS  # noqa: E402
 from isaaclab_pruning.perception.tracker_repairs import RepairConfig, RepairedTracker  # noqa: E402
 from isaaclab_pruning.perception.visual_servo import VisualServoConfig  # noqa: E402
 
@@ -336,6 +337,7 @@ CHANGES = {
     "jaw_count_and_match": 0,
     "jaw_match_min_elements": 160,
     "jaw_match_min_correlation": 0.999,
+    "exclude_jaw_pixels": 1,
 }
 
 
@@ -369,6 +371,7 @@ def made_up(hard=False):
             depth[rng.random(depth.shape) < 0.3] = 0
         depth[:, 150 - 3 * index :] = 1.4  # far ground beside the branch, nearer to the point in every frame
         mask[:, : {8: 88, 9: 93, 10: 93, 11: 120}.get(index, 0)] = True  # none of the patch, two columns, five, all
+        depth[mask] = 0.22  # the robot's jaw is nearer than the wall
         rgb = np.repeat(np.clip(grey, 0, 255).astype(np.uint8)[..., None], 3, axis=2)
         views.append({"rgb": rgb, "depth": depth, "transform": pose, "mask": mask})
     return views, (122.0, 80.0), camera
@@ -471,9 +474,9 @@ def main(argv=None):
         config = VisualServoConfig(feature_quality_level=0.005, depth_radius_px=1, replenish_features=True)
         repaired = RepairConfig(True, 15, True, depth_rule="nearest_cluster", pixel_centre=0.5)
         jaw = RepairConfig(True, 15, True, 4, "nearest_cluster", 2, 0.01, 0.5, "count_and_match", 30, 0.86)
-        cases = {"default": RepairConfig(), "repaired": repaired, "with the jaw rule": jaw}
-        if args.node:
-            del cases["with the jaw rule"]  # the node is given no mask
+        cases = {"default": RepairConfig(), "repaired": repaired}
+        if not args.node:  # the node is given no mask
+            cases.update({"with the jaw rule": jaw, "live_v1": REPAIR_SETS["live_v1"]})
         scenes = {"plain": made_up(), "hard": made_up(hard=True)}
 
         def differing(change=(), say=True):
