@@ -83,7 +83,7 @@ def cutter_boxes_from_spec(
     """
     if eef_pose_w.ndim != 2 or eef_pose_w.shape[-1] != 7:
         raise ValueError("eef_pose_w must have shape (N, 7).")
-    rotation = _quat_wxyz_to_matrix(eef_pose_w[:, 3:7])
+    rotation = quaternion_wxyz_to_matrix(eef_pose_w[:, 3:7])
     position = eef_pose_w[:, 0:3]
     mouth_offset = torch.as_tensor(mouth_offset_eef, device=eef_pose_w.device, dtype=eef_pose_w.dtype)
     mouth = OrientedBox(
@@ -105,7 +105,7 @@ def cutter_boxes_from_spec(
     return mouth, failure
 
 
-def _quat_wxyz_to_matrix(quaternion: torch.Tensor) -> torch.Tensor:
+def quaternion_wxyz_to_matrix(quaternion: torch.Tensor) -> torch.Tensor:
     quaternion = quaternion / torch.linalg.vector_norm(quaternion, dim=-1, keepdim=True)
     w, x, y, z = quaternion.unbind(dim=-1)
     return torch.stack(

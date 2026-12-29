@@ -12,6 +12,9 @@ slider_held_fixed: true
 # robot is a name in config/robot/ur5e_pruner.yaml. Everything recorded so far used that file's default robot.
 robot: light_frames_v1
 step_version: HeldSteps
+# The policy is told a map point, not the truth. 12 mm per axis is 19 mm on average, the error a published orchard scan
+# reports (docs/EVAL_PROTOCOL_MAP_SEED_2026-12-28.md). Only the critic sees the true place.
+goal_error_per_axis_m: 0.012
 da2_in_ppo_loop: false
 variants:
   A_flow:

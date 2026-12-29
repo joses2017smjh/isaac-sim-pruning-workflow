@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import re
 from collections import Counter, defaultdict
 from collections.abc import Iterable
 from pathlib import Path
@@ -178,3 +179,36 @@ def write_cylinder_tree_usda(
         "writer": "ascii",
         "material": BARK_MATERIAL_NAME if bind_bark else None,
     }
+
+
+def read_cylinder_tree_usda(path: str | Path) -> list[Cylinder]:
+    """The cylinders of a tree file written by this package, in the tree's own frame.
+
+    This is the geometry the simulator loads. The metadata a tree was made from can differ from it: the trees made from
+    L-Py files were turned first (``usd/cylinders.py``, ``DEFAULT_TREE_TILT_X_DEG``).
+    """
+    text = Path(path).read_text(encoding="utf-8")
+    found, part = [], None
+    for match in re.finditer(r'semantics:labels:instance = \["([^"]*)"\]|def Cylinder "[^"]*"[^{]*\{([^}]*)\}', text):
+        if match[2] is None:
+            part = match[1]
+            continue
+        body = match[2]
+
+        def values(name, body=body):
+            return [float(v) for v in re.search(rf"{re.escape(name)} = \(?([^\n)]*)", body)[1].split(",")]
+
+        w, x, y, z = values("xformOp:orient")
+        found.append(
+            Cylinder(
+                record_id=re.search(r'pruning:recordId = "([^"]*)"', body)[1],
+                part_name=part,
+                centroid=np.array(values("xformOp:translate")),
+                orientation=np.array([2 * (x * z + w * y), 2 * (y * z - w * x), 1 - 2 * (x * x + y * y)]),
+                radius=values("double radius")[0],
+                length=values("double height")[0],
+            )
+        )
+    if len(found) != text.count("def Cylinder "):
+        raise ValueError(f"{path} has cylinders this reader does not understand.")
+    return found

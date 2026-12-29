@@ -45,6 +45,12 @@ class PruningEnvCfg(DirectRLEnvCfg):
     ik_damping: float = 0.05
     ik_max_joint_delta_rad: float = 0.05
     observation_variant: str = "B_tof"
+    # How far off the map is that tells the policy its target, per axis, drawn once an episode. 0 tells it the truth.
+    # That is for checks only: the runner that trains refuses it (policies/rsl_rl_runner.py, build_runner).
+    goal_error_per_axis_m: float = 0.0
+    # "train" or "held_out": real spurs within reach and the cut rule of the recorded runs. Set it with
+    # sim/training_scene.py, enable_training_scene. Empty keeps the smoke scene, whose target the arm cannot reach.
+    training_split: str = ""
     n_joints: int = ARM_JOINT_COUNT
     flow_hw: tuple[int, int] = WIDTH_MATCHED_HW
     tof_hw: tuple[int, int] = WIDTH_MATCHED_HW

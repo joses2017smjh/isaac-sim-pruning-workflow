@@ -637,9 +637,29 @@ def test_training_uses_the_protocols_step_version_and_refuses_another_arm(monkey
     assert built == []
     for name, value in robot_environment("light_frames_v1").items():
         monkeypatch.setenv(name, value)
-    vector = runner.build_runner(_still(check, 2))
+    env = _still(check, 2)
+    for split in ("", "held_out"):
+        env.cfg.training_split = split
+        with pytest.raises(RuntimeError, match="real targets within reach"):
+            runner.build_runner(env)
+    env.cfg.training_split = "train"
+    with pytest.raises(RuntimeError, match="0.012 m off per axis.*set to 0.0"):
+        runner.build_runner(env)
+    assert built == []
+    env.cfg.goal_error_per_axis_m = 0.012
+    vector = runner.build_runner(env)
     assert type(vector.actions) is runner.HeldSteps and vector.observation_groups == ("policy", "step_target")
     assert load_training_protocol().step_version in runner.STEP_VERSIONS
+
+
+def test_only_the_critic_reads_what_a_robot_would_not_know(monkeypatch, check):
+    env = _still(check, 4)
+    vector = _plain_interface(monkeypatch, env)
+    assert vector.critic_only_groups == ()
+    env.cfg.goal_error_per_axis_m = 0.012
+    assert vector.critic_only_groups == ("privileged",) and "privileged" not in vector.observation_groups
+    config = runner.ppo_config(groups=vector.observation_groups, critic_only=vector.critic_only_groups)
+    assert config["obs_groups"] == {"actor": ["policy"], "critic": ["policy", "privileged"]}
 
 
 def test_the_default_step_version_is_the_old_one(monkeypatch, check):

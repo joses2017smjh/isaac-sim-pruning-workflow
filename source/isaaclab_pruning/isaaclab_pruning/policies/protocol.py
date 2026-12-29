@@ -25,6 +25,7 @@ class TrainingProtocol:
     slider_held_fixed: bool
     robot: str
     step_version: str
+    goal_error_per_axis_m: float
     baselines: tuple[str, ...]
 
     def run_ids(self) -> tuple[str, ...]:
@@ -47,6 +48,7 @@ def load_training_protocol(path: str | Path | None = None) -> TrainingProtocol:
         slider_held_fixed=bool(payload["slider_held_fixed"]),
         robot=str(payload["robot"]),
         step_version=str(payload["step_version"]),
+        goal_error_per_axis_m=float(payload["goal_error_per_axis_m"]),
         baselines=tuple(payload["baselines"]),
     )
 
@@ -59,6 +61,22 @@ def assert_training_robot(name: str) -> None:
         raise RuntimeError(
             f"Training uses the robot {name!r} ({wanted}), and this process loads {loaded or 'the default robot'}. "
             "Set the variables robot_environment() gives before the simulator starts."
+        )
+
+
+def assert_training_task(cfg) -> None:
+    """Refuse to train toward a target out of reach, or a policy that is told where its target really is."""
+    if getattr(cfg, "training_split", "") != "train":
+        raise RuntimeError(
+            "Training needs the scene with real targets within reach. Call "
+            'enable_training_scene(cfg, "train") from sim/training_scene.py.'
+        )
+    told_error_m = getattr(cfg, "goal_error_per_axis_m", 0.0)
+    wanted = load_training_protocol().goal_error_per_axis_m
+    if float(told_error_m) != wanted or wanted <= 0.0:
+        raise RuntimeError(
+            f"Training tells the policy a target that is {wanted} m off per axis, and this environment is set to "
+            f"{told_error_m}. Set goal_error_per_axis_m in its configuration."
         )
 
 

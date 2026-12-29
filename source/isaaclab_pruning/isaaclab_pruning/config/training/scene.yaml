@@ -1,0 +1,18 @@
+# Written by tools/choose_training_targets.py, which says how. Names only, no geometry.
+tree: lpy_envy_00000
+tree_sha256: cad4815fef471db12bfdb0d3aa5a05b710a0551814717486f08f53e30fd68743
+tree_position_m: [0.5, 0.4, 0.0]
+base_position_m: [0.0, 0.0, 0.7]
+start_joints_rad: {shoulder_pan: -0.7, shoulder_lift: -0.65, elbow: 1.2, wrist_1: -0.55, wrist_2: -0.7, wrist_3: 0.0}
+train:
+  spur_7: ['(0, 0, 95)', '(0, 0, 127)']
+  spur_11: ['(0, 0, 150)', '(0, 0, 174)']
+  spur_16: ['(0, 0, 240)']
+  spur_66: ['(0, 2, 254)']
+  spur_67: ['(0, 2, 179)']
+  spur_99: ['(0, 3, 46)', '(0, 3, 102)', '(0, 3, 158)']
+  spur_127: ['(0, 4, 114)']
+  spur_173: ['(0, 5, 225)']
+held_out:
+  spur_47: ['(0, 2, 20)', '(0, 2, 91)']
+  spur_115: ['(0, 4, 31)']

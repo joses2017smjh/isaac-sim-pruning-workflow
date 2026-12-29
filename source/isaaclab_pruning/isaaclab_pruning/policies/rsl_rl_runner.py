@@ -40,6 +40,8 @@ SCRIPTED_APPROACH_SPEED_M_S = 0.04
 OBSERVATION_GROUP = "policy"
 #: The group a step version adds when it keeps something between steps: ``HeldSteps``'s target, seen from the tool.
 STEP_TARGET_GROUP = "step_target"
+#: What the environment gives for the critic only: the true target, seen from the told one (task/goal.py).
+PRIVILEGED_GROUP = "privileged"
 #: ``hold_check`` is inside its bounds when no copy's tool moved or turned further than this from its start.
 #: Chosen before the first simulator run. They are loose on purpose: they are there to catch a wrong quaternion
 #: order or a command in the wrong frame, not to grade how well a zero step holds.
@@ -163,10 +165,11 @@ def _skrl_ppo():
     return yaml.safe_load(text)
 
 
-def ppo_config(save_interval=50, groups=(OBSERVATION_GROUP,)):
+def ppo_config(save_interval=50, groups=(OBSERVATION_GROUP,), critic_only=()):
     """The skrl PPO file as rsl_rl 5.0.x's ``OnPolicyRunner`` configuration dictionary.
 
-    ``groups`` are the observation groups the actor and the critic both read, one after the other.
+    ``groups`` are the observation groups the actor and the critic both read, one after the other. ``critic_only`` are
+    the critic's alone: what is known in training and not on a robot.
 
     Every setting in the file is either carried over, required to keep the value at which the two libraries do
     the same thing, or listed as not carried. A setting that is none of the three is refused, so a new line in
@@ -195,7 +198,7 @@ def ppo_config(save_interval=50, groups=(OBSERVATION_GROUP,)):
         "num_steps_per_env": int(agent["rollouts"]),
         "save_interval": int(save_interval),
         "check_for_nan": True,
-        "obs_groups": {"actor": list(groups), "critic": list(groups)},
+        "obs_groups": {"actor": list(groups), "critic": [*groups, *critic_only]},
         "algorithm": {
             "class_name": "PPO",
             "num_learning_epochs": int(agent["learning_epochs"]),
@@ -369,6 +372,12 @@ class PruningVecEnv:
         """The groups the actor and the critic read with the step version in use."""
         return (OBSERVATION_GROUP, STEP_TARGET_GROUP) if hasattr(self.actions, "observation") else (OBSERVATION_GROUP,)
 
+    @property
+    def critic_only_groups(self):
+        """What the environment gives beside that, for the critic only."""
+        told = float(getattr(self.cfg, "goal_error_per_axis_m", 0.0))
+        return (PRIVILEGED_GROUP,) if told > 0.0 else ()
+
     def _with_step_target(self, observations):
         if STEP_TARGET_GROUP not in self.observation_groups:
             return observations
@@ -407,10 +416,11 @@ def build_runner(env, log_dir=None):
 
     With no ``log_dir`` it writes nothing and saves nothing.
     """
-    from isaaclab_pruning.policies.protocol import assert_training_robot, load_training_protocol
+    from isaaclab_pruning.policies.protocol import assert_training_robot, assert_training_task, load_training_protocol
 
     protocol = load_training_protocol()
     assert_training_robot(protocol.robot)
+    assert_training_task(env.cfg)
     actions = STEP_VERSIONS[protocol.step_version](control_dt_s=float(env.step_dt))
     return build_runner_on(PruningVecEnv(env, actions=actions), log_dir=log_dir)
 
@@ -419,7 +429,7 @@ def build_runner_on(vector_env, log_dir=None):
     """The same on a ``PruningVecEnv`` that already exists, for a caller that steps it before the runner does."""
     from rsl_rl.runners import OnPolicyRunner
 
-    config = ppo_config(groups=vector_env.observation_groups)
+    config = ppo_config(groups=vector_env.observation_groups, critic_only=vector_env.critic_only_groups)
     return OnPolicyRunner(vector_env, config, log_dir=log_dir, device=str(vector_env.device))
 
 

@@ -46,9 +46,10 @@ def make_pruning_env_cls():  # noqa: C901 - class is built lazily behind the Isa
     from isaaclab.sim.utils import find_first_matching_prim, resolve_prim_pose, resolve_prim_scale
 
     from isaaclab_pruning.geometry.cut_point import CutPoint
-    from isaaclab_pruning.geometry.cutter import cutter_boxes_from_spec
+    from isaaclab_pruning.geometry.cutter import cutter_boxes_from_spec, quaternion_wxyz_to_matrix
     from isaaclab_pruning.geometry.wood import nearby_wood_in_failure_zone
     from isaaclab_pruning.policies.observations import ObservationVariant, build_observation, proprioception
+    from isaaclab_pruning.policies.rsl_rl_runner import PRIVILEGED_GROUP
     from isaaclab_pruning.robot import (
         compose_physics_body_to_control_tool_pose,
         load_ur5e_pruner_spec,
@@ -75,6 +76,9 @@ def make_pruning_env_cls():  # noqa: C901 - class is built lazily behind the Isa
         quaternion_wxyz_to_xyzw,
     )
     from isaaclab_pruning.sim.tof_smoke_geometry import TOF_SMOKE_TARGET
+    from isaaclab_pruning.sim.training_scene import TargetTable, load_training_scene
+    from isaaclab_pruning.task.cut_ready import CutReady
+    from isaaclab_pruning.task.goal import EpisodeGoal
     from isaaclab_pruning.task.loop import episode_start_target
     from isaaclab_pruning.task.reward import dense_pruning_reward
     from isaaclab_pruning.task.success import evaluate_cut_success
@@ -103,12 +107,16 @@ def make_pruning_env_cls():  # noqa: C901 - class is built lazily behind the Isa
 
         def _spawn_task_geometry(self):
             """Spawn tree geometry; render demonstrations may supply a bounded scene."""
-            tree_usd = repository_root() / "artifacts/trees/lpy_envy_00000.usda"
+            tree_usd, place = repository_root() / "artifacts/trees/lpy_envy_00000.usda", (0.0, 1.0, 0.0)
+            if self.cfg.training_split:
+                scene = load_training_scene()
+                tree_usd, place = scene.tree_file, scene.tree_position_m
+                self.target_table = TargetTable(scene, self.cfg.training_split, self.device)  # raises without the tree
             if tree_usd.is_file():
                 spawn_from_usd(
                     prim_path="/World/envs/env_0/Tree",
                     cfg=UsdFileCfg(usd_path=str(tree_usd.resolve())),
-                    translation=(0.0, 1.0, 0.0),
+                    translation=place,
                 )
 
         def _setup_robot_and_sensors(self):
@@ -168,7 +176,11 @@ def make_pruning_env_cls():  # noqa: C901 - class is built lazily behind the Isa
                 joint_names=[joint.name for joint in self.spec.arm_joints],
                 body_names=[self.spec.physics_eef_body],
             )
+            if self.cfg.training_split:
+                self.target_index = self.target_table.draw(self.num_envs)
+                self.cut_ready = CutReady(self.num_envs, self.cfg.sim.dt * self.cfg.decimation, self.device)
             self._ensure_target()
+            self.goal = EpisodeGoal(self.num_envs, self.cfg.goal_error_per_axis_m, self.device)
             self._initialize_observation_buffers()
             self.ik_controller = DifferentialIKController(
                 cfg=DifferentialIKControllerCfg(
@@ -301,6 +313,14 @@ def make_pruning_env_cls():  # noqa: C901 - class is built lazily behind the Isa
 
         def _compute_cut_success(self):
             eef_pose = self._control_tool_pose_w()
+            if self.cfg.training_split:
+                return self.cut_ready.update(
+                    eef_pose[:, :3],
+                    quaternion_wxyz_to_matrix(eef_pose[:, 3:7])[:, :, 0],
+                    self.target.position_w,
+                    self.target.axis_w,
+                    self._arm_collision(),
+                )
             mouth, failure = cutter_boxes_from_spec(
                 eef_pose_w=eef_pose,
                 mouth_half_extents=self.spec.mouth_half_extents_m,
@@ -517,7 +537,9 @@ def make_pruning_env_cls():  # noqa: C901 - class is built lazily behind the Isa
 
         def _proprio(self) -> torch.Tensor:
             joints = self.robot_entity_cfg.joint_ids
-            eef = self._control_tool_pose_w()
+            # From the copy's own origin, as the goal is: a place in the world would tell which copy this is.
+            eef = self._control_tool_pose_w().clone()
+            eef[:, :3] -= self.scene.env_origins
             return proprioception(
                 as_torch(self.robot.data.joint_pos)[:, joints],
                 as_torch(self.robot.data.joint_vel)[:, joints],
@@ -528,7 +550,7 @@ def make_pruning_env_cls():  # noqa: C901 - class is built lazily behind the Isa
             self._refresh_live_tof()
             return build_observation(
                 variant,
-                goal_w=self.target.position_w,
+                goal_w=self.goal.told(self.target.position_w, self.scene.env_origins),
                 proprio=self._proprio(),
                 flow_hw2=self._require_buffer("flow"),
                 tof0=self._require_buffer("tof0"),
@@ -542,9 +564,15 @@ def make_pruning_env_cls():  # noqa: C901 - class is built lazily behind the Isa
             )
 
         def _get_observations(self) -> dict:
-            return {"policy": self.observation_for_variant(self.variant)}
+            observations = {"policy": self.observation_for_variant(self.variant)}
+            if self.goal.error_per_axis_m > 0.0:
+                observations[PRIVILEGED_GROUP] = self.goal.hidden()
+            return observations
 
         def _ensure_target(self) -> None:
+            if self.cfg.training_split:
+                self.target = self.target_table.targets(self.target_index, self.scene.env_origins)
+                return
             cut = CutPoint(
                 record_id="smoke",
                 part_name="spur_smoke",
@@ -555,6 +583,8 @@ def make_pruning_env_cls():  # noqa: C901 - class is built lazily behind the Isa
                 neighbor_count=0,
             )
             self.target = episode_start_target(cut, batch=self.num_envs, device=self.device)
+            # The same place in every copy's own frame. Without this all copies would reach for one place in the world.
+            self.target.position_w += self.scene.env_origins
 
         def _reset_idx(self, env_ids: Sequence[int] | None):
             if env_ids is None:
@@ -566,7 +596,11 @@ def make_pruning_env_cls():  # noqa: C901 - class is built lazily behind the Isa
                 as_torch(self.robot.data.default_joint_vel)[ids],
                 env_ids=ids,
             )
+            if self.cfg.training_split:
+                self.target_index[ids] = self.target_table.draw(len(ids))
+                self.cut_ready.restart(ids)
             self._ensure_target()
+            self.goal.redraw(ids)
             self._reset_tof_buffers(ids)
             self._cut_cache = None
 

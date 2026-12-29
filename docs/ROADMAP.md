@@ -261,6 +261,12 @@ Hard gate: do not report a learned policy without scripted and oracle baselines.
       **Repeated on the corrected arm, December 28:** three of five recorded
       layouts ended as before. On one the tracker now loses the spur just before
       the cut ([result](EVAL_PROTOCOL_ARM_REPEATS_2026-12-28.md#result--december-28-2026)).
+      **Found and fixed the same day:** the environment's only target was out
+      of the arm's reach, all copies shared it, and what it called a success was
+      not a cut. It now has real spurs within reach, the cut rule of the recorded
+      runs, and a policy that is told a map point instead of the truth
+      ([measurement](MEASUREMENT_TRAINING_ENV_2026-12-28.md)). Still open: a
+      registered environment id, and any training.
 - [ ] Evaluate a native Lab 3 port before adding further compatibility shims.
       The current pinned-stack smoke passes with the existing surface shims;
       it is not evidence of compatibility with arbitrary future Lab releases.
