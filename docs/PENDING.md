@@ -21,10 +21,10 @@ and results in the [roadmap](ROADMAP.md).
   start from a map that is 2 cm off. **Open:** a closed-loop protocol (roll of the jaw without the true axis, camera placed
   from the map), then a GPU budget. Training a network for this is not proposed: the bar is 93.5%.
 - **Done, by geometry: [where the arm should start](EVAL_PROTOCOL_START_VIEW_2026-12-28.md#result--december-28-2026).**
-  A start chosen from the map is good in 76% of draws, from the fixed pose in 33%. **Registered on December
-  29:** [the same in the simulator](EVAL_PROTOCOL_START_PREVIEW_2026-12-29.md), 653 starts on a CPU and one approved
-  preview job of 30 GPU-minutes. The CPU part held: 196 of 197 chosen starts are accepted, and 85% of the spurs can be
-  started, against 45% from home.
+  A start chosen from the map is good in 76% of draws, from the fixed pose in 33%. **December 29, in the simulator:**
+  [all eight statements held](EVAL_PROTOCOL_START_PREVIEW_2026-12-29.md#result-of-part-b). 196 of 197 chosen starts are
+  accepted, 85% of the spurs can be started against 45% from home, and 45 of 49 first pictures find the right shoot.
+  **Open:** an approach planned from such a start, and then a recorded run, which needs a protocol and a GPU budget.
 - **Found: the drawn jaws went through other wood in 10 of 104 cuts**, all on tree0 8235 and 8175
   ([measurement](MEASUREMENT_JAW_CLEARANCE_2026-12-28.md)). On 8175 the jaw reading takes the other shoot for the spur.
   Since December 29 a batch is refused if the planned cut leaves the jaws less than 15 mm to other wood. **Open:** jaws
@@ -36,11 +36,11 @@ and results in the [roadmap](ROADMAP.md).
 - **Done, on recordings: [images that arrive late](EVAL_PROTOCOL_LATE_IMAGES_2026-12-28.md).** A stalled camera is
   noticed by nothing. The rule against it exists and is off. Its live test is not proposed, by the protocol's own line.
 - **Done, on recordings: [a camera that is not perfect](EVAL_PROTOCOL_SENSOR_ERRORS_2026-12-28.md).** Missing depth is
-  what ends runs. **Open:** a tracker that reads the depth from the wood around its pixel; why the appearance check
-  refuses right after a gap; the live part, which needs a GPU budget.
+  what ends runs. **Open:** the live part, which needs a GPU budget. The appearance check refused right after a gap because
+  of a mistake in the study's bridge, now corrected.
   On December 29 a tracker that [reads the depth beside its pixel](EVAL_PROTOCOL_DEPTH_AROUND_2026-12-29.md) followed 9.4 of 12
   held-back spurs with 2% of the wood missing, against 4.7. It kept 87.6% of what clean images allow, and the rule asked for
-  90%, so it stays a study.
+  90%, so it stays a study. **Open:** a circle that grows as the camera comes closer, on spurs nobody has looked at.
 - **Done, geometry and replay: [closing on the middle of the jaws](EVAL_PROTOCOL_CLOSING_POINT_2026-12-28.md).** Mixed.
   Off by default, and no live run is proposed.
 - **Done: [a trained branch network](EVAL_PROTOCOL_BRANCH_NETWORK_2026-12-28.md) on the wrist images**, and as a

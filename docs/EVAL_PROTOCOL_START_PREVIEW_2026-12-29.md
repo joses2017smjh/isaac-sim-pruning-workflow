@@ -124,3 +124,28 @@ Jobs `22572066`, `22572240` and `22572332`, no GPU, [every start](evidence/chose
 A start is set, not driven to. So A2 says that the arm stays where it is put, and nothing about how it gets there.
 
 A1 and A2 hold, so Part B is submitted.
+
+## Result of Part B
+
+One job, `22572385` at `ac15667`, on an A40. It used 27 of its 30 minutes and stopped by itself when no further spur fitted. Both
+smoke spurs were where the list said. Then **49** of the 58 spurs were started, each of another shoot, and
+[all are judged](evidence/chosen_starts_pictures_2026-12-29.json). The simulator can start 4 of them from home.
+
+| | Statement | Measured | |
+|---|---|---|---|
+| B1 | A picture for at least 95% | 49 of 49 | holds |
+| B2 | A good seed for at least 80% | **45 of 49**, 92% [84, 98] | holds |
+| B3 | On wrong wood in at most 15% | 2 of 49, 4% | holds |
+| B4 | Good or not good as the model said for at least 85% | 49 of 49 | holds |
+| B5 | The depth picture is the modelled one, within 2 mm in the median, for at least 95% | 48 of 49, the last one 3.1 mm | holds |
+
+- The recorder's own start-up check decided as Part A did for all 49.
+- Of the four that are not good, two seeds are on other wood: one on a branch, one on another shoot. For the other two the
+  geometry found wood too thick for the jaw and refused.
+
+**What it means.** A map that is off by 12 mm on each axis is enough to choose a start that the simulator accepts and from
+which the first picture shows the right wood. For 45 of these 49 spurs there was no start at all before.
+
+**What it does not mean.** That B4 is perfect is no second success. Rendered depth is exact, so it had to agree if the arm and
+the camera are where the study had them. That is what Part B tested. A recorded run from such a start is allowed by the
+line above, but no approach from there is planned yet.

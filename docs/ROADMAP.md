@@ -628,7 +628,10 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       spurs cannot be started. A start chosen from the map works in 76% of draws
       against 33% on 257 spurs without a recorded run
       ([result](EVAL_PROTOCOL_START_VIEW_2026-12-28.md#result--december-28-2026)).
-      No simulator run has started from one yet.
+      **December 29, in the simulator:** it accepts 196 of 197 such starts, and
+      45 of 49 first pictures find the right shoot
+      ([result](EVAL_PROTOCOL_START_PREVIEW_2026-12-29.md#result-of-part-b)).
+      No run has gone on from one yet.
 - [x] A jerk term in the reward, on a toy (registered and run December 16):
       a small policy on a fast cut-approach task with exact positions, cloned
       from a scripted demonstrator and fine-tuned with a group-relative update
