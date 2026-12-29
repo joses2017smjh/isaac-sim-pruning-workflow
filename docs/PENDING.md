@@ -24,6 +24,8 @@ and results in the [roadmap](ROADMAP.md).
 - **Found: the drawn jaws went through other wood in 10 of 104 cuts**, all on tree0 8235 and 8175
   ([measurement](MEASUREMENT_JAW_CLEARANCE_2026-12-28.md)). **Open:** the planner should refuse a pose the jaws do not
   fit; jaws that collide need a GPU budget.
+- **Done, on pictures: [a vision-language model asked to point](EVAL_PROTOCOL_VLM_POINTING_2026-12-28.md#result--december-28-2026).**
+  It finds wood but not reliably the shoot that was meant, and a simple rule is better. No live run is proposed.
 - **Found: a bent piece is recorded as too thick** ([addendum](AUDIT_SPUR_PIECES_2026-12-28.md#added-later-the-same-evening-a-bent-piece-is-recorded-as-too-thick)).
   21 of 88 recorded targets. **Open:** whether to correct the export, which needs a protocol.
 - **Done, on recordings: [images that arrive late](EVAL_PROTOCOL_LATE_IMAGES_2026-12-28.md).** A stalled camera is

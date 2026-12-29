@@ -639,6 +639,11 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       and action rate tied on success (J4 refuted). Borrows the shape of the
       SmoothVLA experiment only.
       [Protocol and result](EVAL_PROTOCOL_JERK_REWARD_2026-12-16.md#result--december-16-2026).
+- [x] Whether an open vision-language model can point at the shoot a sentence
+      asks for (registered and run December 28, CPU): three of six statements
+      failed. It sees the wood, but a rule without a model picks the right shoot
+      more often, so no live run is proposed
+      ([result](EVAL_PROTOCOL_VLM_POINTING_2026-12-28.md#result--december-28-2026)).
 - [x] Jerk measured before the command limit, on the same toy (registered and
       run December 16, CPU only, seeds 201–205). Its command sat at the limit
       on 39% of cycles: below sparse fine-tuning (50%), far below the term

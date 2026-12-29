@@ -1,0 +1,3687 @@
+{
+ "schema_version": 1,
+ "kind": "vlm_pointing",
+ "group": "unseen",
+ "questions": {
+  "middle": "This is a close-up of a leafless fruit tree. Point to the thin side shoot that is closest to the middle of the picture. Point on the wood itself. Answer only with JSON: [{\"point_2d\": [x, y], \"label\": \"wood\"}]",
+  "left": "This is a close-up of a leafless fruit tree. Point to the thin side shoot that is furthest to the left in the picture. Point on the wood itself. Answer only with JSON: [{\"point_2d\": [x, y], \"label\": \"wood\"}]",
+  "thick": "This is a close-up of a leafless fruit tree. Point to the thickest piece of wood in the picture, the trunk or a main branch. Point on the wood itself. Answer only with JSON: [{\"point_2d\": [x, y], \"label\": \"wood\"}]"
+ },
+ "summary": {
+  "middle": {
+   "answered": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "wood": [
+    0.956,
+    0.897,
+    1.0
+   ],
+   "right": [
+    0.441,
+    0.319,
+    0.557
+   ],
+   "thin": [
+    0.691,
+    0.574,
+    0.797
+   ],
+   "still_right": [
+    0.647,
+    0.526,
+    0.767
+   ],
+   "rule_right": [
+    0.647,
+    0.526,
+    0.767
+   ],
+   "chance_right": [
+    0.124,
+    0.094,
+    0.153
+   ]
+  },
+  "left": {
+   "answered": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "wood": [
+    0.897,
+    0.803,
+    0.971
+   ],
+   "right": [
+    0.426,
+    0.289,
+    0.561
+   ],
+   "thin": [
+    0.559,
+    0.439,
+    0.672
+   ],
+   "still_right": [
+    0.132,
+    0.046,
+    0.235
+   ],
+   "rule_right": [
+    0.471,
+    0.351,
+    0.592
+   ],
+   "chance_right": [
+    0.079,
+    0.052,
+    0.111
+   ]
+  },
+  "thick": {
+   "answered": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "wood": [
+    0.912,
+    0.836,
+    0.972
+   ],
+   "right": [
+    0.794,
+    0.697,
+    0.881
+   ],
+   "thin": [
+    0.162,
+    0.079,
+    0.25
+   ],
+   "still_right": [
+    0.353,
+    0.233,
+    0.474
+   ],
+   "rule_right": [
+    0.353,
+    0.233,
+    0.474
+   ],
+   "chance_right": [
+    0.625,
+    0.578,
+    0.671
+   ]
+  },
+  "thin_when_asked_minus_when_not": [
+   0.463,
+   0.348,
+   0.575
+  ],
+  "ahead_of_not_reading": [
+   0.176,
+   0.095,
+   0.256
+  ],
+  "ahead_of_the_rule": [
+   -0.125,
+   -0.242,
+   -0.015
+  ],
+  "statements": {
+   "V1 on wood": true,
+   "V2 closest to the middle": false,
+   "V3 furthest to the left": false,
+   "V4 tells thin from thick": true,
+   "V5 ahead of not reading": true,
+   "V6 ahead of a rule without a model": false
+  },
+  "on_wood_all_questions": 0.922
+ },
+ "pictures": 68,
+ "left_out": [],
+ "rows": [
+  {
+   "run": "preview-sweep-20261227/previews/run_07_source_tree0_v5978_baseline_ground",
+   "shoot": "tree0_5798",
+   "shoots": 20,
+   "thin_share": 0.445,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      195.4,
+      251.5
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.0933
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      165.6,
+      89.0
+     ],
+     "still_right": false,
+     "rule_right": true,
+     "chance_right": 0.0438
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      240.0,
+      101.4
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.5549
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [407, 786], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [345, 278], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [500, 317], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_46_source_tree0_v19265_baseline_ground",
+   "shoot": "tree0_19205",
+   "shoots": 16,
+   "thin_share": 0.309,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      172.3,
+      302.4
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.0861
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      5.3,
+      98.6
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0386
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      360.0,
+      110.7
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.6915
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n    {\"point_2d\": [359, 945], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n    {\"point_2d\": [11, 308], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n    {\"point_2d\": [750, 346], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-3-20261227/previews/run_03_source_tree1_v27778_baseline_ground",
+   "shoot": "tree1_27718",
+   "shoots": 3,
+   "thin_share": 0.247,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      314.4,
+      161.6
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.1748
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      82.1,
+      226.2
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0186
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      189.1,
+      226.2
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.7531
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [655, 505], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [171, 707], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [394, 707], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-3-20261227/previews/run_29_source_tree1_v27658_baseline_ground",
+   "shoot": "tree1_27481",
+   "shoots": 3,
+   "thin_share": 0.26,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      209.8,
+      226.2
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.0711
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      5.8,
+      91.5
+     ],
+     "still_right": true,
+     "rule_right": false,
+     "chance_right": 0.0711
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      324.0,
+      248.3
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.7402
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [437, 707], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [12, 286], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [675, 776], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_09_source_tree0_v12974_baseline_ground",
+   "shoot": "tree0_12680",
+   "shoots": 14,
+   "thin_share": 0.34,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      229.4,
+      184.3
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.0991
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      8.2,
+      248.3
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0295
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      181.0,
+      161.6
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.6603
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [478, 576], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [17, 776], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [377, 505], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_48_source_tree0_v18908_baseline_ground",
+   "shoot": "tree0_18729",
+   "shoots": 15,
+   "thin_share": 0.276,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      234.2,
+      274.2
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0919
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      99.8,
+      296.3
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0254
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      262.6,
+      89.0
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.7244
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [488, 857], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [208, 926], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [547, 278], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-3-20261227/previews/run_06_source_tree0_v21506_baseline_ground",
+   "shoot": "tree0_21446",
+   "shoots": 7,
+   "thin_share": 0.729,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      240.0,
+      264.3
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.0249
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      223.7,
+      258.2
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0035
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      377.3,
+      178.2
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.2708
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [500, 826], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [466, 807], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [786, 557], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-3-20261227/previews/run_31_source_tree1_v22474_baseline_ground",
+   "shoot": "tree1_21708",
+   "shoots": 15,
+   "thin_share": 0.602,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      195.4,
+      210.6
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0592
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      119.0,
+      108.8
+     ],
+     "still_right": false,
+     "rule_right": true,
+     "chance_right": 0.0383
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      206.4,
+      184.3
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.398
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n    {\"point_2d\": [407, 658], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n    {\"point_2d\": [248, 340], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n    {\"point_2d\": [430, 576], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_11_source_tree0_v10956_baseline_ground",
+   "shoot": "tree0_10896",
+   "shoots": 11,
+   "thin_share": 0.134,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      240.0,
+      279.7
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.0406
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      156.0,
+      58.9
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0084
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      133.4,
+      274.2
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.8655
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [500, 874], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [325, 184], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [278, 857], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_50_source_tree0_v14105_baseline_ground",
+   "shoot": "tree0_13986",
+   "shoots": 4,
+   "thin_share": 0.128,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      276.0,
+      184.3
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0031
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      156.0,
+      130.6
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0068
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      219.8,
+      230.7
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.8718
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [575, 576], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [325, 408], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [458, 721], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-3-20261227/previews/run_07_source_tree1_v26905_baseline_ground",
+   "shoot": "tree1_26785",
+   "shoots": 6,
+   "thin_share": 0.219,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      247.2,
+      233.3
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.0818
+    },
+    "left": {
+     "answered": true,
+     "wood": false,
+     "right": false,
+     "thin": false,
+     "spot": [
+      243.4,
+      248.3
+     ],
+     "still_right": true,
+     "rule_right": false,
+     "chance_right": 0.0818
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      291.4,
+      161.6
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.781
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [515, 729], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [507, 776], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [607, 505], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-3-20261227/previews/run_32_source_tree0_v6454_baseline_ground",
+   "shoot": "tree0_6276",
+   "shoots": 16,
+   "thin_share": 0.353,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      213.1,
+      234.2
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.0449
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      74.4,
+      274.2
+     ],
+     "still_right": false,
+     "rule_right": true,
+     "chance_right": 0.0047
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      373.4,
+      161.6
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.6473
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [444, 732], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [155, 857], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [778, 505], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_13_source_tree0_v19796_baseline_ground",
+   "shoot": "tree0_19676",
+   "shoots": 13,
+   "thin_share": 0.502,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      156.0,
+      110.7
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.153
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      4.8,
+      175.4
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.2089
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      161.8,
+      204.2
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.4983
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n    {\"point_2d\": [325, 346], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n    {\"point_2d\": [10, 548], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n    {\"point_2d\": [337, 638], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_52_source_tree0_v22100_baseline_ground",
+   "shoot": "tree0_21922",
+   "shoots": 4,
+   "thin_share": 0.469,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      166.6,
+      16.6
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.2294
+    },
+    "left": {
+     "answered": true,
+     "wood": false,
+     "right": false,
+     "thin": false,
+     "spot": [
+      123.8,
+      127.4
+     ],
+     "still_right": false,
+     "rule_right": true,
+     "chance_right": 0.0234
+    },
+    "thick": {
+     "answered": true,
+     "wood": false,
+     "right": false,
+     "thin": false,
+     "spot": [
+      161.8,
+      199.7
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.5307
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n    {\"point_2d\": [347, 52], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n    {\"point_2d\": [258, 398], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n    {\"point_2d\": [337, 624], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-3-20261227/previews/run_08_source_tree0_v11906_baseline_ground",
+   "shoot": "tree0_11370",
+   "shoots": 16,
+   "thin_share": 0.227,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      213.1,
+      178.2
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0058
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      95.0,
+      28.2
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0092
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      75.8,
+      161.6
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.7729
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [444, 557], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [198, 88], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [158, 505], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-3-20261227/previews/run_33_source_tree1_v22004_baseline_ground",
+   "shoot": "tree1_21826",
+   "shoots": 14,
+   "thin_share": 0.401,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      204.0,
+      161.6
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0835
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      191.0,
+      161.6
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0413
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      240.0,
+      155.5
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.5994
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [425, 505], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [398, 505], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [500, 486], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_18_source_tree1_v26845_baseline_ground",
+   "shoot": "tree1_26785",
+   "shoots": 7,
+   "thin_share": 0.265,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      242.4,
+      184.3
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.0905
+    },
+    "left": {
+     "answered": true,
+     "wood": false,
+     "right": false,
+     "thin": false,
+     "spot": [
+      168.5,
+      50.6
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.0905
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      300.0,
+      97.9
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.7353
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [505, 576], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [351, 158], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [625, 306], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_53_source_tree1_v19740_baseline_ground",
+   "shoot": "tree1_19564",
+   "shoots": 15,
+   "thin_share": 0.139,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      209.8,
+      86.4
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0113
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      144.0,
+      251.5
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0014
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      82.1,
+      184.3
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.861
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [437, 270], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [300, 786], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [171, 576], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-3-20261227/previews/run_09_source_tree1_v28495_baseline_ground",
+   "shoot": "tree1_27718",
+   "shoots": 4,
+   "thin_share": 0.256,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      281.8,
+      146.2
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.1814
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      75.8,
+      230.7
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0171
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      75.8,
+      226.2
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.7436
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [587, 457], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [158, 721], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [158, 707], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-3-20261227/previews/run_34_source_tree0_v5858_baseline_ground",
+   "shoot": "tree0_5798",
+   "shoots": 22,
+   "thin_share": 0.299,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      239.0,
+      193.3
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.1521
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      82.1,
+      16.6
+     ],
+     "still_right": false,
+     "rule_right": true,
+     "chance_right": 0.019
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      324.0,
+      108.2
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.7007
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [498, 604], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [171, 52], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [675, 338], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_19_source_tree0_v15599_baseline_ground",
+   "shoot": "tree0_15539",
+   "shoots": 9,
+   "thin_share": 0.429,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      181.0,
+      153.0
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.0129
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      138.2,
+      3.2
+     ],
+     "still_right": false,
+     "rule_right": true,
+     "chance_right": 0.0651
+    },
+    "thick": {
+     "answered": true,
+     "wood": false,
+     "right": false,
+     "thin": false,
+     "spot": [
+      144.0,
+      224.0
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.5711
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n    {\"point_2d\": [377, 478], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [288, 10], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n    {\"point_2d\": [300, 700], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_54_source_tree0_v24231_baseline_ground",
+   "shoot": "tree0_24053",
+   "shoots": 8,
+   "thin_share": 0.384,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      211.2,
+      57.0
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.1915
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      122.4,
+      280.6
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0104
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      157.4,
+      153.0
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.6157
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n    {\"point_2d\": [440, 178], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n    {\"point_2d\": [255, 877], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n    {\"point_2d\": [328, 478], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-3-20261227/previews/run_11_source_tree1_v18442_baseline_ground",
+   "shoot": "tree1_18263",
+   "shoots": 6,
+   "thin_share": 0.33,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      309.6,
+      140.8
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.0142
+    },
+    "left": {
+     "answered": true,
+     "wood": false,
+     "right": false,
+     "thin": false,
+     "spot": [
+      168.5,
+      56.3
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.1802
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      342.7,
+      55.7
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.6701
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [645, 440], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [351, 176], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [714, 174], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-3-20261227/previews/run_36_source_tree0_v27551_baseline_ground",
+   "shoot": "tree0_27373",
+   "shoots": 6,
+   "thin_share": 0.465,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      156.0,
+      199.7
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.1723
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      8.6,
+      236.2
+     ],
+     "still_right": false,
+     "rule_right": true,
+     "chance_right": 0.0172
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      75.8,
+      255.0
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.5351
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n    {\"point_2d\": [325, 624], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n    {\"point_2d\": [18, 738], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n    {\"point_2d\": [158, 797], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_22_source_tree1_v28317_baseline_ground",
+   "shoot": "tree1_27718",
+   "shoots": 7,
+   "thin_share": 0.371,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      229.4,
+      300.2
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.2081
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      8.2,
+      279.7
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0612
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      18.7,
+      258.2
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.6287
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [478, 938], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [17, 874], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [39, 807], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_55_source_tree1_v30875_baseline_ground",
+   "shoot": "tree1_30815",
+   "shoots": 15,
+   "thin_share": 0.399,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      240.0,
+      193.3
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.1335
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      165.6,
+      246.4
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0296
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      195.4,
+      114.2
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.6009
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n    {\"point_2d\": [500, 604], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n    {\"point_2d\": [345, 770], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n    {\"point_2d\": [407, 357], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-3-20261227/previews/run_13_source_tree1_v17963_baseline_ground",
+   "shoot": "tree1_17783",
+   "shoots": 13,
+   "thin_share": 0.334,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      207.8,
+      184.3
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0137
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      171.4,
+      274.2
+     ],
+     "still_right": false,
+     "rule_right": true,
+     "chance_right": 0.0273
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      324.0,
+      168.3
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.6665
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [433, 576], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [357, 857], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [675, 526], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-3-20261227/previews/run_38_source_tree0_v5918_baseline_ground",
+   "shoot": "tree0_5798",
+   "shoots": 22,
+   "thin_share": 0.346,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      226.6,
+      216.3
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.1566
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      74.4,
+      231.7
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0407
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      209.8,
+      143.0
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.6535
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [472, 676], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [155, 724], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [437, 447], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_23_source_tree0_v6098_baseline_ground",
+   "shoot": "tree0_6038",
+   "shoots": 12,
+   "thin_share": 0.743,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      264.0,
+      193.3
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.068
+    },
+    "left": {
+     "answered": true,
+     "wood": false,
+     "right": false,
+     "thin": false,
+     "spot": [
+      181.0,
+      216.3
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0299
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      291.4,
+      55.7
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.2566
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [550, 604], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [377, 676], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [607, 174], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_56_source_tree0_v7227_baseline_ground",
+   "shoot": "tree0_6753",
+   "shoots": 10,
+   "thin_share": 0.569,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      223.7,
+      223.0
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.3265
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      168.5,
+      243.2
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.2804
+    },
+    "thick": {
+     "answered": true,
+     "wood": false,
+     "right": false,
+     "thin": false,
+     "spot": [
+      60.0,
+      160.0
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.4309
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [466, 697], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [351, 760], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [125, 500], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-3-20261227/previews/run_14_source_tree0_v24703_baseline_ground",
+   "shoot": "tree0_24527",
+   "shoots": 5,
+   "thin_share": 0.211,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      201.1,
+      274.2
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.0695
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      112.3,
+      268.2
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0152
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      377.3,
+      248.3
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.7892
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [419, 857], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [234, 838], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [786, 776], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-3-20261227/previews/run_39_source_tree1_v32008_baseline_ground",
+   "shoot": "tree1_32008",
+   "shoots": 13,
+   "thin_share": 0.435,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      232.3,
+      264.3
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.2333
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      105.6,
+      287.0
+     ],
+     "still_right": false,
+     "rule_right": true,
+     "chance_right": 0.0745
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      373.4,
+      237.4
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.5654
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [484, 826], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [220, 897], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [778, 742], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261226/previews/run_10_source_tree0_v22337_baseline_ground",
+   "shoot": "tree0_22160",
+   "shoots": 3,
+   "thin_share": 0.615,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": false,
+     "right": false,
+     "thin": false,
+     "spot": [
+      260.6,
+      34.2
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.5193
+    },
+    "left": {
+     "answered": true,
+     "wood": false,
+     "right": false,
+     "thin": false,
+     "spot": [
+      94.6,
+      105.0
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.5193
+    },
+    "thick": {
+     "answered": true,
+     "wood": false,
+     "right": false,
+     "thin": false,
+     "spot": [
+      240.0,
+      160.0
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.3845
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n    {\"point_2d\": [543, 107], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n    {\"point_2d\": [197, 328], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n    {\"point_2d\": [500, 500], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_24_source_tree1_v22182_baseline_ground",
+   "shoot": "tree1_21826",
+   "shoots": 16,
+   "thin_share": 0.421,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      219.8,
+      167.7
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.0975
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      175.2,
+      86.4
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0157
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      276.0,
+      146.2
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.5788
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [458, 524], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [365, 270], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [575, 457], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_57_source_tree1_v32183_baseline_ground",
+   "shoot": "tree1_32008",
+   "shoots": 10,
+   "thin_share": 0.351,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      234.2,
+      184.3
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.0839
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      85.4,
+      206.4
+     ],
+     "still_right": false,
+     "rule_right": true,
+     "chance_right": 0.1542
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      253.4,
+      230.7
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.6489
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n    {\"point_2d\": [488, 576], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n    {\"point_2d\": [178, 645], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n    {\"point_2d\": [528, 721], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-3-20261227/previews/run_15_source_tree1_v27183_baseline_ground",
+   "shoot": "tree1_27024",
+   "shoots": 6,
+   "thin_share": 0.23,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      276.0,
+      209.3
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0687
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      168.5,
+      187.5
+     ],
+     "still_right": false,
+     "rule_right": true,
+     "chance_right": 0.0601
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      226.6,
+      114.2
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.7704
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [575, 654], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [351, 586], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [472, 357], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261226/previews/run_11_source_tree1_v22242_baseline_ground",
+   "shoot": "tree1_21826",
+   "shoots": 17,
+   "thin_share": 0.401,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      180.0,
+      171.5
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0958
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      175.2,
+      81.6
+     ],
+     "still_right": false,
+     "rule_right": true,
+     "chance_right": 0.0041
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      264.0,
+      155.5
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.599
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [375, 536], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [365, 255], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [550, 486], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_25_source_tree0_v21566_baseline_ground",
+   "shoot": "tree0_21446",
+   "shoots": 7,
+   "thin_share": 0.24,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      234.2,
+      161.6
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0233
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      4.8,
+      170.6
+     ],
+     "still_right": false,
+     "rule_right": true,
+     "chance_right": 0.0908
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      267.4,
+      153.0
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.76
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n    {\"point_2d\": [488, 505], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n    {\"point_2d\": [10, 533], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n    {\"point_2d\": [557, 478], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_58_source_tree0_v18373_baseline_ground",
+   "shoot": "tree0_18256",
+   "shoots": 14,
+   "thin_share": 0.339,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      161.8,
+      226.2
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.1534
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      7.7,
+      225.9
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.029
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      161.8,
+      209.3
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.6606
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [337, 707], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [16, 706], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [337, 654], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-3-20261227/previews/run_16_source_tree0_v17844_baseline_ground",
+   "shoot": "tree0_17784",
+   "shoots": 12,
+   "thin_share": 0.234,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      243.8,
+      75.8
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.0914
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      102.7,
+      81.6
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0225
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      61.0,
+      248.3
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.7655
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [508, 237], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [214, 255], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [127, 776], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261226/previews/run_15_source_tree1_v12284_baseline_ground",
+   "shoot": "tree1_12224",
+   "shoots": 9,
+   "thin_share": 0.394,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      180.0,
+      178.2
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.3258
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      99.8,
+      216.3
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.2861
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      127.7,
+      233.3
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.6063
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [375, 557], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [208, 676], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [266, 729], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_29_source_tree0_v20088_baseline_ground",
+   "shoot": "tree0_20028",
+   "shoots": 12,
+   "thin_share": 0.185,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      201.6,
+      223.0
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.0796
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      156.0,
+      33.3
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0097
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      133.4,
+      248.3
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.8148
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [420, 697], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [325, 104], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [278, 776], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_60_source_tree0_v6813_baseline_ground",
+   "shoot": "tree0_6753",
+   "shoots": 10,
+   "thin_share": 0.488,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      255.8,
+      274.2
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.1191
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      133.4,
+      33.3
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0441
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      207.8,
+      114.2
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.5121
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [533, 857], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [278, 104], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [433, 357], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-3-20261227/previews/run_18_source_tree0_v21148_baseline_ground",
+   "shoot": "tree0_20975",
+   "shoots": 6,
+   "thin_share": 0.902,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      202.6,
+      220.2
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.5708
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      105.6,
+      313.0
+     ],
+     "still_right": false,
+     "rule_right": true,
+     "chance_right": 0.2697
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      202.6,
+      220.2
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0976
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n    {\"point_2d\": [422, 688], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n    {\"point_2d\": [220, 978], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n    {\"point_2d\": [422, 688], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261226/previews/run_16_source_tree0_v17724_baseline_ground",
+   "shoot": "tree0_17548",
+   "shoots": 10,
+   "thin_share": 0.114,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      272.2,
+      86.4
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0292
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      51.4,
+      178.2
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0056
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      276.0,
+      146.2
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.8858
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [567, 270], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [107, 557], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [575, 457], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_33_source_tree0_v29792_baseline_ground",
+   "shoot": "tree0_29614",
+   "shoots": 2,
+   "thin_share": 0.164,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      200.2,
+      296.3
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0152
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      181.0,
+      242.2
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.149
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      171.4,
+      193.3
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.8358
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n    {\"point_2d\": [417, 926], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n    {\"point_2d\": [377, 757], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [357, 604], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_61_source_tree1_v27123_baseline_ground",
+   "shoot": "tree1_27024",
+   "shoots": 10,
+   "thin_share": 0.277,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      209.8,
+      240.0
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.07
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      123.8,
+      201.3
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0693
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      181.0,
+      146.2
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.7228
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [437, 750], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [258, 629], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [377, 457], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-3-20261227/previews/run_19_source_tree1_v32068_baseline_ground",
+   "shoot": "tree1_32008",
+   "shoots": 12,
+   "thin_share": 0.375,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      239.0,
+      214.7
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.2003
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      109.4,
+      248.3
+     ],
+     "still_right": false,
+     "rule_right": true,
+     "chance_right": 0.1541
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      291.4,
+      242.2
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.6253
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n    {\"point_2d\": [498, 671], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n    {\"point_2d\": [228, 776], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n    {\"point_2d\": [607, 757], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261226/previews/run_20_source_tree0_v19736_baseline_ground",
+   "shoot": "tree0_19676",
+   "shoots": 10,
+   "thin_share": 0.541,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      117.1,
+      105.3
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.2199
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      4.8,
+      110.7
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.4046
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      74.9,
+      49.9
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.4591
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n    {\"point_2d\": [244, 329], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n    {\"point_2d\": [10, 346], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n    {\"point_2d\": [156, 156], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_37_source_tree0_v6216_baseline_ground",
+   "shoot": "tree0_6038",
+   "shoots": 14,
+   "thin_share": 0.691,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      229.4,
+      230.7
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.0992
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      206.4,
+      214.7
+     ],
+     "still_right": false,
+     "rule_right": true,
+     "chance_right": 0.0781
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      287.5,
+      99.8
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.3089
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n    {\"point_2d\": [478, 721], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n    {\"point_2d\": [430, 671], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n    {\"point_2d\": [599, 312], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_63_source_tree1_v32654_baseline_ground",
+   "shoot": "tree1_31888",
+   "shoots": 13,
+   "thin_share": 0.503,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      247.2,
+      99.8
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.1805
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      133.4,
+      280.6
+     ],
+     "still_right": false,
+     "rule_right": true,
+     "chance_right": 0.1538
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      165.6,
+      161.6
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.4973
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n    {\"point_2d\": [515, 312], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n    {\"point_2d\": [278, 877], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n    {\"point_2d\": [345, 505], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-3-20261227/previews/run_22_source_tree0_v18196_baseline_ground",
+   "shoot": "tree0_18021",
+   "shoots": 17,
+   "thin_share": 0.263,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": false,
+     "right": false,
+     "thin": false,
+     "spot": [
+      182.4,
+      172.8
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0842
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      4.8,
+      128.0
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.02
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      407.0,
+      193.3
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.7374
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [380, 540], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [10, 400], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [848, 604], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_00_source_tree1_v29333_baseline_ground",
+   "shoot": "tree1_29273",
+   "shoots": 6,
+   "thin_share": 0.291,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      229.4,
+      209.9
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.1233
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      51.4,
+      193.3
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0697
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      234.2,
+      110.7
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.7086
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n    {\"point_2d\": [478, 656], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n    {\"point_2d\": [107, 604], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n    {\"point_2d\": [488, 346], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_38_source_tree0_v13688_baseline_ground",
+   "shoot": "tree0_13508",
+   "shoots": 3,
+   "thin_share": 0.304,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      66.2,
+      233.3
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.2422
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      4.8,
+      233.3
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.046
+    },
+    "thick": {
+     "answered": true,
+     "wood": false,
+     "right": false,
+     "thin": false,
+     "spot": [
+      219.8,
+      160.0
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.6965
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n    {\"point_2d\": [138, 729], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n    {\"point_2d\": [10, 729], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n    {\"point_2d\": [458, 500], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_64_source_tree0_v11074_baseline_ground",
+   "shoot": "tree0_10896",
+   "shoots": 14,
+   "thin_share": 0.154,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      234.2,
+      287.0
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0511
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      184.8,
+      101.4
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0026
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      114.2,
+      258.2
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.8464
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [488, 897], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [385, 317], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [238, 807], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-3-20261227/previews/run_25_source_tree1_v28377_baseline_ground",
+   "shoot": "tree1_27718",
+   "shoots": 8,
+   "thin_share": 0.308,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      257.3,
+      290.2
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.184
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      133.4,
+      298.9
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0362
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      84.0,
+      178.2
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.6916
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [536, 907], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [278, 934], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [175, 557], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_01_source_tree0_v16897_baseline_ground",
+   "shoot": "tree0_16837",
+   "shoots": 12,
+   "thin_share": 0.329,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      253.4,
+      157.4
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0868
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      51.4,
+      175.4
+     ],
+     "still_right": false,
+     "rule_right": true,
+     "chance_right": 0.0583
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      161.8,
+      199.7
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.6708
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [528, 492], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [107, 548], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [337, 624], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_39_source_tree0_v16072_baseline_ground",
+   "shoot": "tree0_16012",
+   "shoots": 9,
+   "thin_share": 0.554,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      236.2,
+      251.5
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.0695
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      75.4,
+      55.7
+     ],
+     "still_right": false,
+     "rule_right": true,
+     "chance_right": 0.016
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      377.3,
+      237.4
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.4459
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [492, 786], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [157, 174], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [786, 742], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_65_source_tree1_v27838_baseline_ground",
+   "shoot": "tree1_27718",
+   "shoots": 4,
+   "thin_share": 0.334,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      223.7,
+      268.2
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.1965
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      182.4,
+      204.2
+     ],
+     "still_right": false,
+     "rule_right": true,
+     "chance_right": 0.0844
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      216.0,
+      248.3
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.6662
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n    {\"point_2d\": [466, 838], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n    {\"point_2d\": [380, 638], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n    {\"point_2d\": [450, 776], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-3-20261227/previews/run_26_source_tree0_v20915_baseline_ground",
+   "shoot": "tree0_20740",
+   "shoots": 8,
+   "thin_share": 0.622,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      258.2,
+      249.0
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.2616
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      94.6,
+      153.0
+     ],
+     "still_right": false,
+     "rule_right": true,
+     "chance_right": 0.0176
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      99.8,
+      153.0
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.3777
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n    {\"point_2d\": [538, 778], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n    {\"point_2d\": [197, 478], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n    {\"point_2d\": [208, 478], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_03_source_tree0_v26958_baseline_ground",
+   "shoot": "tree0_26898",
+   "shoots": 6,
+   "thin_share": 0.441,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      234.2,
+      199.7
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0886
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      75.8,
+      240.0
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0273
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      421.0,
+      214.7
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.5594
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n    {\"point_2d\": [488, 624], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n    {\"point_2d\": [158, 750], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n    {\"point_2d\": [877, 671], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_42_source_tree1_v18562_baseline_ground",
+   "shoot": "tree1_18502",
+   "shoots": 7,
+   "thin_share": 0.777,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": false,
+     "right": false,
+     "thin": false,
+     "spot": [
+      229.4,
+      55.0
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.099
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      184.8,
+      226.2
+     ],
+     "still_right": false,
+     "rule_right": true,
+     "chance_right": 0.6106
+    },
+    "thick": {
+     "answered": true,
+     "wood": false,
+     "right": false,
+     "thin": false,
+     "spot": [
+      229.4,
+      64.6
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.2231
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n    {\"point_2d\": [478, 172], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n    {\"point_2d\": [385, 707], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [478, 202], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-3-20261227/previews/run_00_source_tree0_v27018_baseline_ground",
+   "shoot": "tree0_26898",
+   "shoots": 5,
+   "thin_share": 0.386,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      234.2,
+      216.6
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.1226
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      123.8,
+      264.6
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.07
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      426.2,
+      117.4
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.6135
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n    {\"point_2d\": [488, 677], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n    {\"point_2d\": [258, 827], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n    {\"point_2d\": [888, 367], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-3-20261227/previews/run_27_source_tree1_v17903_baseline_ground",
+   "shoot": "tree1_17783",
+   "shoots": 12,
+   "thin_share": 0.303,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      219.8,
+      161.6
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0128
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      165.6,
+      270.7
+     ],
+     "still_right": false,
+     "rule_right": true,
+     "chance_right": 0.0247
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      325.0,
+      165.4
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.6967
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [458, 505], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [345, 846], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [677, 517], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_05_source_tree0_v22810_baseline_ground",
+   "shoot": "tree0_22631",
+   "shoots": 11,
+   "thin_share": 0.18,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      257.3,
+      203.8
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.0445
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      191.0,
+      39.0
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.008
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      171.4,
+      216.3
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.8198
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [536, 637], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [398, 122], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [357, 676], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-20261227/previews/run_44_source_tree1_v33366_baseline_ground",
+   "shoot": "tree1_33306",
+   "shoots": 8,
+   "thin_share": 0.223,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": true,
+     "spot": [
+      184.8,
+      152.6
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.0287
+    },
+    "left": {
+     "answered": true,
+     "wood": false,
+     "right": false,
+     "thin": false,
+     "spot": [
+      181.0,
+      139.8
+     ],
+     "still_right": false,
+     "rule_right": true,
+     "chance_right": 0.0294
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      373.4,
+      143.0
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.7772
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [385, 477], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [377, 437], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [778, 447], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-3-20261227/previews/run_02_source_tree0_v9529_baseline_ground",
+   "shoot": "tree0_9351",
+   "shoots": 18,
+   "thin_share": 0.351,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      229.4,
+      120.6
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.0159
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": false,
+     "thin": false,
+     "spot": [
+      168.5,
+      150.7
+     ],
+     "still_right": false,
+     "rule_right": true,
+     "chance_right": 0.0101
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      422.4,
+      135.7
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.6486
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [478, 377], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [351, 471], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [880, 424], \"label\": \"wood\"}\n]\n```"
+   }
+  },
+  {
+   "run": "preview-sweep-3-20261227/previews/run_28_source_tree0_v7287_baseline_ground",
+   "shoot": "tree0_6753",
+   "shoots": 9,
+   "thin_share": 0.619,
+   "questions": {
+    "middle": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      234.2,
+      103.7
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.2817
+    },
+    "left": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": true,
+     "spot": [
+      181.0,
+      114.2
+     ],
+     "still_right": true,
+     "rule_right": true,
+     "chance_right": 0.1332
+    },
+    "thick": {
+     "answered": true,
+     "wood": true,
+     "right": true,
+     "thin": false,
+     "spot": [
+      191.0,
+      33.3
+     ],
+     "still_right": false,
+     "rule_right": false,
+     "chance_right": 0.3813
+    }
+   },
+   "answers": {
+    "middle": "```json\n[\n\t{\"point_2d\": [488, 324], \"label\": \"wood\"}\n]\n```",
+    "left": "```json\n[\n\t{\"point_2d\": [377, 357], \"label\": \"wood\"}\n]\n```",
+    "thick": "```json\n[\n\t{\"point_2d\": [398, 104], \"label\": \"wood\"}\n]\n```"
+   }
+  }
+ ]
+}

@@ -82,3 +82,39 @@ trunk or main branch and was left out.
 - **Rendered pictures** of two bare trees with posts and wires. The model has seen photographs.
 - **Three plain questions**, worded once after a pilot. Other words may work better.
 - **Pointing is not knowing what to prune.** No question asks which shoot a grower would remove.
+
+## Result — December 28, 2026
+
+[Evidence](evidence/vlm_pointing_2026-12-28.json), code as in the commit that registered this page (`9bb2041`), 68 pictures
+of 48 shoots, none left out. **Three of six statements hold. It sees the wood and knows thin from thick, but it does not
+reliably point at the shoot that was asked for, and a rule without a model does better.**
+
+| | Statement | Pilot | Found | |
+|---|---|---|---|---|
+| V1 | On wood in at least 90% | 100% | **92%** | holds |
+| V2 | Middle: right in at least 50% | 71% | **44%** [32, 56] | **fails** |
+| V3 | Left: right in at least 50% | 57% | **43%** [29, 56] | **fails** |
+| V4 | Thin when asked for thin, 30 points more often than when not | 71 | **46 points** [35, 57] | holds |
+| V5 | Ahead of not reading | +38 | **+18 points** [10, 26] | holds |
+| V6 | Ahead of the rule without a model | +7 | **-13 points** [-24, -2] | **fails** |
+
+| Right, of 68 | The model | Not reading | The rule | By chance |
+|---|---|---|---|---|
+| middle | 30 | 44 | 44 | 12% |
+| left | 29 | 9 | 32 | 8% |
+| thick | 54 | 24 | 24 | 63% |
+
+**Where the wrong answers are.** Asked for the middle one, it is on another thin shoot in 21 and on thick wood in 14.
+Asked for the left one, it is on thick wood in 19 and on another thin shoot in 13. So it often keeps one half of the
+sentence and loses the other: it goes to the left, but to the leftmost branch.
+
+**The labels are not beyond doubt.** I looked at twelve wrong answers afterwards. Most are plainly wrong. In three I would
+not blame it: once hardly anything of the right shoot can be seen, and twice it chose a thin branch that the orchard
+calls a branch and a person may call a shoot. The rule is judged by the same labels.
+
+**The pilot promised too much.** Seven pictures said 71%, sixty-eight say 44%. The interval of the pilot would have said so,
+and I gave it only for V5 and V6.
+
+As registered for anything between, the choice stays with the map. **No live run with a language model on top is
+proposed.** Three things could change that, each with its own protocol: a model made for pointing, a question that geometry
+cannot answer, or a choice between numbered pieces instead of a free point.
