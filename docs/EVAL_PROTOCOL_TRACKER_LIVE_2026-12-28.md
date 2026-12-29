@@ -71,3 +71,69 @@ of tree0 530. **What it does in the closures of held-back spurs has not been loo
 **Part A passes if all three hold.** If it does not, the result is reported here, and no
 simulator time is asked for with this set. The switch is not changed and tried again on
 these runs.
+
+## Result of part A (December 28, 2026)
+
+**Part A fails.** A3 holds, A1 and A2 do not, each because of one run
+([all runs](evidence/closures_held_back_2026-12-28.json), code `6026d29`).
+
+| Rule | Result |
+|---|---|
+| A1, the option off gives the recording | **Fails:** 31 of 32 runs |
+| A2, every closure that starts is finished | **Fails:** 13 of 14 closures, on six spurs |
+| A3, no wrong point while closing | Holds |
+
+Both runs are on tree0 530, and in both the fault is in the rule:
+
+- **A1.** In `ground-stop-530-20261216` the distance sensors stopped the run at its first
+  frame. The replay gives the controller pictures and no distance sensors, so its cut state
+  is "approach" where the recording says "stopped". The tracker's measurement is the same.
+- **A2.** In `hold-sweep-ctl-20261006` the recorded run failed: with the default tracker the
+  closure was stopped at frame 76. The recording says nothing after that. The controller with
+  `live_v1` was half closed by then and still closing, with its point 0.4 mm off. The rule
+  counted "not finished" and did not ask whether the recording went on.
+
+The rule should have asked only for runs whose recording goes on to its cut. That is said
+after seeing the result, so it does not change the result.
+
+**What else it shows.**
+
+- `live_v1` never starts to close on tree0 21386 (all five runs on the default arm) nor on
+  tree0 8175 (both runs). It stops at frame 67 or 68 because the jaw covers the point. The
+  default tracker cuts there, with its point 12 to 16 mm off on 21386 and 7.5 to 8.4 mm off
+  on 8175. **Two spurs that are cut today are therefore expected to be lost.**
+- On tree0 530 it stops before the closure in two of the five runs that get that far.
+- In eight runs the default tracker stopped the arm on the way. `live_v1` is still tracking
+  at the recorded stop in all eight.
+
+**A slip, for the record.** The replay ran twice. The first time the clone was one commit
+behind (`da8ef4e`), where the tool did not yet write two of the fields the verdict reads. Its
+output was set aside unread and the replay repeated at `6026d29`. The two agree in every
+field they share.
+
+## A second test of the closures (registered December 28, 2026, before it is run)
+
+Part A leaves one thing open: does the point stay on the branch through a closure, on
+recordings that did not lead to the switch? There are 31 closures that have not been used for
+this: the runs that made their cut with the plain default tracker, in one process and
+**without** the jaw mask, on four spurs
+([list](evidence/closures_without_the_mask_runs_2026-12-28.json), from
+`tools/replay_through_controller.py --list-closures`). For the default they are replayed as
+they were recorded. With `live_v1` the jaw mask and the closure hold are on as well, because
+the set needs them.
+
+`live_v1` is unchanged. Every recording on the list goes on to its cut, which mends both
+faults of the first rule. Otherwise the rules are the same:
+
+- **S1.** With the option off, every run gives the recording.
+- **S2.** Every run in which the controller with `live_v1` starts to close, in step with the
+  recorded jaw, goes on to its cut. At least eight runs on at least three spurs.
+- **S3.** No measurement that says "tracking" while the jaw closes is more than 10 mm off.
+
+The bare tracker has been over these runs up to the start of the closure, for the benchmark.
+Their closures have not been looked at with the repaired tracker, nor has what the jaw mask
+does to these runs.
+
+**What it can and cannot change.** Part A stays failed. Its rule says that no simulator time
+is asked for with this set after that. If the second test passes, the person who decides
+about GPU time is given both results and that sentence, and decides.

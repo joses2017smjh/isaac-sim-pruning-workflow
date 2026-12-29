@@ -2,7 +2,8 @@
 """Recorded runs through the recorder's own controller, with the default tracker and with a named set of repairs.
 
 The tracker benchmark follows a point with a bare tracker. This drives ``VisionPruningDemo``, the class a simulator run
-uses, over the same recorded images, so it also covers the jaw mask, the closure and the closure hold. It answers:
+uses, over the same recorded images, so it also covers the jaw mask, the closure and the closure hold. With repairs
+both of those are on, also for a run recorded without them. It answers:
 
   default   does the option, left off, give the recorded measurement and cut on every frame?
   repaired  how far does the run get with the repairs, and where is the tracked point when it cuts or stops?
@@ -16,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -33,8 +35,12 @@ from isaaclab_pruning.sim.vision_demo_controller import ApproachStrategy, Vision
 HAZARD_CONTACT_N = 5.0
 
 
+def enabled(report, option):
+    return bool((report.get(option) or {}).get("enabled"))
+
+
 def controller(report, repairs):
-    """The controller as the recorder built it for this run, with the named repairs or with none."""
+    """The controller as the recorder built it for this run, or with the named repairs, the jaw mask and the hold."""
     target, approach = report["blender_scene"]["target"], report["approach_strategy"]
     planned = approach.get("planned_tool_quat_wxyz")
     return VisionPruningDemo(
@@ -52,8 +58,8 @@ def controller(report, repairs):
             planned_tool_quat_wxyz=None if planned is None else tuple(float(v) for v in planned),
         ),
         motion_model=(report.get("tracker_config") or {}).get("motion_model", "translation"),
-        jaw_self_mask=True,
-        closure_hold=True,
+        jaw_self_mask=repairs is not None or enabled(report, "jaw_self_mask"),
+        closure_hold=repairs is not None or enabled(report, "closure_hold"),
         tracker_repairs=repairs,
     )
 
@@ -106,7 +112,7 @@ def follow(path, repairs):
         out["closing_started"] = out["closing_started"] or evidence["cut"]["phase"] == "closing"
         if evidence["cut"]["phase"] in ("stopped", "retreat") or recorded["cut"]["phase"] in ("stopped", "retreat"):
             break
-    measured, hold = evidence["measurement"], evidence["closure_hold"] or {}
+    measured, hold = evidence["measurement"], evidence.get("closure_hold") or {}
     out.update(
         last_frame=index,
         cut=evidence["cut"]["phase"],
@@ -138,7 +144,7 @@ def verdict(rows, spurs=3, runs=8, wrong_m=0.010):
     followed = [row for row in closing if row["repaired"]["jaw_differs_at"] is None]
     unfinished = [row["run"] for row in followed if row["repaired"]["cut"] != "retreat"]
     wrong = [r["run"] for r in rows if (r["repaired"]["largest_error_while_closing_m"] or 0.0) > wrong_m]
-    names = {row["run"].split("_source_")[1].split("_planned")[0] for row in followed}
+    names = {re.search(r"tree\d_v\d+", row["run"])[0] for row in followed}
     enough = len(followed) >= runs and len(names) >= spurs
     return {
         "runs": len(rows),
@@ -156,15 +162,41 @@ def verdict(rows, spurs=3, runs=8, wrong_m=0.010):
     }
 
 
+def closures_without_the_mask(root=RUNS):
+    """Every recorded run that made its cut with the plain default tracker, in one process and without the jaw mask."""
+    names = []
+    for path in sorted(Path(root).glob("*/run_*/report.json")):
+        report = json.loads(path.read_text())
+        tracker = report.get("tracker_config") or {}
+        plain = (tracker.get("motion_model", "translation"), report.get("photometric_normalization")) == (
+            "translation",
+            "raw",
+        )
+        other = any(enabled(report, name) for name in ("jaw_self_mask", "depth_appearance", "ros2_loop"))
+        grade = path.parent / "sequence_grade.json"
+        if not plain or other or not (path.parent / "preview_depth.npy").is_file() or not grade.is_file():
+            continue
+        checks = json.loads(grade.read_text())["checks"]
+        if checks["one_matching_detach_event_and_request"] and re.search(r"tree\d_v\d+", path.parent.name):
+            names.append(f"{path.parent.parent.name}/{path.parent.name}")
+    return names
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--runs", type=Path, help="A JSON list of runs with the jaw mask and the hold")
+    parser.add_argument("--list-closures", action="store_true", help="Write the runs that cut without the jaw mask")
     parser.add_argument("--join", type=Path, nargs="+", help="Parts of one replay to join and judge instead")
     parser.add_argument("--repairs", default="live_v1")
     parser.add_argument("--shard", default="1/1")
     parser.add_argument("--runs-root", type=Path, default=RUNS)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
+    if args.list_closures:
+        names = closures_without_the_mask(args.runs_root)
+        args.output.write_text(json.dumps(names, indent=1) + "\n")
+        print(f"wrote {args.output}: {len(names)} runs")
+        return 0
     if args.join:
         rows = sorted((r for path in args.join for r in json.loads(path.read_text())["rows"]), key=lambda r: r["run"])
         document = {"repairs": args.repairs, "verdict": verdict(rows), "rows": rows}
