@@ -71,3 +71,52 @@ the numbers are the baseline a fine-tuned network has to beat.
 - That another network, or this one after training, would do as well or as badly.
 
 Code: `tools/measure_branch_network.py`. It refuses the held-back half without the development half's choice.
+
+## Result (December 28, 2026)
+
+Run once at `85a481e` on 113 previews of 21 held-back spurs
+([all previews](evidence/branch_network_previews_2026-12-28.json)).
+
+| Held-back spurs, of 21 | Unchanged | Chosen (2 times the size, true depth) |
+|---|---|---|
+| Found | **16** | 12 |
+| Found, within 15° | 10 | 5 |
+| Found, labelled spur | 13 | 9 |
+| **Hit** (seed picked without the truth) | **0** | 0 |
+| Hit by the nearest surface, no network | 3 | 3 |
+| Hit by the usual pixel, no network | 0 | 0 |
+
+| Median error, unchanged | Of the found (chosen with the truth) | Of the picked |
+|---|---|---|
+| Seed | – | 39 px |
+| Position | 2.8 mm to the axis | 57 mm |
+| Axis angle | 12° | 42° |
+| Radius | 3.1 mm too thin | 2.8 mm too thin |
+
+- **D1 holds.** No held-back spur is hit. No closed-loop run is proposed.
+- **D2 is refuted.** The way that was best on the development half (25 of 30 found, against 21 unchanged) finds fewer
+  held-back spurs than unchanged. The gain did not carry over, and why was not tested. Feeding the depth of the training
+  camera, which was the reason for trying other ways, was worse than the true depth at every size on the development
+  half.
+
+**What it means.** The network does see the wood at 0.4 m without any retraining: the true spur lies within 8 mm of an
+axis it found for three spurs in four. What is missing is which part of that wood is the target, and where the spur
+ends. The network often joins the spur to its branch, so the middle of the part is somewhere else. A second branch
+finder should start from this network and learn those two things.
+
+**The radius** compares unlike things. The known radius is the largest distance of the spur's surface from a straight
+line, so a bent spur counts as thicker. The network's is half the visible width.
+
+### Checked afterwards, not registered
+
+"Found" is chosen with the truth, so it could be luck in a picture full of wood. One preview per spur, unchanged input
+([numbers](evidence/branch_network_chance_2026-12-28.json)):
+
+| Within 8 mm of a found axis | Development | Held-back |
+|---|---|---|
+| The true centre | 70% | 76% |
+| A point 20, 30 or 50 mm beside it | 5%, 2%, 1% | 2%, 2%, 1% |
+| A random surface 0.3 to 0.6 m away (wood, posts, wires) | 44% | 33% |
+
+It is not luck of position. But a third of all other near surfaces pass as well, so "found" says that the network maps
+the wood there. It does not say that the network singled the spur out.

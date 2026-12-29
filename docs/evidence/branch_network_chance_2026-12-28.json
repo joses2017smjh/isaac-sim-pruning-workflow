@@ -1,0 +1,517 @@
+{
+ "kind": "branch_network_chance",
+ "registered": false,
+ "what": "share of points within 8 mm of a found axis, unchanged input, one preview per spur: the true centre, 8 points in a ring around it, and 60 random surface points 0.3 to 0.6 m away",
+ "rows": [
+  {
+   "half": "development",
+   "spur": "tree0_SPUR_component_11607",
+   "found": false,
+   "aside_20": 0.125,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.61667,
+   "wood_px_share": 0.18241
+  },
+  {
+   "half": "development",
+   "spur": "tree0_SPUR_component_13213",
+   "found": false,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.21667,
+   "wood_px_share": 0.1404
+  },
+  {
+   "half": "development",
+   "spur": "tree0_SPUR_component_590",
+   "found": true,
+   "aside_20": 0.0,
+   "aside_30": 0.125,
+   "aside_50": 0.125,
+   "other_surface": 0.1,
+   "wood_px_share": 0.68134
+  },
+  {
+   "half": "development",
+   "spur": "tree0_SPUR_component_8235",
+   "found": false,
+   "aside_20": 0.125,
+   "aside_30": 0.125,
+   "aside_50": 0.0,
+   "other_surface": 0.51667,
+   "wood_px_share": 0.19977
+  },
+  {
+   "half": "development",
+   "spur": "tree1_SPUR_component_18143",
+   "found": true,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.68333,
+   "wood_px_share": 0.20016
+  },
+  {
+   "half": "development",
+   "spur": "tree1_SPUR_component_20995",
+   "found": true,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.66667,
+   "wood_px_share": 0.16212
+  },
+  {
+   "half": "development",
+   "spur": "tree1_SPUR_component_33128",
+   "found": false,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.45,
+   "wood_px_share": 0.14462
+  },
+  {
+   "half": "development",
+   "spur": "tree1_SPUR_component_37023",
+   "found": false,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.51667,
+   "wood_px_share": 0.21167
+  },
+  {
+   "half": "held_out",
+   "spur": "tree0_SPUR_component_16660",
+   "found": false,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.36667,
+   "wood_px_share": 0.17014
+  },
+  {
+   "half": "held_out",
+   "spur": "tree0_SPUR_component_29554",
+   "found": true,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.73333,
+   "wood_px_share": 0.13628
+  },
+  {
+   "half": "held_out",
+   "spur": "tree0_SPUR_component_8353",
+   "found": true,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.18333,
+   "wood_px_share": 0.4723
+  },
+  {
+   "half": "held_out",
+   "spur": "tree1_SPUR_component_17723",
+   "found": false,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.63333,
+   "wood_px_share": 0.22659
+  },
+  {
+   "half": "held_out",
+   "spur": "tree1_SPUR_component_26425",
+   "found": false,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.36667,
+   "wood_px_share": 0.08973
+  },
+  {
+   "half": "development",
+   "spur": "tree0_SPUR_component_11727",
+   "found": false,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.43333,
+   "wood_px_share": 0.19197
+  },
+  {
+   "half": "development",
+   "spur": "tree0_SPUR_component_18669",
+   "found": true,
+   "aside_20": 0.25,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.48333,
+   "wood_px_share": 0.08641
+  },
+  {
+   "half": "development",
+   "spur": "tree0_SPUR_component_7524",
+   "found": true,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.13333,
+   "wood_px_share": 0.25839
+  },
+  {
+   "half": "development",
+   "spur": "tree0_SPUR_component_8532",
+   "found": true,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.55,
+   "wood_px_share": 0.16428
+  },
+  {
+   "half": "development",
+   "spur": "tree1_SPUR_component_19264",
+   "found": true,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.61667,
+   "wood_px_share": 0.24609
+  },
+  {
+   "half": "development",
+   "spur": "tree1_SPUR_component_27362",
+   "found": true,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.35,
+   "wood_px_share": 0.11999
+  },
+  {
+   "half": "development",
+   "spur": "tree1_SPUR_component_34125",
+   "found": true,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.6,
+   "wood_px_share": 0.07613
+  },
+  {
+   "half": "development",
+   "spur": "tree1_SPUR_component_37796",
+   "found": true,
+   "aside_20": 0.125,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.35,
+   "wood_px_share": 0.23193
+  },
+  {
+   "half": "held_out",
+   "spur": "tree0_SPUR_component_21386",
+   "found": true,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.58333,
+   "wood_px_share": 0.08184
+  },
+  {
+   "half": "held_out",
+   "spur": "tree0_SPUR_component_530",
+   "found": true,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.125,
+   "other_surface": 0.03333,
+   "wood_px_share": 0.87135
+  },
+  {
+   "half": "held_out",
+   "spur": "tree1_SPUR_component_14884",
+   "found": true,
+   "aside_20": 0.125,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.11667,
+   "wood_px_share": 0.29874
+  },
+  {
+   "half": "held_out",
+   "spur": "tree1_SPUR_component_19504",
+   "found": true,
+   "aside_20": 0.25,
+   "aside_30": 0.25,
+   "aside_50": 0.125,
+   "other_surface": 0.13333,
+   "wood_px_share": 0.32539
+  },
+  {
+   "half": "held_out",
+   "spur": "tree1_SPUR_component_30283",
+   "found": false,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.38333,
+   "wood_px_share": 0.08074
+  },
+  {
+   "half": "development",
+   "spur": "tree0_SPUR_component_12142",
+   "found": true,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.43333,
+   "wood_px_share": 0.1904
+  },
+  {
+   "half": "development",
+   "spur": "tree0_SPUR_component_21268",
+   "found": true,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.5,
+   "wood_px_share": 0.10717
+  },
+  {
+   "half": "development",
+   "spur": "tree0_SPUR_component_7644",
+   "found": true,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.41667,
+   "wood_px_share": 0.19492
+  },
+  {
+   "half": "development",
+   "spur": "tree1_SPUR_component_11094",
+   "found": true,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.4,
+   "wood_px_share": 0.09228
+  },
+  {
+   "half": "development",
+   "spur": "tree1_SPUR_component_19384",
+   "found": true,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.2,
+   "wood_px_share": 0.34624
+  },
+  {
+   "half": "development",
+   "spur": "tree1_SPUR_component_31828",
+   "found": true,
+   "aside_20": 0.125,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.48333,
+   "wood_px_share": 0.53544
+  },
+  {
+   "half": "development",
+   "spur": "tree1_SPUR_component_36196",
+   "found": false,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.46667,
+   "wood_px_share": 0.08771
+  },
+  {
+   "half": "held_out",
+   "spur": "tree0_SPUR_component_12321",
+   "found": true,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.43333,
+   "wood_px_share": 0.12757
+  },
+  {
+   "half": "held_out",
+   "spur": "tree0_SPUR_component_28493",
+   "found": true,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.43333,
+   "wood_px_share": 0.17195
+  },
+  {
+   "half": "held_out",
+   "spur": "tree0_SPUR_component_7049",
+   "found": true,
+   "aside_20": 0.125,
+   "aside_30": 0.125,
+   "aside_50": 0.0,
+   "other_surface": 0.06667,
+   "wood_px_share": 0.14527
+  },
+  {
+   "half": "held_out",
+   "spur": "tree1_SPUR_component_14944",
+   "found": true,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.21667,
+   "wood_px_share": 0.28578
+  },
+  {
+   "half": "held_out",
+   "spur": "tree1_SPUR_component_20698",
+   "found": true,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.65,
+   "wood_px_share": 0.17197
+  },
+  {
+   "half": "held_out",
+   "spur": "tree1_SPUR_component_3493",
+   "found": false,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.01667,
+   "wood_px_share": 0.90553
+  },
+  {
+   "half": "development",
+   "spur": "tree0_SPUR_component_12261",
+   "found": true,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.53333,
+   "wood_px_share": 0.16492
+  },
+  {
+   "half": "development",
+   "spur": "tree0_SPUR_component_22988",
+   "found": false,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.53333,
+   "wood_px_share": 0.07112
+  },
+  {
+   "half": "development",
+   "spur": "tree0_SPUR_component_7760",
+   "found": true,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.4,
+   "wood_px_share": 0.20115
+  },
+  {
+   "half": "development",
+   "spur": "tree1_SPUR_component_15004",
+   "found": true,
+   "aside_20": 0.125,
+   "aside_30": 0.125,
+   "aside_50": 0.0,
+   "other_surface": 0.18333,
+   "wood_px_share": 0.19434
+  },
+  {
+   "half": "development",
+   "spur": "tree1_SPUR_component_19444",
+   "found": true,
+   "aside_20": 0.5,
+   "aside_30": 0.125,
+   "aside_50": 0.125,
+   "other_surface": 0.21667,
+   "wood_px_share": 0.37389
+  },
+  {
+   "half": "development",
+   "spur": "tree1_SPUR_component_32536",
+   "found": false,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.48333,
+   "wood_px_share": 0.15335
+  },
+  {
+   "half": "development",
+   "spur": "tree1_SPUR_component_36786",
+   "found": true,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.53333,
+   "wood_px_share": 0.16783
+  },
+  {
+   "half": "held_out",
+   "spur": "tree0_SPUR_component_12381",
+   "found": true,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.46667,
+   "wood_px_share": 0.11691
+  },
+  {
+   "half": "held_out",
+   "spur": "tree0_SPUR_component_28610",
+   "found": true,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.28333,
+   "wood_px_share": 0.15265
+  },
+  {
+   "half": "held_out",
+   "spur": "tree0_SPUR_component_8175",
+   "found": true,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.45,
+   "wood_px_share": 0.2082
+  },
+  {
+   "half": "held_out",
+   "spur": "tree1_SPUR_component_15599",
+   "found": true,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.05,
+   "wood_px_share": 0.21665
+  },
+  {
+   "half": "held_out",
+   "spur": "tree1_SPUR_component_21648",
+   "found": true,
+   "aside_20": 0.0,
+   "aside_30": 0.0,
+   "aside_50": 0.0,
+   "other_surface": 0.35,
+   "wood_px_share": 0.15835
+  }
+ ]
+}
