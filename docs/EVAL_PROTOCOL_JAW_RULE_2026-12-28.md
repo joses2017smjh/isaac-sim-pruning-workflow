@@ -80,3 +80,31 @@ python tools/tracking_benchmark.py --runs <held-out runs with the mask> --combin
 python tools/calibrate_jaw_rule.py verdict --choice <choice> --parts <held-out parts> --replays <replays> \
     --output docs/evidence/jaw_rule_verdict_2026-12-28.json
 ```
+
+---
+
+# The choice, and what I expect — December 28, 2026, before the held-out half
+
+**The match limit is 0.86** ([choice](evidence/jaw_rule_choice_2026-12-28.json)), from 28
+spurs, 118 runs and 1,899 frames of the development half.
+
+| Match limit | Wrong places accepted | Bound for a new spur | Right places kept |
+|---:|---:|---:|---:|
+| 0.35 (the tracker's own) | 27.3% | 29.8% | 99.6% |
+| 0.70 | 7.1% | 10.3% | 93.8% |
+| 0.85 | 1.7% | 5.1% | 89.4% |
+| **0.86** | **1.5%** | **4.9%** | **89.0%** |
+| 0.90 | 0.8% | 4.3% | 86.4% |
+
+- Most of the bound is the price of having only 28 spurs: 1 in 29 is 3.4% by itself.
+- With 35 elements visible the rule accepts 2.2% of wrong places, with 138 it accepts 0.7%.
+- **Really covered spurs,** in three spurs of this half: never accepted at 0.86. At 0.35
+  they were accepted in 20% and 75% of the covers on two of them.
+- **With the whole patch in view the tracker's own limit accepts 25% of wrong places.**
+  That is not about the jaw. It is a weak spot of the default tracker, and it is not
+  changed here.
+
+**What I expect on the held-out half.** Condition 1 holds, with 1 to 3% accepted.
+Condition 2 holds, but not by much: two of these 28 spurs keep under a third of their right
+places, and 21 held-out spurs average less evenly. Condition 3 holds with a gain of at most
+one spur.
