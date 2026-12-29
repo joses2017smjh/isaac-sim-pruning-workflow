@@ -196,6 +196,23 @@ def test_the_rule_wants_fewer_stops_and_nothing_new_lost_or_wrong(tools, monkeyp
     assert score.choose(rows_with(reference="..", a="..", b="..", c="..", d="..", e=".."), "points")["chosen"] is None
 
 
+def test_round_2_counts_a_run_as_good_only_if_the_tracker_was_right(tools):
+    score = tools["score_tracking_benchmark"]
+    #      stop, wrong, stop when hidden, accepted hidden, fine
+    rows = rows_with(reference="xwho.", a=".....", b="..hh.", c="ww...", d="xwhoo")
+    a, b, c, d = (score.compare_good(rows, name) for name in "abcd")
+    assert (a["good_reference"], a["good"]) == (2, 5) and a["better"] == ["s0", "s1", "s3"] and a["worse"] == []
+    assert a["sign_test_p"] == 1 / 8 and a["qualifies"] and not a["confirmed"]
+    assert b["qualifies"] and c["more_wrong"] == ["s0"] and not c["qualifies"]
+    assert d["good"] == 1 and d["worse"] == ["s4"] and not d["qualifies"]
+    assert score.choose_good(rows, ("b", "c", "d"))["chosen"] == "b"
+    six = score.compare_good(rows_with(reference="xxxxxx.", a="......x"), "a")
+    assert six["sign_test_p"] == pytest.approx(8 / 128) and not six["confirmed"]
+    assert score.compare_good(rows_with(reference="xxxxx..", a="......."), "a")["confirmed"]
+    same = score.compare_good(rows_with(reference="..", a=".."), "a")
+    assert same["sign_test_p"] == 1 and not same["qualifies"]
+
+
 def test_repeats_of_a_spur_count_once(tools):
     score = tools["score_tracking_benchmark"]
     rows = rows_with(reference="xx.", a="x..")

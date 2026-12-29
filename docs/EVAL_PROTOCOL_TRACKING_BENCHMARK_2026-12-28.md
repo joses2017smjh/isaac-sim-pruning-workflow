@@ -100,3 +100,74 @@ sbatch hpc/slurm/tracking_benchmark.sbatch <clean clone> <list of runs> <new dir
 python tools/score_tracking_benchmark.py choose --split <split> --parts <directory>/part_*.json --output <choice>
 python tools/score_tracking_benchmark.py verdict --tracker combined --split <split> --parts <directory>/part_*.json --output <verdict>
 ```
+
+---
+
+# Result of round 1 — December 28, 2026
+
+**No candidate qualified. By the registered rule the default tracker stays.** The
+replayed tracker gave the recorded states and pixels in every development run it could
+be compared in. 122 of the 133 development runs, over 30 spurs, could be scored. The
+other 11 had no visible spur at the start
+([choice](evidence/tracking_benchmark_round1_2026-12-28.json)).
+
+Every candidate had fewer false stops in total. Each also had more than before on at
+least one spur, which the rule forbids:
+
+| Candidate | False stops (reference 13.37) | Wrong (4.14) | Spurs with more false stops |
+|---|---:|---:|---|
+| 21-pixel window | 9.59 | 3.12 | tree0 21268, tree1 19444 |
+| 31-pixel window | 6.42 | 3.74 | tree0 8235, tree1 34125 |
+| camera motion | 6.35 | 2.00 | tree0 8235, tree1 19444 |
+| camera motion, 21-pixel window | 6.79 | 1.00 | tree0 8235, tree1 19444 |
+| camera motion, extra points | 5.60 | 2.00 | tree0 8235; tree1 19264, 19444, 34125 |
+| camera motion, extra points, 21-pixel window | 5.53 | 3.00 | tree0 8235 |
+| nearest surface, 5-pixel window (all three gaps) | 7.23–7.30 | 4.14 | tree1 19444 |
+| nearest surface, 7-pixel window (all three gaps) | 8.10 | 4.14 | tree0 12142; tree1 19264, 19444 |
+
+**One of these losses is real and some are a fault of my measure.**
+
+- **Real:** in one of the eight runs on 8235, the camera-motion trackers stop at frame
+  65 while they are 2 mm from the truth.
+- **A fault of the measure:** in two runs on 19444 the reference had drifted 29 mm away
+  for eight or nine frames and was scored as "kept" until the spur was hidden. The
+  candidates stopped one or two frames earlier, 3 to 5 mm from the truth, and that was
+  scored as a loss. "False stop" says nothing about whether the tracker that did not
+  stop was right.
+
+# Round 2 — registered before its joined trackers were run
+
+This round was written **after** seeing round 1 on the development half. It cannot be
+judged there. The held-out half has not been run, and it decides.
+
+**A better measure.** A run is **good** when the tracker was never more than 10 mm
+wrong, accepted no frame in which the spur was hidden, and did not stop unless the spur
+was hidden. A spur counts once, as the share of its good runs. Under this measure the
+reference has 13.5 good spurs of 30 on the development half.
+
+**Candidates.** The camera's motion alone, the nearest surface alone (5-pixel window,
+10 mm gap; the three gaps gave the same answers), and the nearest surface joined with
+each of the four camera-motion trackers.
+
+**The rule on the development half.** A candidate qualifies if it has more good spurs in
+total, is wrong more often on **no** spur, and accepts hidden frames no more often in
+total. The one with the most good spurs wins, then the smaller median error, then the
+simpler one. A spur on which it has fewer good runs is reported and does not rule it
+out. That is the condition I dropped, and 8235 is why it matters.
+
+**The rule on the held-out half.** The chosen tracker is run once. It is **confirmed**
+if all of these hold, and otherwise it is not:
+
+1. more good spurs in total than the reference,
+2. not wrong more often in total, and no more hidden frames accepted,
+3. a one-sided exact sign test over the spurs, better against worse, gives
+   p of 0.05 or less.
+
+The four runs of the corrected arm are too few for a test and are reported as they are.
+
+```bash
+python tools/tracking_benchmark.py --trackers baseline reference prior depth_r2_g10 prior_depth \
+    prior_window_21_depth prior_dense_depth prior_dense_window_21_depth ...
+python tools/score_tracking_benchmark.py choose-2 --split <split> --parts <directory>/part_*.json --output <choice>
+python tools/score_tracking_benchmark.py verdict --tracker <the choice> --split <split> --parts ... --output <verdict>
+```

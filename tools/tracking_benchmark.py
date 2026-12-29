@@ -69,6 +69,12 @@ CANDIDATES = {
         for gap in (5, 10, 20)
     },
 }
+#: Round 2: the camera's motion joined with the nearest surface in a window of 5 pixels, 10 mm apart.
+JOINED = {
+    f"{name}_depth": (CANDIDATES[name][0], {**CANDIDATES[name][1], **CANDIDATES["depth_r2_g10"][1]})
+    for name in ("prior", "prior_window_21", "prior_dense", "prior_dense_window_21")
+}
+CANDIDATES.update(JOINED)
 #: Which part of the study a tracker belongs to. The reference is in both.
 POINTS = ("window_21", "window_31", "prior", "prior_window_21", "prior_dense", "prior_dense_window_21")
 DEPTHS = tuple(name for name in CANDIDATES if name.startswith("depth_"))

@@ -7,12 +7,13 @@
 #SBATCH --array=1-16
 # CPU only, no simulator. One share of the listed recordings through every tracker (tools/tracking_benchmark.py).
 # Arguments: a clean clone with a link to the recordings (artifacts), a JSON list of runs, a new directory for the
-# parts, and optionally the joined tracker's settings, which are then the only candidate besides the reference.
+# parts, and then the trackers to run (all when none is named).
 set -euo pipefail
 SHARES=16
 CODE="${1:?requires a clone}" RUNS="${2:?requires a list of runs}" OUT="${3:?requires an output directory}"
+shift 3
 EXTRA=()
-if [[ -n "${4:-}" ]]; then EXTRA=(--trackers baseline reference --combined "$4"); fi
+if (($#)); then EXTRA=(--trackers "$@"); fi
 cd "$CODE"
 unset LD_LIBRARY_PATH
 export PYTHONPATH="/nfs/hpc/share/$USER/sil-pydeps" OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2

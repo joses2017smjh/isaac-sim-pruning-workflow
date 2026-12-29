@@ -2,7 +2,8 @@
 """Split the recordings, choose a tracker on one half, and score that choice once on the other.
 
   split    put the spurs into a development and a held-out half, by the recorded outcome alone
-  choose   the registered rule, on the development half
+  choose   the registered rule of round 1, on the development half
+  choose-2 the registered rule of round 2, on the development half
   verdict  the choice against the reference, on the held-out half and on the runs of the corrected arm
 
 Everything is counted by spur, not by run: many spurs were recorded several times, and those runs are near copies.
@@ -16,19 +17,24 @@ import hashlib
 import json
 import sys
 from collections import defaultdict
+from math import comb
 from pathlib import Path
 from statistics import median
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from run_vision_experiment import run_label  # noqa: E402
-from tracking_benchmark import DEPTHS, POINTS, RUNS, horizon_of, list_runs, measurement  # noqa: E402
+from tracking_benchmark import DEPTHS, JOINED, POINTS, RUNS, horizon_of, list_runs, measurement  # noqa: E402
 
 #: Recorded on the corrected arm after the tracker's failures were studied, so no part of that study saw them.
 NEW_BATCHES = ("arm-repeats-straight-20261228", "arm-repeats-planned-20261228")
 #: Spurs whose recordings were used to try the code before the split was made.
 TRIED = ("tree0_SPUR_component_12261", "tree0_SPUR_component_8235")
 PARTS = {"points": POINTS, "depth": DEPTHS}
+#: The second round's candidates, simplest first.
+ROUND_2 = ("prior", "depth_r2_g10", *JOINED)
+#: One-sided, over spurs, on the held-out half.
+SIGN_TEST_P = 0.05
 
 
 def recorded_class(frames):
@@ -131,6 +137,61 @@ def choose(rows, part):
     return {"part": part, "chosen": best["tracker"] if best else None, "table": table}
 
 
+def good(result):
+    """Never wrong, nothing accepted while hidden, and no stop unless the true point was hidden."""
+    refused = result["refused"]
+    return not result["wrong"] and not result["hidden"] and (refused is None or refused["hidden"] is True)
+
+
+def compare_good(rows, tracker, reference="reference"):
+    """Round 2: the share of good runs per spur, with an exact one-sided sign test of better against worse."""
+    groups = defaultdict(list)
+    for row in rows:
+        if "skipped" not in row:
+            groups[row["spur"]].append(row["trackers"])
+    table = {}
+    for spur, members in sorted(groups.items()):
+        table[spur] = {
+            name: {
+                "good": sum(good(one[key]) for one in members) / len(members),
+                "wrong": sum(one[key]["wrong"] > 0 for one in members) / len(members),
+                "accepted_hidden": sum(one[key]["hidden"] > 0 for one in members) / len(members),
+                "largest_error_m": median(one[key]["largest_error_m"] for one in members),
+            }
+            for name, key in (("mine", tracker), ("theirs", reference))
+        }
+    out = {"tracker": tracker, "spurs": len(table), "runs": sum(map(len, groups.values()))}
+    for key in ("good", "wrong", "accepted_hidden"):
+        out[key], out[f"{key}_reference"] = (sum(row[who][key] for row in table.values()) for who in ("mine", "theirs"))
+    out["better"] = [spur for spur, row in table.items() if row["mine"]["good"] > row["theirs"]["good"]]
+    out["worse"] = [spur for spur, row in table.items() if row["mine"]["good"] < row["theirs"]["good"]]
+    out["more_wrong"] = [spur for spur, row in table.items() if row["mine"]["wrong"] > row["theirs"]["wrong"]]
+    differ = len(out["better"]) + len(out["worse"])
+    out["sign_test_p"] = sum(comb(differ, k) for k in range(len(out["better"]), differ + 1)) / 2**differ
+    for who, key in (("mine", "median_largest_error_m"), ("theirs", "median_largest_error_m_reference")):
+        out[key] = median(row[who]["largest_error_m"] for row in table.values())
+    out["qualifies"] = bool(
+        out["good"] > out["good_reference"] + 1e-9
+        and not out["more_wrong"]
+        and out["accepted_hidden"] <= out["accepted_hidden_reference"] + 1e-9
+    )
+    out["confirmed"] = bool(
+        out["good"] > out["good_reference"] + 1e-9
+        and out["wrong"] <= out["wrong_reference"] + 1e-9
+        and out["accepted_hidden"] <= out["accepted_hidden_reference"] + 1e-9
+        and out["sign_test_p"] <= SIGN_TEST_P
+    )
+    return out
+
+
+def choose_good(rows, names=ROUND_2):
+    """Most good spurs, then the smaller median of the largest error, then the simpler one."""
+    table = [compare_good(rows, name) for name in names]
+    able = [row for row in table if row["qualifies"]]
+    best = min(able, key=lambda row: (-round(row["good"], 9), row["median_largest_error_m"]), default=None)
+    return {"round": 2, "chosen": best["tracker"] if best else None, "table": table}
+
+
 def read_rows(paths, expected):
     rows, trackers = {}, None
     for path in paths:
@@ -155,7 +216,7 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="command", required=True)
     one = sub.add_parser("split")
     one.add_argument("--output", type=Path, required=True)
-    for name in ("choose", "verdict"):
+    for name in ("choose", "choose-2", "verdict"):
         one = sub.add_parser(name)
         one.add_argument("--split", type=Path, required=True)
         one.add_argument("--parts", type=Path, nargs="+", required=True)
@@ -170,7 +231,7 @@ def main(argv=None):
         print({half: len(runs) for half, runs in document["runs"].items()})
     else:
         runs = json.loads(args.split.read_text())["runs"]
-        halves = ["development"] if args.command == "choose" else ["held_out", "corrected_arm"]
+        halves = ["development"] if args.command.startswith("choose") else ["held_out", "corrected_arm"]
         rows, changed, trackers = read_rows(args.parts, [run for half in halves for run in runs[half]])
         document = {"schema_version": 1, "source_sha256": trackers, "replay_differs": changed}
         skipped = sorted(row["run"] for row in rows if "skipped" in row)
@@ -178,10 +239,13 @@ def main(argv=None):
         if args.command == "choose":
             document["choices"] = [choose(rows, part) for part in PARTS]
             print([(choice["part"], choice["chosen"]) for choice in document["choices"]])
+        elif args.command == "choose-2":
+            document["choice"] = choose_good(rows)
+            print(document["choice"]["chosen"])
         else:
             names = {half: set(runs[half]) for half in halves}
             document["sets"] = {
-                half: compare([row for row in rows if row["run"] in names[half]], args.tracker) for half in halves
+                half: compare_good([row for row in rows if row["run"] in names[half]], args.tracker) for half in halves
             }
         document["rows"] = rows
     args.output.write_text(json.dumps(document, indent=1, allow_nan=False) + "\n")
