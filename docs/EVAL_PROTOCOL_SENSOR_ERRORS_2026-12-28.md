@@ -150,3 +150,13 @@ depth stopped the confirmed tracker, the bridged one
 
 Why the appearance check refuses so soon after the gap was not tested. At holes 2 it is different: of 468
 such draws the bridged one is never stopped in 303.
+
+### Correction (December 29, 2026): the bridge had a mistake
+
+Why the appearance check refused so soon after a gap is known now. The bridge gave the missing depth to one image and did not
+keep it for the next. The tracker then predicted that its pixel does not move, and looked in the wrong place. So the bridge's
+numbers on this page are those of a bridge with a mistake, and "the bridge does not help at holes 1" does not follow from
+them. The verdict stays as recorded. The numbers of the two other trackers are not affected, and neither is any run.
+
+On development recordings the corrected bridge still does not help at holes 1. A tracker that reads the depth beside the
+pixel does, and has [its own test](EVAL_PROTOCOL_DEPTH_AROUND_2026-12-29.md).

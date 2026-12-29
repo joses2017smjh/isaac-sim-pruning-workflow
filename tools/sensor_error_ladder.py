@@ -124,9 +124,9 @@ def disturbed(tape, rung, rng):
     return camera, views
 
 
-def follow(tape, camera, views, name):
+def follow(tape, camera, views, name, trackers=None):
     """One tracker over one disturbed recording."""
-    kind, options, repairs = TRACKERS[name]
+    kind, options, repairs = (trackers or TRACKERS)[name]
     tracker = kind(bench.tracker_config(tape["report"], options), RepairConfig(**repairs))
     first = views[0]
     tracker.initialize(first["rgb"], tape["seed"], first["depth"], exclusion_mask=first["mask"])
@@ -212,7 +212,7 @@ def recording(run, root=bench.RUNS):
     return tape
 
 
-def score(run, rungs=RUNGS, seeds=SEEDS, root=bench.RUNS):
+def score(run, rungs=RUNGS, seeds=SEEDS, root=bench.RUNS, trackers=None):
     tape = recording(run, root)
     if tape is None:
         return {"run": run, "skipped": "no seed, or the spur was hidden at the start"}
@@ -232,7 +232,11 @@ def score(run, rungs=RUNGS, seeds=SEEDS, root=bench.RUNS):
         for seed in seeds[:1] if rung == "clean" else seeds:
             camera, views = disturbed(tape, rung, generator(run, rung, seed))
             draws.append(
-                {"seed": seed, **bias(tape, views), **{name: follow(tape, camera, views, name) for name in TRACKERS}}
+                {
+                    "seed": seed,
+                    **bias(tape, views),
+                    **{name: follow(tape, camera, views, name, trackers) for name in trackers or TRACKERS},
+                }
             )
         out["rungs"][rung] = draws
     return out

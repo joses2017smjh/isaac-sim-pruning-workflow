@@ -12,6 +12,7 @@ pytest.importorskip("cv2")
 
 from test_tracking_benchmark import CAMERA, SETTINGS, wall  # noqa: E402
 
+from isaaclab_pruning.perception.depth_around import AroundTracker  # noqa: E402
 from isaaclab_pruning.perception.depth_bridge import BridgingTracker  # noqa: E402
 from isaaclab_pruning.perception.tracker_repairs import RepairConfig, RepairedTracker  # noqa: E402
 
@@ -75,3 +76,50 @@ def test_the_bridge_is_for_missing_depth_only():
     assert followed(first, 2)[0]["state"] != "tracking"  # there is no last point to take the depth from
     with pytest.raises(ValueError, match="frames"):
         BridgingTracker(SETTINGS, RepairConfig(), 3)
+
+
+def small_hole(frames, half=5, count=8, shift=0.004):
+    """The wall again; in the images of ``frames`` only the pixels about the tracked one have no depth."""
+    views = moving_views(set(), count, shift)
+    for k in frames:
+        x = int(round(120 - k * shift * CAMERA[0, 0] / 0.30))
+        views[k][1][80 - half : 81 + half, x - half : x + half + 1] = 0.0
+    return views
+
+
+@pytest.mark.parametrize("kind, extra", [(BridgingTracker, {}), (AroundTracker, {"radius_px": 8})])
+def test_after_a_small_hole_the_point_goes_on_with_the_picture(kind, extra):
+    """The points around the hole have a depth and the pixel has none: it once stood still while the picture moved."""
+    views = small_hole({3})
+    repairs = RepairConfig(motion_prior=True, dense_points=True, depth_rule="nearest_cluster")
+    tracker = kind(SETTINGS, repairs, **extra)
+    tracker.initialize(views[0][0], (120.0, 80.0), views[0][1])
+    seen = [tracker.update(*view) for view in views]
+    assert [one["state"] for one in seen] == ["tracking"] * 8
+    for one in seen:
+        assert np.linalg.norm(np.asarray(one["target_position_world_m"]) - [0.0, 0.0, 0.30]) < 0.001
+
+
+def around(views, **settings):
+    tracker = AroundTracker(SETTINGS, RepairConfig(motion_prior=True, depth_rule="nearest_cluster"), **settings)
+    tracker.initialize(views[0][0], (120.0, 80.0), views[0][1])
+    return [tracker.update(*view) for view in views]
+
+
+def test_the_depth_beside_the_pixel_is_used_for_as_long_as_it_agrees():
+    views = small_hole(range(2, 8), half=2)
+    seen = around(views, radius_px=5)
+    assert [one["state"] for one in seen] == ["tracking"] * 8
+    assert [one.get("depth_from_pixels_around", 0) > 0 for one in seen] == [False] * 2 + [True] * 6
+    for one in seen:
+        assert np.linalg.norm(np.asarray(one["target_position_world_m"]) - [0.0, 0.0, 0.30]) < 0.001
+    # Another surface around the hole is not the branch, and too small a circle finds nothing.
+    other = small_hole({3}, half=2)
+    other[3][1][other[3][1] > 0] += 0.02
+    assert around(other, radius_px=5)[3]["state"] != "tracking"
+    assert around(small_hole({3}, half=5), radius_px=3)[3]["state"] != "tracking"
+    # Nothing missing: the answers of the tracker it is built on.
+    assert around(moving_views(set())) == followed(moving_views(set()), 0, depth_rule="nearest_cluster")
+    for wrong in ({"radius_px": 0}, {"radius_px": True}, {"gap_m": 0.0}):
+        with pytest.raises(ValueError, match="radius_px"):
+            AroundTracker(SETTINGS, RepairConfig(), **wrong)

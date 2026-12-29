@@ -30,6 +30,20 @@ class BridgingTracker(RepairedTracker):
         self._bridged = 0
         return super().initialize(rgb, pixel_xy, depth, exclusion_mask)
 
+    def update(self, rgb, depth, camera_matrix, world_from_optical, exclusion_mask=None):
+        result = super().update(rgb, depth, camera_matrix, world_from_optical, exclusion_mask)
+        if result["state"] == "tracking" and self._no_depth_at(self._depth_previous, self._pixel):
+            # The next image starts from where the camera's own motion puts this pixel, and that needs its depth too.
+            # Without it the pixel stood still while the picture moved on (found on December 29, 2026).
+            self._depth_previous = self._with_depth_at_the_pixel(self._depth_previous, result["depth_m"])
+        return result
+
+    def _with_depth_at_the_pixel(self, depth, depth_m):
+        depth = np.array(depth, float).reshape(self._previous_gray.shape)
+        x, y = np.rint(self._pixel).astype(int)
+        depth[y, x] = depth_m
+        return depth
+
     def _depth_sample(self, depth, pixel):
         z, details = super()._depth_sample(depth, pixel)
         if z is not None:
@@ -58,7 +72,5 @@ class BridgingTracker(RepairedTracker):
     def _replenish_for_next_frame(self, depth, depth_m):
         if self._bridged:
             # New points are taken from the surface at the tracked pixel, so it needs the depth it was given.
-            depth = np.array(depth, float).reshape(self._previous_gray.shape)
-            x, y = np.rint(self._pixel).astype(int)
-            depth[y, x] = depth_m
+            depth = self._with_depth_at_the_pixel(depth, depth_m)
         return super()._replenish_for_next_frame(depth, depth_m)
