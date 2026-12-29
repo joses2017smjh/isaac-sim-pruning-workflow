@@ -233,6 +233,46 @@
    "id": "SR-21",
    "test": "SafetyGate.LatchesTheFirstHoldWithTheRecorderPrecedence",
    "fails_without_the_rule": true
+  },
+  {
+   "id": "AR-01",
+   "test": "CommandWatch.HoldsWhereTheArmIsOnceTheDeadlineHasPassed",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "AR-02",
+   "test": "CommandWatch.AnOldCommandDoesNotCountAsOne",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "AR-03",
+   "test": "CommandWatch.ACommandFromBeforeTheStartIsNotObeyed",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "AR-04",
+   "test": "CommandWatch.ACommandThatGoesBackInTimeHolds",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "AR-05",
+   "test": "CommandWatch.AnUnusableCommandHolds",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "AR-06",
+   "test": "CommandWatch.AnArmThatCannotSayWhereItIsIsHeldAtTheLastTarget",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "AR-07",
+   "test": "CommandWatch.HoldsWhereTheArmIsOnceTheDeadlineHasPassed",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "AR-08",
+   "test": "CommandWatch.NothingThatArrivesLaterEndsAHold",
+   "fails_without_the_rule": true
   }
  ]
 }

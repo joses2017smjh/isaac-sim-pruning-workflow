@@ -20,6 +20,8 @@ jobs:
             ros-humble-rosbag2-storage-mcap \
             ros-humble-ament-cmake-gtest \
             python3-opencv libopencv-dev \
+            ros-humble-controller-interface ros-humble-controller-manager \
+            ros-humble-hardware-interface ros-humble-realtime-tools \
             python3-pip \
             qtbase5-dev qtdeclarative5-dev qml-module-qtquick2 qml-module-qtquick-window2 \
             qml-module-qtquick-controls2 qml-module-qtquick-layouts fonts-dejavu-core
@@ -37,7 +39,7 @@ jobs:
           source /opt/ros/humble/setup.bash
           mkdir -p ws/src
           cp -r ros2/pruning_sil_msgs ros2/pruning_sil ros2/pruning_sil_cpp ros2/pruning_operator_panel \
-            ros2/pruning_tracker_cpp ws/src/
+            ros2/pruning_tracker_cpp ros2/pruning_arm_control ws/src/
           cd ws
           colcon build
 
@@ -79,6 +81,23 @@ jobs:
           GATE=ws/install/pruning_sil_cpp/lib/pruning_sil_cpp/safety_gate_node
           python3 tools/gate_bags.py check --gate "$GATE"
           python3 tools/gate_bags.py check --gate "$GATE" --set minimum_clearance_m:=0.0594 --expect-change
+          python3 tools/gate_bags.py check --gate "$(dirname "$GATE")/managed_safety_gate_node"
+
+      - name: The arm's own side, with a gate that is killed or late
+        shell: bash
+        # Real processes in front of an arm in memory. How fast a hold comes is not checked here, because a shared
+        # runner gives no timing; docs/evidence has the measured run. The last scenario is the control: with the
+        # deadline switched off, a gate that is started again has to be able to move the arm.
+        env:
+          ROS_LOCALHOST_ONLY: "1"
+          PYTHONNOUSERSITE: "1"
+        run: |
+          set -ex
+          source /opt/ros/humble/setup.bash
+          source ws/install/setup.bash
+          for scenario in complete restart gate_late gate_stopped restart_without_the_deadline; do
+            python3 tools/rehearse_arm_side.py --install ws/install --scenario "$scenario" --any-speed
+          done
 
       - name: C++ tracker against the Python tracker
         shell: bash

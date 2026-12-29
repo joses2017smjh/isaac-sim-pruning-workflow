@@ -801,6 +801,160 @@
    ]
   }
  ],
+ "arm_side": [
+  {
+   "id": "AR-01",
+   "title": "Silence",
+   "requirement": "The arm is held when no usable new command has come for 0.25 s.",
+   "hazard": "H7",
+   "reasons": [
+    "kNoCommand"
+   ],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_arm_control/src/command_watch.cpp",
+     "find": "now_ns - accepted_at_ns_ > limits_.deadline_ns",
+     "replace": "false"
+    }
+   ],
+   "cpp_tests": [
+    "CommandWatch.HoldsWhereTheArmIsOnceTheDeadlineHasPassed"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "AR-02",
+   "title": "A late answer",
+   "requirement": "A command that answers a measurement older than 0.35 s is not obeyed and does not count as a sign of life.",
+   "hazard": "H7",
+   "reasons": [],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_arm_control/src/command_watch.cpp",
+     "find": "now_ns - newest->stamp_ns <= limits_.max_age_ns",
+     "replace": "true"
+    }
+   ],
+   "cpp_tests": [
+    "CommandWatch.AnOldCommandDoesNotCountAsOne"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "AR-03",
+   "title": "Not before the start",
+   "requirement": "A command from before the arm's side was started is not obeyed.",
+   "hazard": "H7",
+   "reasons": [],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_arm_control/src/command_watch.cpp",
+     "find": "newest->stamp_ns < started_ns_",
+     "replace": "false"
+    }
+   ],
+   "cpp_tests": [
+    "CommandWatch.ACommandFromBeforeTheStartIsNotObeyed"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "AR-04",
+   "title": "Back in time",
+   "requirement": "The arm is held when a command is older than one already obeyed.",
+   "hazard": "H7",
+   "reasons": [
+    "kBackInTime"
+   ],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_arm_control/src/command_watch.cpp",
+     "find": "newest->stamp_ns < obeyed_ns_",
+     "replace": "false"
+    }
+   ],
+   "cpp_tests": [
+    "CommandWatch.ACommandThatGoesBackInTimeHolds"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "AR-05",
+   "title": "A broken command",
+   "requirement": "The arm is held when a command has a value that is not a number, no direction, another frame, or a jaw outside open to closed.",
+   "hazard": "H8",
+   "reasons": [
+    "kUnusableCommand"
+   ],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_arm_control/src/command_watch.cpp",
+     "find": "!newest->frame_ok || !usable(target.pose) || !(target.jaw >= 0.0 && target.jaw <= 1.0)",
+     "replace": "false"
+    }
+   ],
+   "cpp_tests": [
+    "CommandWatch.AnUnusableCommandHolds"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "AR-06",
+   "title": "An arm that is lost",
+   "requirement": "The arm is held when its own measured pose cannot be used.",
+   "hazard": "H8",
+   "reasons": [
+    "kUnusableArm"
+   ],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_arm_control/src/command_watch.cpp",
+     "find": "  if (!usable(measured.pose) || !std::isfinite(measured.jaw)) {\n    hold(measured, Reason::kUnusableArm);",
+     "replace": "  if (false) {\n    hold(measured, Reason::kUnusableArm);"
+    }
+   ],
+   "cpp_tests": [
+    "CommandWatch.AnArmThatCannotSayWhereItIsIsHeldAtTheLastTarget"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "AR-07",
+   "title": "Where it is, not where it was sent",
+   "requirement": "A hold is at the pose the arm has reached, not at the last target.",
+   "hazard": "H7",
+   "reasons": [],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_arm_control/src/command_watch.cpp",
+     "find": "{out_ = measured;}",
+     "replace": "{}"
+    }
+   ],
+   "cpp_tests": [
+    "CommandWatch.HoldsWhereTheArmIsOnceTheDeadlineHasPassed"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "AR-08",
+   "title": "A hold lasts",
+   "requirement": "Nothing that arrives later ends a hold. Only a new start of the arm's side does.",
+   "hazard": "H7",
+   "reasons": [],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_arm_control/src/command_watch.cpp",
+     "find": "  if (state_ == State::kHeld) {return out_;}\n",
+     "replace": ""
+    }
+   ],
+   "cpp_tests": [
+    "CommandWatch.NothingThatArrivesLaterEndsAHold"
+   ],
+   "evidence": []
+  }
+ ],
  "failure_modes": [
   {
    "what": "A range sensor dies",
@@ -823,7 +977,13 @@
   {
    "what": "The gate's process dies",
    "detected": "No answer in time",
-   "then": "The arm's side holds (SR-22)",
+   "then": "The arm's side holds: in the simulator after its wait (SR-22), on the arm's own controller after 0.25 s (AR-01)",
+   "covered": "yes"
+  },
+  {
+   "what": "A new gate is started after the old one died",
+   "detected": "Not needed",
+   "then": "The arm stays held, in the simulator (SR-22) and on its own controller (AR-08)",
    "covered": "yes"
   },
   {

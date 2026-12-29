@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!-- The tool as one pose and the jaw as one number. No joints: see src/gated_tool_controller.cpp. -->
+<robot name="pruning_arm_in_memory">
+  <link name="world"/>
+  <ros2_control name="arm_in_memory" type="system">
+    <hardware>
+      <plugin>pruning_arm_control/ArmInMemory</plugin>
+      <param name="lag_s">0.15</param>
+      <param name="max_speed_m_s">0.1</param>
+      <param name="jaw_speed_per_s">1.0</param>
+    </hardware>
+    <gpio name="tool">
+      <command_interface name="position.x"/><state_interface name="position.x"/>
+      <command_interface name="position.y"/><state_interface name="position.y"/>
+      <command_interface name="position.z"/><state_interface name="position.z"/>
+      <command_interface name="orientation.w"/><state_interface name="orientation.w"/>
+      <command_interface name="orientation.x"/><state_interface name="orientation.x"/>
+      <command_interface name="orientation.y"/><state_interface name="orientation.y"/>
+      <command_interface name="orientation.z"/><state_interface name="orientation.z"/>
+    </gpio>
+    <gpio name="jaw">
+      <command_interface name="closure"/><state_interface name="closure"/>
+    </gpio>
+  </ros2_control>
+</robot>

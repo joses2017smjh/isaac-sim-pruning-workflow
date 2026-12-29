@@ -1,0 +1,26 @@
+# pruning_sil_humble_cv.sif plus ros2_control, for the arm side in ros2/pruning_arm_control.
+#
+# Kept apart from the image the live runs use, so that adding a build dependency
+# does not change what a recorded run ran on.
+#
+#   APPTAINER_CACHEDIR=/nfs/hpc/share/$USER/apptainer-cache \
+#   APPTAINER_TMPDIR=/nfs/hpc/share/$USER/apptainer-tmp \
+#   apptainer build --fakeroot pruning_sil_humble_control.sif pruning_sil_humble_control.def
+
+Bootstrap: localimage
+From: pruning_sil_humble_cv.sif
+
+%post
+    set -eux
+    apt-get update
+    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        ros-humble-controller-interface \
+        ros-humble-controller-manager \
+        ros-humble-hardware-interface \
+        ros-humble-realtime-tools
+    rm -rf /var/lib/apt/lists/*
+    dpkg -s ros-humble-controller-manager | grep Version
+
+%labels
+    Purpose Building and testing the arm-side controller and its watchdog
+    NotHIL  The arm behind it is a moving pose in memory; it does not drive hardware

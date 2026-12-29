@@ -9,6 +9,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
+find_package(rclcpp_lifecycle REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(sensor_msgs REQUIRED)
 find_package(std_msgs REQUIRED)
@@ -26,9 +27,17 @@ target_include_directories(safety_gates PUBLIC
   $<INSTALL_INTERFACE:include>)
 
 # The node every arm command passes through.
-add_executable(safety_gate_node src/safety_gate_node.cpp)
-target_link_libraries(safety_gate_node safety_gates tof_deprojection)
-ament_target_dependencies(safety_gate_node rclcpp geometry_msgs sensor_msgs std_msgs pruning_sil_msgs)
+add_library(safety_gate_node_part STATIC src/safety_gate_node.cpp)
+target_include_directories(safety_gate_node_part PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
+target_link_libraries(safety_gate_node_part safety_gates tof_deprojection)
+ament_target_dependencies(safety_gate_node_part rclcpp geometry_msgs sensor_msgs std_msgs pruning_sil_msgs)
+add_executable(safety_gate_node src/safety_gate_main.cpp)
+target_link_libraries(safety_gate_node safety_gate_node_part)
+
+# The same gate as a managed node: silent until it has been configured and activated.
+add_executable(managed_safety_gate_node src/managed_safety_gate_node.cpp)
+target_link_libraries(managed_safety_gate_node safety_gate_node_part)
+ament_target_dependencies(managed_safety_gate_node rclcpp_lifecycle)
 
 install(DIRECTORY include/ DESTINATION include)
 install(TARGETS tof_deprojection safety_gates
@@ -36,7 +45,7 @@ install(TARGETS tof_deprojection safety_gates
   ARCHIVE DESTINATION lib
   LIBRARY DESTINATION lib
   RUNTIME DESTINATION bin)
-install(TARGETS safety_gate_node DESTINATION lib/${PROJECT_NAME})
+install(TARGETS safety_gate_node managed_safety_gate_node DESTINATION lib/${PROJECT_NAME})
 ament_export_targets(export_${PROJECT_NAME} HAS_LIBRARY_TARGET)
 
 if(BUILD_TESTING)

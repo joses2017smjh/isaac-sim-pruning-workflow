@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Trace the safety gate's rules: each to a requirement, a hazard, a test that needs it, and recorded evidence.
+"""Trace the rules of the safety gate and of the arm's own side.
+
+Each goes to a requirement, a hazard, a test that needs it, and recorded evidence.
 
   check          every stop reason in the code is in docs/safety/requirements.json, and every test named there exists
   mutate         delete each rule from the Python code in turn: its named tests have to fail
-  mutate-cpp     the same for the C++ gate; needs a compiler and GoogleTest's sources
+  mutate-cpp     the same for the C++ gate and the arm's side; needs a compiler and GoogleTest's sources
   page           write docs/SAFETY_REQUIREMENTS.md
 
 ``check`` alone would accept a test that has the right name and tests nothing. ``mutate`` does not: a test counts only
@@ -32,6 +34,9 @@ TASK = "source/isaaclab_pruning/isaaclab_pruning/task"
 GATE, CUT = f"{TASK}/safety_gate.py", f"{TASK}/simulated_cut.py"
 CPP = "ros2/pruning_sil_cpp"
 CPP_GATE, CPP_HEADER = f"{CPP}/src/safety_gates.cpp", f"{CPP}/include/pruning_sil_cpp/safety_gates.hpp"
+#: The arm's own side, C++ only: what it does with the gate's commands and without them.
+ARM = "ros2/pruning_arm_control"
+ARM_WATCH = f"{ARM}/src/command_watch.cpp"
 #: Reasons that do not come from the gate but from the arm's side of the loop.
 OUTSIDE_THE_GATE = {"ros2_loop_timeout"}
 #: Runs in a fresh interpreter: the named files are compiled from the edited text, everything else as it is.
@@ -135,6 +140,30 @@ def wrong_limits(matrix, limits):
     return out
 
 
+def arm_problems(matrix, read, root):
+    """The same for the rules of the arm's own side."""
+    out, rules = [], matrix["arm_side"]
+    tests = set().union(*(test_names(path) for path in sorted((root / ARM / "test").glob("*.cpp"))))
+    for one in rules:
+        name = one["id"]
+        if one["hazard"] not in matrix["hazards"]:
+            out.append(f"{name} names no known hazard")
+        if not one["cpp_tests"] or not one["remove_cpp"]:
+            out.append(f"{name} has no test, or does not say how to remove its rule")
+        out += [f"{name}: C++ test {test} does not exist" for test in one["cpp_tests"] if test not in tests]
+        for change in one["remove_cpp"]:
+            if read(change["file"]).count(change["find"]) != 1:
+                out.append(f"{name}: the text that removes its rule is not in {change['file']} exactly once")
+        out += [f"{name}: {file} does not exist" for file in one["evidence"] if not (root / file).is_file()]
+    given = set(re.findall(r"hold\(measured, Reason::(k\w+)\)", read(ARM_WATCH)))
+    listed = {reason for one in rules for reason in one["reasons"]}
+    out += [f"the arm's side can hold with {r}, which has no requirement" for r in sorted(given - listed)]
+    out += [f"{r} has a requirement, and the arm's side never gives it" for r in sorted(listed - given)]
+    if [one["id"] for one in rules] != [f"AR-{number:02d}" for number in range(1, len(rules) + 1)]:
+        out.append("the arm's rules are not numbered in order")
+    return out
+
+
 def problems(matrix, sources=None, root=ROOT):
     """What is missing, as sentences. ``sources`` replaces files by text, for the checker's own tests."""
     sources = sources or {}
@@ -170,6 +199,7 @@ def problems(matrix, sources=None, root=ROOT):
                 out.append(f"{name}: {file} does not exist")
             elif not all(reason in (root / file).read_text() for reason in requirement["reasons"]):
                 out.append(f"{name}: {file} does not mention its reason")
+    out += arm_problems(matrix, read, root)
     in_python = python_reasons(read(GATE), read(CUT))
     in_cpp = cpp_reasons(read(CPP_GATE), read(CPP_HEADER))
     for language, found in (("Python", in_python), ("C++", in_cpp)):
@@ -219,18 +249,21 @@ def mutate(matrix, jobs=4):
 
 
 def mutate_cpp(matrix, gtest, jobs=4):
-    """The same with the compiled C++ gate, one build of the changed source for each requirement."""
-    include = ["-I", str(ROOT / CPP / "include"), "-I", str(gtest / "include"), "-I", str(gtest)]
-    fixtures = f'-DPRUNING_SIL_CPP_FIXTURE_DIR="{ROOT / CPP}/test"'
+    """The same with the compiled C++ code, one build of the changed source for each rule."""
+    gate = {"gates": f"{CPP}/test/test_safety_gates.cpp", "jaw": f"{CPP}/test/test_jaw_reading.cpp"}
+    arm = {"watch": f"{ARM}/test/test_command_watch.cpp"}
+    rows = mutate_one_library(matrix["requirements"], CPP, CPP_GATE, gate, gtest, jobs)
+    return rows + mutate_one_library(matrix["arm_side"], ARM, ARM_WATCH, arm, gtest, jobs)
+
+
+def mutate_one_library(rules, package, library, test_files, gtest, jobs):
+    include = ["-I", str(ROOT / package / "include"), "-I", str(gtest / "include"), "-I", str(gtest)]
+    fixtures = f'-DPRUNING_SIL_CPP_FIXTURE_DIR="{ROOT / package}/test"'
     compile_ = ["g++", "-std=c++17", "-O0", "-pthread", *include, fixtures]
     with tempfile.TemporaryDirectory() as folder:
         folder = Path(folder)
-        parts = {
-            "gtest": gtest / "src/gtest-all.cc",
-            "main": gtest / "src/gtest_main.cc",
-            "gates": ROOT / CPP / "test/test_safety_gates.cpp",
-            "jaw": ROOT / CPP / "test/test_jaw_reading.cpp",
-        }
+        parts = {"gtest": gtest / "src/gtest-all.cc", "main": gtest / "src/gtest_main.cc"}
+        parts.update({name: ROOT / file for name, file in test_files.items()})
         with ThreadPoolExecutor(jobs) as pool:
 
             def build(name, source):
@@ -238,17 +271,16 @@ def mutate_cpp(matrix, gtest, jobs=4):
 
             list(pool.map(lambda item: build(*item), parts.items()))
 
-            def one(requirement):
-                name = requirement["id"] if requirement else "unchanged"
+            def one(rule):
+                name = rule["id"] if rule else "unchanged"
                 source = folder / f"{name}.cpp"
-                text = edited(requirement["remove_cpp"])[CPP_GATE] if requirement else (ROOT / CPP_GATE).read_text()
+                text = edited(rule["remove_cpp"])[library] if rule else (ROOT / library).read_text()
                 source.write_text(text)
                 build(name, source)
                 objects = [str(folder / f"{part}.o") for part in (*parts, name)]
                 subprocess.run(["g++", "-pthread", *objects, "-o", str(folder / name)], check=True)
-                tests = requirement["cpp_tests"] if requirement else ["*"]
                 rows = []
-                for test in tests:
+                for test in rule["cpp_tests"] if rule else ["*"]:
                     done = subprocess.run(
                         [str(folder / name), f"--gtest_filter={test}"], capture_output=True, text=True
                     )
@@ -259,7 +291,7 @@ def mutate_cpp(matrix, gtest, jobs=4):
 
             if one(None)[0]["fails_without_the_rule"]:
                 raise RuntimeError("the C++ tests do not all pass on the unchanged code")
-            changed = [requirement for requirement in matrix["requirements"] if requirement["remove_cpp"]]
+            changed = [rule for rule in rules if rule["remove_cpp"]]
             return [row for rows in pool.map(one, changed) for row in rows]
 
 
@@ -285,6 +317,11 @@ def page(matrix, mutation, stops):
             f"| {one['id']} | **{one['title']}.** {one['requirement']}{on} | {one['hazard']} | {'<br>'.join(tests)} "
             f"| {evidence} | {count if one['reasons'] else '–'} |"
         )
+    arm = "\n".join(
+        f"| {one['id']} | **{one['title']}.** {one['requirement']} | {one['hazard']} "
+        f"| {'<br>'.join(f'`{test}`' for test in one['cpp_tests'])} |"
+        for one in matrix["arm_side"]
+    )
     hazards = "\n".join(f"| {key} | {text} |" for key, text in matrix["hazards"].items())
     modes = "\n".join(
         f"| {one['what']} | {one['detected']} | {one['then']} | {one['covered']} |" for one in matrix["failure_modes"]
@@ -305,8 +342,8 @@ standard, and nothing here has been checked on a real machine.
 
 **All {len(failed)} pairs of a rule and its named test were checked by deleting the rule: {sum(failed.values())} tests
 then failed, as they should.** ([Result](evidence/{MUTATION.name})) CI repeats this for
-the Python gate on every push. A stop reason that is added to either gate without a
-requirement and a test fails the build.
+the Python gate on every push. A stop reason that is added to either gate or to the
+arm's side without a requirement and a test fails the build.
 
 ## Hazards
 
@@ -326,6 +363,21 @@ this rule's reason ([how the runs ended](FAILURES.md)).
 {", ".join(never)} have never acted in a recorded run. Only their tests have
 exercised them. SR-13 and SR-14 hold the jaw and do not stop the arm, so no run ends
 with them; their evidence is recorded cycles in which they held it.
+
+## The arm's own side
+
+What the arm does with the gate's commands, and without them. It is a `ros2_control`
+controller of its own ([`ros2/pruning_arm_control`](../ros2/pruning_arm_control)), in C++
+only. It has run in front of an arm in memory, not in the simulator and not on a robot, so
+no recorded run ended with one of these ([protocol](EVAL_PROTOCOL_ARM_SIDE_2026-12-28.md)).
+
+| | The promise | Hazard | Tests that need the rule |
+|---|---|---|---|
+{arm}
+
+A gate that has not been activated is silent, and one that has been stopped cannot be
+activated again (`managed_safety_gate_node`). These two are checked by the rehearsal with real
+processes, not by deleting a rule.
 
 ## What can fail, and what then happens
 
@@ -352,7 +404,8 @@ def main(argv=None):
     matrix = json.loads(MATRIX.read_text())
     if args.command == "check":
         found = problems(matrix) + wrong_limits(matrix, limits_in_use())
-        print("\n".join(found) or f"{len(matrix['requirements'])} requirements, every rule traced")
+        count = len(matrix["requirements"]) + len(matrix["arm_side"])
+        print("\n".join(found) or f"{count} requirements, every rule traced")
         return bool(found)
     if args.command == "page":
         PAGE.write_text(page(matrix, json.loads(MUTATION.read_text()), stops_in_runs()))

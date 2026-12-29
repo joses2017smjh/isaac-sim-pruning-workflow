@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>pruning_arm_control</name>
+  <version>0.1.0</version>
+  <description>The arm's side of the safety gate as a ros2_control controller with its own deadline, and a stand-in
+    for the arm that lives in memory. It drives no hardware.</description>
+  <maintainer email="joses2017smjh@users.noreply.github.com">Jose Sanchez</maintainer>
+  <license>NOASSERTION</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>controller_interface</depend>
+  <depend>geometry_msgs</depend>
+  <depend>hardware_interface</depend>
+  <depend>pluginlib</depend>
+  <depend>pruning_sil_msgs</depend>
+  <depend>rclcpp</depend>
+  <depend>rclcpp_lifecycle</depend>
+  <depend>realtime_tools</depend>
+  <depend>sensor_msgs</depend>
+  <exec_depend>controller_manager</exec_depend>
+  <test_depend>ament_cmake_gtest</test_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

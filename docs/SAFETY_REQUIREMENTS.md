@@ -7,10 +7,10 @@ This page is **structured like** a safety case, with hazards, requirements, test
 evidence that point to each other. It does not claim compliance with any safety
 standard, and nothing here has been checked on a real machine.
 
-**All 46 pairs of a rule and its named test were checked by deleting the rule: 46 tests
+**All 54 pairs of a rule and its named test were checked by deleting the rule: 54 tests
 then failed, as they should.** ([Result](evidence/requirements_mutation_2026-12-28.json)) CI repeats this for
-the Python gate on every push. A stop reason that is added to either gate without a
-requirement and a test fails the build.
+the Python gate on every push. A stop reason that is added to either gate or to the
+arm's side without a requirement and a test fails the build.
 
 ## Hazards
 
@@ -59,6 +59,28 @@ SR-07, SR-11, SR-16, SR-18 have never acted in a recorded run. Only their tests 
 exercised them. SR-13 and SR-14 hold the jaw and do not stop the arm, so no run ends
 with them; their evidence is recorded cycles in which they held it.
 
+## The arm's own side
+
+What the arm does with the gate's commands, and without them. It is a `ros2_control`
+controller of its own ([`ros2/pruning_arm_control`](../ros2/pruning_arm_control)), in C++
+only. It has run in front of an arm in memory, not in the simulator and not on a robot, so
+no recorded run ended with one of these ([protocol](EVAL_PROTOCOL_ARM_SIDE_2026-12-28.md)).
+
+| | The promise | Hazard | Tests that need the rule |
+|---|---|---|---|
+| AR-01 | **Silence.** The arm is held when no usable new command has come for 0.25 s. | H7 | `CommandWatch.HoldsWhereTheArmIsOnceTheDeadlineHasPassed` |
+| AR-02 | **A late answer.** A command that answers a measurement older than 0.35 s is not obeyed and does not count as a sign of life. | H7 | `CommandWatch.AnOldCommandDoesNotCountAsOne` |
+| AR-03 | **Not before the start.** A command from before the arm's side was started is not obeyed. | H7 | `CommandWatch.ACommandFromBeforeTheStartIsNotObeyed` |
+| AR-04 | **Back in time.** The arm is held when a command is older than one already obeyed. | H7 | `CommandWatch.ACommandThatGoesBackInTimeHolds` |
+| AR-05 | **A broken command.** The arm is held when a command has a value that is not a number, no direction, another frame, or a jaw outside open to closed. | H8 | `CommandWatch.AnUnusableCommandHolds` |
+| AR-06 | **An arm that is lost.** The arm is held when its own measured pose cannot be used. | H8 | `CommandWatch.AnArmThatCannotSayWhereItIsIsHeldAtTheLastTarget` |
+| AR-07 | **Where it is, not where it was sent.** A hold is at the pose the arm has reached, not at the last target. | H7 | `CommandWatch.HoldsWhereTheArmIsOnceTheDeadlineHasPassed` |
+| AR-08 | **A hold lasts.** Nothing that arrives later ends a hold. Only a new start of the arm's side does. | H7 | `CommandWatch.NothingThatArrivesLaterEndsAHold` |
+
+A gate that has not been activated is silent, and one that has been stopped cannot be
+activated again (`managed_safety_gate_node`). These two are checked by the rehearsal with real
+processes, not by deleting a rule.
+
 ## What can fail, and what then happens
 
 | What fails | How it is noticed | What happens | Covered |
@@ -66,7 +88,8 @@ with them; their evidence is recorded cycles in which they held it.
 | A range sensor dies | No usable reading for 4 cycles | Stop (SR-03, SR-04) | yes |
 | The tracker loses the spur and says so | The tracker's own checks | Stop (SR-05) | yes |
 | The camera or its topic freezes | The target estimate grows old | Stop after 0.25 s (SR-06) | yes |
-| The gate's process dies | No answer in time | The arm's side holds (SR-22) | yes |
+| The gate's process dies | No answer in time | The arm's side holds: in the simulator after its wait (SR-22), on the arm's own controller after 0.25 s (AR-01) | yes |
+| A new gate is started after the old one died | Not needed | The arm stays held, in the simulator (SR-22) and on its own controller (AR-08) | yes |
 | A person sees something wrong | The hold button | Stop (SR-20) | yes |
 | The tracker follows the wrong wood and is sure of it | Only by the jaw's own ranges, and only at the cut | The jaw does not close (SR-19), if that rule is on | partly: the rule is off by default |
 | Wood is near the arm but outside both range sensors' view | Not before contact | Stop on contact (SR-01) | partly: after the touch |

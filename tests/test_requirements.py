@@ -58,6 +58,23 @@ def test_a_rule_that_is_gone_from_one_gate_is_reported(matrix):
     assert any("the C++ gate never gives it" in line for line in found)
 
 
+def test_the_arms_own_side_is_traced_too(matrix):
+    watch = (ROOT / check.ARM_WATCH).read_text()
+    more = watch + "hold(measured, Reason::kSomethingNew);"
+    assert any(
+        "kSomethingNew, which has no requirement" in line for line in check.problems(matrix, {check.ARM_WATCH: more})
+    )
+    settings = (ROOT / check.ARM / "config/controllers.yaml").read_text()
+    for rule, setting in ((matrix["arm_side"][0], "deadline_s"), (matrix["arm_side"][1], "max_age_s")):
+        value = settings.split(f"{setting}: ")[1].split()[0]
+        assert f"{value} s" in rule["requirement"]
+    matrix["arm_side"][0].update(cpp_tests=["CommandWatch.Imagined"], remove_cpp=[])
+    found = check.problems(matrix)
+    assert any("AR-01 has no test" in line for line in found) and any(
+        "Imagined does not exist" in line for line in found
+    )
+
+
 @pytest.mark.parametrize(
     "change,message",
     [
@@ -76,7 +93,8 @@ def test_a_broken_entry_is_reported(matrix, change, message):
 def test_the_recorded_deletions_cover_the_matrix_and_the_page_is_current(matrix):
     mutation = json.loads(check.MUTATION.read_text())
     for language, key in (("python", "python_tests"), ("cpp", "cpp_tests")):
-        expected = {(one["id"], test) for one in matrix["requirements"] for test in one[key]}
+        rules = matrix["requirements"] + (matrix["arm_side"] if language == "cpp" else [])
+        expected = {(one["id"], test) for one in rules for test in one[key]}
         assert {(row["id"], row["test"]) for row in mutation[language]} == expected
         assert all(row["fails_without_the_rule"] for row in mutation[language])
     assert check.PAGE.read_text() == check.page(matrix, mutation, check.stops_in_runs())

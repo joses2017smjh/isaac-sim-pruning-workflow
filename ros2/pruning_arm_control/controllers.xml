@@ -1,0 +1,6 @@
+<library path="pruning_arm_control_plugins">
+  <class name="pruning_arm_control/GatedToolController" type="pruning_arm_control::GatedToolController"
+         base_class_type="controller_interface::ControllerInterface">
+    <description>Passes the safety gate's commands to the arm and holds the arm when they stop.</description>
+  </class>
+</library>

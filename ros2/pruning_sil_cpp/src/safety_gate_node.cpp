@@ -36,6 +36,7 @@
 
 #include "geometry_msgs/msg/pose_stamped.hpp"
 #include "geometry_msgs/msg/wrench_stamped.hpp"
+#include "pruning_sil_cpp/safety_gate_node.hpp"
 #include "pruning_sil_cpp/safety_gates.hpp"
 #include "pruning_sil_cpp/tof_deprojection.hpp"
 #include "pruning_sil_msgs/msg/controller_proposal.hpp"
@@ -711,19 +712,9 @@ private:
   rclcpp::TimerBase::SharedPtr timer_;
 };
 
-}  // namespace pruning_sil_cpp
-
-int main(int argc, char ** argv)
+std::shared_ptr<rclcpp::Node> make_safety_gate_node(const rclcpp::NodeOptions & options)
 {
-  rclcpp::init(argc, argv);
-  int status = 0;
-  try {
-    auto node = std::make_shared<pruning_sil_cpp::SafetyGateNode>();
-    rclcpp::spin(node);
-  } catch (const std::exception & error) {
-    RCLCPP_FATAL(rclcpp::get_logger("pruning_safety_gate"), "%s", error.what());
-    status = 1;
-  }
-  rclcpp::shutdown();
-  return status;
+  return std::make_shared<SafetyGateNode>(options);
 }
+
+}  // namespace pruning_sil_cpp

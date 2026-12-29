@@ -337,6 +337,23 @@ def read_bag(path):
     return case, cycles
 
 
+def activate(node):
+    """Take a managed gate through configure and activate. Until then it is silent."""
+    import rclpy
+    from lifecycle_msgs.msg import Transition
+    from lifecycle_msgs.srv import ChangeState
+
+    client = node.create_client(ChangeState, "/pruning_safety_gate_manager/change_state")
+    if not client.wait_for_service(timeout_sec=20):
+        raise SystemExit("the managed gate did not come up")
+    for transition in (Transition.TRANSITION_CONFIGURE, Transition.TRANSITION_ACTIVATE):
+        future = client.call_async(ChangeState.Request(transition=Transition(id=transition)))
+        rclpy.spin_until_future_complete(node, future, timeout_sec=20)
+        if not (future.done() and future.result().success):
+            raise SystemExit("the managed gate refused to start")
+    node.destroy_client(client)
+
+
 def replay_bag(path, executable, node, extra=()):
     """Every cycle of one bag through a fresh gate node. Returns the cycles whose verdict is not the recorded one."""
     import subprocess
@@ -352,16 +369,22 @@ def replay_bag(path, executable, node, extra=()):
         options["jaw_reading"] = JawReadingConfig(**{key: v for key, v in stated.items() if key != "enabled"})
     if config.get("tof_sensor_missing_frames") is not None:
         options["tof_sensor_missing_frames"] = config["tof_sensor_missing_frames"]
-    if extra:
-        # The harness builds the command line; the change goes at its end, where it wins.
-        original = subprocess.Popen
-        harness.subprocess.Popen = lambda command, **kw: original([*command, *extra], **kw)
+    managed = Path(executable).name.startswith("managed_")
+    original = subprocess.Popen
+
+    def started(command, **kw):
+        # The harness builds the command line; a change goes at its end, where it wins.
+        process = original([*command, *extra], **kw)
+        if managed:
+            activate(node)
+        return process
+
     node.reset()
+    harness.subprocess.Popen = started
     try:
         gate = harness.start_gate(executable, start, input_timeout_s=5.0, initial_missing=start["missing"], **options)
     finally:
-        if extra:
-            harness.subprocess.Popen = original
+        harness.subprocess.Popen = original
     publishers = {publisher.topic_name: publisher for publisher in (*node.pubs.values(), node.ranges_pub)}
     hold_topic = "/pruning/operator/hold"
     # The gate asks for a kept message, so that a hold sent before it starts still counts. A sender that outlived its
@@ -512,7 +535,7 @@ def main(argv=None):
     one.add_argument("--live-run", type=Path, required=True, help="a run with the jaw's range sensor")
     one.add_argument("--output", type=Path, default=BAGS)
     one = sub.add_parser("check")
-    one.add_argument("--gate", required=True, help="the installed safety_gate_node")
+    one.add_argument("--gate", required=True, help="the installed safety_gate_node, or the managed one")
     one.add_argument("--bags", type=Path, default=BAGS)
     one.add_argument("--set", nargs="*", default=[], metavar="NAME:=VALUE", help="start the gate with a changed limit")
     one.add_argument("--expect-change", action="store_true", help="fail when no verdict differs")

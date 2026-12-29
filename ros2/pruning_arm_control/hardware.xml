@@ -1,0 +1,6 @@
+<library path="pruning_arm_control_plugins">
+  <class name="pruning_arm_control/ArmInMemory" type="pruning_arm_control::ArmInMemory"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>A stand-in for the arm: a pose and a jaw in memory. No robot, no simulator, no physics.</description>
+  </class>
+</library>

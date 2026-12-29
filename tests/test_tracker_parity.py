@@ -92,7 +92,7 @@ def test_a_pose_survives_the_way_through_a_message(tool):
         assert np.abs(tool.rotation(four) - turn).max() < 1e-12
 
 
-def test_the_live_runs_build_leaves_the_tracker_out():
-    """Their image has no OpenCV headers, so building this package there would fail the whole job."""
+def test_the_live_runs_build_leaves_out_what_its_image_cannot_build():
+    """Their image has neither OpenCV's headers nor ros2_control; one failed package would fail the whole job."""
     build = (ROOT / "hpc/slurm/ros2_ws_build.sbatch").read_text()
-    assert "--packages-skip pruning_tracker_cpp" in build
+    assert "--packages-skip pruning_tracker_cpp pruning_arm_control --base-paths" in build
