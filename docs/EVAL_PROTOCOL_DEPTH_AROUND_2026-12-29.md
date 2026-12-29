@@ -95,3 +95,11 @@ well. On clean images both are followed to the end.
 Around stops there 5 or 6 images before the end, where the confirmed tracker stops 11 before. The strip gets wider as the camera
 comes closer, and then fewer than three pixels within 5 have a depth. A circle that grows with it is an idea, not a result.
 It would need spurs that nobody has looked at, because these two are known now.
+
+### Added on December 29, after the result: the two lost spurs, looked at
+
+The reason above was read from the kind of stop. Now it is looked at, in the picture where each run stops (holes 1, seed 10).
+It holds: of about 80 pixels within 5, only **1** has a depth on tree0 7049 and **0** on tree0 29554. The depth limit of
+12 mm refuses none of them. Within 8 pixels, 11 and 5 would pass. That is hindsight on two spurs that are known now.
+
+One number above is wrong: both runs stop 5 images before the end, not "5 or 6".

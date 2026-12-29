@@ -149,3 +149,19 @@ which the first picture shows the right wood. For 45 of these 49 spurs there was
 **What it does not mean.** That B4 is perfect is no second success. Rendered depth is exact, so it had to agree if the arm and
 the camera are where the study had them. That is what Part B tested. A recorded run from such a start is allowed by the
 line above, but no approach from there is planned yet.
+
+### Added on December 29, after the result: five of the 45 have their exact spot covered
+
+Reported and not judged. The recorder looks at one pixel, the one where the true target point must be, and calls the spur
+visible if the depth there is right within 20 mm. For 44 of the 49 it is. The other five are all among the 45 good seeds:
+
+| Spur | In front of the exact spot | Seed to the spot |
+|---|---|---|
+| tree1 23063 | a trellis wire, 197 mm nearer | 12 mm |
+| tree1 28853 | other wood, 104 mm nearer | 10 mm |
+| tree0 19145 | other wood, 178 mm nearer | 7 mm |
+| tree0 23405, 23934 | the same piece of surface as the seed, 28 and 30 mm nearer | 5 and 8 mm |
+
+The seed found the right shoot beside the spot, so B2 counts them rightly. But a recorded run as it is today begins at the
+exact spot and refuses to start tracking when it is covered. It would begin for **40** of the 49 with a good seed as well. For
+the other five the run has to begin at the seed.
