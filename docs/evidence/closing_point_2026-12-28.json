@@ -1,0 +1,2154 @@
+{
+ "schema_version": 1,
+ "kind": "closing_point",
+ "verdict": {
+  "recorded_cuts": 39,
+  "recorded_spurs": 3,
+  "recorded_failed": [
+   {
+    "run": "arm-repeats-straight-20261228/run_00_source_tree0_v8235_baseline_ground_light_frames_v1",
+    "failed": [
+     "clearance"
+    ]
+   },
+   {
+    "run": "lighting-20260919/run_00_source_raw",
+    "failed": [
+     "clearance"
+    ]
+   },
+   {
+    "run": "lighting-20260919/run_01_source_clahe",
+    "failed": [
+     "clearance"
+    ]
+   },
+   {
+    "run": "lighting-20260919/run_02_morning_raw",
+    "failed": [
+     "clearance"
+    ]
+   },
+   {
+    "run": "lighting-20260919/run_04_evening_raw",
+    "failed": [
+     "clearance"
+    ]
+   },
+   {
+    "run": "lighting-20260919/run_05_evening_clahe",
+    "failed": [
+     "tof",
+     "clearance"
+    ]
+   }
+  ],
+  "P1_every_recorded_cut": false,
+  "planned_spurs": 22,
+  "planned_failed": {
+   "tree1_SPUR_component_19444": [
+    "view"
+   ]
+  },
+  "P2_all_plans_but_two": true,
+  "in_the_middle_today": 0,
+  "passes": false
+ },
+ "rows": [
+  {
+   "kind": "planned",
+   "run": "agree-ctl-19444-20261003/run_00_source_tree1_v19444_planned_pose_depth_agreement",
+   "spur": "tree1_SPUR_component_19444",
+   "radius_m": 0.00658,
+   "goes_on_m": 0.00879,
+   "today": {
+    "beams": "000001011",
+    "middle": false,
+    "tof_m": 0.07549,
+    "wood_m": 0.01261,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01261,
+    "beneath": [],
+    "visible": 0
+   },
+   "end": {
+    "beams": "001011110",
+    "middle": true,
+    "tof_m": 0.0688,
+    "wood_m": 0.00582,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.00582,
+    "beneath": [],
+    "visible": 0
+   },
+   "smallest": {
+    "tof_m": 0.06737,
+    "wood_m": 0.00462,
+    "target_m": 0.00462,
+    "visible": 0
+   },
+   "failed": [
+    "view"
+   ]
+  },
+  {
+   "kind": "planned",
+   "run": "hold-gen-18143-r1-20261004/run_00_source_tree1_v18143_planned_pose_jaw_hold_gen_s100",
+   "spur": "tree1_SPUR_component_18143",
+   "radius_m": 0.00671,
+   "goes_on_m": 0.00886,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.09866,
+    "wood_m": 0.01172,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02568,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111000",
+    "middle": true,
+    "tof_m": 0.09077,
+    "wood_m": 0.01298,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01689,
+    "beneath": [],
+    "visible": 164
+   },
+   "smallest": {
+    "tof_m": 0.0894,
+    "wood_m": 0.01137,
+    "target_m": 0.0153,
+    "visible": 164
+   },
+   "failed": []
+  },
+  {
+   "kind": "planned",
+   "run": "hold-gen-a-r1-20261004/run_01_source_tree1_v36196_planned_pose_jaw_hold_gen",
+   "spur": "tree1_SPUR_component_36196",
+   "radius_m": 0.00406,
+   "goes_on_m": 0.00753,
+   "today": {
+    "beams": "000000110",
+    "middle": false,
+    "tof_m": 0.07943,
+    "wood_m": 0.01786,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01863,
+    "beneath": [],
+    "visible": 167
+   },
+   "end": {
+    "beams": "000011100",
+    "middle": true,
+    "tof_m": 0.07283,
+    "wood_m": 0.01232,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.0123,
+    "beneath": [],
+    "visible": 158
+   },
+   "smallest": {
+    "tof_m": 0.07283,
+    "wood_m": 0.01114,
+    "target_m": 0.01091,
+    "visible": 154
+   },
+   "failed": []
+  },
+  {
+   "kind": "planned",
+   "run": "hold-sweep-20261006/run_01_source_tree0_v7049_planned_pose_jaw_hold_sweep",
+   "spur": "tree0_SPUR_component_7049",
+   "radius_m": 0.00685,
+   "goes_on_m": 0.00893,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.09198,
+    "wood_m": 0.01992,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01992,
+    "beneath": [],
+    "visible": 167
+   },
+   "end": {
+    "beams": "000011110",
+    "middle": true,
+    "tof_m": 0.08121,
+    "wood_m": 0.01219,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01194,
+    "beneath": [],
+    "visible": 156
+   },
+   "smallest": {
+    "tof_m": 0.07992,
+    "wood_m": 0.01099,
+    "target_m": 0.01049,
+    "visible": 154
+   },
+   "failed": []
+  },
+  {
+   "kind": "planned",
+   "run": "hold-sweep-20261006/run_02_source_tree0_v7644_planned_pose_jaw_hold_sweep",
+   "spur": "tree0_SPUR_component_7644",
+   "radius_m": 0.00713,
+   "goes_on_m": 0.00906,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.09193,
+    "wood_m": 0.02536,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02446,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111000",
+    "middle": true,
+    "tof_m": 0.0831,
+    "wood_m": 0.01631,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.0154,
+    "beneath": [],
+    "visible": 164
+   },
+   "smallest": {
+    "tof_m": 0.08151,
+    "wood_m": 0.01471,
+    "target_m": 0.01381,
+    "visible": 163
+   },
+   "failed": []
+  },
+  {
+   "kind": "planned",
+   "run": "hold-sweep-20261006/run_03_source_tree0_v7760_planned_pose_jaw_hold_sweep",
+   "spur": "tree0_SPUR_component_7760",
+   "radius_m": 0.00659,
+   "goes_on_m": 0.0088,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.09343,
+    "wood_m": 0.02763,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02483,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111000",
+    "middle": true,
+    "tof_m": 0.08703,
+    "wood_m": 0.02036,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01609,
+    "beneath": [],
+    "visible": 163
+   },
+   "smallest": {
+    "tof_m": 0.08509,
+    "wood_m": 0.01918,
+    "target_m": 0.0145,
+    "visible": 161
+   },
+   "failed": []
+  },
+  {
+   "kind": "planned",
+   "run": "hold-sweep-20261006/run_05_source_tree0_v8532_planned_pose_jaw_hold_sweep",
+   "spur": "tree0_SPUR_component_8532",
+   "radius_m": 0.00804,
+   "goes_on_m": 0.00952,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.09046,
+    "wood_m": 0.02566,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02215,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111000",
+    "middle": true,
+    "tof_m": 0.08228,
+    "wood_m": 0.01618,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01267,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.08102,
+    "wood_m": 0.01458,
+    "target_m": 0.01108,
+    "visible": 164
+   },
+   "failed": []
+  },
+  {
+   "kind": "planned",
+   "run": "hold-sweep-20261006/run_06_source_tree0_v11607_planned_pose_jaw_hold_sweep",
+   "spur": "tree0_SPUR_component_11607",
+   "radius_m": 0.00868,
+   "goes_on_m": 0.00984,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.0849,
+    "wood_m": 0.01255,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02534,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111110",
+    "middle": true,
+    "tof_m": 0.092,
+    "wood_m": 0.00936,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01551,
+    "beneath": [],
+    "visible": 161
+   },
+   "smallest": {
+    "tof_m": 0.0834,
+    "wood_m": 0.00885,
+    "target_m": 0.01391,
+    "visible": 159
+   },
+   "failed": []
+  },
+  {
+   "kind": "planned",
+   "run": "hold-sweep-20261006/run_07_source_tree0_v11727_planned_pose_jaw_hold_sweep",
+   "spur": "tree0_SPUR_component_11727",
+   "radius_m": 0.00661,
+   "goes_on_m": 0.00881,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.0914,
+    "wood_m": 0.01537,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02236,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111001",
+    "middle": true,
+    "tof_m": 0.0846,
+    "wood_m": 0.00849,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01365,
+    "beneath": [],
+    "visible": 164
+   },
+   "smallest": {
+    "tof_m": 0.08325,
+    "wood_m": 0.00736,
+    "target_m": 0.01208,
+    "visible": 164
+   },
+   "failed": []
+  },
+  {
+   "kind": "planned",
+   "run": "hold-sweep-20261006/run_10_source_tree0_v12381_planned_pose_jaw_hold_sweep",
+   "spur": "tree0_SPUR_component_12381",
+   "radius_m": 0.0066,
+   "goes_on_m": 0.0088,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.08795,
+    "wood_m": 0.02558,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02383,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111100",
+    "middle": true,
+    "tof_m": 0.07916,
+    "wood_m": 0.01859,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01518,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.07776,
+    "wood_m": 0.01748,
+    "target_m": 0.01361,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "planned",
+   "run": "hold-sweep-20261006/run_11_source_tree0_v13213_planned_pose_jaw_hold_sweep",
+   "spur": "tree0_SPUR_component_13213",
+   "radius_m": 0.00665,
+   "goes_on_m": 0.00882,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.10709,
+    "wood_m": 0.02249,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02249,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111001",
+    "middle": true,
+    "tof_m": 0.10369,
+    "wood_m": 0.0137,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.0137,
+    "beneath": [],
+    "visible": 162
+   },
+   "smallest": {
+    "tof_m": 0.10317,
+    "wood_m": 0.01211,
+    "target_m": 0.01211,
+    "visible": 162
+   },
+   "failed": []
+  },
+  {
+   "kind": "planned",
+   "run": "hold-sweep-20261006/run_12_source_tree0_v16660_planned_pose_jaw_hold_sweep",
+   "spur": "tree0_SPUR_component_16660",
+   "radius_m": 0.00748,
+   "goes_on_m": 0.00924,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.08163,
+    "wood_m": 0.02141,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01568,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111000",
+    "middle": true,
+    "tof_m": 0.07448,
+    "wood_m": 0.01444,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.00775,
+    "beneath": [],
+    "visible": 167
+   },
+   "smallest": {
+    "tof_m": 0.07343,
+    "wood_m": 0.01327,
+    "target_m": 0.00641,
+    "visible": 164
+   },
+   "failed": []
+  },
+  {
+   "kind": "planned",
+   "run": "hold-sweep-20261006/run_13_source_tree0_v21268_planned_pose_jaw_hold_sweep",
+   "spur": "tree0_SPUR_component_21268",
+   "radius_m": 0.00765,
+   "goes_on_m": 0.00933,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.08865,
+    "wood_m": 0.02607,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02258,
+    "beneath": [],
+    "visible": 168
+   },
+   "end": {
+    "beams": "000111100",
+    "middle": true,
+    "tof_m": 0.07843,
+    "wood_m": 0.01678,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01361,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.07714,
+    "wood_m": 0.01519,
+    "target_m": 0.01207,
+    "visible": 157
+   },
+   "failed": []
+  },
+  {
+   "kind": "planned",
+   "run": "hold-sweep-20261006/run_15_source_tree0_v28493_planned_pose_jaw_hold_sweep",
+   "spur": "tree0_SPUR_component_28493",
+   "radius_m": 0.00566,
+   "goes_on_m": 0.00833,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.0789,
+    "wood_m": 0.02599,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02178,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111000",
+    "middle": true,
+    "tof_m": 0.07119,
+    "wood_m": 0.01769,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01379,
+    "beneath": [],
+    "visible": 157
+   },
+   "smallest": {
+    "tof_m": 0.0698,
+    "wood_m": 0.01609,
+    "target_m": 0.01227,
+    "visible": 156
+   },
+   "failed": []
+  },
+  {
+   "kind": "planned",
+   "run": "hold-sweep-20261006/run_17_source_tree0_v29554_planned_pose_jaw_hold_sweep",
+   "spur": "tree0_SPUR_component_29554",
+   "radius_m": 0.00667,
+   "goes_on_m": 0.00883,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.09478,
+    "wood_m": 0.02414,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02349,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111100",
+    "middle": true,
+    "tof_m": 0.0848,
+    "wood_m": 0.01656,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01493,
+    "beneath": [],
+    "visible": 157
+   },
+   "smallest": {
+    "tof_m": 0.08324,
+    "wood_m": 0.0153,
+    "target_m": 0.01342,
+    "visible": 157
+   },
+   "failed": []
+  },
+  {
+   "kind": "planned",
+   "run": "hold-sweep-20261006/run_20_source_tree1_v20698_planned_pose_jaw_hold_sweep",
+   "spur": "tree1_SPUR_component_20698",
+   "radius_m": 0.00485,
+   "goes_on_m": 0.00793,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.0863,
+    "wood_m": 0.02842,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02515,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111000",
+    "middle": true,
+    "tof_m": 0.0783,
+    "wood_m": 0.02202,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01727,
+    "beneath": [],
+    "visible": 163
+   },
+   "smallest": {
+    "tof_m": 0.07669,
+    "wood_m": 0.02075,
+    "target_m": 0.01569,
+    "visible": 163
+   },
+   "failed": []
+  },
+  {
+   "kind": "planned",
+   "run": "hold-sweep-20261006/run_21_source_tree1_v20995_planned_pose_jaw_hold_sweep",
+   "spur": "tree1_SPUR_component_20995",
+   "radius_m": 0.0049,
+   "goes_on_m": 0.00795,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.08219,
+    "wood_m": 0.0207,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01986,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111000",
+    "middle": true,
+    "tof_m": 0.07327,
+    "wood_m": 0.01502,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01254,
+    "beneath": [],
+    "visible": 157
+   },
+   "smallest": {
+    "tof_m": 0.07164,
+    "wood_m": 0.01403,
+    "target_m": 0.01109,
+    "visible": 157
+   },
+   "failed": []
+  },
+  {
+   "kind": "planned",
+   "run": "hold-sweep-20261006/run_22_source_tree1_v21648_planned_pose_jaw_hold_sweep",
+   "spur": "tree1_SPUR_component_21648",
+   "radius_m": 0.00669,
+   "goes_on_m": 0.00885,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.09816,
+    "wood_m": 0.02602,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02536,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111000",
+    "middle": true,
+    "tof_m": 0.08999,
+    "wood_m": 0.01728,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01654,
+    "beneath": [],
+    "visible": 165
+   },
+   "smallest": {
+    "tof_m": 0.08907,
+    "wood_m": 0.0157,
+    "target_m": 0.01494,
+    "visible": 163
+   },
+   "failed": []
+  },
+  {
+   "kind": "planned",
+   "run": "hold-sweep-20261006/run_23_source_tree1_v26425_planned_pose_jaw_hold_sweep",
+   "spur": "tree1_SPUR_component_26425",
+   "radius_m": 0.00666,
+   "goes_on_m": 0.00883,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.09631,
+    "wood_m": 0.02493,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02374,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111001",
+    "middle": true,
+    "tof_m": 0.08483,
+    "wood_m": 0.01752,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01509,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.08308,
+    "wood_m": 0.01632,
+    "target_m": 0.01352,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "planned",
+   "run": "hold-sweep-20261006/run_24_source_tree1_v27362_planned_pose_jaw_hold_sweep",
+   "spur": "tree1_SPUR_component_27362",
+   "radius_m": 0.00892,
+   "goes_on_m": 0.00996,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.08722,
+    "wood_m": 0.02472,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02025,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111100",
+    "middle": true,
+    "tof_m": 0.07616,
+    "wood_m": 0.01656,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01088,
+    "beneath": [],
+    "visible": 161
+   },
+   "smallest": {
+    "tof_m": 0.07512,
+    "wood_m": 0.01496,
+    "target_m": 0.00943,
+    "visible": 157
+   },
+   "failed": []
+  },
+  {
+   "kind": "planned",
+   "run": "hold-sweep-20261006/run_25_source_tree1_v33128_planned_pose_jaw_hold_sweep",
+   "spur": "tree1_SPUR_component_33128",
+   "radius_m": 0.00651,
+   "goes_on_m": 0.00876,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.10068,
+    "wood_m": 0.02099,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02099,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111011",
+    "middle": true,
+    "tof_m": 0.08818,
+    "wood_m": 0.01232,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01232,
+    "beneath": [],
+    "visible": 166
+   },
+   "smallest": {
+    "tof_m": 0.08774,
+    "wood_m": 0.01075,
+    "target_m": 0.01075,
+    "visible": 164
+   },
+   "failed": []
+  },
+  {
+   "kind": "planned",
+   "run": "hold-sweep-20261006/run_26_source_tree1_v34125_planned_pose_jaw_hold_sweep",
+   "spur": "tree1_SPUR_component_34125",
+   "radius_m": 0.00661,
+   "goes_on_m": 0.0088,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.07802,
+    "wood_m": 0.01698,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02049,
+    "beneath": [],
+    "visible": 168
+   },
+   "end": {
+    "beams": "000111110",
+    "middle": true,
+    "tof_m": 0.07135,
+    "wood_m": 0.01105,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01226,
+    "beneath": [],
+    "visible": 154
+   },
+   "smallest": {
+    "tof_m": 0.07011,
+    "wood_m": 0.00992,
+    "target_m": 0.01082,
+    "visible": 154
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "arm-repeats-straight-20261228/run_00_source_tree0_v8235_baseline_ground_light_frames_v1",
+   "spur": "tree0_SPUR_component_8235",
+   "radius_m": 0.00678,
+   "goes_on_m": 0.00772,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.06962,
+    "wood_m": 0.0087,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02189,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111000",
+    "middle": true,
+    "tof_m": 0.06486,
+    "wood_m": 0.00322,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01416,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.06486,
+    "wood_m": 0.00212,
+    "target_m": 0.01256,
+    "visible": 169
+   },
+   "failed": [
+    "clearance"
+   ]
+  },
+  {
+   "kind": "recorded",
+   "run": "depth-loop-eve-r1-20261001/run_01_evening_tree1_v15004_baseline_depth_appearance",
+   "spur": "tree1_SPUR_component_15004",
+   "radius_m": 0.00671,
+   "goes_on_m": 0.00533,
+   "today": {
+    "beams": "000100111",
+    "middle": false,
+    "tof_m": 0.09083,
+    "wood_m": 0.01777,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01683,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000110011",
+    "middle": true,
+    "tof_m": 0.10142,
+    "wood_m": 0.01234,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01146,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.0919,
+    "wood_m": 0.01109,
+    "target_m": 0.0101,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "depth-loop-eve-r2-20261001/run_01_evening_tree1_v15004_baseline_depth_appearance",
+   "spur": "tree1_SPUR_component_15004",
+   "radius_m": 0.00671,
+   "goes_on_m": 0.00528,
+   "today": {
+    "beams": "000100111",
+    "middle": false,
+    "tof_m": 0.09065,
+    "wood_m": 0.0177,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01679,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000110011",
+    "middle": true,
+    "tof_m": 0.10151,
+    "wood_m": 0.01233,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01145,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.0918,
+    "wood_m": 0.01109,
+    "target_m": 0.0101,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "depth-loop-mor-r1-20261001/run_00_morning_tree1_v15004_baseline_depth_appearance",
+   "spur": "tree1_SPUR_component_15004",
+   "radius_m": 0.00671,
+   "goes_on_m": 0.00678,
+   "today": {
+    "beams": "000100111",
+    "middle": false,
+    "tof_m": 0.09197,
+    "wood_m": 0.02004,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01814,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000110011",
+    "middle": true,
+    "tof_m": 0.10108,
+    "wood_m": 0.01392,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01193,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.0869,
+    "wood_m": 0.01277,
+    "target_m": 0.01055,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "depth-loop-mor-r2-20261001/run_00_morning_tree1_v15004_baseline_depth_appearance",
+   "spur": "tree1_SPUR_component_15004",
+   "radius_m": 0.00671,
+   "goes_on_m": 0.00686,
+   "today": {
+    "beams": "000100111",
+    "middle": false,
+    "tof_m": 0.08731,
+    "wood_m": 0.02017,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01823,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000110011",
+    "middle": true,
+    "tof_m": 0.10097,
+    "wood_m": 0.01402,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01198,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.087,
+    "wood_m": 0.01287,
+    "target_m": 0.01056,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "depth-loop-src-20261001/run_01_source_tree1_v15004_baseline_depth_appearance",
+   "spur": "tree1_SPUR_component_15004",
+   "radius_m": 0.00671,
+   "goes_on_m": 0.00697,
+   "today": {
+    "beams": "000100111",
+    "middle": false,
+    "tof_m": 0.0863,
+    "wood_m": 0.0203,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01809,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000110011",
+    "middle": true,
+    "tof_m": 0.08682,
+    "wood_m": 0.01407,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01141,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.08456,
+    "wood_m": 0.01296,
+    "target_m": 0.01004,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "fresh-hold-tree1-20261216/run_01_source_tree1_v15004_planned_pose_jaw_hold_ground",
+   "spur": "tree1_SPUR_component_15004",
+   "radius_m": 0.00671,
+   "goes_on_m": 0.00838,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.0918,
+    "wood_m": 0.02171,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01955,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000110011",
+    "middle": true,
+    "tof_m": 0.08398,
+    "wood_m": 0.01506,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01191,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.08398,
+    "wood_m": 0.01396,
+    "target_m": 0.01052,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "fresh-straight-20261216/run_00_source_tree0_v8235_baseline_ground",
+   "spur": "tree0_SPUR_component_8235",
+   "radius_m": 0.00678,
+   "goes_on_m": 0.00669,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.07244,
+    "wood_m": 0.00975,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02111,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111000",
+    "middle": true,
+    "tof_m": 0.07072,
+    "wood_m": 0.00436,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01439,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.06891,
+    "wood_m": 0.00316,
+    "target_m": 0.01279,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "fresh-straight-20261216/run_01_source_tree1_v14884_baseline_ground",
+   "spur": "tree1_SPUR_component_14884",
+   "radius_m": 0.00672,
+   "goes_on_m": 0.00534,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.08639,
+    "wood_m": 0.02032,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02062,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111100",
+    "middle": true,
+    "tof_m": 0.08049,
+    "wood_m": 0.02038,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01518,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.07909,
+    "wood_m": 0.01882,
+    "target_m": 0.0136,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "jaw-hold-c-20261001/run_01_source_tree1_v15004_planned_pose_jaw_hold",
+   "spur": "tree1_SPUR_component_15004",
+   "radius_m": 0.00671,
+   "goes_on_m": 0.00882,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.09204,
+    "wood_m": 0.02205,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01979,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000110011",
+    "middle": true,
+    "tof_m": 0.08401,
+    "wood_m": 0.01519,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01183,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.08401,
+    "wood_m": 0.01409,
+    "target_m": 0.01044,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "jaw-reading-smoke-20261226/run_00_source_tree1_v14884_baseline_ground_ros2_delay0_jaw8mm",
+   "spur": "tree1_SPUR_component_14884",
+   "radius_m": 0.00672,
+   "goes_on_m": 0.00531,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.08651,
+    "wood_m": 0.02011,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02062,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111100",
+    "middle": true,
+    "tof_m": 0.08058,
+    "wood_m": 0.02025,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01521,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.07926,
+    "wood_m": 0.01869,
+    "target_m": 0.01363,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "jaw-shadow-eve-b-r1-20260930/run_01_evening_tree1_v15004_jaw_no_shadow",
+   "spur": "tree1_SPUR_component_15004",
+   "radius_m": 0.00671,
+   "goes_on_m": 0.00598,
+   "today": {
+    "beams": "000100111",
+    "middle": false,
+    "tof_m": 0.09093,
+    "wood_m": 0.01858,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.0172,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000110011",
+    "middle": true,
+    "tof_m": 0.10137,
+    "wood_m": 0.01287,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01152,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.09133,
+    "wood_m": 0.01171,
+    "target_m": 0.01018,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "jaw-shadow-eve-b-r2-20260930/run_01_evening_tree1_v15004_jaw_no_shadow",
+   "spur": "tree1_SPUR_component_15004",
+   "radius_m": 0.00671,
+   "goes_on_m": 0.00613,
+   "today": {
+    "beams": "000100111",
+    "middle": false,
+    "tof_m": 0.09151,
+    "wood_m": 0.01886,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01741,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000110011",
+    "middle": true,
+    "tof_m": 0.10134,
+    "wood_m": 0.01311,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01169,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.09169,
+    "wood_m": 0.01195,
+    "target_m": 0.01037,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "jaw-shadow-mor-b-r1-20260930/run_00_morning_tree1_v15004_jaw_no_shadow",
+   "spur": "tree1_SPUR_component_15004",
+   "radius_m": 0.00671,
+   "goes_on_m": 0.00688,
+   "today": {
+    "beams": "000100111",
+    "middle": false,
+    "tof_m": 0.09211,
+    "wood_m": 0.02013,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01821,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000110011",
+    "middle": true,
+    "tof_m": 0.10102,
+    "wood_m": 0.014,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01196,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.08697,
+    "wood_m": 0.01285,
+    "target_m": 0.01055,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "jaw-shadow-mor-b-r2-20260930/run_00_morning_tree1_v15004_jaw_no_shadow",
+   "spur": "tree1_SPUR_component_15004",
+   "radius_m": 0.00671,
+   "goes_on_m": 0.00692,
+   "today": {
+    "beams": "000100111",
+    "middle": false,
+    "tof_m": 0.09178,
+    "wood_m": 0.02002,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01811,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000110011",
+    "middle": true,
+    "tof_m": 0.10116,
+    "wood_m": 0.01387,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01181,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.08677,
+    "wood_m": 0.01273,
+    "target_m": 0.01044,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "lighting-20260919/run_00_source_raw",
+   "spur": "tree0_SPUR_component_8235",
+   "radius_m": 0.00678,
+   "goes_on_m": 0.00732,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.07268,
+    "wood_m": 0.00996,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02102,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111000",
+    "middle": true,
+    "tof_m": 0.07005,
+    "wood_m": 0.00373,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01366,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.06824,
+    "wood_m": 0.00251,
+    "target_m": 0.01206,
+    "visible": 169
+   },
+   "failed": [
+    "clearance"
+   ]
+  },
+  {
+   "kind": "recorded",
+   "run": "lighting-20260919/run_01_source_clahe",
+   "spur": "tree0_SPUR_component_8235",
+   "radius_m": 0.00678,
+   "goes_on_m": 0.00707,
+   "today": {
+    "beams": "000100111",
+    "middle": false,
+    "tof_m": 0.07008,
+    "wood_m": 0.00839,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.0209,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111000",
+    "middle": true,
+    "tof_m": 0.06592,
+    "wood_m": 0.00232,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01374,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.06421,
+    "wood_m": 0.00115,
+    "target_m": 0.01222,
+    "visible": 169
+   },
+   "failed": [
+    "clearance"
+   ]
+  },
+  {
+   "kind": "recorded",
+   "run": "lighting-20260919/run_02_morning_raw",
+   "spur": "tree0_SPUR_component_8235",
+   "radius_m": 0.00678,
+   "goes_on_m": 0.00681,
+   "today": {
+    "beams": "000100111",
+    "middle": false,
+    "tof_m": 0.06633,
+    "wood_m": 0.00673,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.0204,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111000",
+    "middle": true,
+    "tof_m": 0.06191,
+    "wood_m": 0.001,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01352,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.06085,
+    "wood_m": -0.00017,
+    "target_m": 0.01194,
+    "visible": 169
+   },
+   "failed": [
+    "clearance"
+   ]
+  },
+  {
+   "kind": "recorded",
+   "run": "lighting-20260919/run_03_morning_clahe",
+   "spur": "tree0_SPUR_component_8235",
+   "radius_m": 0.00678,
+   "goes_on_m": 0.00732,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.0754,
+    "wood_m": 0.01115,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02097,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111000",
+    "middle": true,
+    "tof_m": 0.07072,
+    "wood_m": 0.00512,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01358,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.07072,
+    "wood_m": 0.00409,
+    "target_m": 0.01201,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "lighting-20260919/run_04_evening_raw",
+   "spur": "tree0_SPUR_component_8235",
+   "radius_m": 0.00678,
+   "goes_on_m": 0.00592,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.06545,
+    "wood_m": 0.00602,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02064,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111000",
+    "middle": true,
+    "tof_m": 0.06136,
+    "wood_m": 0.00078,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.0146,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.06029,
+    "wood_m": -0.0004,
+    "target_m": 0.01303,
+    "visible": 169
+   },
+   "failed": [
+    "clearance"
+   ]
+  },
+  {
+   "kind": "recorded",
+   "run": "lighting-20260919/run_05_evening_clahe",
+   "spur": "tree0_SPUR_component_8235",
+   "radius_m": 0.00678,
+   "goes_on_m": 0.00866,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.06779,
+    "wood_m": 0.00882,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02462,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111001",
+    "middle": true,
+    "tof_m": 0.06,
+    "wood_m": 0.00069,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01571,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.05894,
+    "wood_m": -0.00049,
+    "target_m": 0.01414,
+    "visible": 169
+   },
+   "failed": [
+    "tof",
+    "clearance"
+   ]
+  },
+  {
+   "kind": "recorded",
+   "run": "live-options-smoke-20261226/run_00_source_tree1_v14884_baseline_ground_ros2_delay0_jaw8mm_tofeach4",
+   "spur": "tree1_SPUR_component_14884",
+   "radius_m": 0.00672,
+   "goes_on_m": 0.009,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.08988,
+    "wood_m": 0.02034,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02445,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111100",
+    "middle": true,
+    "tof_m": 0.08075,
+    "wood_m": 0.0203,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01533,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.07945,
+    "wood_m": 0.01874,
+    "target_m": 0.01375,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "perc-both-tree1-20260926/run_00_source_tree1_v14884_similarity_mount",
+   "spur": "tree1_SPUR_component_14884",
+   "radius_m": 0.00672,
+   "goes_on_m": 0.00533,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.08634,
+    "wood_m": 0.02,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02059,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111100",
+    "middle": true,
+    "tof_m": 0.08059,
+    "wood_m": 0.02025,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01517,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.07903,
+    "wood_m": 0.01868,
+    "target_m": 0.01359,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "perc-both-tree1-20260926/run_02_source_tree1_v15004_similarity_mount",
+   "spur": "tree1_SPUR_component_15004",
+   "radius_m": 0.00671,
+   "goes_on_m": 0.00646,
+   "today": {
+    "beams": "000100111",
+    "middle": false,
+    "tof_m": 0.08976,
+    "wood_m": 0.01977,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01775,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000110011",
+    "middle": true,
+    "tof_m": 0.08538,
+    "wood_m": 0.01388,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01147,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.08538,
+    "wood_m": 0.01278,
+    "target_m": 0.01009,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "perc-similarity-tree1-20260926/run_00_source_tree1_v14884_similarity_tracker",
+   "spur": "tree1_SPUR_component_14884",
+   "radius_m": 0.00672,
+   "goes_on_m": 0.00522,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.08633,
+    "wood_m": 0.02002,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02061,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111100",
+    "middle": true,
+    "tof_m": 0.08069,
+    "wood_m": 0.02042,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01527,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.07899,
+    "wood_m": 0.01886,
+    "target_m": 0.01369,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "perc-similarity-tree1-20260926/run_02_source_tree1_v15004_similarity_tracker",
+   "spur": "tree1_SPUR_component_15004",
+   "radius_m": 0.00671,
+   "goes_on_m": 0.00642,
+   "today": {
+    "beams": "000100111",
+    "middle": false,
+    "tof_m": 0.08975,
+    "wood_m": 0.01974,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01773,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000110011",
+    "middle": true,
+    "tof_m": 0.08547,
+    "wood_m": 0.01389,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01151,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.08547,
+    "wood_m": 0.01278,
+    "target_m": 0.01012,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "planned-pose-gpu-r1-20260929/run_03_source_tree1_v15004_planned_pose",
+   "spur": "tree1_SPUR_component_15004",
+   "radius_m": 0.00671,
+   "goes_on_m": 0.00795,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.09156,
+    "wood_m": 0.02123,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01924,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000110011",
+    "middle": true,
+    "tof_m": 0.08404,
+    "wood_m": 0.01481,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01196,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.08404,
+    "wood_m": 0.01371,
+    "target_m": 0.01057,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "planned-pose-gpu-r2-20260929/run_03_source_tree1_v15004_planned_pose",
+   "spur": "tree1_SPUR_component_15004",
+   "radius_m": 0.00671,
+   "goes_on_m": 0.00839,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.0918,
+    "wood_m": 0.0217,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01955,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000110011",
+    "middle": true,
+    "tof_m": 0.08399,
+    "wood_m": 0.01505,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01191,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.08399,
+    "wood_m": 0.01395,
+    "target_m": 0.01052,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "planned-pose-gpu-r3-20260929/run_03_source_tree1_v15004_planned_pose",
+   "spur": "tree1_SPUR_component_15004",
+   "radius_m": 0.00671,
+   "goes_on_m": 0.00877,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.09201,
+    "wood_m": 0.02202,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01977,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000110011",
+    "middle": true,
+    "tof_m": 0.084,
+    "wood_m": 0.01517,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01184,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.084,
+    "wood_m": 0.01408,
+    "target_m": 0.01045,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "tree1-listed-baseline-20260923/run_00_source_tree1_v14884_baseline",
+   "spur": "tree1_SPUR_component_14884",
+   "radius_m": 0.00672,
+   "goes_on_m": 0.00529,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.08649,
+    "wood_m": 0.02013,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02063,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111100",
+    "middle": true,
+    "tof_m": 0.08061,
+    "wood_m": 0.02029,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01523,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.07924,
+    "wood_m": 0.01873,
+    "target_m": 0.01366,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "tree1-listed-baseline-20260923/run_02_source_tree1_v15004_baseline",
+   "spur": "tree1_SPUR_component_15004",
+   "radius_m": 0.00671,
+   "goes_on_m": 0.00687,
+   "today": {
+    "beams": "000100111",
+    "middle": false,
+    "tof_m": 0.08609,
+    "wood_m": 0.02044,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01814,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000110011",
+    "middle": true,
+    "tof_m": 0.0832,
+    "wood_m": 0.01425,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01146,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.0832,
+    "wood_m": 0.01315,
+    "target_m": 0.01008,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "tree1-listed-evening-20260926/run_00_evening_tree1_v14884_baseline",
+   "spur": "tree1_SPUR_component_14884",
+   "radius_m": 0.00672,
+   "goes_on_m": 0.00558,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.08624,
+    "wood_m": 0.02383,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02082,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111100",
+    "middle": true,
+    "tof_m": 0.08061,
+    "wood_m": 0.02172,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.0153,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.07961,
+    "wood_m": 0.02017,
+    "target_m": 0.01373,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "tree1-listed-morning-20260926/run_00_morning_tree1_v14884_baseline",
+   "spur": "tree1_SPUR_component_14884",
+   "radius_m": 0.00672,
+   "goes_on_m": 0.00551,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.08707,
+    "wood_m": 0.02071,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02074,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111100",
+    "middle": true,
+    "tof_m": 0.08141,
+    "wood_m": 0.02005,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.0152,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.0804,
+    "wood_m": 0.01849,
+    "target_m": 0.01363,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "tree1-listed-repeat-r1-20260926/run_00_source_tree1_v14884_baseline",
+   "spur": "tree1_SPUR_component_14884",
+   "radius_m": 0.00672,
+   "goes_on_m": 0.00532,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.08643,
+    "wood_m": 0.02055,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02064,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111100",
+    "middle": true,
+    "tof_m": 0.08044,
+    "wood_m": 0.02051,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01521,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.07917,
+    "wood_m": 0.01896,
+    "target_m": 0.01364,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "tree1-listed-repeat-r1-20260926/run_02_source_tree1_v15004_baseline",
+   "spur": "tree1_SPUR_component_15004",
+   "radius_m": 0.00671,
+   "goes_on_m": 0.00658,
+   "today": {
+    "beams": "000100111",
+    "middle": false,
+    "tof_m": 0.08994,
+    "wood_m": 0.01998,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01787,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000110011",
+    "middle": true,
+    "tof_m": 0.0832,
+    "wood_m": 0.01401,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01148,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.0832,
+    "wood_m": 0.01291,
+    "target_m": 0.0101,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "tree1-listed-repeat-r2-20260926/run_00_source_tree1_v14884_baseline",
+   "spur": "tree1_SPUR_component_14884",
+   "radius_m": 0.00672,
+   "goes_on_m": 0.00532,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.08651,
+    "wood_m": 0.02016,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02063,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111100",
+    "middle": true,
+    "tof_m": 0.08054,
+    "wood_m": 0.02028,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.0152,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.07927,
+    "wood_m": 0.01872,
+    "target_m": 0.01363,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "tree1-listed-repeat-r2-20260926/run_02_source_tree1_v15004_baseline",
+   "spur": "tree1_SPUR_component_15004",
+   "radius_m": 0.00671,
+   "goes_on_m": 0.00645,
+   "today": {
+    "beams": "000100111",
+    "middle": false,
+    "tof_m": 0.09002,
+    "wood_m": 0.0197,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01775,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000110011",
+    "middle": true,
+    "tof_m": 0.08666,
+    "wood_m": 0.01372,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01146,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.08666,
+    "wood_m": 0.01261,
+    "target_m": 0.01009,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "tree1-listed-repeat-r3-20260926/run_00_source_tree1_v14884_baseline",
+   "spur": "tree1_SPUR_component_14884",
+   "radius_m": 0.00672,
+   "goes_on_m": 0.00902,
+   "today": {
+    "beams": "000000111",
+    "middle": false,
+    "tof_m": 0.08982,
+    "wood_m": 0.02055,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.02446,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000111100",
+    "middle": true,
+    "tof_m": 0.08067,
+    "wood_m": 0.0204,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01532,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.07941,
+    "wood_m": 0.01884,
+    "target_m": 0.01375,
+    "visible": 169
+   },
+   "failed": []
+  },
+  {
+   "kind": "recorded",
+   "run": "tree1-listed-repeat-r3-20260926/run_02_source_tree1_v15004_baseline",
+   "spur": "tree1_SPUR_component_15004",
+   "radius_m": 0.00671,
+   "goes_on_m": 0.00645,
+   "today": {
+    "beams": "000100111",
+    "middle": false,
+    "tof_m": 0.09,
+    "wood_m": 0.0197,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01774,
+    "beneath": [],
+    "visible": 169
+   },
+   "end": {
+    "beams": "000110011",
+    "middle": true,
+    "tof_m": 0.08664,
+    "wood_m": 0.01373,
+    "nearest_link": "mock_pruner__base",
+    "target_m": 0.01147,
+    "beneath": [],
+    "visible": 169
+   },
+   "smallest": {
+    "tof_m": 0.08664,
+    "wood_m": 0.01262,
+    "target_m": 0.01009,
+    "visible": 169
+   },
+   "failed": []
+  }
+ ],
+ "code": "3ddcb7b",
+ "replay_with_the_option_left_out": {
+  "recordings": 63,
+  "skipped_as_before": 3,
+  "different_from_the_stored_answers": 0
+ }
+}

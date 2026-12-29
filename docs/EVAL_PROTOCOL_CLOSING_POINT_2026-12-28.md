@@ -73,3 +73,46 @@ spur is reported as a cut this end would cost, whatever the totals say.
 - Anything about the arm behind the tool. Only the tool's own hulls are moved.
 - That a cut is better in the middle. The jaws are drawn and the release is a rule. What is checked is
   where the branch lies between them.
+
+## Result of part A (December 28, 2026, at `3ddcb7b`)
+
+**Part A fails, because P1 does.** [Evidence](evidence/closing_point_2026-12-28.json).
+
+| | Prediction | Found |
+|---|---|---|
+| P1 | no question fails in 39 recorded cuts | **Refuted:** 6 fail, all on tree0 8235 |
+| P2 | at most 2 of 22 planned spurs fail | Holds: 1 fails, tree1 19444 |
+| P3 | the option left out changes nothing | Holds: 63 of 63 replays are the same |
+
+**The branch is in the middle.** At the new end the segment through the mouth's centre crosses the
+target in all 61 cases, 1 mm before and after it too. Where the jaw closes today it does so in none
+of them.
+
+**What stands in the way is other wood.** On 8235 the tool's body has 6 to 11 mm to other wood today.
+The new end is 6 to 9 mm further in. In six of its eight recorded cuts less than 3 mm is left, in
+three of these the hulls touch, and in one of them a range sensor also reads 59 mm. On the other
+two recorded spurs at least 10 mm is left.
+
+**What the failure says about the option.** All eight cuts on 8235 came from the straight approach,
+and the option refuses to run with that one. The five recorded cuts here that came from the planned
+approach, all on 15004, pass. That was knowable before the run: the recordings were put into P1
+without checking which approach made them. P1 is not re-read because of it. By the rule above, no
+simulator time is asked for with this option as it stands.
+
+**The planned spur that fails** is one the jaw covers in today's end pose as well: no element of the
+tracked patch is free in either. It counts as failed.
+
+**Over the 22 planned spurs** the smallest range is 67 mm, the smallest distance to other wood 4.6 mm
+and to the target 4.6 mm, all three on 19444. The medians are 80, 14 and 12 mm.
+
+**What would have to change.** The approach knows nothing about the wood beside the tool. Either the
+plan has to check the last 9 mm with a map, which a real orchard does not give, or the approach has
+to stop going on when a range sensor comes near its limit. Neither is built.
+
+### Also found: the mouth can be beside the seed along the branch
+
+In 12 of the [104 recorded cuts](evidence/recorded_cuts_2026-12-28.json) the mouth was 12.5 to
+15.3 mm from the surface point under the seed pixel when the jaw had closed: 7 on tree1 14944 and 5 on
+tree0 21386. The distance is along the branch. Across it no cut was more than 7.7 mm off. So these
+cuts are on the right branch, up to 14 mm further along it than was asked. The simulator's cut check
+does not see this, because it measures from the tracked point, and the tracked point had slid.
