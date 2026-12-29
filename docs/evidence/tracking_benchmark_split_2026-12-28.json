@@ -1,0 +1,545 @@
+{
+ "schema_version": 1,
+ "kind": "tracking_benchmark_split",
+ "spurs": {
+  "tree0_SPUR_component_11607": {
+   "class": "appearance_changed_or_occluded",
+   "half": "development",
+   "runs": 1
+  },
+  "tree0_SPUR_component_11727": {
+   "class": "mixed_surfaces",
+   "half": "development",
+   "runs": 1
+  },
+  "tree0_SPUR_component_12142": {
+   "class": "world_target_jump_or_wrong_surface",
+   "half": "development",
+   "runs": 9
+  },
+  "tree0_SPUR_component_12261": {
+   "class": "kept",
+   "half": "development",
+   "runs": 2
+  },
+  "tree0_SPUR_component_12321": {
+   "class": "kept",
+   "half": "held_out",
+   "runs": 2
+  },
+  "tree0_SPUR_component_12381": {
+   "class": "appearance_changed_or_occluded",
+   "half": "held_out",
+   "runs": 1
+  },
+  "tree0_SPUR_component_13213": {
+   "class": "mixed_surfaces",
+   "half": "development",
+   "runs": 1
+  },
+  "tree0_SPUR_component_16660": {
+   "class": "too_few_unmasked_patch_pixels",
+   "half": "held_out",
+   "runs": 1
+  },
+  "tree0_SPUR_component_18669": {
+   "class": "kept",
+   "half": "development",
+   "runs": 7
+  },
+  "tree0_SPUR_component_21268": {
+   "class": "too_few_unmasked_patch_pixels",
+   "half": "development",
+   "runs": 1
+  },
+  "tree0_SPUR_component_21386": {
+   "class": "kept",
+   "half": "held_out",
+   "runs": 5
+  },
+  "tree0_SPUR_component_22988": {
+   "class": "kept",
+   "half": "development",
+   "runs": 7
+  },
+  "tree0_SPUR_component_28493": {
+   "class": "mixed_surfaces",
+   "half": "held_out",
+   "runs": 1
+  },
+  "tree0_SPUR_component_28610": {
+   "class": "kept",
+   "half": "held_out",
+   "runs": 2
+  },
+  "tree0_SPUR_component_29554": {
+   "class": "too_few_unmasked_patch_pixels",
+   "half": "held_out",
+   "runs": 1
+  },
+  "tree0_SPUR_component_3721": {
+   "class": "explicit_initialization_required",
+   "half": "development",
+   "runs": 3
+  },
+  "tree0_SPUR_component_4438": {
+   "class": "explicit_initialization_required",
+   "half": "held_out",
+   "runs": 1
+  },
+  "tree0_SPUR_component_530": {
+   "class": "kept",
+   "half": "held_out",
+   "runs": 16
+  },
+  "tree0_SPUR_component_590": {
+   "class": "mixed_surfaces",
+   "half": "development",
+   "runs": 7
+  },
+  "tree0_SPUR_component_7049": {
+   "class": "too_few_unmasked_patch_pixels",
+   "half": "held_out",
+   "runs": 1
+  },
+  "tree0_SPUR_component_7524": {
+   "class": "kept",
+   "half": "development",
+   "runs": 7
+  },
+  "tree0_SPUR_component_7644": {
+   "class": "incoherent_motion",
+   "half": "development",
+   "runs": 1
+  },
+  "tree0_SPUR_component_7760": {
+   "class": "mixed_surfaces",
+   "half": "development",
+   "runs": 1
+  },
+  "tree0_SPUR_component_8175": {
+   "class": "kept",
+   "half": "held_out",
+   "runs": 2
+  },
+  "tree0_SPUR_component_8235": {
+   "class": "kept",
+   "half": "development",
+   "runs": 8
+  },
+  "tree0_SPUR_component_8353": {
+   "class": "mixed_surfaces",
+   "half": "held_out",
+   "runs": 8
+  },
+  "tree0_SPUR_component_8532": {
+   "class": "too_few_roundtrip_inliers",
+   "half": "development",
+   "runs": 1
+  },
+  "tree1_SPUR_component_10737": {
+   "class": "explicit_initialization_required",
+   "half": "development",
+   "runs": 1
+  },
+  "tree1_SPUR_component_11094": {
+   "class": "kept",
+   "half": "development",
+   "runs": 1
+  },
+  "tree1_SPUR_component_14884": {
+   "class": "kept",
+   "half": "held_out",
+   "runs": 12
+  },
+  "tree1_SPUR_component_14944": {
+   "class": "kept",
+   "half": "held_out",
+   "runs": 51
+  },
+  "tree1_SPUR_component_15004": {
+   "class": "kept",
+   "half": "development",
+   "runs": 26
+  },
+  "tree1_SPUR_component_15599": {
+   "class": "kept",
+   "half": "held_out",
+   "runs": 1
+  },
+  "tree1_SPUR_component_17723": {
+   "class": "kept",
+   "half": "held_out",
+   "runs": 1
+  },
+  "tree1_SPUR_component_18143": {
+   "class": "insufficient_valid_samples",
+   "half": "development",
+   "runs": 4
+  },
+  "tree1_SPUR_component_19264": {
+   "class": "explicit_initialization_required",
+   "half": "development",
+   "runs": 9
+  },
+  "tree1_SPUR_component_19384": {
+   "class": "kept",
+   "half": "development",
+   "runs": 8
+  },
+  "tree1_SPUR_component_19444": {
+   "class": "kept",
+   "half": "development",
+   "runs": 14
+  },
+  "tree1_SPUR_component_19504": {
+   "class": "explicit_initialization_required",
+   "half": "held_out",
+   "runs": 1
+  },
+  "tree1_SPUR_component_20698": {
+   "class": "mixed_surfaces",
+   "half": "held_out",
+   "runs": 1
+  },
+  "tree1_SPUR_component_20995": {
+   "class": "insufficient_valid_samples",
+   "half": "development",
+   "runs": 1
+  },
+  "tree1_SPUR_component_21648": {
+   "class": "insufficient_valid_samples",
+   "half": "held_out",
+   "runs": 1
+  },
+  "tree1_SPUR_component_26425": {
+   "class": "too_few_roundtrip_inliers",
+   "half": "held_out",
+   "runs": 1
+  },
+  "tree1_SPUR_component_27362": {
+   "class": "low_confidence",
+   "half": "development",
+   "runs": 1
+  },
+  "tree1_SPUR_component_30283": {
+   "class": "mixed_surfaces",
+   "half": "held_out",
+   "runs": 1
+  },
+  "tree1_SPUR_component_31828": {
+   "class": "explicit_initialization_required",
+   "half": "development",
+   "runs": 1
+  },
+  "tree1_SPUR_component_32536": {
+   "class": "mixed_surfaces",
+   "half": "development",
+   "runs": 1
+  },
+  "tree1_SPUR_component_33128": {
+   "class": "too_few_roundtrip_inliers",
+   "half": "development",
+   "runs": 1
+  },
+  "tree1_SPUR_component_34125": {
+   "class": "too_few_unmasked_patch_pixels",
+   "half": "development",
+   "runs": 1
+  },
+  "tree1_SPUR_component_3433": {
+   "class": "explicit_initialization_required",
+   "half": "held_out",
+   "runs": 1
+  },
+  "tree1_SPUR_component_3493": {
+   "class": "kept",
+   "half": "held_out",
+   "runs": 1
+  },
+  "tree1_SPUR_component_36196": {
+   "class": "too_few_unmasked_patch_pixels",
+   "half": "development",
+   "runs": 3
+  },
+  "tree1_SPUR_component_3673": {
+   "class": "explicit_initialization_required",
+   "half": "held_out",
+   "runs": 1
+  },
+  "tree1_SPUR_component_36786": {
+   "class": "kept",
+   "half": "development",
+   "runs": 2
+  },
+  "tree1_SPUR_component_37023": {
+   "class": "kept",
+   "half": "development",
+   "runs": 1
+  },
+  "tree1_SPUR_component_37796": {
+   "class": "kept",
+   "half": "development",
+   "runs": 1
+  }
+ },
+ "runs": {
+  "development": [
+   "agree-ctl-12142-20261003/run_00_source_tree0_v12142_tool_axis_standoff_depth_agreement",
+   "agree-ctl-19444-20261003/run_00_source_tree1_v19444_planned_pose_depth_agreement",
+   "depth-loop-ctl-12142-20261001/run_00_source_tree0_v12142_tool_axis_standoff_depth_appearance",
+   "depth-loop-ctl-19444-20261001/run_00_source_tree1_v19444_planned_pose_depth_appearance",
+   "depth-loop-eve-r1-20261001/run_01_evening_tree1_v15004_baseline_depth_appearance",
+   "depth-loop-eve-r2-20261001/run_01_evening_tree1_v15004_baseline_depth_appearance",
+   "depth-loop-mor-r1-20261001/run_00_morning_tree1_v15004_baseline_depth_appearance",
+   "depth-loop-mor-r2-20261001/run_00_morning_tree1_v15004_baseline_depth_appearance",
+   "depth-loop-src-20261001/run_01_source_tree1_v15004_baseline_depth_appearance",
+   "fresh-hold-tree0-20261216/run_01_source_tree0_v12261_planned_pose_jaw_hold_ground",
+   "fresh-hold-tree1-20261216/run_01_source_tree1_v15004_planned_pose_jaw_hold_ground",
+   "fresh-hold-tree1-20261216/run_02_source_tree1_v36786_planned_pose_jaw_hold_ground",
+   "fresh-straight-20261216/run_00_source_tree0_v8235_baseline_ground",
+   "hold-gen-18143-r1-20261004/run_00_source_tree1_v18143_planned_pose_jaw_hold_gen_s100",
+   "hold-gen-18143-r2-20261004/run_00_source_tree1_v18143_planned_pose_jaw_hold_gen_s100",
+   "hold-gen-18143-r3-20261004/run_00_source_tree1_v18143_planned_pose_jaw_hold_gen_s100",
+   "hold-gen-a-r1-20261004/run_00_source_tree0_v3721_planned_pose_jaw_hold_gen",
+   "hold-gen-a-r1-20261004/run_01_source_tree1_v36196_planned_pose_jaw_hold_gen",
+   "hold-gen-a-r2-20261004/run_00_source_tree0_v3721_planned_pose_jaw_hold_gen",
+   "hold-gen-a-r2-20261004/run_01_source_tree1_v36196_planned_pose_jaw_hold_gen",
+   "hold-gen-a-r3-20261004/run_00_source_tree0_v3721_planned_pose_jaw_hold_gen",
+   "hold-gen-a-r3-20261004/run_01_source_tree1_v36196_planned_pose_jaw_hold_gen",
+   "hold-sweep-20261006/run_02_source_tree0_v7644_planned_pose_jaw_hold_sweep",
+   "hold-sweep-20261006/run_03_source_tree0_v7760_planned_pose_jaw_hold_sweep",
+   "hold-sweep-20261006/run_05_source_tree0_v8532_planned_pose_jaw_hold_sweep",
+   "hold-sweep-20261006/run_06_source_tree0_v11607_planned_pose_jaw_hold_sweep",
+   "hold-sweep-20261006/run_07_source_tree0_v11727_planned_pose_jaw_hold_sweep",
+   "hold-sweep-20261006/run_08_source_tree0_v12261_planned_pose_jaw_hold_sweep",
+   "hold-sweep-20261006/run_11_source_tree0_v13213_planned_pose_jaw_hold_sweep",
+   "hold-sweep-20261006/run_13_source_tree0_v21268_planned_pose_jaw_hold_sweep",
+   "hold-sweep-20261006/run_21_source_tree1_v20995_planned_pose_jaw_hold_sweep",
+   "hold-sweep-20261006/run_24_source_tree1_v27362_planned_pose_jaw_hold_sweep",
+   "hold-sweep-20261006/run_25_source_tree1_v33128_planned_pose_jaw_hold_sweep",
+   "hold-sweep-20261006/run_26_source_tree1_v34125_planned_pose_jaw_hold_sweep",
+   "hold-sweep-20261006/run_27_source_tree1_v36786_planned_pose_jaw_hold_sweep",
+   "jaw-hold-a-20261001/run_01_source_tree1_v19444_planned_pose_jaw_hold",
+   "jaw-hold-c-20261001/run_01_source_tree1_v15004_planned_pose_jaw_hold",
+   "jaw-reading-live-20261226/run_01_source_tree0_v8235_baseline_ground_ros2_delay0_jaw8mm",
+   "jaw-shadow-eve-a-r1-20260930/run_01_evening_tree1_v15004_baseline",
+   "jaw-shadow-eve-a-r2-20260930/run_01_evening_tree1_v15004_baseline",
+   "jaw-shadow-eve-b-r1-20260930/run_01_evening_tree1_v15004_jaw_no_shadow",
+   "jaw-shadow-eve-b-r2-20260930/run_01_evening_tree1_v15004_jaw_no_shadow",
+   "jaw-shadow-mor-a-r1-20260930/run_00_morning_tree1_v15004_baseline",
+   "jaw-shadow-mor-a-r2-20260930/run_00_morning_tree1_v15004_baseline",
+   "jaw-shadow-mor-b-r1-20260930/run_00_morning_tree1_v15004_jaw_no_shadow",
+   "jaw-shadow-mor-b-r2-20260930/run_00_morning_tree1_v15004_jaw_no_shadow",
+   "lighting-20260919/run_00_source_raw",
+   "lighting-20260919/run_01_source_clahe",
+   "lighting-20260919/run_02_morning_raw",
+   "lighting-20260919/run_03_morning_clahe",
+   "lighting-20260919/run_04_evening_raw",
+   "lighting-20260919/run_05_evening_clahe",
+   "perc-both-tree0-20260926/run_01_source_tree0_v590_similarity_mount",
+   "perc-both-tree0-20260926/run_02_source_tree0_v7524_similarity_mount",
+   "perc-both-tree0-20260926/run_06_source_tree0_v12142_similarity_mount",
+   "perc-both-tree0-20260926/run_07_source_tree0_v18669_similarity_mount",
+   "perc-both-tree0-20260926/run_08_source_tree0_v22988_similarity_mount",
+   "perc-both-tree1-20260926/run_02_source_tree1_v15004_similarity_mount",
+   "perc-both-tree1-20260926/run_04_source_tree1_v19264_similarity_mount",
+   "perc-both-tree1-20260926/run_05_source_tree1_v19384_similarity_mount",
+   "perc-both-tree1-20260926/run_06_source_tree1_v19444_similarity_mount",
+   "perc-mount-flip-20260926/run_01_source_tree1_v19264_mount_side",
+   "perc-similarity-tree0-20260926/run_01_source_tree0_v590_similarity_tracker",
+   "perc-similarity-tree0-20260926/run_02_source_tree0_v7524_similarity_tracker",
+   "perc-similarity-tree0-20260926/run_06_source_tree0_v12142_similarity_tracker",
+   "perc-similarity-tree0-20260926/run_07_source_tree0_v18669_similarity_tracker",
+   "perc-similarity-tree0-20260926/run_08_source_tree0_v22988_similarity_tracker",
+   "perc-similarity-tree1-20260926/run_02_source_tree1_v15004_similarity_tracker",
+   "perc-similarity-tree1-20260926/run_04_source_tree1_v19264_similarity_tracker",
+   "perc-similarity-tree1-20260926/run_05_source_tree1_v19384_similarity_tracker",
+   "perc-similarity-tree1-20260926/run_06_source_tree1_v19444_similarity_tracker",
+   "planned-pose-gpu-r1-20260929/run_01_source_tree1_v19444_planned_pose",
+   "planned-pose-gpu-r1-20260929/run_03_source_tree1_v15004_planned_pose",
+   "planned-pose-gpu-r2-20260929/run_01_source_tree1_v19444_planned_pose",
+   "planned-pose-gpu-r2-20260929/run_03_source_tree1_v15004_planned_pose",
+   "planned-pose-gpu-r3-20260929/run_01_source_tree1_v19444_planned_pose",
+   "planned-pose-gpu-r3-20260929/run_03_source_tree1_v15004_planned_pose",
+   "smoke-ground-default-20261216/run_00_source_tree1_v18143_planned_pose_jaw_hold_ground",
+   "strategy-fine-step-20260923/run_01_source_tree0_v590_fine_step",
+   "strategy-fine-step-20260923/run_02_source_tree0_v7524_fine_step",
+   "strategy-fine-step-20260923/run_06_source_tree0_v12142_fine_step",
+   "strategy-fine-step-20260923/run_07_source_tree0_v18669_fine_step",
+   "strategy-fine-step-20260923/run_08_source_tree0_v22988_fine_step",
+   "strategy-horizontal-20260923/run_01_source_tree0_v590_horizontal_standoff",
+   "strategy-horizontal-20260923/run_02_source_tree0_v7524_horizontal_standoff",
+   "strategy-horizontal-20260923/run_06_source_tree0_v12142_horizontal_standoff",
+   "strategy-horizontal-20260923/run_07_source_tree0_v18669_horizontal_standoff",
+   "strategy-horizontal-20260923/run_08_source_tree0_v22988_horizontal_standoff",
+   "strategy-tool-axis-20260923/run_01_source_tree0_v590_tool_axis_standoff",
+   "strategy-tool-axis-20260923/run_02_source_tree0_v7524_tool_axis_standoff",
+   "strategy-tool-axis-20260923/run_06_source_tree0_v12142_tool_axis_standoff",
+   "strategy-tool-axis-20260923/run_07_source_tree0_v18669_tool_axis_standoff",
+   "strategy-tool-axis-20260923/run_08_source_tree0_v22988_tool_axis_standoff",
+   "targets-morning-20260923/run_01_morning_tree0_v590",
+   "targets-morning-20260923/run_02_morning_tree0_v7524",
+   "targets-morning-20260923/run_06_morning_tree0_v12142",
+   "targets-morning-20260923/run_07_morning_tree0_v18669",
+   "targets-morning-20260923/run_08_morning_tree0_v22988",
+   "targets-source-20260923/run_01_source_tree0_v590",
+   "targets-source-20260923/run_02_source_tree0_v7524",
+   "targets-source-20260923/run_06_source_tree0_v12142",
+   "targets-source-20260923/run_07_source_tree0_v18669",
+   "targets-source-20260923/run_08_source_tree0_v22988",
+   "tree1-listed-baseline-20260923/run_02_source_tree1_v15004_baseline",
+   "tree1-listed-baseline-20260923/run_04_source_tree1_v19264_baseline",
+   "tree1-listed-baseline-20260923/run_05_source_tree1_v19384_baseline",
+   "tree1-listed-baseline-20260923/run_06_source_tree1_v19444_baseline",
+   "tree1-listed-evening-20260926/run_02_evening_tree1_v15004_baseline",
+   "tree1-listed-evening-20260926/run_04_evening_tree1_v19264_baseline",
+   "tree1-listed-evening-20260926/run_05_evening_tree1_v19384_baseline",
+   "tree1-listed-evening-20260926/run_06_evening_tree1_v19444_baseline",
+   "tree1-listed-morning-20260926/run_02_morning_tree1_v15004_baseline",
+   "tree1-listed-morning-20260926/run_04_morning_tree1_v19264_baseline",
+   "tree1-listed-morning-20260926/run_05_morning_tree1_v19384_baseline",
+   "tree1-listed-morning-20260926/run_06_morning_tree1_v19444_baseline",
+   "tree1-listed-repeat-r1-20260926/run_02_source_tree1_v15004_baseline",
+   "tree1-listed-repeat-r1-20260926/run_04_source_tree1_v19264_baseline",
+   "tree1-listed-repeat-r1-20260926/run_05_source_tree1_v19384_baseline",
+   "tree1-listed-repeat-r1-20260926/run_06_source_tree1_v19444_baseline",
+   "tree1-listed-repeat-r2-20260926/run_02_source_tree1_v15004_baseline",
+   "tree1-listed-repeat-r2-20260926/run_04_source_tree1_v19264_baseline",
+   "tree1-listed-repeat-r2-20260926/run_05_source_tree1_v19384_baseline",
+   "tree1-listed-repeat-r2-20260926/run_06_source_tree1_v19444_baseline",
+   "tree1-listed-repeat-r3-20260926/run_02_source_tree1_v15004_baseline",
+   "tree1-listed-repeat-r3-20260926/run_04_source_tree1_v19264_baseline",
+   "tree1-listed-repeat-r3-20260926/run_05_source_tree1_v19384_baseline",
+   "tree1-listed-repeat-r3-20260926/run_06_source_tree1_v19444_baseline",
+   "tree1-seeded-ten-20260926/run_08_source_tree1_v37023_baseline",
+   "tree1-seeded-ten-20260926/run_09_source_tree1_v37796_baseline",
+   "tree1-seeded30-20260926/run_12_source_tree1_v10737_baseline",
+   "tree1-seeded30-20260926/run_13_source_tree1_v11094_baseline",
+   "tree1-seeded30-20260926/run_24_source_tree1_v31828_baseline",
+   "tree1-seeded30-20260926/run_25_source_tree1_v32536_baseline"
+  ],
+  "held_out": [
+   "agree-eve-r1-20261003/run_00_evening_tree1_v14944_baseline_depth_agreement",
+   "agree-eve-r2-20261003/run_00_evening_tree1_v14944_baseline_depth_agreement",
+   "agree-eve-r3-20261003/run_00_evening_tree1_v14944_baseline_depth_agreement",
+   "agree-eve-r4-20261003/run_00_evening_tree1_v14944_baseline_depth_agreement",
+   "control-rerun-a-20261125/run_00_source_tree0_v21386_planned_pose_jaw_hold_ctl",
+   "control-rerun-b-20261125/run_00_source_tree0_v21386_planned_pose_jaw_hold_ctl",
+   "control-rerun-c-20261125/run_00_source_tree0_v21386_planned_pose_jaw_hold_ctl",
+   "control-rerun-tof-ground-20261125/run_00_source_tree1_v14944_planned_pose_jaw_hold_ctl_tof_ground",
+   "delay-episode-20261125/run_00_source_tree1_v14944_baseline_ros2_delay4",
+   "delay-episode-20261125/run_01_source_tree1_v14944_baseline_ros2_delay6",
+   "delay-episode-20261125/run_02_source_tree1_v14944_baseline_ros2_delay4",
+   "delay-episode-20261125/run_03_source_tree1_v14944_baseline_ros2_delay6",
+   "delay-episode-20261125/run_04_source_tree1_v14944_baseline_ros2_delay4",
+   "delay-episode-20261125/run_05_source_tree1_v14944_baseline_ros2_delay6",
+   "depth-loop-eve-r1-20261001/run_00_evening_tree1_v14944_baseline_depth_appearance",
+   "depth-loop-eve-r2-20261001/run_00_evening_tree1_v14944_baseline_depth_appearance",
+   "depth-loop-src-20261001/run_00_source_tree1_v14944_baseline_depth_appearance",
+   "fresh-hold-tree0-20261216/run_00_source_tree0_v8175_planned_pose_jaw_hold_ground",
+   "fresh-hold-tree0-20261216/run_02_source_tree0_v12321_planned_pose_jaw_hold_ground",
+   "fresh-hold-tree0-20261216/run_03_source_tree0_v21386_planned_pose_jaw_hold_ground",
+   "fresh-hold-tree0-20261216/run_04_source_tree0_v28610_planned_pose_jaw_hold_ground",
+   "fresh-hold-tree1-20261216/run_00_source_tree1_v14944_planned_pose_jaw_hold_ground",
+   "fresh-straight-20261216/run_01_source_tree1_v14884_baseline_ground",
+   "gate-kill-live-20261226/run_00_source_tree1_v14944_baseline_ground_ros2_delay0_jaw8mm_gatekill40",
+   "ground-stop-530-20261216/run_00_source_tree0_v530_planned_pose_jaw_hold_ground",
+   "hold-gen-ctl-20261004/run_00_source_tree0_v530_planned_pose_jaw_hold_gen",
+   "hold-gen-ctl-20261004/run_01_source_tree1_v14944_planned_pose_jaw_hold_gen",
+   "hold-sweep-20261006/run_00_source_tree0_v4438_planned_pose_jaw_hold_sweep",
+   "hold-sweep-20261006/run_01_source_tree0_v7049_planned_pose_jaw_hold_sweep",
+   "hold-sweep-20261006/run_04_source_tree0_v8175_planned_pose_jaw_hold_sweep",
+   "hold-sweep-20261006/run_09_source_tree0_v12321_planned_pose_jaw_hold_sweep",
+   "hold-sweep-20261006/run_10_source_tree0_v12381_planned_pose_jaw_hold_sweep",
+   "hold-sweep-20261006/run_12_source_tree0_v16660_planned_pose_jaw_hold_sweep",
+   "hold-sweep-20261006/run_14_source_tree0_v21386_planned_pose_jaw_hold_sweep",
+   "hold-sweep-20261006/run_15_source_tree0_v28493_planned_pose_jaw_hold_sweep",
+   "hold-sweep-20261006/run_16_source_tree0_v28610_planned_pose_jaw_hold_sweep",
+   "hold-sweep-20261006/run_17_source_tree0_v29554_planned_pose_jaw_hold_sweep",
+   "hold-sweep-20261006/run_18_source_tree1_v3433_planned_pose_jaw_hold_sweep",
+   "hold-sweep-20261006/run_19_source_tree1_v3673_planned_pose_jaw_hold_sweep",
+   "hold-sweep-20261006/run_20_source_tree1_v20698_planned_pose_jaw_hold_sweep",
+   "hold-sweep-20261006/run_22_source_tree1_v21648_planned_pose_jaw_hold_sweep",
+   "hold-sweep-20261006/run_23_source_tree1_v26425_planned_pose_jaw_hold_sweep",
+   "hold-sweep-ctl-20261006/run_00_source_tree0_v530_planned_pose_jaw_hold_sweep",
+   "hold-sweep-ctl-20261006/run_01_source_tree1_v14944_planned_pose_jaw_hold_sweep",
+   "jaw-hold-a-20261001/run_00_source_tree0_v530_planned_pose_jaw_hold",
+   "jaw-hold-b-20261001/run_00_source_tree0_v530_planned_pose_jaw_hold",
+   "jaw-hold-b-20261001/run_01_source_tree1_v14944_planned_pose_jaw_hold",
+   "jaw-hold-c-20261001/run_00_source_tree0_v530_planned_pose_jaw_hold",
+   "jaw-reading-live-20261226/run_00_source_tree1_v14944_baseline_ground_ros2_delay0_jaw8mm",
+   "jaw-reading-smoke-20261226/run_00_source_tree1_v14884_baseline_ground_ros2_delay0_jaw8mm",
+   "jaw-shadow-eve-a-r1-20260930/run_00_evening_tree1_v14944_baseline",
+   "jaw-shadow-eve-a-r2-20260930/run_00_evening_tree1_v14944_baseline",
+   "jaw-shadow-eve-b-r1-20260930/run_00_evening_tree1_v14944_jaw_no_shadow",
+   "jaw-shadow-eve-b-r2-20260930/run_00_evening_tree1_v14944_jaw_no_shadow",
+   "live-options-smoke-20261226/run_00_source_tree1_v14884_baseline_ground_ros2_delay0_jaw8mm_tofeach4",
+   "live-options-smoke-20261226/run_01_source_tree1_v14884_baseline_ground_ros2_delay0_jaw8mm_gatekill40",
+   "perc-both-tree0-20260926/run_00_source_tree0_v530_similarity_mount",
+   "perc-both-tree0-20260926/run_03_source_tree0_v8353_similarity_mount",
+   "perc-both-tree1-20260926/run_00_source_tree1_v14884_similarity_mount",
+   "perc-both-tree1-20260926/run_01_source_tree1_v14944_similarity_mount",
+   "perc-mount-flip-20260926/run_00_source_tree0_v8353_mount_side",
+   "perc-similarity-tree0-20260926/run_00_source_tree0_v530_similarity_tracker",
+   "perc-similarity-tree0-20260926/run_03_source_tree0_v8353_similarity_tracker",
+   "perc-similarity-tree1-20260926/run_00_source_tree1_v14884_similarity_tracker",
+   "perc-similarity-tree1-20260926/run_01_source_tree1_v14944_similarity_tracker",
+   "planned-pose-gpu-r1-20260929/run_00_source_tree0_v530_planned_pose",
+   "planned-pose-gpu-r1-20260929/run_02_source_tree1_v14944_planned_pose",
+   "planned-pose-gpu-r2-20260929/run_00_source_tree0_v530_planned_pose",
+   "planned-pose-gpu-r2-20260929/run_02_source_tree1_v14944_planned_pose",
+   "planned-pose-gpu-r3-20260929/run_00_source_tree0_v530_planned_pose",
+   "planned-pose-gpu-r3-20260929/run_02_source_tree1_v14944_planned_pose",
+   "ros2-loop-delay-20261105/run_00_source_tree1_v14944_baseline_ros2_delay0",
+   "ros2-loop-delay-20261105/run_01_source_tree1_v14944_baseline_ros2_delay2",
+   "ros2-loop-delay-20261105/run_02_source_tree1_v14944_baseline_ros2_delay4",
+   "ros2-loop-delay-20261105/run_03_source_tree1_v14944_baseline_ros2_delay6",
+   "ros2-loop-delay-20261105/run_04_source_tree1_v14944_baseline_ros2_delay0",
+   "ros2-loop-delay-20261105/run_05_source_tree1_v14944_baseline_ros2_delay2",
+   "ros2-loop-delay-20261105/run_06_source_tree1_v14944_baseline_ros2_delay4",
+   "ros2-loop-delay-20261105/run_07_source_tree1_v14944_baseline_ros2_delay6",
+   "ros2-loop-delay-20261105/run_08_source_tree1_v14944_baseline_ros2_delay0",
+   "ros2-loop-delay-20261105/run_09_source_tree1_v14944_baseline_ros2_delay2",
+   "ros2-loop-delay-20261105/run_10_source_tree1_v14944_baseline_ros2_delay4",
+   "ros2-loop-delay-20261105/run_11_source_tree1_v14944_baseline_ros2_delay6",
+   "ros2-loop-delay-20261105/run_12_source_tree1_v14944_baseline_ros2_delay0_panel_hold",
+   "ros2-loop-smoke-20261105/run_00_source_tree1_v14944_baseline_ros2_delay0",
+   "strategy-fine-step-20260923/run_00_source_tree0_v530_fine_step",
+   "strategy-fine-step-20260923/run_03_source_tree0_v8353_fine_step",
+   "strategy-horizontal-20260923/run_00_source_tree0_v530_horizontal_standoff",
+   "strategy-horizontal-20260923/run_03_source_tree0_v8353_horizontal_standoff",
+   "strategy-tool-axis-20260923/run_00_source_tree0_v530_tool_axis_standoff",
+   "strategy-tool-axis-20260923/run_03_source_tree0_v8353_tool_axis_standoff",
+   "targets-morning-20260923/run_00_morning_tree0_v530",
+   "targets-morning-20260923/run_03_morning_tree0_v8353",
+   "targets-source-20260923/run_00_source_tree0_v530",
+   "targets-source-20260923/run_03_source_tree0_v8353",
+   "tof-per-sensor-live-20261226/run_00_source_tree1_v14944_baseline_ground_ros2_delay0_jaw8mm_tofeach4",
+   "tree1-listed-baseline-20260923/run_00_source_tree1_v14884_baseline",
+   "tree1-listed-baseline-20260923/run_01_source_tree1_v14944_baseline",
+   "tree1-listed-evening-20260926/run_00_evening_tree1_v14884_baseline",
+   "tree1-listed-evening-20260926/run_01_evening_tree1_v14944_baseline",
+   "tree1-listed-morning-20260926/run_00_morning_tree1_v14884_baseline",
+   "tree1-listed-morning-20260926/run_01_morning_tree1_v14944_baseline",
+   "tree1-listed-repeat-r1-20260926/run_00_source_tree1_v14884_baseline",
+   "tree1-listed-repeat-r1-20260926/run_01_source_tree1_v14944_baseline",
+   "tree1-listed-repeat-r2-20260926/run_00_source_tree1_v14884_baseline",
+   "tree1-listed-repeat-r2-20260926/run_01_source_tree1_v14944_baseline",
+   "tree1-listed-repeat-r3-20260926/run_00_source_tree1_v14884_baseline",
+   "tree1-listed-repeat-r3-20260926/run_01_source_tree1_v14944_baseline",
+   "tree1-seeded-ten-20260926/run_05_source_tree1_v15599_baseline",
+   "tree1-seeded30-20260926/run_05_source_tree1_v3493_baseline",
+   "tree1-seeded30-20260926/run_15_source_tree1_v14944_baseline",
+   "tree1-seeded30-20260926/run_16_source_tree1_v17723_baseline",
+   "tree1-seeded30-20260926/run_17_source_tree1_v19504_baseline",
+   "tree1-seeded30-20260926/run_23_source_tree1_v30283_baseline"
+  ],
+  "corrected_arm": [
+   "arm-repeats-straight-20261228/run_00_source_tree0_v8235_baseline_ground_light_frames_v1",
+   "arm-repeats-straight-20261228/run_01_source_tree1_v14884_baseline_ground_light_frames_v1",
+   "arm-repeats-planned-20261228/run_00_source_tree0_v12261_planned_pose_jaw_hold_ground_light_frames_v1",
+   "arm-repeats-planned-20261228/run_01_source_tree0_v21386_planned_pose_jaw_hold_ground_light_frames_v1"
+  ]
+ }
+}
