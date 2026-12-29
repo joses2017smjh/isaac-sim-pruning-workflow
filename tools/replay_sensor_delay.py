@@ -64,6 +64,7 @@ def recording(path):
             "progress": 0.0,
             "time_s": 0.0,
             "hazard": False,
+            "range_stop": None,
             "recorded": None,
         }
     ]
@@ -80,6 +81,7 @@ def recording(path):
                 "progress": float(frame["visual_jaw_closure_progress"]),
                 "time_s": (frame["index"] + 1) * CYCLE_S,
                 "hazard": frame["contact_force_n"] > HAZARD_CONTACT_N,
+                "range_stop": frame.get("sensor_stop_reason"),
                 "recorded": frame["live_vision"],
             }
         )
@@ -112,6 +114,8 @@ def follow(tape, repairs, fault="0", same_picture_is_old=False):
     )
     cycles = []
     for now in views:
+        if now["range_stop"]:
+            demo.stop(now["range_stop"])  # the recorder's range check comes before the image, and is on time
         image, extra = (now["rgb"], now["depth"], now["transform"]), {}
         if late is not None:
             *image, extra["capture"] = late(*image, now["time_s"], now["pose"], now["progress"])

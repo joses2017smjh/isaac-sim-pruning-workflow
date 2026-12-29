@@ -82,3 +82,56 @@ python tools/replay_sensor_delay.py --parts <part>... --output docs/evidence/lat
 - A branch that moves. Then an old image is wrong even with a true stamp.
 - Delays that change from image to image, or single images that are lost.
 - That the rule notices a real camera's stall. A driver may add noise or a counter to a frozen picture.
+
+---
+
+# Result of part A — December 28, 2026
+
+**A camera that stalls and still stamps its images as new is noticed by nothing.** That held in all 59
+recordings that could show it. The rule `same_picture_is_old` stops such a run in all 61 that could show
+it, and changed nothing in any of the 63 with images on time.
+
+**Two of the seven statements failed as registered, A0 and A1.** The rule may be tried live only if A0
+holds, so by that line it may not. The reason for A0 is a gap in my tool and not the rule (below). I do
+not ask for simulator time on this result. The decision is the user's.
+
+66 recordings: 63 replayed, over 18 spurs, and 3 skipped because the spur was hidden at the start
+([evidence](evidence/late_images_2026-12-28.json)). Run once, from a clean clone at `fbae8f5`.
+
+| Statement | Holds | In | Broken by |
+|---|---|---|---|
+| A0 the replay is the recording | **no** | 62 of 63 | tree0 530 of December 16 |
+| A1 true stamp, 1 or 2 cycles late: nothing changes | **no** | 50 of 63 | see below |
+| A2 true stamp, 3 cycles late: the arm never moves | yes | 63 of 63 | |
+| A3 a stall with a true stamp stops the run | yes | 61 of 61 | |
+| A4 a stall with a wrong stamp is not noticed | yes | 59 of 59 | |
+| A5 the rule changes nothing on time | yes | 63 of 63 | |
+| A6 the rule stops a stall with a wrong stamp | yes | 61 of 61 | |
+
+**A0.** The range sensors stopped that run in its first image. My replay did not hand that stop to the
+controller, so it went on. Corrected afterwards, the replay is the recording, and no other statement
+changes. This was done after the result was seen.
+
+**A1, for two reasons.**
+
+- **A stop comes late as well (9 recordings).** They end because the tracker loses the spur. With late
+  images the controller learns of that 1 or 2 cycles later, and the arm goes on until then. That is
+  4 or 8 mm. I had not thought of it.
+- **One step fewer at the end (4 recordings, all 14884, only at 2 cycles).** The approach ends when the
+  mouth is within 8 mm of the target. A difference of 0.4 mm in the target decided that one step earlier.
+
+All 53 recordings that end in a cut still end in one. The milestone expected the tracking error to grow
+with the delay. **With a true stamp it does not:** the largest error in a run is 3.6 mm in the middle
+recording, on time, one cycle late and two cycles late.
+
+**With a wrong stamp it does.** In the 53 recordings with a cut, the largest error in the middle
+recording is 6.0, 9.6 and 13.5 mm at 1, 2 and 3 cycles. The controller believes the branch is farther
+away by the way the arm went meanwhile. The commands are the same until the end of the approach, and
+the arm would then go too far. How far, and what stops it, a replay cannot say.
+
+**In a stall with a wrong stamp the target runs away with the arm.** At the end of the recordings it was
+127 mm off in the middle one, and the controller still said `approach`. A stall at the closure is not
+noticed either: all 53 cuts were finished on one frozen picture.
+
+**What the rule does not do.** A constant delay with a wrong stamp stays unnoticed with it, because every
+picture is a new one. Only a true time stamp from the camera helps there.
