@@ -820,7 +820,9 @@
    "cpp_tests": [
     "CommandWatch.HoldsWhereTheArmIsOnceTheDeadlineHasPassed"
    ],
-   "evidence": []
+   "evidence": [
+    "docs/evidence/arm_side_rehearsal_2026-12-28.json"
+   ]
   },
   {
    "id": "AR-02",
@@ -856,7 +858,9 @@
    "cpp_tests": [
     "CommandWatch.ACommandFromBeforeTheStartIsNotObeyed"
    ],
-   "evidence": []
+   "evidence": [
+    "docs/evidence/arm_side_rehearsal_2026-12-28.json"
+   ]
   },
   {
    "id": "AR-04",
@@ -896,7 +900,9 @@
    "cpp_tests": [
     "CommandWatch.AnUnusableCommandHolds"
    ],
-   "evidence": []
+   "evidence": [
+    "docs/evidence/arm_side_rehearsal_2026-12-28.json"
+   ]
   },
   {
    "id": "AR-06",
@@ -934,7 +940,9 @@
    "cpp_tests": [
     "CommandWatch.HoldsWhereTheArmIsOnceTheDeadlineHasPassed"
    ],
-   "evidence": []
+   "evidence": [
+    "docs/evidence/arm_side_rehearsal_2026-12-28.json"
+   ]
   },
   {
    "id": "AR-08",
@@ -952,7 +960,9 @@
    "cpp_tests": [
     "CommandWatch.NothingThatArrivesLaterEndsAHold"
    ],
-   "evidence": []
+   "evidence": [
+    "docs/evidence/arm_side_rehearsal_2026-12-28.json"
+   ]
   }
  ],
  "failure_modes": [

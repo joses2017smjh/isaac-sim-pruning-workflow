@@ -130,3 +130,33 @@ in job `22566853`: 30 of 30 runs as registered. In the three controls the arm ob
 new gate's commands and moved 62 to 76 mm. So I now expect the scored run to hold in full.
 
 **Once the next job has started, whatever happens to it is the result.**
+
+# Result — December 28, 2026
+
+**Supported: all 100 runs were as registered**, and the managed gate gave every recorded
+verdict of the 16 bags, 586 cycles
+([evidence](evidence/arm_side_rehearsal_2026-12-28.json)). One job, `22566935`, on `cn-e06`,
+from a clean clone of `0ce8ae9`. It started after the addendum above was pushed.
+
+| Scenario | As registered | Updates after the last command | Seconds |
+|---|---:|---:|---:|
+| `kill_approach` | 10 of 10 | 25 to 26 | 0.260 at most |
+| `kill_closing` | 10 of 10 | 25 to 26 | 0.260 |
+| `freeze` | 10 of 10 | 25 to 26 | 0.260 |
+| `restart` | 10 of 10 | 25 to 26 | 0.260 |
+| `gate_stopped` | 10 of 10 | 25 to 26 | 0.260 |
+| `broken_command` | 10 of 10 | held at once, 1 to 8 updates after the last good command | |
+| `complete`, `gate_late`, `controller_late` | 30 of 30 | no hold | |
+| `restart_without_the_deadline`, the control | 10 of 10 moved | the arm obeyed 31 to 35 commands of the new gate and moved 24 to 92 mm | |
+
+In the 50 runs in which the gate went silent, the arm and the jaw did not move at all once
+held. In `restart` the new gate passed 45 to 59 cycles and the arm obeyed none.
+
+**My expectations held:** 26 updates at the median, none above 28, all ten controls moved.
+`freeze` was no surprise: the gate answered 25 or 26 measurements after it woke up, and the arm
+stayed held.
+
+**What the deadline is worth, in millimetres.** Stopping the arm on the way matters little: it
+stood 1.3 to 1.5 mm short of its last target, so without the deadline it would have gone that
+much further. What matters is the restarted gate, which would have moved it by centimetres.
+The arm's largest step is what makes the first number small.

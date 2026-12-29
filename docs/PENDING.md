@@ -14,9 +14,10 @@ and results in the [roadmap](ROADMAP.md).
 - **Done: the tracker in C++**, with the [same answers as Python](ROS2_SIL.md#december-28-the-point-tracker-in-c)
   on 237 recordings. **Open:** a live run that uses it. The jaw's mask has to reach the node
   first, and both trackers have to get the camera's pose in the same form.
-- **Running, CPU:** [what the arm does when the gate is late, dead or not there
-  yet](EVAL_PROTOCOL_ARM_SIDE_2026-12-28.md), with a controller and a deadline on the arm's
-  own side.
+- **Done: a deadline on the arm's own side**, with a
+  [controller that needs no other process](ROS2_SIL.md#december-28-the-arms-own-side-a-deadline-that-needs-nobody-else).
+  100 of 100 registered runs with a gate that was killed, frozen, restarted or late. **Open:** an
+  arm with mass, joint commands, and measured gaps between commands to set the 0.25 s from.
 - **Open question:** with the whole patch in view the tracker's own match limit, 0.35,
   accepts 18 to 25% of wrong places. A higher limit refuses more right ones, and every
   refusal ends a run. It needs its own protocol.

@@ -810,7 +810,8 @@ What this does not show:
 - **Not a watchdog on the actuator side.** This is the simulator's own wait.
   A real driver needs its own deadline, and the gate is neither
   lifecycle-managed nor behind a standard control interface. None of that is
-  built.
+  built. *(Since [December 28](#december-28-the-arms-own-side-a-deadline-that-needs-nobody-else)
+  it is, for an arm in memory.)*
 - **Only the gate's death was rehearsed.** The wait covers a missing answer
   from either node. A dead controller, a dead relay and a gate that hangs
   without dying were not run.
@@ -979,6 +980,79 @@ given as a pixel, and does not start again on its own.
 changes each of the 30 settings in the C++ tracker alone. All 30 changes are noticed.
 The live runs' image has no OpenCV headers, so their build leaves this package out.
 
+### December 28: the arm's own side, a deadline that needs nobody else
+
+On December 26 the arm stopped because the simulator's own wait ran out. A robot has no such
+wait. Something next to the motors has to notice that the gate has gone quiet, and it must not
+need another process to be told.
+
+```
+sensors ─► gate ─► /pruning/gated/command_pose ─► controller ─► arm
+                   /pruning/gated/jaw               100 Hz        │
+                                                     ▲            │
+                                                     └── measured ┘
+                                          /pruning/arm/status, every update
+```
+
+**`ros2/pruning_arm_control`** is a [`ros2_control`](https://control.ros.org) controller. The
+rule is a small class without ROS in it, `CommandWatch`, with 9 unit tests:
+
+| State | When | What the arm is told |
+|---|---|---|
+| waiting | no command since the controller started | stay where you were at the start |
+| following | usable commands arrive | the newest one |
+| held | 0.25 s without a usable command; or one that is not a number, or that goes back in time | stay where you are now, whatever arrives later |
+
+- **0.25 s:** the gate answers every 0.1 s, so two answers may be missed and the third stops
+  the arm. It is chosen from that rate and not from measured gaps.
+- **An answer to an old measurement does not count.** Without this a gate that wakes up and
+  works through its queue would look alive.
+- **Held means held** until a person starts the controller again.
+
+**`managed_safety_gate_node`** is the same gate as a lifecycle node. It is silent until it is
+configured and activated, and cannot be activated twice: a new gate does not know the holds of
+the old one. Silence is safe only because the arm's side stays still without a command. The
+usual `safety_gate_node` is unchanged.
+
+`tools/rehearse_arm_side.py` runs real processes and kills, freezes, restarts or delays them.
+The arm behind the controller is a pose in memory (`ArmInMemory`), 100 updates a second.
+
+**Result:** [registered first](EVAL_PROTOCOL_ARM_SIDE_2026-12-28.md), ten scenarios with ten
+seeds each, **100 of 100 as registered**
+([evidence](evidence/arm_side_rehearsal_2026-12-28.json)).
+
+- **The gate is killed, frozen, stopped or restarted, 50 runs:** held 25 or 26 updates after
+  the last command, 0.26 s at most. Then neither arm nor jaw moved.
+- **Started in the wrong order, 20 runs:** nothing moved until the gate was active and the
+  controller was running.
+- **The control, 10 runs without the deadline:** the restarted gate moved the arm by 24 to 92 mm.
+
+**The first version of the restart test was too weak**, and the control showed it in a trial. A
+new gate first answers the measurements that waited for it, often before the arm's controller has
+found its topic. Of the first 15 answers the arm had obeyed 0 to 5. "It stayed held" could then be
+true with no command arriving. The test now goes on for 3 s, and the control's arm has to obey at
+least 10 commands.
+
+**The control is what makes this a test.** The arm is told *where* to go and not how fast, so
+without any deadline it also stops, at the last target. The deadline changes three things. It
+stops the arm on the way, which saves only about 1.4 mm here. It stops the jaw. And it keeps a
+gate that somebody restarts from moving the arm, which is what matters most.
+
+**What this does not show:**
+
+- **How far a real arm travels.** The arm in memory has no mass and never coasts. The simulator
+  measured 2.13 mm in one run on December 26.
+- **A guarantee.** The times are measured on a shared Linux computer without a real-time kernel.
+- **A driver.** The controller commands the tool's pose through interfaces that I named myself.
+  A UR5e takes joint commands, so inverse kinematics or a Cartesian controller has to stand in
+  between.
+- **A run in Isaac Sim.** Its loop waits for each answer, and its clock stands still meanwhile.
+
+```bash
+sbatch hpc/slurm/arm_side_rehearsal.sbatch <clean clone> <output folder>
+python3 tools/rehearse_arm_side.py --join <output folder>/part_*.json --output <evidence file>
+```
+
 ## Running it
 
 Everything runs in an Apptainer image built from the official ROS 2 Humble
@@ -1085,6 +1159,7 @@ viewer should never mistake it for something the robot executed.
 | `/pruning/gated/command_pose` | `geometry_msgs/PoseStamped`, the only command the simulated arm obeys | `world` | reliable |
 | `/pruning/gated/jaw` | `sensor_msgs/JointState` (`mock_pruner__jaw_closure`, 0–1) | — | reliable |
 | `/pruning/operator/hold` | `pruning_sil_msgs/OperatorHold` | — | reliable, transient local |
+| `/pruning/arm/status` | `pruning_sil_msgs/ArmStatus`, from the arm's own controller in every control update | `world` | reliable |
 
 Images and time-of-flight grids use sensor-data QoS (best effort, depth 5), so a
 slow subscriber drops samples rather than stalling the pipeline. Commands and
@@ -1165,6 +1240,7 @@ Those are different numbers and neither is a latency claim.
 ## C++ component
 
 The point tracker is a package of its own, described [above](#december-28-the-point-tracker-in-c).
+So is the [arm's own side](#december-28-the-arms-own-side-a-deadline-that-needs-nobody-else).
 
 `ros2/pruning_sil_cpp` holds two C++17 parts, built with `ament_cmake` and
 tested with gtest: the safety gate above (`safety_gates`, `safety_gate_node`)
