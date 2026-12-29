@@ -538,6 +538,58 @@ def refuse_path_beneath_ground(targets, strategy, allow, path_ground=PATH_GROUND
     }
 
 
+#: Room between the open, half closed and closed jaws and other wood, for each cut pose the planner kept, and the poses
+#: themselves (docs/MEASUREMENT_JAW_CLEARANCE_2026-12-28.md).
+JAW_ROOM = Path(__file__).resolve().parents[1] / "docs/evidence/jaw_clearance_2026-12-28.json"
+PLANNED_POSES = Path(__file__).resolve().parents[1] / "docs/evidence/search_known_map_planner_2026-10-04.json"
+#: Asked for on the map. With wood within 5 cm, recorded cuts had up to 11 mm less room than their plan (4 spurs).
+JAW_ROOM_ASKED_MM = 15.0
+
+
+def planned_jaw_room(targets, strategy, room_path=JAW_ROOM, poses_path=PLANNED_POSES):
+    """``{(tree, first vertex): mm to the nearest other wood}``; ``None`` for a cut pose nobody has measured.
+
+    The spur's own shoot is not counted: the jaws have to be close to it."""
+    room = {row["target"]: row["poses"] for row in json.loads(Path(room_path).read_text(encoding="utf-8"))["spurs"]}
+    plans = json.loads(Path(poses_path).read_text(encoding="utf-8"))["units"]
+    found = {}
+    for target in targets:
+        key = (int(target["target_tree_index"]), int(target["component_first_vertex"]))
+        found[key], name = None, f"tree{key[0]}_{key[1]}"
+        asked = target.get("planned_final_tool_quat_wxyz")
+        if (strategy or {}).get("mode") != "planned_pose_standoff" or asked is None or name not in room:
+            continue
+        for pose, gaps in zip(plans[name]["search"]["kept"], room[name]):
+            same = (max(abs(a - sign * b) for a, b in zip(asked, pose["quat_wxyz"])) for sign in (1, -1))
+            if min(same) < 1e-6:
+                found[key] = min((gap for wood, gap in gaps.items() if wood != "the same shoot"), default=float("inf"))
+                break
+    return found
+
+
+def refuse_jaws_that_do_not_fit(targets, strategy, allow, room_path=JAW_ROOM, poses_path=PLANNED_POSES):
+    """Stop a batch with a planned cut pose at which the jaws would stand in other wood, unless that is the point.
+
+    The jaws are only drawn, so no recorded run stops by itself when they go through a branch. A pose that was not
+    measured is not refused: it is listed in the plan as not checked."""
+    room = planned_jaw_room(targets, strategy, room_path, poses_path)
+    tight = {key: mm for key, mm in room.items() if mm is not None and mm < JAW_ROOM_ASKED_MM}
+    if tight and not allow:
+        listed = ", ".join(f"tree{tree} {vertex} ({mm:g} mm)" for (tree, vertex), mm in tight.items())
+        raise ValueError(
+            f"The jaws have less than {JAW_ROOM_ASKED_MM:g} mm of room to other wood at the planned cut of: {listed}. "
+            "Pass --allow-tight-jaws only if that is the point of the run."
+        )
+    return {
+        "check": "docs/evidence/jaw_clearance_2026-12-28.json",
+        "room_asked_mm": JAW_ROOM_ASKED_MM,
+        "tight": [[*key, mm] for key, mm in tight.items()],
+        "not_checked": [list(key) for key, mm in room.items() if mm is None],
+        "allowed": bool(allow),
+        "scope": "two boxes for the jaws at the planned pose on an exact map, not the pose the run will end in",
+    }
+
+
 #: What the planner expects of each recorded path from the corrected arm's rest pose (tools/plan_arm_repeats.py).
 #: The two checks above are for the default robot, which rests about 30 mm lower.
 ARM_REPEATS_PROTOCOL = "docs/EVAL_PROTOCOL_ARM_REPEATS_2026-12-28.md"
@@ -881,6 +933,11 @@ def main():
         action="store_true",
         help="Run a target that the ground screen or the path check puts beneath the ground; refused otherwise",
     )
+    parser.add_argument(
+        "--allow-tight-jaws",
+        action="store_true",
+        help="Run a planned cut at which the jaws have too little room to other wood; refused otherwise",
+    )
     args = parser.parse_args()
     placement = None
     if args.partition or args.constraint or args.minutes_per_task:
@@ -903,6 +960,7 @@ def main():
         else:
             provenance["ground_screen"] = refuse_beneath_ground(targets, args.allow_beneath_ground)
             provenance["path_ground"] = refuse_path_beneath_ground(targets, strategy, args.allow_beneath_ground)
+        provenance["jaw_room"] = refuse_jaws_that_do_not_fit(targets, strategy, args.allow_tight_jaws)
 
     if args.submit:
         result = queue_batch(

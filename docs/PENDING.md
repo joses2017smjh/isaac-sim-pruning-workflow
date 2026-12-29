@@ -27,8 +27,8 @@ and results in the [roadmap](ROADMAP.md).
   started, against 45% from home.
 - **Found: the drawn jaws went through other wood in 10 of 104 cuts**, all on tree0 8235 and 8175
   ([measurement](MEASUREMENT_JAW_CLEARANCE_2026-12-28.md)). On 8175 the jaw reading takes the other shoot for the spur.
-  **Open:** the planner should refuse a pose the jaws do not
-  fit; jaws that collide need a GPU budget.
+  Since December 29 a batch is refused if the planned cut leaves the jaws less than 15 mm to other wood. **Open:** jaws
+  that collide need a GPU budget.
 - **Done, on pictures: [a vision-language model asked to point](EVAL_PROTOCOL_VLM_POINTING_2026-12-28.md#result--december-28-2026).**
   It finds wood but not reliably the shoot that was meant, and a simple rule is better. No live run is proposed.
 - **Found: a bent piece is recorded as too thick** ([addendum](AUDIT_SPUR_PIECES_2026-12-28.md#added-later-the-same-evening-a-bent-piece-is-recorded-as-too-thick)).

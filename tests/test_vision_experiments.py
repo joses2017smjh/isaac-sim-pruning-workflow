@@ -1495,3 +1495,41 @@ def test_a_run_must_show_the_repairs_its_row_names_and_the_length_its_plan_allow
     assert not matches(report(frames=71), plain, allowed)  # cut short without the option
     assert not matches(report(), plain, allowed)  # the option did not run
     assert not matches(report(frames=70, end=end), plain, allowed)
+
+
+def test_a_planned_cut_whose_jaws_stand_in_other_wood_is_refused(scripts):
+    """On the recorded cuts: 10 of 104 went through other wood, on two spurs, and this refuses exactly those two."""
+    launcher, _ = scripts
+    planned = launcher.STRATEGIES["planned_pose_jaw_hold_ground"]
+    units = json.loads(launcher.PLANNED_POSES.read_text())["units"]
+    measured = json.loads(launcher.JAW_ROOM.read_text())["summary"]["spurs_in_runs"]
+
+    def spur(name, sign=1):
+        tree, vertex = (int(part) for part in name.removeprefix("tree").split("_"))
+        quat = [sign * value for value in units[name]["search"]["kept"][0]["quat_wxyz"]]
+        return {"target_tree_index": tree, "component_first_vertex": vertex, "planned_final_tool_quat_wxyz": quat}
+
+    closed = {name: row["runs_with_overlap"] > 0 for name, row in measured.items() if name in units}
+    closed = {name: hit for name, hit in closed.items() if units[name].get("search", {}).get("kept")}
+    assert len(closed) == 10 and sum(closed.values()) == 2
+    for name, hit in closed.items():
+        for sign in (1, -1):
+            tight = launcher.refuse_jaws_that_do_not_fit([spur(name, sign)], planned, True)
+            assert (bool(tight["tight"]), tight["not_checked"]) == (hit, [])
+    with pytest.raises(ValueError, match=r"tree0 8175 \(-3 mm\).*--allow-tight-jaws"):
+        launcher.refuse_jaws_that_do_not_fit([spur("tree1_15004"), spur("tree0_8175")], planned, False)
+
+
+def test_a_cut_pose_nobody_measured_is_listed_and_not_refused(scripts):
+    launcher, _ = scripts
+    planned = launcher.STRATEGIES["planned_pose_jaw_hold_ground"]
+    other_pose = {"target_tree_index": 0, "component_first_vertex": 8175, "planned_final_tool_quat_wxyz": [1, 0, 0, 0]}
+    for target, strategy in (
+        (other_pose, planned),
+        ({**other_pose, "planned_final_tool_quat_wxyz": None}, planned),
+        ({**other_pose, "component_first_vertex": 1}, planned),
+        (other_pose, launcher.STRATEGIES["baseline_ground"]),
+        (other_pose, None),
+    ):
+        record = launcher.refuse_jaws_that_do_not_fit([target], strategy, False)
+        assert record["not_checked"] == [[0, target["component_first_vertex"]]] and record["tight"] == []

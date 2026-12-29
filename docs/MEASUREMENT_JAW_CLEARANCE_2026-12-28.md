@@ -78,3 +78,17 @@ for 9 of the 169.
 - **Wood that gives way.** A thin shoot may just bend aside.
 - **How many spurs of an orchard can be reached.** The 169 are the ones the planner found a pose for, and that already asks
   for room around the arm.
+
+## Added on December 29: such a plan is refused now
+
+`tools/queue_vision_robustness.py` looks up the planned cut pose of every target in the numbers above and stops the
+batch if the jaws have less than 15 mm of room to other wood. `--allow-tight-jaws` runs it on purpose. A pose that nobody
+has measured is not refused, but the plan lists it as not checked.
+
+- **On the recorded cuts it would have been right.** Ten of the eleven spurs with a recorded cut have a measured plan. It
+  refuses 8175 and 8235, where the jaws went through other wood in every cut, and none of the other eight. This was looked
+  up on known outcomes, so it is a check of the rule and not a test of it.
+- **Why 15 mm.** A run does not end exactly where the plan does. Where other wood was within 5 cm, the recorded cuts had up
+  to 11 mm less room than their plan. That is from four spurs, so the limit is a careful guess.
+- **What it costs.** 141 of the 169 planned spurs pass, or 143 if the planner's other poses are used as well.
+- **What it does not see:** wood that is missing from the map, and a run that ends far from its plan.
