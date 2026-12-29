@@ -1,0 +1,456 @@
+{
+ "schema_version": 1,
+ "kind": "branch_net_parity",
+ "against": "PyTorch 2.10.0+cu128, checkpoint de5408fa39ec3ea7074d1ddb7e7075606c093de1e71c325b10448214e3c73964",
+ "model_sha256": "3d1b6cd8fc77aa4bc84c9f77acb53c70f0cc164b61aaacac92a3bca84888af12",
+ "tolerance": {
+  "logit": 0.001,
+  "same_label_share": 0.9999
+ },
+ "verdict": {
+  "pictures": 55,
+  "same_input": true,
+  "largest_logit_difference": 0.0006227493286132812,
+  "smallest_same_label_share": 1.0,
+  "pictures_with_wood": 55,
+  "same": true
+ },
+ "onnxruntime": "1.23.2",
+ "one_thread_verdict": {
+  "pictures": 55,
+  "same_input": true,
+  "largest_logit_difference": 0.0006227493286132812,
+  "smallest_same_label_share": 1.0,
+  "pictures_with_wood": 55,
+  "same": true
+ },
+ "latency": [
+  {
+   "device": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz (CPU)",
+   "threads": 1,
+   "picture": [
+    320,
+    480
+   ],
+   "runs": 51,
+   "p50_ms": 1233.9,
+   "p95_ms": 1234.8,
+   "p99_ms": 1235.0,
+   "most_ms": 1235.1
+  },
+  {
+   "device": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz (CPU)",
+   "threads": 4,
+   "picture": [
+    320,
+    480
+   ],
+   "runs": 153,
+   "p50_ms": 325.3,
+   "p95_ms": 325.9,
+   "p99_ms": 326.9,
+   "most_ms": 328.1
+  }
+ ],
+ "node": {
+  "pictures": 51,
+  "wrong": [],
+  "round_trip": {
+   "device": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz (CPU)",
+   "threads": 4,
+   "p50_ms": 513.8,
+   "p95_ms": 528.9,
+   "p99_ms": 537.2,
+   "most_ms": 539.2
+  },
+  "note": "Round trip from Python's first publish to the labels, so it also covers making and sending 1 MB of messages. The node's own time from pair to labels: median 342 ms."
+ },
+ "swapped_colours": "noticed in all 55 pictures, by every measure",
+ "rows": [
+  {
+   "picture": "hold-sweep-20261006/run_06_source_tree0_v11607_planned_pose_jaw_hold_sweep",
+   "same_input": true,
+   "largest_logit_difference": 6.580352783203125e-05,
+   "same_label_share": 1.0,
+   "wood_share": 0.07875
+  },
+  {
+   "picture": "hold-sweep-20261006/run_07_source_tree0_v11727_planned_pose_jaw_hold_sweep",
+   "same_input": true,
+   "largest_logit_difference": 6.29425048828125e-05,
+   "same_label_share": 1.0,
+   "wood_share": 0.08319010416666667
+  },
+  {
+   "picture": "agree-ctl-12142-20261003/run_00_source_tree0_v12142_tool_axis_standoff_depth_agreement",
+   "same_input": true,
+   "largest_logit_difference": 5.245208740234375e-05,
+   "same_label_share": 1.0,
+   "wood_share": 0.11662760416666666
+  },
+  {
+   "picture": "arm-repeats-planned-20261228/run_00_source_tree0_v12261_planned_pose_jaw_hold_ground_light_frames_v1",
+   "same_input": true,
+   "largest_logit_difference": 6.580352783203125e-05,
+   "same_label_share": 1.0,
+   "wood_share": 0.08400390625
+  },
+  {
+   "picture": "fresh-hold-tree0-20261216/run_02_source_tree0_v12321_planned_pose_jaw_hold_ground",
+   "same_input": true,
+   "largest_logit_difference": 6.103515625e-05,
+   "same_label_share": 1.0,
+   "wood_share": 0.08561848958333333
+  },
+  {
+   "picture": "hold-sweep-20261006/run_10_source_tree0_v12381_planned_pose_jaw_hold_sweep",
+   "same_input": true,
+   "largest_logit_difference": 8.0108642578125e-05,
+   "same_label_share": 1.0,
+   "wood_share": 0.090390625
+  },
+  {
+   "picture": "hold-sweep-20261006/run_11_source_tree0_v13213_planned_pose_jaw_hold_sweep",
+   "same_input": true,
+   "largest_logit_difference": 9.1552734375e-05,
+   "same_label_share": 1.0,
+   "wood_share": 0.029934895833333332
+  },
+  {
+   "picture": "hold-sweep-20261006/run_12_source_tree0_v16660_planned_pose_jaw_hold_sweep",
+   "same_input": true,
+   "largest_logit_difference": 0.00017452239990234375,
+   "same_label_share": 1.0,
+   "wood_share": 0.06836588541666666
+  },
+  {
+   "picture": "perc-both-tree0-20260926/run_07_source_tree0_v18669_similarity_mount",
+   "same_input": true,
+   "largest_logit_difference": 7.343292236328125e-05,
+   "same_label_share": 1.0,
+   "wood_share": 0.06285807291666666
+  },
+  {
+   "picture": "hold-sweep-20261006/run_13_source_tree0_v21268_planned_pose_jaw_hold_sweep",
+   "same_input": true,
+   "largest_logit_difference": 8.487701416015625e-05,
+   "same_label_share": 1.0,
+   "wood_share": 0.06352213541666667
+  },
+  {
+   "picture": "arm-repeats-planned-20261228/run_01_source_tree0_v21386_planned_pose_jaw_hold_ground_light_frames_v1",
+   "same_input": true,
+   "largest_logit_difference": 0.00014400482177734375,
+   "same_label_share": 1.0,
+   "wood_share": 0.042734375
+  },
+  {
+   "picture": "perc-both-tree0-20260926/run_08_source_tree0_v22988_similarity_mount",
+   "same_input": true,
+   "largest_logit_difference": 8.487701416015625e-05,
+   "same_label_share": 1.0,
+   "wood_share": 0.026861979166666668
+  },
+  {
+   "picture": "hold-sweep-20261006/run_15_source_tree0_v28493_planned_pose_jaw_hold_sweep",
+   "same_input": true,
+   "largest_logit_difference": 0.00014972686767578125,
+   "same_label_share": 1.0,
+   "wood_share": 0.062109375
+  },
+  {
+   "picture": "fresh-hold-tree0-20261216/run_04_source_tree0_v28610_planned_pose_jaw_hold_ground",
+   "same_input": true,
+   "largest_logit_difference": 0.00012874603271484375,
+   "same_label_share": 1.0,
+   "wood_share": 0.0590234375
+  },
+  {
+   "picture": "hold-sweep-20261006/run_17_source_tree0_v29554_planned_pose_jaw_hold_sweep",
+   "same_input": true,
+   "largest_logit_difference": 0.00012302398681640625,
+   "same_label_share": 1.0,
+   "wood_share": 0.08048828125
+  },
+  {
+   "picture": "ground-stop-530-20261216/run_00_source_tree0_v530_planned_pose_jaw_hold_ground",
+   "same_input": true,
+   "largest_logit_difference": 5.626678466796875e-05,
+   "same_label_share": 1.0,
+   "wood_share": 0.07848958333333333
+  },
+  {
+   "picture": "perc-both-tree0-20260926/run_01_source_tree0_v590_similarity_mount",
+   "same_input": true,
+   "largest_logit_difference": 6.008148193359375e-05,
+   "same_label_share": 1.0,
+   "wood_share": 0.134140625
+  },
+  {
+   "picture": "hold-sweep-20261006/run_01_source_tree0_v7049_planned_pose_jaw_hold_sweep",
+   "same_input": true,
+   "largest_logit_difference": 7.62939453125e-05,
+   "same_label_share": 1.0,
+   "wood_share": 0.035618489583333336
+  },
+  {
+   "picture": "perc-both-tree0-20260926/run_02_source_tree0_v7524_similarity_mount",
+   "same_input": true,
+   "largest_logit_difference": 0.00012302398681640625,
+   "same_label_share": 1.0,
+   "wood_share": 0.04994140625
+  },
+  {
+   "picture": "hold-sweep-20261006/run_02_source_tree0_v7644_planned_pose_jaw_hold_sweep",
+   "same_input": true,
+   "largest_logit_difference": 0.00016117095947265625,
+   "same_label_share": 1.0,
+   "wood_share": 0.14797526041666667
+  },
+  {
+   "picture": "hold-sweep-20261006/run_03_source_tree0_v7760_planned_pose_jaw_hold_sweep",
+   "same_input": true,
+   "largest_logit_difference": 0.000202178955078125,
+   "same_label_share": 1.0,
+   "wood_share": 0.11714192708333333
+  },
+  {
+   "picture": "fresh-hold-tree0-20261216/run_00_source_tree0_v8175_planned_pose_jaw_hold_ground",
+   "same_input": true,
+   "largest_logit_difference": 5.7220458984375e-05,
+   "same_label_share": 1.0,
+   "wood_share": 0.20810546875
+  },
+  {
+   "picture": "arm-repeats-straight-20261228/run_00_source_tree0_v8235_baseline_ground_light_frames_v1",
+   "same_input": true,
+   "largest_logit_difference": 4.57763671875e-05,
+   "same_label_share": 1.0,
+   "wood_share": 0.183828125
+  },
+  {
+   "picture": "perc-both-tree0-20260926/run_03_source_tree0_v8353_similarity_mount",
+   "same_input": true,
+   "largest_logit_difference": 5.817413330078125e-05,
+   "same_label_share": 1.0,
+   "wood_share": 0.10435546875
+  },
+  {
+   "picture": "hold-sweep-20261006/run_05_source_tree0_v8532_planned_pose_jaw_hold_sweep",
+   "same_input": true,
+   "largest_logit_difference": 4.76837158203125e-05,
+   "same_label_share": 1.0,
+   "wood_share": 0.16893229166666668
+  },
+  {
+   "picture": "tree1-seeded30-20260926/run_13_source_tree1_v11094_baseline",
+   "same_input": true,
+   "largest_logit_difference": 0.00013446807861328125,
+   "same_label_share": 1.0,
+   "wood_share": 0.04171875
+  },
+  {
+   "picture": "arm-repeats-straight-20261228/run_01_source_tree1_v14884_baseline_ground_light_frames_v1",
+   "same_input": true,
+   "largest_logit_difference": 9.1552734375e-05,
+   "same_label_share": 1.0,
+   "wood_share": 0.0165234375
+  },
+  {
+   "picture": "agree-eve-r1-20261003/run_00_evening_tree1_v14944_baseline_depth_agreement",
+   "same_input": true,
+   "largest_logit_difference": 0.00011157989501953125,
+   "same_label_share": 1.0,
+   "wood_share": 0.041419270833333334
+  },
+  {
+   "picture": "depth-loop-eve-r1-20261001/run_01_evening_tree1_v15004_baseline_depth_appearance",
+   "same_input": true,
+   "largest_logit_difference": 0.000232696533203125,
+   "same_label_share": 1.0,
+   "wood_share": 0.0260546875
+  },
+  {
+   "picture": "tree1-seeded-ten-20260926/run_05_source_tree1_v15599_baseline",
+   "same_input": true,
+   "largest_logit_difference": 0.0001850128173828125,
+   "same_label_share": 1.0,
+   "wood_share": 0.05884114583333333
+  },
+  {
+   "picture": "tree1-seeded30-20260926/run_16_source_tree1_v17723_baseline",
+   "same_input": true,
+   "largest_logit_difference": 0.0001735687255859375,
+   "same_label_share": 1.0,
+   "wood_share": 0.11041666666666666
+  },
+  {
+   "picture": "hold-gen-18143-r1-20261004/run_00_source_tree1_v18143_planned_pose_jaw_hold_gen_s100",
+   "same_input": true,
+   "largest_logit_difference": 0.00024700164794921875,
+   "same_label_share": 1.0,
+   "wood_share": 0.09893880208333333
+  },
+  {
+   "picture": "perc-both-tree1-20260926/run_04_source_tree1_v19264_similarity_mount",
+   "same_input": true,
+   "largest_logit_difference": 0.0002384185791015625,
+   "same_label_share": 1.0,
+   "wood_share": 0.013470052083333333
+  },
+  {
+   "picture": "perc-both-tree1-20260926/run_05_source_tree1_v19384_similarity_mount",
+   "same_input": true,
+   "largest_logit_difference": 0.0002498626708984375,
+   "same_label_share": 1.0,
+   "wood_share": 0.04498697916666667
+  },
+  {
+   "picture": "agree-ctl-19444-20261003/run_00_source_tree1_v19444_planned_pose_depth_agreement",
+   "same_input": true,
+   "largest_logit_difference": 0.000213623046875,
+   "same_label_share": 1.0,
+   "wood_share": 0.06557942708333334
+  },
+  {
+   "picture": "tree1-seeded30-20260926/run_17_source_tree1_v19504_baseline",
+   "same_input": true,
+   "largest_logit_difference": 0.00018024444580078125,
+   "same_label_share": 1.0,
+   "wood_share": 0.0788671875
+  },
+  {
+   "picture": "hold-sweep-20261006/run_20_source_tree1_v20698_planned_pose_jaw_hold_sweep",
+   "same_input": true,
+   "largest_logit_difference": 0.0001659393310546875,
+   "same_label_share": 1.0,
+   "wood_share": 0.07040364583333333
+  },
+  {
+   "picture": "hold-sweep-20261006/run_21_source_tree1_v20995_planned_pose_jaw_hold_sweep",
+   "same_input": true,
+   "largest_logit_difference": 8.20159912109375e-05,
+   "same_label_share": 1.0,
+   "wood_share": 0.06200520833333333
+  },
+  {
+   "picture": "hold-sweep-20261006/run_22_source_tree1_v21648_planned_pose_jaw_hold_sweep",
+   "same_input": true,
+   "largest_logit_difference": 8.20159912109375e-05,
+   "same_label_share": 1.0,
+   "wood_share": 0.06276692708333333
+  },
+  {
+   "picture": "hold-sweep-20261006/run_23_source_tree1_v26425_planned_pose_jaw_hold_sweep",
+   "same_input": true,
+   "largest_logit_difference": 0.00018024444580078125,
+   "same_label_share": 1.0,
+   "wood_share": 0.017486979166666666
+  },
+  {
+   "picture": "hold-sweep-20261006/run_24_source_tree1_v27362_planned_pose_jaw_hold_sweep",
+   "same_input": true,
+   "largest_logit_difference": 8.392333984375e-05,
+   "same_label_share": 1.0,
+   "wood_share": 0.10251953125
+  },
+  {
+   "picture": "tree1-seeded30-20260926/run_23_source_tree1_v30283_baseline",
+   "same_input": true,
+   "largest_logit_difference": 0.000255584716796875,
+   "same_label_share": 1.0,
+   "wood_share": 0.029609375
+  },
+  {
+   "picture": "tree1-seeded30-20260926/run_24_source_tree1_v31828_baseline",
+   "same_input": true,
+   "largest_logit_difference": 0.00017452239990234375,
+   "same_label_share": 1.0,
+   "wood_share": 0.22638020833333333
+  },
+  {
+   "picture": "tree1-seeded30-20260926/run_25_source_tree1_v32536_baseline",
+   "same_input": true,
+   "largest_logit_difference": 0.0001544952392578125,
+   "same_label_share": 1.0,
+   "wood_share": 0.039537760416666665
+  },
+  {
+   "picture": "hold-sweep-20261006/run_25_source_tree1_v33128_planned_pose_jaw_hold_sweep",
+   "same_input": true,
+   "largest_logit_difference": 8.7738037109375e-05,
+   "same_label_share": 1.0,
+   "wood_share": 0.037649739583333335
+  },
+  {
+   "picture": "hold-sweep-20261006/run_26_source_tree1_v34125_planned_pose_jaw_hold_sweep",
+   "same_input": true,
+   "largest_logit_difference": 8.106231689453125e-05,
+   "same_label_share": 1.0,
+   "wood_share": 0.03669270833333333
+  },
+  {
+   "picture": "tree1-seeded30-20260926/run_05_source_tree1_v3493_baseline",
+   "same_input": true,
+   "largest_logit_difference": 4.38690185546875e-05,
+   "same_label_share": 1.0,
+   "wood_share": 0.014635416666666666
+  },
+  {
+   "picture": "hold-gen-a-r1-20261004/run_01_source_tree1_v36196_planned_pose_jaw_hold_gen",
+   "same_input": true,
+   "largest_logit_difference": 0.000164031982421875,
+   "same_label_share": 1.0,
+   "wood_share": 0.010709635416666667
+  },
+  {
+   "picture": "fresh-hold-tree1-20261216/run_02_source_tree1_v36786_planned_pose_jaw_hold_ground",
+   "same_input": true,
+   "largest_logit_difference": 0.0001430511474609375,
+   "same_label_share": 1.0,
+   "wood_share": 0.059166666666666666
+  },
+  {
+   "picture": "tree1-seeded-ten-20260926/run_08_source_tree1_v37023_baseline",
+   "same_input": true,
+   "largest_logit_difference": 0.0001621246337890625,
+   "same_label_share": 1.0,
+   "wood_share": 0.0818359375
+  },
+  {
+   "picture": "tree1-seeded-ten-20260926/run_09_source_tree1_v37796_baseline",
+   "same_input": true,
+   "largest_logit_difference": 0.00012493133544921875,
+   "same_label_share": 1.0,
+   "wood_share": 0.11407552083333333
+  },
+  {
+   "picture": "lpy_envy_00065/box_cam1/lpy_envy_00065_shot01_l",
+   "same_input": true,
+   "largest_logit_difference": 0.000209808349609375,
+   "same_label_share": 1.0,
+   "wood_share": 0.04574845679012346
+  },
+  {
+   "picture": "lpy_envy_00065/box_cam1/lpy_envy_00065_shot02_l",
+   "same_input": true,
+   "largest_logit_difference": 0.000553131103515625,
+   "same_label_share": 1.0,
+   "wood_share": 0.06419994212962964
+  },
+  {
+   "picture": "lpy_envy_00065/box_cam1/lpy_envy_00065_shot03_l",
+   "same_input": true,
+   "largest_logit_difference": 0.0003948211669921875,
+   "same_label_share": 1.0,
+   "wood_share": 0.048543113425925925
+  },
+  {
+   "picture": "lpy_envy_00065/box_cam1/lpy_envy_00065_shot04_l",
+   "same_input": true,
+   "largest_logit_difference": 0.0006227493286132812,
+   "same_label_share": 1.0,
+   "wood_share": 0.031109182098765432
+  }
+ ]
+}

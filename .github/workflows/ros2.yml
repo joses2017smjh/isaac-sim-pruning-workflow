@@ -22,7 +22,7 @@ jobs:
             python3-opencv libopencv-dev \
             ros-humble-controller-interface ros-humble-controller-manager \
             ros-humble-hardware-interface ros-humble-realtime-tools \
-            python3-pip \
+            python3-pip curl \
             qtbase5-dev qtdeclarative5-dev qml-module-qtquick2 qml-module-qtquick-window2 \
             qml-module-qtquick-controls2 qml-module-qtquick-layouts fonts-dejavu-core
           rm -rf /var/lib/apt/lists/*
@@ -30,6 +30,14 @@ jobs:
           # Keeps colcon's setuptools metadata path working; see
           # ros2/containers/pruning_sil_humble.def for the same pin.
           python3 -m pip install --no-cache-dir --upgrade "packaging>=23.2"
+          # ONNX Runtime for C++, and the Python one to compare with. The Python one goes into a folder of its own,
+          # because it brings a NumPy that the system's OpenCV was not built for.
+          curl -sSfL -o /tmp/onnxruntime.tgz \
+            https://github.com/microsoft/onnxruntime/releases/download/v1.23.2/onnxruntime-linux-x64-1.23.2.tgz
+          echo "1fa4dcaef22f6f7d5cd81b28c2800414350c10116f5fdd46a2160082551c5f9b  /tmp/onnxruntime.tgz" | sha256sum -c -
+          mkdir -p /opt/onnxruntime
+          tar xzf /tmp/onnxruntime.tgz -C /opt/onnxruntime --strip-components=1
+          python3 -m pip install --no-cache-dir --target /opt/onnxruntime-python "onnxruntime==1.23.2" "numpy<2"
 
       - name: Build
         shell: bash
@@ -39,9 +47,9 @@ jobs:
           source /opt/ros/humble/setup.bash
           mkdir -p ws/src
           cp -r ros2/pruning_sil_msgs ros2/pruning_sil ros2/pruning_sil_cpp ros2/pruning_operator_panel \
-            ros2/pruning_tracker_cpp ros2/pruning_arm_control ws/src/
+            ros2/pruning_tracker_cpp ros2/pruning_arm_control ros2/pruning_branch_net_cpp ws/src/
           cd ws
-          colcon build
+          colcon build --cmake-args -DONNXRUNTIME_ROOT=/opt/onnxruntime
 
       - name: Test
         shell: bash
@@ -117,6 +125,25 @@ jobs:
           python3 tools/tracker_parity.py --made-up \
             --node ws/install/pruning_tracker_cpp/lib/pruning_tracker_cpp/point_tracker_node
           python3 -m pytest -q ros2/pruning_tracker_cpp/test
+
+      - name: C++ branch network against Python's ONNX Runtime
+        shell: bash
+        # A small model that has learned nothing, and made-up pictures. The comparison of the real network with PyTorch
+        # is in docs/evidence. The second command swaps red and blue, and that has to be noticed.
+        env:
+          ROS_LOCALHOST_ONLY: "1"
+          PYTHONNOUSERSITE: "1"
+        run: |
+          set -ex
+          source /opt/ros/humble/setup.bash
+          source ws/install/setup.bash
+          LIBRARY=ws/install/pruning_branch_net_cpp/lib/libbranch_net_c.so
+          MODEL=ros2/pruning_branch_net_cpp/test/tiny_branch_net.onnx
+          WITH_ORT="/opt/onnxruntime-python:$PYTHONPATH"
+          PYTHONPATH="$WITH_ORT" python3 tools/branch_net_parity.py check --library "$LIBRARY" --model "$MODEL" --made-up
+          PYTHONPATH="$WITH_ORT" python3 tools/branch_net_parity.py check --library "$LIBRARY" --model "$MODEL" \
+            --made-up --disturb
+          python3 -m pytest -q ros2/pruning_branch_net_cpp/test
 
       - name: Confirm no licensed asset reached the build
         shell: bash

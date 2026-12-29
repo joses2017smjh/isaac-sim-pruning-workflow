@@ -982,6 +982,48 @@ A 31st setting, `exclude_jaw_pixels`, came later the same day and is off by defa
 been compared on the made-up scenes only, not on the recordings.
 The live runs' image has no OpenCV headers, so their build leaves this package out.
 
+### December 28: a learned model in C++, through ONNX Runtime
+
+The branch network of the sibling depth project labels every pixel as background, trunk, branch,
+shoot or spur ([what it sees in the wrist images](EVAL_PROTOCOL_BRANCH_NETWORK_2026-12-28.md)).
+[`ros2/pruning_branch_net_cpp`](../ros2/pruning_branch_net_cpp) runs it without Python: a library,
+a C interface and a node. The node takes the wrist picture and its depth and publishes a label
+picture. **Nothing listens to the labels.** They do not steer the arm, and the gate does not read
+them.
+
+`tools/branch_net_parity.py` compares it with PyTorch on 55 pictures: the first preview of each of
+the 51 spurs with a visible target, and four 1920 by 1080 renders the network was tested on. The
+tolerance was in the code before the first comparison.
+
+| | Limit | Measured ([evidence](evidence/branch_net_parity_2026-12-28.json)) |
+|---|---|---|
+| Prepared input | the same in every bit | the same in all 55 |
+| Largest difference of a class logit | 0.001 | 0.0006 |
+| Pixels with the same label | 99.99% | 100% in every picture |
+| Labels of the running node, 51 wrist pictures | 99.99% | no picture outside |
+| The same check with red and blue swapped | has to be noticed | noticed in all 55 |
+
+**It is too slow for the control loop on this processor.** One 480 by 320 picture, from picture to
+labels, on an Intel Xeon Silver 4114 (2017) of the cluster:
+
+| Threads | Median | 95% | 99% |
+|---|---|---|---|
+| 1 | 1,234 ms | 1,235 ms | 1,235 ms |
+| 4 | 325 ms | 326 ms | 327 ms |
+
+The pictures come over a reliable connection. A camera driver that only offers best effort needs
+`reliable_pictures:=false`, and then some are lost: 3 of 24 pairs on one machine, because a picture
+and its depth are 1 MB together.
+
+A cycle is 100 ms. The node answers the newest pair of pictures and counts what it leaves out, so
+it could give a seed at the start. It could not follow the spur. There is no GPU, TensorRT or
+embedded figure here, because none has been measured.
+
+ONNX Runtime is not a ROS or Debian package. The build takes the folder of its unpacked release
+(`-DONNXRUNTIME_ROOT=`, 1.23.2 here). Without it this package is left empty and the others still
+build. The exported network (98 MB) is not in the repository. The tests use a model of 5 kB with
+the same names and planes that has learned nothing.
+
 ### December 28: the arm's own side, a deadline that needs nobody else
 
 On December 26 the arm stopped because the simulator's own wait ran out. A robot has no such
@@ -1153,6 +1195,7 @@ viewer should never mistake it for something the robot executed.
 | `/pruning/perception/target` | `pruning_sil_msgs/TargetEstimate` | `world` | reliable |
 | `/pruning/wrist/camera_pose` | `geometry_msgs/PoseStamped`, the camera's optical frame in the world; sent in live runs only | `world` | reliable |
 | `/pruning/perception/target_cpp` | `pruning_sil_msgs/TargetEstimate`, from the C++ tracker; nothing reads it yet | `world` | reliable |
+| `/pruning/perception/branch_labels` | `sensor_msgs/Image` (`mono8`: 0 background, 1 trunk, 2 branch, 3 shoot, 4 spur), from the branch network; nothing reads it yet | the camera's | reliable |
 | `/pruning/proposed/proposal` | `pruning_sil_msgs/ControllerProposal` | `world` | reliable |
 | `/pruning/jaw/presence` | `pruning_sil_msgs/JawPresence` (nine beam flags); read only when `jaw_presence_min_beams` is above 0 | `mock_pruner__tool0` | reliable |
 | `/pruning/jaw/ranges` | `pruning_sil_msgs/JawRanges` (gap and per-beam near and far ranges, metres, -1 = no return); read only when `jaw_reading_enabled` is true. In a live run `pruning_sil.jaw_range_relay` publishes it | `mock_pruner__tool0` | reliable |
