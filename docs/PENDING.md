@@ -8,11 +8,17 @@ and results in the [roadmap](ROADMAP.md).
 - **Done: a better tracker on recordings.** [Confirmed on held-back spurs](EVAL_PROTOCOL_TRACKING_BENCHMARK_2026-12-28.md#result-on-the-held-out-half--december-28-2026),
   18.5 of 21 against 9.6. **Open, needs a GPU budget:** new simulator runs with it. Only
   they can show whether more cuts are finished. The default stays until then.
-- **Running, CPU:** a [limit for the jaw's cover](EVAL_PROTOCOL_JAW_RULE_2026-12-28.md), set
-  from data with an error bound in place of the hand-set count of 140.
+- **Done: a limit for the jaw's cover, from data.** [Confirmed](EVAL_PROTOCOL_JAW_RULE_2026-12-28.md#result-on-the-held-out-half--december-28-2026) on
+  held-back spurs: 0.7% of wrong places accepted, 92.8% of right ones kept. It should be
+  switched on together with the new tracker, in the same runs.
+- **Open question:** with the whole patch in view the tracker's own match limit, 0.35,
+  accepts 18 to 25% of wrong places. A higher limit refuses more right ones, and every
+  refusal ends a run. It needs its own protocol.
 - **Done: a switch for the pixel convention.** `RepairConfig(pixel_centre=0.5)` sends a
   pixel's ray through its centre, as everything else here does. On a rendered
-  checkerboard the corner is then 0.1 mm off instead of 0.7. Off by default, so no
+  checkerboard the corner is then 0.1 mm off instead of 0.7. On 122 recordings no stop
+  changes and the median error falls from 2.20 to 1.98 mm
+  ([evidence](evidence/pixel_centre_replay_2026-12-28.json)). Off by default, so no
   recorded replay changes. It belongs in the next labelled run.
 - **Done: recorded runs replayed through the gate in CI**
   ([section](ROS2_SIL.md#december-28-recorded-runs-as-regression-tests-for-the-gate)).

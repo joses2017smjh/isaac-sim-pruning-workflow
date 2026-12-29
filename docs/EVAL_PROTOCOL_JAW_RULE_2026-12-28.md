@@ -108,3 +108,39 @@ spurs, 118 runs and 1,899 frames of the development half.
 Condition 2 holds, but not by much: two of these 28 spurs keep under a third of their right
 places, and 21 held-out spurs average less evenly. Condition 3 holds with a gain of at most
 one spur.
+
+---
+
+# Result on the held-out half — December 28, 2026
+
+**Confirmed: all three conditions hold**
+([verdict](evidence/jaw_rule_verdict_2026-12-28.json)). Run once, after the choice was
+committed (`5a80204`): 21 spurs in 114 recordings.
+
+| Condition | Needed | Held-out half |
+|---|---|---|
+| 1. wrong places accepted, averaged over spurs | at most 5% | **0.7%** |
+| 2. right places kept | at least 80% | **92.8%** (the count of 140: none) |
+| 3. good spurs of 14 in the recordings with the jaw's mask | at least the count's 10.2 | **12.1**, wrong and hidden no more often |
+
+- **It gains three spurs and loses none** against the count: tree0 7049, 12321 and 21386.
+  On 7049 and 12321 the count stops the tracker on the right place. On 21386 this rule
+  also stops, at frame 67. In two of its five recordings the spur really is covered in
+  that frame, and those count as good. In the other three it could have gone on.
+- **It is not free.** With no jaw rule at all 13.0 spurs are good, but in one recording of
+  21386 six frames are then accepted in which the spur is hidden.
+- **The weakest spurs:** on tree0 16660 it accepts 5.3% of wrong places, above 5%. The
+  bound is on the average and not on each spur. On tree1 17723 it keeps only 12% of the
+  right ones.
+- **A real branch in front of the spur** occurs on one held-out spur, 21386, and is never
+  accepted at 0.86.
+- **The whole patch at the tracker's own limit of 0.35:** 17.6% of wrong places accepted
+  (25.4% on the development half). At 0.86 it would be 0.3%, and 5.5% of right places
+  would be refused. Every refusal ends a run, so that is a question for another protocol.
+- **My expectations:** 1 to 3% accepted was too high, "not by much" was too careful for
+  condition 2, and "at most one spur" was too low for condition 3.
+
+**The two repairs belong together.** The confirmed tracker sits closer to the branch and
+sees more of the jaw. With the old count it stops on 21386 up to six frames earlier than
+with this rule. The next simulator runs (P1.4) should switch on both, and the default
+stays until then.

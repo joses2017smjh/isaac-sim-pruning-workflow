@@ -1,0 +1,2580 @@
+{
+ "schema_version": 1,
+ "what": "The confirmed tracker with a pixel's ray through its corner (as recorded) and through its centre, on the development half",
+ "command": "tools/tracking_benchmark.py --trackers prior_dense_depth prior_dense_depth_centre",
+ "slurm_job": "22565910",
+ "code": "1c1fa33",
+ "source_sha256": {
+  "visual_servo.py": "6e5dd0264b63411520728bd3109cd65903cee368254fc2874a8877b066d6e7d7",
+  "tracker_repairs.py": "958f03170ad3620ac9eb93d5ba220c76ccca154752577525cfebd053629eee16"
+ },
+ "runs": 122,
+ "spurs": 30,
+ "runs_whose_stop_differs": 0,
+ "largest_error_m_median_over_spurs": {
+  "corner": 0.0021977931385856447,
+  "centre": 0.0019836243782661743
+ },
+ "spurs_with_a_smaller_error": 20,
+ "spurs_with_a_larger_error": 9,
+ "rows": [
+  {
+   "run": "agree-ctl-12142-20261003/run_00_source_tree0_v12142_tool_axis_standoff_depth_agreement",
+   "corner": {
+    "refused": {
+     "frame": 29,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": true
+    },
+    "accepted": 30,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.001843496262740364,
+    "last_error_m": 0.0016580745033865627
+   },
+   "centre": {
+    "refused": {
+     "frame": 29,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": true
+    },
+    "accepted": 30,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0013076884530258772,
+    "last_error_m": 0.0011157971705713255
+   }
+  },
+  {
+   "run": "agree-ctl-19444-20261003/run_00_source_tree1_v19444_planned_pose_depth_agreement",
+   "corner": {
+    "refused": null,
+    "accepted": 69,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0025406943676133573,
+    "last_error_m": 0.0024343868534344427
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 69,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0027289632567981826,
+    "last_error_m": 0.002620667686383481
+   }
+  },
+  {
+   "run": "depth-loop-ctl-12142-20261001/run_00_source_tree0_v12142_tool_axis_standoff_depth_appearance",
+   "corner": {
+    "refused": {
+     "frame": 29,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": true
+    },
+    "accepted": 30,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0018264204194508818,
+    "last_error_m": 0.0015888941090131592
+   },
+   "centre": {
+    "refused": {
+     "frame": 29,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": true
+    },
+    "accepted": 30,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0012951223045855136,
+    "last_error_m": 0.0010545681087202605
+   }
+  },
+  {
+   "run": "depth-loop-ctl-19444-20261001/run_00_source_tree1_v19444_planned_pose_depth_appearance",
+   "corner": {
+    "refused": {
+     "frame": 69,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": false
+    },
+    "accepted": 70,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0024611501459428633,
+    "last_error_m": 0.002279467995929707
+   },
+   "centre": {
+    "refused": {
+     "frame": 69,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": false
+    },
+    "accepted": 70,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0026378853557661357,
+    "last_error_m": 0.002463373898849524
+   }
+  },
+  {
+   "run": "depth-loop-eve-r1-20261001/run_01_evening_tree1_v15004_baseline_depth_appearance",
+   "corner": {
+    "refused": {
+     "frame": 68,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": false
+    },
+    "accepted": 69,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0005507385343105719,
+    "last_error_m": 0.0002505102969085123
+   },
+   "centre": {
+    "refused": {
+     "frame": 68,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": false
+    },
+    "accepted": 69,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0007080633007649181,
+    "last_error_m": 0.0002443268925188732
+   }
+  },
+  {
+   "run": "depth-loop-eve-r2-20261001/run_01_evening_tree1_v15004_baseline_depth_appearance",
+   "corner": {
+    "refused": {
+     "frame": 68,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": false
+    },
+    "accepted": 69,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0005655902702744142,
+    "last_error_m": 0.0002682582078153616
+   },
+   "centre": {
+    "refused": {
+     "frame": 68,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": false
+    },
+    "accepted": 69,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0007080633007649181,
+    "last_error_m": 0.00024105313473735715
+   }
+  },
+  {
+   "run": "depth-loop-mor-r1-20261001/run_00_morning_tree1_v15004_baseline_depth_appearance",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0012260776320799744,
+    "last_error_m": 0.0009330513073213286
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0012628676336021542,
+    "last_error_m": 0.0009281471100460983
+   }
+  },
+  {
+   "run": "depth-loop-mor-r2-20261001/run_00_morning_tree1_v15004_baseline_depth_appearance",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.001280302084459789,
+    "last_error_m": 0.0010037264490082055
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0012976291831959855,
+    "last_error_m": 0.000979228885746039
+   }
+  },
+  {
+   "run": "depth-loop-src-20261001/run_01_source_tree1_v15004_baseline_depth_appearance",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.001785849712272552,
+    "last_error_m": 0.0017387961654012059
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0018654946372751414,
+    "last_error_m": 0.0018154409144235612
+   }
+  },
+  {
+   "run": "fresh-hold-tree0-20261216/run_01_source_tree0_v12261_planned_pose_jaw_hold_ground",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0020724883177732495,
+    "last_error_m": 0.0020724883177732495
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.001977820475810947,
+    "last_error_m": 0.0018382309357819866
+   }
+  },
+  {
+   "run": "fresh-hold-tree1-20261216/run_01_source_tree1_v15004_planned_pose_jaw_hold_ground",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0017932779377421197,
+    "last_error_m": 0.0017613399500434077
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0018736678816662195,
+    "last_error_m": 0.0018556367825711332
+   }
+  },
+  {
+   "run": "fresh-hold-tree1-20261216/run_02_source_tree1_v36786_planned_pose_jaw_hold_ground",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0015005563820167612,
+    "last_error_m": 0.0005917534837439611
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0009315504959356051,
+    "last_error_m": 0.00023218233384918828
+   }
+  },
+  {
+   "run": "fresh-straight-20261216/run_00_source_tree0_v8235_baseline_ground",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0025957341473401923,
+    "last_error_m": 0.0024826010604415837
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0022777938481198692,
+    "last_error_m": 0.002156845096767048
+   }
+  },
+  {
+   "run": "hold-gen-18143-r1-20261004/run_00_source_tree1_v18143_planned_pose_jaw_hold_gen_s100",
+   "corner": {
+    "refused": null,
+    "accepted": 25,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0010527105298521878,
+    "last_error_m": 0.0005904406903557961
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 25,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0013746004489557076,
+    "last_error_m": 0.0011438491405713258
+   }
+  },
+  {
+   "run": "hold-gen-18143-r2-20261004/run_00_source_tree1_v18143_planned_pose_jaw_hold_gen_s100",
+   "corner": {
+    "refused": {
+     "frame": 0,
+     "state": "tracking_lost",
+     "why": "low_confidence",
+     "hidden": false
+    },
+    "accepted": 1,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0008690738583649475,
+    "last_error_m": 0.0008690738583649475
+   },
+   "centre": {
+    "refused": {
+     "frame": 0,
+     "state": "tracking_lost",
+     "why": "low_confidence",
+     "hidden": false
+    },
+    "accepted": 1,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.000558622141276092,
+    "last_error_m": 0.000558622141276092
+   }
+  },
+  {
+   "run": "hold-gen-18143-r3-20261004/run_00_source_tree1_v18143_planned_pose_jaw_hold_gen_s100",
+   "corner": {
+    "refused": {
+     "frame": 0,
+     "state": "tracking_lost",
+     "why": "low_confidence",
+     "hidden": false
+    },
+    "accepted": 1,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0008690738583649475,
+    "last_error_m": 0.0008690738583649475
+   },
+   "centre": {
+    "refused": {
+     "frame": 0,
+     "state": "tracking_lost",
+     "why": "low_confidence",
+     "hidden": false
+    },
+    "accepted": 1,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.000558622141276092,
+    "last_error_m": 0.000558622141276092
+   }
+  },
+  {
+   "run": "hold-gen-a-r1-20261004/run_01_source_tree1_v36196_planned_pose_jaw_hold_gen",
+   "corner": {
+    "refused": null,
+    "accepted": 71,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.004136113143543676,
+    "last_error_m": 0.003850553699327516
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 71,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.00384140229350582,
+    "last_error_m": 0.003559636979877208
+   }
+  },
+  {
+   "run": "hold-gen-a-r2-20261004/run_01_source_tree1_v36196_planned_pose_jaw_hold_gen",
+   "corner": {
+    "refused": null,
+    "accepted": 71,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.00408611534340538,
+    "last_error_m": 0.0038000714178691155
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 71,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0037932703055268504,
+    "last_error_m": 0.0035115708259531356
+   }
+  },
+  {
+   "run": "hold-gen-a-r3-20261004/run_01_source_tree1_v36196_planned_pose_jaw_hold_gen",
+   "corner": {
+    "refused": null,
+    "accepted": 71,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0042212630112935245,
+    "last_error_m": 0.003945127111758821
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 71,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.00392975377525101,
+    "last_error_m": 0.0036582604128059986
+   }
+  },
+  {
+   "run": "hold-sweep-20261006/run_02_source_tree0_v7644_planned_pose_jaw_hold_sweep",
+   "corner": {
+    "refused": {
+     "frame": 0,
+     "state": "tracking_lost",
+     "why": "low_confidence",
+     "hidden": false
+    },
+    "accepted": 1,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0006627110910610829,
+    "last_error_m": 0.0006627110910610829
+   },
+   "centre": {
+    "refused": {
+     "frame": 0,
+     "state": "tracking_lost",
+     "why": "low_confidence",
+     "hidden": false
+    },
+    "accepted": 1,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0005446659248329549,
+    "last_error_m": 0.0005446659248329549
+   }
+  },
+  {
+   "run": "hold-sweep-20261006/run_03_source_tree0_v7760_planned_pose_jaw_hold_sweep",
+   "corner": {
+    "refused": null,
+    "accepted": 23,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.002090505427692462,
+    "last_error_m": 0.00186916841525529
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 23,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0016210614506228928,
+    "last_error_m": 0.001325107949985222
+   }
+  },
+  {
+   "run": "hold-sweep-20261006/run_05_source_tree0_v8532_planned_pose_jaw_hold_sweep",
+   "corner": {
+    "refused": null,
+    "accepted": 2,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0030208206143674415,
+    "last_error_m": 0.0030208206143674415
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 2,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0034574632835196193,
+    "last_error_m": 0.0034574632835196193
+   }
+  },
+  {
+   "run": "hold-sweep-20261006/run_06_source_tree0_v11607_planned_pose_jaw_hold_sweep",
+   "corner": {
+    "refused": null,
+    "accepted": 61,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0035462907746522344,
+    "last_error_m": 0.0029111548744168146
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 61,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0030986150373404145,
+    "last_error_m": 0.0029164206568597514
+   }
+  },
+  {
+   "run": "hold-sweep-20261006/run_07_source_tree0_v11727_planned_pose_jaw_hold_sweep",
+   "corner": {
+    "refused": null,
+    "accepted": 11,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.007234088637064722,
+    "last_error_m": 0.007234088637064722
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 11,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0077015731551065645,
+    "last_error_m": 0.0077015731551065645
+   }
+  },
+  {
+   "run": "hold-sweep-20261006/run_08_source_tree0_v12261_planned_pose_jaw_hold_sweep",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0024543271874904408,
+    "last_error_m": 0.0024543271874904408
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0022033305644629858,
+    "last_error_m": 0.0022033305644629858
+   }
+  },
+  {
+   "run": "hold-sweep-20261006/run_11_source_tree0_v13213_planned_pose_jaw_hold_sweep",
+   "corner": {
+    "refused": {
+     "frame": 4,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": false
+    },
+    "accepted": 5,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0027854152893486217,
+    "last_error_m": 0.0027854152893486217
+   },
+   "centre": {
+    "refused": {
+     "frame": 4,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": false
+    },
+    "accepted": 5,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0035264403845580456,
+    "last_error_m": 0.0035264403845580456
+   }
+  },
+  {
+   "run": "hold-sweep-20261006/run_13_source_tree0_v21268_planned_pose_jaw_hold_sweep",
+   "corner": {
+    "refused": {
+     "frame": 67,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": true
+    },
+    "accepted": 68,
+    "wrong": 1,
+    "hidden": 2,
+    "largest_error_m": 0.0639091720827915,
+    "last_error_m": 0.0639091720827915
+   },
+   "centre": {
+    "refused": {
+     "frame": 67,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": true
+    },
+    "accepted": 68,
+    "wrong": 1,
+    "hidden": 2,
+    "largest_error_m": 0.06383256717045759,
+    "last_error_m": 0.06383256717045759
+   }
+  },
+  {
+   "run": "hold-sweep-20261006/run_21_source_tree1_v20995_planned_pose_jaw_hold_sweep",
+   "corner": {
+    "refused": null,
+    "accepted": 71,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0032535986266600176,
+    "last_error_m": 0.002959926350160464
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 71,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.003156427395046251,
+    "last_error_m": 0.002863144938298809
+   }
+  },
+  {
+   "run": "hold-sweep-20261006/run_24_source_tree1_v27362_planned_pose_jaw_hold_sweep",
+   "corner": {
+    "refused": null,
+    "accepted": 2,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.002748691410851771,
+    "last_error_m": 0.002748691410851771
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 2,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.001990724243585366,
+    "last_error_m": 0.001990724243585366
+   }
+  },
+  {
+   "run": "hold-sweep-20261006/run_25_source_tree1_v33128_planned_pose_jaw_hold_sweep",
+   "corner": {
+    "refused": null,
+    "accepted": 2,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0009666531799618431,
+    "last_error_m": 0.0008161656515574876
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 2,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0004331642088513434,
+    "last_error_m": 0.0004331642088513434
+   }
+  },
+  {
+   "run": "hold-sweep-20261006/run_26_source_tree1_v34125_planned_pose_jaw_hold_sweep",
+   "corner": {
+    "refused": {
+     "frame": 63,
+     "state": "invalid_depth",
+     "why": "pixel_not_on_nearest_surface",
+     "hidden": false
+    },
+    "accepted": 64,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.004315291454441219,
+    "last_error_m": 0.004315291454441219
+   },
+   "centre": {
+    "refused": {
+     "frame": 63,
+     "state": "invalid_depth",
+     "why": "pixel_not_on_nearest_surface",
+     "hidden": false
+    },
+    "accepted": 64,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0040665832867920896,
+    "last_error_m": 0.0040665832867920896
+   }
+  },
+  {
+   "run": "hold-sweep-20261006/run_27_source_tree1_v36786_planned_pose_jaw_hold_sweep",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.003678987555295373,
+    "last_error_m": 0.003672562173074101
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.003398154667075235,
+    "last_error_m": 0.0033922632925126096
+   }
+  },
+  {
+   "run": "jaw-hold-a-20261001/run_01_source_tree1_v19444_planned_pose_jaw_hold",
+   "corner": {
+    "refused": null,
+    "accepted": 69,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0025965539609237105,
+    "last_error_m": 0.0025965539609237105
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 69,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.002772184788652167,
+    "last_error_m": 0.002772184788652167
+   }
+  },
+  {
+   "run": "jaw-hold-c-20261001/run_01_source_tree1_v15004_planned_pose_jaw_hold",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0018104813246450392,
+    "last_error_m": 0.0016681746364217052
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0019067855096401255,
+    "last_error_m": 0.0017746823210509073
+   }
+  },
+  {
+   "run": "jaw-reading-live-20261226/run_01_source_tree0_v8235_baseline_ground_ros2_delay0_jaw8mm",
+   "corner": {
+    "refused": null,
+    "accepted": 75,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0025463837566225317,
+    "last_error_m": 0.002298894352079597
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 75,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0022232510783824154,
+    "last_error_m": 0.001962717963196348
+   }
+  },
+  {
+   "run": "jaw-shadow-eve-a-r1-20260930/run_01_evening_tree1_v15004_baseline",
+   "corner": {
+    "refused": null,
+    "accepted": 69,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0006109160395111576,
+    "last_error_m": 0.00031984808191437575
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 69,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0007080633007649181,
+    "last_error_m": 0.0002256085727857093
+   }
+  },
+  {
+   "run": "jaw-shadow-eve-a-r2-20260930/run_01_evening_tree1_v15004_baseline",
+   "corner": {
+    "refused": null,
+    "accepted": 69,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0005979743875575812,
+    "last_error_m": 0.000344043190939494
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 69,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0007080633007649181,
+    "last_error_m": 0.00018042264629969937
+   }
+  },
+  {
+   "run": "jaw-shadow-eve-b-r1-20260930/run_01_evening_tree1_v15004_jaw_no_shadow",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0005707318799351521,
+    "last_error_m": 0.0003476956644001274
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0007080633007649181,
+    "last_error_m": 0.00012249113751361716
+   }
+  },
+  {
+   "run": "jaw-shadow-eve-b-r2-20260930/run_01_evening_tree1_v15004_jaw_no_shadow",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0006207010173626244,
+    "last_error_m": 0.0004124158200139876
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0007080633007649181,
+    "last_error_m": 0.00013488380096006572
+   }
+  },
+  {
+   "run": "jaw-shadow-mor-a-r1-20260930/run_00_morning_tree1_v15004_baseline",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0012709996399408285,
+    "last_error_m": 0.0008792286946247447
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0012943722112153722,
+    "last_error_m": 0.0008937122926391088
+   }
+  },
+  {
+   "run": "jaw-shadow-mor-a-r2-20260930/run_00_morning_tree1_v15004_baseline",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0012445057640924552,
+    "last_error_m": 0.0008990622662599068
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0013012433774078614,
+    "last_error_m": 0.000909274493204175
+   }
+  },
+  {
+   "run": "jaw-shadow-mor-b-r1-20260930/run_00_morning_tree1_v15004_jaw_no_shadow",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0012132788000914876,
+    "last_error_m": 0.0008798975626581878
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.001243821157886673,
+    "last_error_m": 0.0008707567199065211
+   }
+  },
+  {
+   "run": "jaw-shadow-mor-b-r2-20260930/run_00_morning_tree1_v15004_jaw_no_shadow",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0012319164269525484,
+    "last_error_m": 0.000922639171840161
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0012735357922107596,
+    "last_error_m": 0.0009310673102101215
+   }
+  },
+  {
+   "run": "lighting-20260919/run_00_source_raw",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.002507020177751481,
+    "last_error_m": 0.0024127689977302223
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0021864763731352793,
+    "last_error_m": 0.0020862496059911987
+   }
+  },
+  {
+   "run": "lighting-20260919/run_01_source_clahe",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.002064602441885341,
+    "last_error_m": 0.0019078729513585288
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0017298734080738822,
+    "last_error_m": 0.0015778027920752657
+   }
+  },
+  {
+   "run": "lighting-20260919/run_02_morning_raw",
+   "corner": {
+    "refused": {
+     "frame": 65,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": false
+    },
+    "accepted": 66,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0027734036175492208,
+    "last_error_m": 0.0027734036175492208
+   },
+   "centre": {
+    "refused": {
+     "frame": 65,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": false
+    },
+    "accepted": 66,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0024414003324714226,
+    "last_error_m": 0.0024414003324714226
+   }
+  },
+  {
+   "run": "lighting-20260919/run_03_morning_clahe",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.002567012697947131,
+    "last_error_m": 0.002143099115999696
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.002160300176123058,
+    "last_error_m": 0.0018172693133829015
+   }
+  },
+  {
+   "run": "lighting-20260919/run_04_evening_raw",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0018696127423885097,
+    "last_error_m": 0.0008145075688006775
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0014701734030296214,
+    "last_error_m": 0.0004901469404153233
+   }
+  },
+  {
+   "run": "lighting-20260919/run_05_evening_clahe",
+   "corner": {
+    "refused": null,
+    "accepted": 73,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0017615319685635473,
+    "last_error_m": 0.000732101735579421
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 73,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0013108525762638439,
+    "last_error_m": 0.0005391066762378118
+   }
+  },
+  {
+   "run": "perc-both-tree0-20260926/run_01_source_tree0_v590_similarity_mount",
+   "corner": {
+    "refused": null,
+    "accepted": 64,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.006839533618351309,
+    "last_error_m": 0.006839533618351309
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 64,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.006890168658107433,
+    "last_error_m": 0.006890168658107433
+   }
+  },
+  {
+   "run": "perc-both-tree0-20260926/run_02_source_tree0_v7524_similarity_mount",
+   "corner": {
+    "refused": null,
+    "accepted": 11,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0026301050640662534,
+    "last_error_m": 0.0026301050640662534
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 11,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0020820101339164144,
+    "last_error_m": 0.0020820101339164144
+   }
+  },
+  {
+   "run": "perc-both-tree0-20260926/run_06_source_tree0_v12142_similarity_mount",
+   "corner": {
+    "refused": {
+     "frame": 30,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": true
+    },
+    "accepted": 31,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0021679661321836506,
+    "last_error_m": 0.0019541335958902697
+   },
+   "centre": {
+    "refused": {
+     "frame": 30,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": true
+    },
+    "accepted": 31,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0016493905537052394,
+    "last_error_m": 0.0014467620608686082
+   }
+  },
+  {
+   "run": "perc-both-tree0-20260926/run_07_source_tree0_v18669_similarity_mount",
+   "corner": {
+    "refused": null,
+    "accepted": 30,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0021601722053553388,
+    "last_error_m": 0.00045827176071375545
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 30,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0015032039604228823,
+    "last_error_m": 0.0008118337464648621
+   }
+  },
+  {
+   "run": "perc-both-tree0-20260926/run_08_source_tree0_v22988_similarity_mount",
+   "corner": {
+    "refused": null,
+    "accepted": 2,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.001903871798282672,
+    "last_error_m": 0.001903871798282672
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 2,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0013508230779333847,
+    "last_error_m": 0.0013508230779333847
+   }
+  },
+  {
+   "run": "perc-both-tree1-20260926/run_02_source_tree1_v15004_similarity_mount",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0025568803858125595,
+    "last_error_m": 0.002556080273031394
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0025890929772410354,
+    "last_error_m": 0.0025883396502639025
+   }
+  },
+  {
+   "run": "perc-both-tree1-20260926/run_04_source_tree1_v19264_similarity_mount",
+   "corner": {
+    "refused": null,
+    "accepted": 38,
+    "wrong": 16,
+    "hidden": 8,
+    "largest_error_m": 0.027484543759159277,
+    "last_error_m": 0.027484543759159277
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 38,
+    "wrong": 15,
+    "hidden": 8,
+    "largest_error_m": 0.027141476337570178,
+    "last_error_m": 0.027141476337570178
+   }
+  },
+  {
+   "run": "perc-both-tree1-20260926/run_05_source_tree1_v19384_similarity_mount",
+   "corner": {
+    "refused": null,
+    "accepted": 46,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0017344324170001657,
+    "last_error_m": 0.0017344324170001657
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 46,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.002164653585276452,
+    "last_error_m": 0.002164653585276452
+   }
+  },
+  {
+   "run": "perc-both-tree1-20260926/run_06_source_tree1_v19444_similarity_mount",
+   "corner": {
+    "refused": null,
+    "accepted": 46,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0012465382216990339,
+    "last_error_m": 0.0012465382216990339
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 46,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0017345104919919813,
+    "last_error_m": 0.0017345104919919813
+   }
+  },
+  {
+   "run": "perc-mount-flip-20260926/run_01_source_tree1_v19264_mount_side",
+   "corner": {
+    "refused": {
+     "frame": 24,
+     "state": "invalid_depth",
+     "why": "pixel_not_on_nearest_surface",
+     "hidden": true
+    },
+    "accepted": 26,
+    "wrong": 1,
+    "hidden": 3,
+    "largest_error_m": 0.010716452978750625,
+    "last_error_m": 0.010716452978750625
+   },
+   "centre": {
+    "refused": {
+     "frame": 24,
+     "state": "invalid_depth",
+     "why": "pixel_not_on_nearest_surface",
+     "hidden": true
+    },
+    "accepted": 26,
+    "wrong": 1,
+    "hidden": 3,
+    "largest_error_m": 0.010301820950527998,
+    "last_error_m": 0.010301820950527998
+   }
+  },
+  {
+   "run": "perc-similarity-tree0-20260926/run_01_source_tree0_v590_similarity_tracker",
+   "corner": {
+    "refused": null,
+    "accepted": 64,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.007019538539893117,
+    "last_error_m": 0.007019538539893117
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 64,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0070697153885947,
+    "last_error_m": 0.0070697153885947
+   }
+  },
+  {
+   "run": "perc-similarity-tree0-20260926/run_02_source_tree0_v7524_similarity_tracker",
+   "corner": {
+    "refused": null,
+    "accepted": 11,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.002140124336914831,
+    "last_error_m": 0.002129983472165401
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 11,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0014962058056394235,
+    "last_error_m": 0.0014693810615721851
+   }
+  },
+  {
+   "run": "perc-similarity-tree0-20260926/run_06_source_tree0_v12142_similarity_tracker",
+   "corner": {
+    "refused": {
+     "frame": 30,
+     "state": "tracking_lost",
+     "why": "world_target_jump_or_wrong_surface",
+     "hidden": true
+    },
+    "accepted": 31,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0021914644815048613,
+    "last_error_m": 0.0020273571570380354
+   },
+   "centre": {
+    "refused": {
+     "frame": 30,
+     "state": "tracking_lost",
+     "why": "world_target_jump_or_wrong_surface",
+     "hidden": true
+    },
+    "accepted": 31,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.00167055499887281,
+    "last_error_m": 0.0015160206827900384
+   }
+  },
+  {
+   "run": "perc-similarity-tree0-20260926/run_07_source_tree0_v18669_similarity_tracker",
+   "corner": {
+    "refused": null,
+    "accepted": 30,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0021321785245394438,
+    "last_error_m": 0.0004652996729624962
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 30,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0014742879046063823,
+    "last_error_m": 0.0007539080982536604
+   }
+  },
+  {
+   "run": "perc-similarity-tree0-20260926/run_08_source_tree0_v22988_similarity_tracker",
+   "corner": {
+    "refused": null,
+    "accepted": 24,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0022353881803162732,
+    "last_error_m": 0.0016926934928717093
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 24,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0019144684277042068,
+    "last_error_m": 0.0012412672608257472
+   }
+  },
+  {
+   "run": "perc-similarity-tree1-20260926/run_02_source_tree1_v15004_similarity_tracker",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0023613837295375015,
+    "last_error_m": 0.0023132144459399695
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.002399457216658193,
+    "last_error_m": 0.0023528829295954537
+   }
+  },
+  {
+   "run": "perc-similarity-tree1-20260926/run_05_source_tree1_v19384_similarity_tracker",
+   "corner": {
+    "refused": null,
+    "accepted": 46,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0016873954933627178,
+    "last_error_m": 0.0016873954933627178
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 46,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0021190643372212253,
+    "last_error_m": 0.0021190643372212253
+   }
+  },
+  {
+   "run": "perc-similarity-tree1-20260926/run_06_source_tree1_v19444_similarity_tracker",
+   "corner": {
+    "refused": null,
+    "accepted": 46,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.001288111893630698,
+    "last_error_m": 0.001288111893630698
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 46,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.001742474711143167,
+    "last_error_m": 0.001742474711143167
+   }
+  },
+  {
+   "run": "planned-pose-gpu-r1-20260929/run_01_source_tree1_v19444_planned_pose",
+   "corner": {
+    "refused": {
+     "frame": 68,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": false
+    },
+    "accepted": 69,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.002546251937382057,
+    "last_error_m": 0.0022224369267786572
+   },
+   "centre": {
+    "refused": {
+     "frame": 68,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": false
+    },
+    "accepted": 69,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0027237555290208146,
+    "last_error_m": 0.0024215318463540973
+   }
+  },
+  {
+   "run": "planned-pose-gpu-r1-20260929/run_03_source_tree1_v15004_planned_pose",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0018717591080449022,
+    "last_error_m": 0.0017441814633901312
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0019242666378425715,
+    "last_error_m": 0.001817306759836662
+   }
+  },
+  {
+   "run": "planned-pose-gpu-r2-20260929/run_01_source_tree1_v19444_planned_pose",
+   "corner": {
+    "refused": {
+     "frame": 68,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": false
+    },
+    "accepted": 69,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0024860807606132016,
+    "last_error_m": 0.0023680384244853634
+   },
+   "centre": {
+    "refused": {
+     "frame": 68,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": false
+    },
+    "accepted": 69,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0026649892959637093,
+    "last_error_m": 0.002551964446289615
+   }
+  },
+  {
+   "run": "planned-pose-gpu-r2-20260929/run_03_source_tree1_v15004_planned_pose",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0017989016237344125,
+    "last_error_m": 0.0017351412333258217
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0018768124188839814,
+    "last_error_m": 0.0018305113934942961
+   }
+  },
+  {
+   "run": "planned-pose-gpu-r3-20260929/run_01_source_tree1_v19444_planned_pose",
+   "corner": {
+    "refused": {
+     "frame": 69,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": false
+    },
+    "accepted": 70,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.002524775700872476,
+    "last_error_m": 0.002524775700872476
+   },
+   "centre": {
+    "refused": {
+     "frame": 69,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": false
+    },
+    "accepted": 70,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.002699850402552532,
+    "last_error_m": 0.002699850402552532
+   }
+  },
+  {
+   "run": "planned-pose-gpu-r3-20260929/run_03_source_tree1_v15004_planned_pose",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0017538070133015246,
+    "last_error_m": 0.0016398816950421882
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0018538899977704336,
+    "last_error_m": 0.0017501527440114627
+   }
+  },
+  {
+   "run": "smoke-ground-default-20261216/run_00_source_tree1_v18143_planned_pose_jaw_hold_ground",
+   "corner": {
+    "refused": null,
+    "accepted": 22,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0011870168580460254,
+    "last_error_m": 0.0010795741725224226
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 22,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0014967035343666038,
+    "last_error_m": 0.0014558972872901446
+   }
+  },
+  {
+   "run": "strategy-fine-step-20260923/run_01_source_tree0_v590_fine_step",
+   "corner": {
+    "refused": null,
+    "accepted": 43,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.002765039577829784,
+    "last_error_m": 0.0027064043069473576
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 43,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0028022991082436023,
+    "last_error_m": 0.002738721389007503
+   }
+  },
+  {
+   "run": "strategy-fine-step-20260923/run_02_source_tree0_v7524_fine_step",
+   "corner": {
+    "refused": null,
+    "accepted": 52,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0038377778577643154,
+    "last_error_m": 0.0035149017132765628
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 52,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0033141774800244934,
+    "last_error_m": 0.0028878396137299936
+   }
+  },
+  {
+   "run": "strategy-fine-step-20260923/run_06_source_tree0_v12142_fine_step",
+   "corner": {
+    "refused": {
+     "frame": 59,
+     "state": "tracking_lost",
+     "why": "world_target_jump_or_wrong_surface",
+     "hidden": false
+    },
+    "accepted": 60,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0032673434435103376,
+    "last_error_m": 0.0032673434435103376
+   },
+   "centre": {
+    "refused": {
+     "frame": 59,
+     "state": "tracking_lost",
+     "why": "world_target_jump_or_wrong_surface",
+     "hidden": false
+    },
+    "accepted": 60,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.002734171478405766,
+    "last_error_m": 0.002734171478405766
+   }
+  },
+  {
+   "run": "strategy-fine-step-20260923/run_07_source_tree0_v18669_fine_step",
+   "corner": {
+    "refused": null,
+    "accepted": 57,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0034327370957364604,
+    "last_error_m": 0.0032610598938794125
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 57,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.002841766800411665,
+    "last_error_m": 0.0026958506877435874
+   }
+  },
+  {
+   "run": "strategy-fine-step-20260923/run_08_source_tree0_v22988_fine_step",
+   "corner": {
+    "refused": null,
+    "accepted": 46,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0019712081313494993,
+    "last_error_m": 0.0016879631654089023
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 46,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0017389051501812858,
+    "last_error_m": 0.0014174911047051856
+   }
+  },
+  {
+   "run": "strategy-horizontal-20260923/run_01_source_tree0_v590_horizontal_standoff",
+   "corner": {
+    "refused": null,
+    "accepted": 18,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0015991549514393875,
+    "last_error_m": 0.0015898597264427266
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 18,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.001506955591941082,
+    "last_error_m": 0.0014992702238390831
+   }
+  },
+  {
+   "run": "strategy-horizontal-20260923/run_02_source_tree0_v7524_horizontal_standoff",
+   "corner": {
+    "refused": null,
+    "accepted": 12,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0023117607184332816,
+    "last_error_m": 0.0023117607184332816
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 12,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.001791554038043813,
+    "last_error_m": 0.001791554038043813
+   }
+  },
+  {
+   "run": "strategy-horizontal-20260923/run_06_source_tree0_v12142_horizontal_standoff",
+   "corner": {
+    "refused": {
+     "frame": 30,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": true
+    },
+    "accepted": 31,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0019725045326795605,
+    "last_error_m": 0.0019569862079184394
+   },
+   "centre": {
+    "refused": {
+     "frame": 30,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": true
+    },
+    "accepted": 31,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0014617000897305624,
+    "last_error_m": 0.0014548017778476256
+   }
+  },
+  {
+   "run": "strategy-horizontal-20260923/run_07_source_tree0_v18669_horizontal_standoff",
+   "corner": {
+    "refused": null,
+    "accepted": 23,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.002905953708590263,
+    "last_error_m": 0.0028623030442391103
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 23,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0022544875222505934,
+    "last_error_m": 0.0022330910059479045
+   }
+  },
+  {
+   "run": "strategy-horizontal-20260923/run_08_source_tree0_v22988_horizontal_standoff",
+   "corner": {
+    "refused": null,
+    "accepted": 23,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.001741389445166211,
+    "last_error_m": 0.0010991985593915112
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 23,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.001349873747252057,
+    "last_error_m": 0.0006840934276801568
+   }
+  },
+  {
+   "run": "strategy-tool-axis-20260923/run_01_source_tree0_v590_tool_axis_standoff",
+   "corner": {
+    "refused": null,
+    "accepted": 22,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0019089305241731457,
+    "last_error_m": 0.0019051235486884075
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 22,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0018390258698053287,
+    "last_error_m": 0.0018317810932901015
+   }
+  },
+  {
+   "run": "strategy-tool-axis-20260923/run_02_source_tree0_v7524_tool_axis_standoff",
+   "corner": {
+    "refused": null,
+    "accepted": 12,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.002523982093672095,
+    "last_error_m": 0.0022255767713210118
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 12,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0019326767621624214,
+    "last_error_m": 0.001564806203832263
+   }
+  },
+  {
+   "run": "strategy-tool-axis-20260923/run_06_source_tree0_v12142_tool_axis_standoff",
+   "corner": {
+    "refused": {
+     "frame": 29,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": true
+    },
+    "accepted": 30,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.001918336117615419,
+    "last_error_m": 0.0018978520522972637
+   },
+   "centre": {
+    "refused": {
+     "frame": 29,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": true
+    },
+    "accepted": 30,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0014131736519960095,
+    "last_error_m": 0.0014131736519960095
+   }
+  },
+  {
+   "run": "strategy-tool-axis-20260923/run_07_source_tree0_v18669_tool_axis_standoff",
+   "corner": {
+    "refused": null,
+    "accepted": 27,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0020719033101621086,
+    "last_error_m": 0.0014342147549378614
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 27,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.001389195044656196,
+    "last_error_m": 0.0008293817166934334
+   }
+  },
+  {
+   "run": "strategy-tool-axis-20260923/run_08_source_tree0_v22988_tool_axis_standoff",
+   "corner": {
+    "refused": null,
+    "accepted": 24,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0017196013239174298,
+    "last_error_m": 0.001258051965344835
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 24,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0013653625487080544,
+    "last_error_m": 0.0008636361930151753
+   }
+  },
+  {
+   "run": "targets-morning-20260923/run_01_morning_tree0_v590",
+   "corner": {
+    "refused": null,
+    "accepted": 14,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0017014182165487452,
+    "last_error_m": 0.0017014182165487452
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 14,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.001587205566839903,
+    "last_error_m": 0.001587205566839903
+   }
+  },
+  {
+   "run": "targets-morning-20260923/run_02_morning_tree0_v7524",
+   "corner": {
+    "refused": null,
+    "accepted": 11,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.003224684449962535,
+    "last_error_m": 0.0031576580239150126
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 11,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.002649530412354269,
+    "last_error_m": 0.0025270975083026555
+   }
+  },
+  {
+   "run": "targets-morning-20260923/run_06_morning_tree0_v12142",
+   "corner": {
+    "refused": {
+     "frame": 30,
+     "state": "tracking_lost",
+     "why": "world_target_jump_or_wrong_surface",
+     "hidden": true
+    },
+    "accepted": 31,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.001764844173552738,
+    "last_error_m": 0.0017318394703337975
+   },
+   "centre": {
+    "refused": {
+     "frame": 30,
+     "state": "tracking_lost",
+     "why": "world_target_jump_or_wrong_surface",
+     "hidden": true
+    },
+    "accepted": 31,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0013820598615014576,
+    "last_error_m": 0.0013820598615014576
+   }
+  },
+  {
+   "run": "targets-morning-20260923/run_07_morning_tree0_v18669",
+   "corner": {
+    "refused": null,
+    "accepted": 29,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0010223558761888023,
+    "last_error_m": 0.00023038929971742607
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 29,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.00043712454747013124,
+    "last_error_m": 0.00043712454747013124
+   }
+  },
+  {
+   "run": "targets-morning-20260923/run_08_morning_tree0_v22988",
+   "corner": {
+    "refused": null,
+    "accepted": 24,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0024751292211544814,
+    "last_error_m": 0.0019353148622217142
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 24,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0021308051452333986,
+    "last_error_m": 0.0014916339269011633
+   }
+  },
+  {
+   "run": "targets-source-20260923/run_01_source_tree0_v590",
+   "corner": {
+    "refused": null,
+    "accepted": 26,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0022887669024466532,
+    "last_error_m": 0.0022887669024466532
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 26,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.002282148583757214,
+    "last_error_m": 0.002282148583757214
+   }
+  },
+  {
+   "run": "targets-source-20260923/run_02_source_tree0_v7524",
+   "corner": {
+    "refused": null,
+    "accepted": 11,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0024996946977084134,
+    "last_error_m": 0.0024996946977084134
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 11,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0019821306523612296,
+    "last_error_m": 0.0019821306523612296
+   }
+  },
+  {
+   "run": "targets-source-20260923/run_06_source_tree0_v12142",
+   "corner": {
+    "refused": {
+     "frame": 30,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": true
+    },
+    "accepted": 31,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0019563880612973356,
+    "last_error_m": 0.0019369969602233026
+   },
+   "centre": {
+    "refused": {
+     "frame": 30,
+     "state": "tracking_lost",
+     "why": "appearance_changed_or_occluded",
+     "hidden": true
+    },
+    "accepted": 31,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0014325367232739551,
+    "last_error_m": 0.0014310809947665315
+   }
+  },
+  {
+   "run": "targets-source-20260923/run_07_source_tree0_v18669",
+   "corner": {
+    "refused": null,
+    "accepted": 30,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0016337305496640904,
+    "last_error_m": 0.0007835237599329995
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 30,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.00098292666419471,
+    "last_error_m": 0.00029897617359019767
+   }
+  },
+  {
+   "run": "targets-source-20260923/run_08_source_tree0_v22988",
+   "corner": {
+    "refused": null,
+    "accepted": 24,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.001754648752796001,
+    "last_error_m": 0.0014075488155027617
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 24,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0014024439625084444,
+    "last_error_m": 0.001170364794918893
+   }
+  },
+  {
+   "run": "tree1-listed-baseline-20260923/run_02_source_tree1_v15004_baseline",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0017099785811926515,
+    "last_error_m": 0.0016140705242725748
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0017863836764562308,
+    "last_error_m": 0.0017000998916413513
+   }
+  },
+  {
+   "run": "tree1-listed-baseline-20260923/run_05_source_tree1_v19384_baseline",
+   "corner": {
+    "refused": null,
+    "accepted": 46,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0010070610333787532,
+    "last_error_m": 0.0005404298415161847
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 46,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0010647258076990948,
+    "last_error_m": 0.0008058589354995494
+   }
+  },
+  {
+   "run": "tree1-listed-baseline-20260923/run_06_source_tree1_v19444_baseline",
+   "corner": {
+    "refused": null,
+    "accepted": 45,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0008114645219731484,
+    "last_error_m": 0.0007644140624914667
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 45,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.00127352114546372,
+    "last_error_m": 0.0012376702523151967
+   }
+  },
+  {
+   "run": "tree1-listed-evening-20260926/run_02_evening_tree1_v15004_baseline",
+   "corner": {
+    "refused": null,
+    "accepted": 69,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0006250870446665645,
+    "last_error_m": 0.0003881917686434227
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 69,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0007080633007649181,
+    "last_error_m": 0.00022825399680214184
+   }
+  },
+  {
+   "run": "tree1-listed-evening-20260926/run_05_evening_tree1_v19384_baseline",
+   "corner": {
+    "refused": null,
+    "accepted": 45,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0007749991717215031,
+    "last_error_m": 0.0005672960738481133
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 45,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0006686960584687616,
+    "last_error_m": 0.0002166230929092195
+   }
+  },
+  {
+   "run": "tree1-listed-evening-20260926/run_06_evening_tree1_v19444_baseline",
+   "corner": {
+    "refused": null,
+    "accepted": 45,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.00044746714391154,
+    "last_error_m": 0.00032299003796482307
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 45,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0007110933242794602,
+    "last_error_m": 0.0002692294558640263
+   }
+  },
+  {
+   "run": "tree1-listed-morning-20260926/run_02_morning_tree1_v15004_baseline",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0012992353983882418,
+    "last_error_m": 0.0009478544117281488
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0013518469737235062,
+    "last_error_m": 0.0009576012648320264
+   }
+  },
+  {
+   "run": "tree1-listed-morning-20260926/run_05_morning_tree1_v19384_baseline",
+   "corner": {
+    "refused": null,
+    "accepted": 45,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0015029917222226174,
+    "last_error_m": 0.0015029917222226174
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 45,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0015960402744611304,
+    "last_error_m": 0.0015960402744611304
+   }
+  },
+  {
+   "run": "tree1-listed-morning-20260926/run_06_morning_tree1_v19444_baseline",
+   "corner": {
+    "refused": null,
+    "accepted": 46,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0008679629785801118,
+    "last_error_m": 0.0008679629785801118
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 46,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0012295743945828156,
+    "last_error_m": 0.0012295743945828156
+   }
+  },
+  {
+   "run": "tree1-listed-repeat-r1-20260926/run_02_source_tree1_v15004_baseline",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0015593102560278235,
+    "last_error_m": 0.0013533122013358596
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0016777663972173738,
+    "last_error_m": 0.0014729954047454175
+   }
+  },
+  {
+   "run": "tree1-listed-repeat-r1-20260926/run_05_source_tree1_v19384_baseline",
+   "corner": {
+    "refused": null,
+    "accepted": 46,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0007447702187650933,
+    "last_error_m": 0.0004394555301116051
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 46,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0007338971749911263,
+    "last_error_m": 0.0007338971749911263
+   }
+  },
+  {
+   "run": "tree1-listed-repeat-r1-20260926/run_06_source_tree1_v19444_baseline",
+   "corner": {
+    "refused": null,
+    "accepted": 45,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0008037309534258905,
+    "last_error_m": 0.00076082728998106
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 45,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0012643603357828058,
+    "last_error_m": 0.0012336221128556074
+   }
+  },
+  {
+   "run": "tree1-listed-repeat-r2-20260926/run_02_source_tree1_v15004_baseline",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0016035751042922798,
+    "last_error_m": 0.0014729850748905183
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0016815732033301433,
+    "last_error_m": 0.001566518710124367
+   }
+  },
+  {
+   "run": "tree1-listed-repeat-r2-20260926/run_05_source_tree1_v19384_baseline",
+   "corner": {
+    "refused": null,
+    "accepted": 46,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0010091347141701632,
+    "last_error_m": 0.00048787003703595113
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 46,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0010697545572045076,
+    "last_error_m": 0.0007562413330312806
+   }
+  },
+  {
+   "run": "tree1-listed-repeat-r2-20260926/run_06_source_tree1_v19444_baseline",
+   "corner": {
+    "refused": null,
+    "accepted": 45,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0008095414834931161,
+    "last_error_m": 0.0007784482349410636
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 45,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0012777646347217762,
+    "last_error_m": 0.0012487580561618612
+   }
+  },
+  {
+   "run": "tree1-listed-repeat-r3-20260926/run_02_source_tree1_v15004_baseline",
+   "corner": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0016348611970995583,
+    "last_error_m": 0.0014881685932022833
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 74,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0017191931151699506,
+    "last_error_m": 0.0015753567736828892
+   }
+  },
+  {
+   "run": "tree1-listed-repeat-r3-20260926/run_05_source_tree1_v19384_baseline",
+   "corner": {
+    "refused": null,
+    "accepted": 46,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0007584583208713567,
+    "last_error_m": 0.0005363464788428674
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 46,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0008018782189400364,
+    "last_error_m": 0.0008018782189400364
+   }
+  },
+  {
+   "run": "tree1-listed-repeat-r3-20260926/run_06_source_tree1_v19444_baseline",
+   "corner": {
+    "refused": null,
+    "accepted": 45,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0008054766398058198,
+    "last_error_m": 0.0007504958602489778
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 45,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0012778875858644654,
+    "last_error_m": 0.0012301656254081529
+   }
+  },
+  {
+   "run": "tree1-seeded-ten-20260926/run_08_source_tree1_v37023_baseline",
+   "corner": {
+    "refused": null,
+    "accepted": 18,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.000521686389192325,
+    "last_error_m": 0.0004844204693204928
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 18,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0008984132674650006,
+    "last_error_m": 0.000868803007672088
+   }
+  },
+  {
+   "run": "tree1-seeded-ten-20260926/run_09_source_tree1_v37796_baseline",
+   "corner": {
+    "refused": null,
+    "accepted": 5,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0014818702181079169,
+    "last_error_m": 0.00145574758320955
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 5,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0006838796193361404,
+    "last_error_m": 0.0006838796193361404
+   }
+  },
+  {
+   "run": "tree1-seeded30-20260926/run_13_source_tree1_v11094_baseline",
+   "corner": {
+    "refused": null,
+    "accepted": 40,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0013260191943398033,
+    "last_error_m": 0.0008563166452627639
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 40,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0009411547638386288,
+    "last_error_m": 0.0003877606131156419
+   }
+  },
+  {
+   "run": "tree1-seeded30-20260926/run_24_source_tree1_v31828_baseline",
+   "corner": {
+    "refused": {
+     "frame": -1,
+     "state": "tracking_lost",
+     "why": "explicit_initialization_required",
+     "hidden": false
+    },
+    "accepted": 0,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0,
+    "last_error_m": null
+   },
+   "centre": {
+    "refused": {
+     "frame": -1,
+     "state": "tracking_lost",
+     "why": "explicit_initialization_required",
+     "hidden": false
+    },
+    "accepted": 0,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0,
+    "last_error_m": null
+   }
+  },
+  {
+   "run": "tree1-seeded30-20260926/run_25_source_tree1_v32536_baseline",
+   "corner": {
+    "refused": null,
+    "accepted": 7,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.00178487947681895,
+    "last_error_m": 0.0006703424162311874
+   },
+   "centre": {
+    "refused": null,
+    "accepted": 7,
+    "wrong": 0,
+    "hidden": 0,
+    "largest_error_m": 0.0019851181041711185,
+    "last_error_m": 0.0012671908040746763
+   }
+  }
+ ]
+}
