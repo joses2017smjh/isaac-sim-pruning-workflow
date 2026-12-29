@@ -116,3 +116,31 @@ In 12 of the [104 recorded cuts](evidence/recorded_cuts_2026-12-28.json) the mou
 tree0 21386. The distance is along the branch. Across it no cut was more than 7.7 mm off. So these
 cuts are on the right branch, up to 14 mm further along it than was asked. The simulator's cut check
 does not see this, because it measures from the tracked point, and the tracked point had slid.
+
+## Addendum: three corrections and a pattern (December 28, 2026, evening)
+
+The verdicts above do not change.
+
+- **15004 had been looked at before.** One recording of it was among the nine runs of the November 25
+  study, which already found the branch in the middle 10 mm further in. So "middle" was not a new
+  question for its 20 cuts. It was for 14884, 8235 and the 22 planned spurs.
+- **"The hulls touch" was too strong.** In those three cases the modelled distance is -0.2, -0.4 and
+  -0.5 mm, and only at the furthest overshoot. At the new end itself it is 0.7 to 1.0 mm. The model's
+  own contact threshold is 0.5 mm. What stands is that less than the registered 3 mm is left.
+- **The seven slid cuts on 14944 are not ordinary cuts.** All seven are runs with delayed commands.
+  The five on 21386 are its five recorded cuts with the old arm, without any delay. Its one cut with
+  the corrected arm is 4.8 mm off along the branch.
+
+**The later the commands, the further along the branch the cut.** On 14944, the distance along the
+branch between the mouth and the asked point at the cut:
+
+| Commands delayed by | Cuts | Along the branch |
+|---|---|---|
+| nothing, in the same live loop | 6 | 2.9 to 5.4 mm |
+| 33 ms | 3 | 7.6 to 9.6 mm |
+| 67 ms | 6 | 9.9 to 11.7 mm |
+| 100 ms | 6 | 11.6 to 12.8 mm |
+
+The 23 cuts outside that loop are 0.1 to 5.5 mm off. This was seen after the fact, on one spur, and
+no test was registered for it. Why the point slides more when the arm is slower was not studied.
+The graders passed these cuts, because they measure from the tracked point.

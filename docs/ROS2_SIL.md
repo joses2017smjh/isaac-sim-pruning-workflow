@@ -1011,9 +1011,10 @@ labels, on an Intel Xeon Silver 4114 (2017) of the cluster:
 | 1 | 1,234 ms | 1,235 ms | 1,235 ms |
 | 4 | 325 ms | 326 ms | 327 ms |
 
-The pictures come over a reliable connection. A camera driver that only offers best effort needs
-`reliable_pictures:=false`, and then some are lost: 3 of 24 pairs on one machine, because a picture
-and its depth are 1 MB together.
+The node asks for a reliable connection, which is what the bridge of a live run offers. The replay
+player and many camera drivers offer best effort only. With them the node gets nothing until it is
+started with `reliable_pictures:=false`, and then some pictures are lost: 3 of 24 pairs on one
+machine, because a picture and its depth are 1 MB together.
 
 A cycle is 100 ms. The node answers the newest pair of pictures and counts what it leaves out, so
 it could give a seed at the start. It could not follow the spur. There is no GPU, TensorRT or
@@ -1206,8 +1207,10 @@ viewer should never mistake it for something the robot executed.
 | `/pruning/operator/hold` | `pruning_sil_msgs/OperatorHold` | — | reliable, transient local |
 | `/pruning/arm/status` | `pruning_sil_msgs/ArmStatus`, from the arm's own controller in every control update | `world` | reliable |
 
-Images and time-of-flight grids use sensor-data QoS (best effort, depth 5), so a
-slow subscriber drops samples rather than stalling the pipeline. Commands and
+In the replay graph images and time-of-flight grids use sensor-data QoS (best effort,
+depth 5), so a slow subscriber drops samples rather than stalling the pipeline. In a
+live run the simulator's bridge sends them reliably, because it waits for the answer to
+every frame. Commands and
 decisions are reliable: losing a `hold` decision is not an acceptable failure
 mode, even in replay.
 
