@@ -11,6 +11,8 @@ exactly its answers. Each switch replaces one step:
   depth_rule       "nearest_cluster": the depth is read from the nearest surface in a wider window, and the tracked
                    pixel has to lie on it. The default takes the whole 3 x 3 window and refuses a mixed one, which a
                    thin branch gives at its edge.
+  pixel_centre     0.5: a pixel's ray goes through its centre, as in the renderer, the jaw's mask and the depth check.
+                   The default tracker sends it through the pixel's corner, 0.26 to 0.59 mm per axis to the side.
   jaw_rule         "count_and_match": fewer visible patch elements are enough when those that are visible still match
 
 Every other check of the default tracker stays: forward-backward error, coherent motion, appearance, the jump of the
@@ -36,6 +38,7 @@ class RepairConfig:
     depth_rule: str = "window"
     cluster_radius_px: int = 2
     cluster_gap_m: float = 0.010
+    pixel_centre: float = 0.0
     jaw_rule: str = "count"
     jaw_match_min_elements: int = 90
     jaw_match_min_correlation: float = 0.90
@@ -43,6 +46,8 @@ class RepairConfig:
     def __post_init__(self):
         if self.depth_rule not in ("window", "nearest_cluster") or self.jaw_rule not in ("count", "count_and_match"):
             raise ValueError("unknown depth_rule or jaw_rule")
+        if self.pixel_centre not in (0.0, 0.5):
+            raise ValueError("pixel_centre is 0.0 (the default tracker's) or 0.5 (the renderer's)")
         if self.lk_window_px < 5 or self.lk_window_px % 2 == 0:
             raise ValueError("lk_window_px must be odd and at least 5")
         if self.cluster_radius_px < 1 or self.cluster_gap_m <= 0 or self.dense_spacing_px < 2:
@@ -72,6 +77,10 @@ class RepairedTracker(VisualServoTracker):
 
     def update(self, rgb, depth, camera_matrix, world_from_optical, exclusion_mask=None):
         self._camera_current = (np.asarray(camera_matrix, float), np.asarray(world_from_optical, float))
+        if self.repairs.pixel_centre:
+            # The same ray as half a pixel further right and down. Only the target's own point is made with this matrix.
+            camera_matrix = self._camera_current[0].copy()
+            camera_matrix[:2, 2] -= self.repairs.pixel_centre
         result = super().update(rgb, depth, camera_matrix, world_from_optical, exclusion_mask)
         if not self._lost:
             self._depth_previous = np.asarray(depth, float).reshape(self._previous_gray.shape)

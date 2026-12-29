@@ -1,5 +1,6 @@
 """The tracker repairs and the ground-truth benchmark, on small made-up scenes with a known answer."""
 
+import dataclasses
 import importlib.util
 import json
 import sys
@@ -88,6 +89,51 @@ def test_more_points_let_a_plain_surface_start():
     dense = RepairedTracker(settings, RepairConfig(dense_points=True))
     started = dense.initialize(flat, (120.0, 80.0), first[1])
     assert started["state"] == "initialized" and started["feature_count"] > 20
+
+
+def checkerboard(eye, square=0.010, z=0.30, inside=5):
+    """A tilted camera's picture of a checkerboard at height ``z``, each pixel the mean of the rays through its area."""
+    tilt = np.radians(20.0)
+    camera = np.array([[300.0, 0, 120.0], [0, 300.0, 80.0], [0, 0, 1]])
+    pose = np.eye(4)
+    pose[:3, :3] = [[np.cos(tilt), 0, np.sin(tilt)], [0, 1, 0], [-np.sin(tilt), 0, np.cos(tilt)]]
+    pose[:3, 3] = eye
+    # Pixel u covers u to u + 1, so its centre is at u + 0.5: the renderer's convention.
+    fine = (np.arange(240 * inside) + 0.5) / inside, (np.arange(160 * inside) + 0.5) / inside
+    u, v = np.meshgrid(*fine)
+    rays = np.stack([(u - 120.0) / 300.0, (v - 80.0) / 300.0, np.ones_like(u)], axis=-1) @ pose[:3, :3].T
+    depth = (z - pose[2, 3]) / rays[..., 2]
+    points = pose[:3, 3] + rays * depth[..., None]
+    dark = (np.floor(points[..., 0] / square) + np.floor(points[..., 1] / square)) % 2 == 0
+    grey = np.where(dark, 60.0, 190.0).reshape(160, inside, 240, inside).mean(axis=(1, 3))
+    middle = depth.reshape(160, inside, 240, inside)[:, inside // 2, :, inside // 2]
+    return np.repeat(grey[..., None], 3, axis=2).astype(np.uint8), middle.astype(np.float32), camera, pose
+
+
+@pytest.mark.parametrize("motion_prior", [False, True])
+def test_a_checkerboards_corner_is_found_where_it_is(motion_prior):
+    import cv2
+
+    corner = np.array([0.100, 0.0, 0.30])
+    views = [checkerboard((0.0, 0.004 + step, 0.0)) for step in (0.0, 0.003, 0.006)]
+    first = views[0]
+    guess = project(corner, first[2], first[3])[0].astype(np.float32).reshape(1, 1, 2)
+    grey = cv2.cvtColor(first[0], cv2.COLOR_RGB2GRAY)
+    stop = (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 50, 1e-4)
+    # OpenCV finds the corner in the picture, so the picture says where the corner is and not our own projection.
+    found = cv2.cornerSubPix(grey, guess + 1.0, (3, 3), (-1, -1), stop).reshape(2)
+    # The finder is good to about a tenth of a pixel here. The other convention would be 0.7 away.
+    assert np.linalg.norm(found - guess.reshape(2)) < 0.15
+    off = {}
+    for centre in (0.0, 0.5):
+        wide = dataclasses.replace(SETTINGS, roi_half_size_px=(30, 30))
+        tracker = RepairedTracker(wide, RepairConfig(motion_prior=motion_prior, pixel_centre=centre))
+        assert tracker.initialize(first[0], found, first[1])["state"] == "initialized"
+        seen = [tracker.update(*view) for view in views]
+        assert [one["state"] for one in seen] == ["tracking"] * 3
+        off[centre] = [1e3 * np.linalg.norm(np.asarray(one["target_position_world_m"]) - corner) for one in seen]
+    # Half a pixel at this distance and focal length is 0.5 mm per axis, 0.7 mm in all.
+    assert max(off[0.5]) < 0.2 and min(off[0.0]) > 0.5
 
 
 def sample(depth, pixel=(10, 10), **changes):

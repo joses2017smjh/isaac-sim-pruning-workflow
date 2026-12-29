@@ -75,6 +75,11 @@ JOINED = {
     for name in ("prior", "prior_window_21", "prior_dense", "prior_dense_window_21")
 }
 CANDIDATES.update(JOINED)
+#: The tracker that round 2 confirmed, with one thing changed. Neither is part of a round.
+#: A pixel's ray through its centre; and the default rule for the jaw, at least 140 visible patch elements.
+CONFIRMED = JOINED["prior_dense_depth"]
+CANDIDATES["prior_dense_depth_centre"] = (CONFIRMED[0], {**CONFIRMED[1], "pixel_centre": 0.5})
+CANDIDATES["prior_dense_depth_count"] = ({**CONFIRMED[0], "min_unmasked_patch_elements": 140}, CONFIRMED[1])
 #: Which part of the study a tracker belongs to. The reference is in both.
 POINTS = ("window_21", "window_31", "prior", "prior_window_21", "prior_dense", "prior_dense_window_21")
 DEPTHS = tuple(name for name in CANDIDATES if name.startswith("depth_"))
