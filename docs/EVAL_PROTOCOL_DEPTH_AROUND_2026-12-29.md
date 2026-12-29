@@ -65,3 +65,33 @@ over all 51 spurs together.
 
 - **More finished cuts.** A recording ends where the old run stopped.
 - **A real camera.** The strip follows from geometry. The 2% and 10% are my assumptions, and real holes come in patches.
+
+## Result (December 29, 2026)
+
+Run once at `e5e52a5` (job `22572717`, 38 shares, no GPU). 111 of the 114 recordings have the spur in view at the start. That
+leaves **12** of the 14 judged spurs, with 20 recordings. [Every draw](evidence/depth_around_2026-12-29.json), as one letter.
+
+| Spurs followed, of 12 | Confirmed | Bridge, corrected | Around |
+|---|---|---|---|
+| Clean images | 10.8 | 10.8 | 10.8 |
+| Strip beside each edge (holes 1) | 7.8 | 7.8 | **9.8** |
+| also 2% of the wood (holes 2) | 4.7 | 7.8 | **9.4** |
+| also 10% of the wood (holes 3) | 2.2 | 7.8 | **9.2** |
+| Strip, noise and calibration (`all_1`) | 7.8 | 7.8 | 9.4 |
+
+| | Statement | Found | |
+|---|---|---|---|
+| D1 | With 2% missing it follows more | +0.38 [0.19, 0.58] | holds |
+| D2 | With the strip alone no fewer | +0.14 [0.00, 0.36] | holds |
+| **D3** | With 2% missing it keeps 90% of what clean images allow | **87.6%** | **fails** |
+| D4 | At most one spur more is misled than on clean images | 0.6 spurs, against 1.3 on clean images | holds |
+| D5 | On clean images the same answers | in every recording | holds |
+
+**It stays a study.** The rule asked for 90%, and it is 87.6%. It does follow twice as many spurs as the confirmed tracker when
+2% of the wood is missing. Over all 21 held-back spurs with a recording, which was not judged, it is 15.9 against 7.4.
+
+**What is left.** Two of the twelve spurs, tree0 7049 and 29554, are lost in every draw at every level, with the strip alone as
+well. On clean images both are followed to the end.
+Around stops there 5 or 6 images before the end, where the confirmed tracker stops 11 before. The strip gets wider as the camera
+comes closer, and then fewer than three pixels within 5 have a depth. A circle that grows with it is an idea, not a result.
+It would need spurs that nobody has looked at, because these two are known now.

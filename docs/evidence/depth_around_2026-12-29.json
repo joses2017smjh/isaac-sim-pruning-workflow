@@ -1,0 +1,3597 @@
+{
+ "schema_version": 1,
+ "kind": "depth_around",
+ "judged": "held-back spurs on shoots without a development spur",
+ "summary": {
+  "recordings": 20,
+  "spurs": 12,
+  "rungs": {
+   "clean": {
+    "confirmed": {
+     "spurs_followed": 10.75,
+     "spurs_misled": 1.25
+    },
+    "bridged": {
+     "spurs_followed": 10.75,
+     "spurs_misled": 1.25
+    },
+    "around": {
+     "spurs_followed": 10.75,
+     "spurs_misled": 1.25
+    },
+    "around_minus_confirmed": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "around_minus_bridged": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    }
+   },
+   "holes_1": {
+    "confirmed": {
+     "spurs_followed": 7.75,
+     "spurs_misled": 0.25
+    },
+    "bridged": {
+     "spurs_followed": 7.75,
+     "spurs_misled": 0.25
+    },
+    "around": {
+     "spurs_followed": 9.75,
+     "spurs_misled": 0.25
+    },
+    "around_minus_confirmed": {
+     "mean": 0.13636363636363635,
+     "low": 0.0,
+     "high": 0.36363636363636365
+    },
+    "around_minus_bridged": {
+     "mean": 0.13636363636363635,
+     "low": 0.0,
+     "high": 0.36363636363636365
+    }
+   },
+   "holes_2": {
+    "confirmed": {
+     "spurs_followed": 4.71,
+     "spurs_misled": 0.21
+    },
+    "bridged": {
+     "spurs_followed": 7.75,
+     "spurs_misled": 0.25
+    },
+    "around": {
+     "spurs_followed": 9.42,
+     "spurs_misled": 0.58
+    },
+    "around_minus_confirmed": {
+     "mean": 0.38257575757575757,
+     "low": 0.19318181818181823,
+     "high": 0.5795454545454546
+    },
+    "around_minus_bridged": {
+     "mean": 0.10606060606060605,
+     "low": 0.0,
+     "high": 0.25757575757575757
+    }
+   },
+   "holes_3": {
+    "confirmed": {
+     "spurs_followed": 2.21,
+     "spurs_misled": 0.08
+    },
+    "bridged": {
+     "spurs_followed": 7.75,
+     "spurs_misled": 0.25
+    },
+    "around": {
+     "spurs_followed": 9.17,
+     "spurs_misled": 0.67
+    },
+    "around_minus_confirmed": {
+     "mean": 0.5492424242424243,
+     "low": 0.28787878787878785,
+     "high": 0.8030303030303029
+    },
+    "around_minus_bridged": {
+     "mean": 0.0909090909090909,
+     "low": -0.015151515151515159,
+     "high": 0.23484848484848483
+    }
+   },
+   "all_1": {
+    "confirmed": {
+     "spurs_followed": 7.75,
+     "spurs_misled": 0.25
+    },
+    "bridged": {
+     "spurs_followed": 7.75,
+     "spurs_misled": 0.25
+    },
+    "around": {
+     "spurs_followed": 9.42,
+     "spurs_misled": 0.58
+    },
+    "around_minus_confirmed": {
+     "mean": 0.10606060606060605,
+     "low": 0.0,
+     "high": 0.25757575757575757
+    },
+    "around_minus_bridged": {
+     "mean": 0.10606060606060605,
+     "low": 0.0,
+     "high": 0.25757575757575757
+    }
+   }
+  },
+  "statements": {
+   "D1 with 2% of the wood missing it follows more spurs": true,
+   "D2 with the strip alone it follows no fewer": true,
+   "D3 with 2% missing it keeps 90% of what clean images allow": false,
+   "D4 at most one spur more is misled than on clean images": true,
+   "D5 on clean images it gives the same answers": true
+  },
+  "kept_with_2_percent_missing": 0.876
+ },
+ "all_held_back_spurs_not_judged": {
+  "recordings": 111,
+  "spurs": 21,
+  "rungs": {
+   "clean": {
+    "confirmed": {
+     "spurs_followed": 19.01,
+     "spurs_misled": 1.69
+    },
+    "bridged": {
+     "spurs_followed": 19.01,
+     "spurs_misled": 1.69
+    },
+    "around": {
+     "spurs_followed": 19.01,
+     "spurs_misled": 1.69
+    },
+    "around_minus_confirmed": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "around_minus_bridged": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    }
+   },
+   "holes_1": {
+    "confirmed": {
+     "spurs_followed": 13.36,
+     "spurs_misled": 0.49
+    },
+    "bridged": {
+     "spurs_followed": 13.94,
+     "spurs_misled": 0.49
+    },
+    "around": {
+     "spurs_followed": 16.46,
+     "spurs_misled": 0.89
+    },
+    "around_minus_confirmed": {
+     "mean": 0.13,
+     "low": 0.025,
+     "high": 0.26
+    },
+    "around_minus_bridged": {
+     "mean": 0.10083333333333333,
+     "low": -0.03249999999999999,
+     "high": 0.25
+    }
+   },
+   "holes_2": {
+    "confirmed": {
+     "spurs_followed": 7.44,
+     "spurs_misled": 0.28
+    },
+    "bridged": {
+     "spurs_followed": 13.73,
+     "spurs_misled": 0.65
+    },
+    "around": {
+     "spurs_followed": 15.88,
+     "spurs_misled": 1.25
+    },
+    "around_minus_confirmed": {
+     "mean": 0.3971609477124184,
+     "low": 0.25000000000000006,
+     "high": 0.5427083333333333
+    },
+    "around_minus_bridged": {
+     "mean": 0.08227124183006537,
+     "low": -0.01675653594771239,
+     "high": 0.19199346405228762
+    }
+   },
+   "holes_3": {
+    "confirmed": {
+     "spurs_followed": 3.25,
+     "spurs_misled": 0.08
+    },
+    "bridged": {
+     "spurs_followed": 13.57,
+     "spurs_misled": 0.62
+    },
+    "around": {
+     "spurs_followed": 15.54,
+     "spurs_misled": 1.4
+    },
+    "around_minus_confirmed": {
+     "mean": 0.568578431372549,
+     "low": 0.3770833333333333,
+     "high": 0.7475778186274509
+    },
+    "around_minus_bridged": {
+     "mean": 0.07758578431372548,
+     "low": -0.0062500000000000056,
+     "high": 0.17446078431372544
+    }
+   },
+   "all_1": {
+    "confirmed": {
+     "spurs_followed": 13.36,
+     "spurs_misled": 0.49
+    },
+    "bridged": {
+     "spurs_followed": 13.91,
+     "spurs_misled": 0.49
+    },
+    "around": {
+     "spurs_followed": 15.93,
+     "spurs_misled": 0.95
+    },
+    "around_minus_confirmed": {
+     "mean": 0.10333333333333332,
+     "low": 0.008333333333333333,
+     "high": 0.21000000000000002
+    },
+    "around_minus_bridged": {
+     "mean": 0.07555555555555556,
+     "low": -0.03888888888888888,
+     "high": 0.19668055555555533
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "run": "delay-episode-20261125/run_01_source_tree1_v14944_baseline_ros2_delay6",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "W",
+    "bridged": "W",
+    "around": "W"
+   },
+   "holes_1": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "holes_2": {
+    "confirmed": "WWS",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "all_1": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   }
+  },
+  {
+   "run": "jaw-hold-c-20261001/run_00_source_tree0_v530_planned_pose_jaw_hold",
+   "spur": "tree0_530",
+   "judged": false,
+   "clean": {
+    "confirmed": "S",
+    "bridged": "S",
+    "around": "S"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "SSG",
+    "around": "SSG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   }
+  },
+  {
+   "run": "strategy-fine-step-20260923/run_00_source_tree0_v530_fine_step",
+   "spur": "tree0_530",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SGS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "delay-episode-20261125/run_02_source_tree1_v14944_baseline_ros2_delay4",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "W",
+    "bridged": "W",
+    "around": "W"
+   },
+   "holes_1": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "all_1": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   }
+  },
+  {
+   "run": "jaw-reading-live-20261226/run_00_source_tree1_v14944_baseline_ground_ros2_delay0_jaw8mm",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGS",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "strategy-fine-step-20260923/run_03_source_tree0_v8353_fine_step",
+   "spur": "tree0_8353",
+   "judged": true,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "WWG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "delay-episode-20261125/run_03_source_tree1_v14944_baseline_ros2_delay6",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "W",
+    "bridged": "W",
+    "around": "W"
+   },
+   "holes_1": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "holes_2": {
+    "confirmed": "WSS",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SWS",
+    "around": "WWW"
+   },
+   "all_1": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   }
+  },
+  {
+   "run": "jaw-reading-smoke-20261226/run_00_source_tree1_v14884_baseline_ground_ros2_delay0_jaw8mm",
+   "spur": "tree1_14884",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "SSS"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "SSS"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "GSG",
+    "around": "SSS"
+   }
+  },
+  {
+   "run": "strategy-horizontal-20260923/run_00_source_tree0_v530_horizontal_standoff",
+   "spur": "tree0_530",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGS",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "delay-episode-20261125/run_04_source_tree1_v14944_baseline_ros2_delay4",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "W",
+    "bridged": "W",
+    "around": "W"
+   },
+   "holes_1": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "all_1": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   }
+  },
+  {
+   "run": "jaw-shadow-eve-a-r1-20260930/run_00_evening_tree1_v14944_baseline",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "S",
+    "bridged": "S",
+    "around": "S"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   }
+  },
+  {
+   "run": "strategy-horizontal-20260923/run_03_source_tree0_v8353_horizontal_standoff",
+   "spur": "tree0_8353",
+   "judged": true,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "GGS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "delay-episode-20261125/run_05_source_tree1_v14944_baseline_ros2_delay6",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "W",
+    "bridged": "W",
+    "around": "W"
+   },
+   "holes_1": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "WSW",
+    "around": "WWW"
+   },
+   "all_1": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   }
+  },
+  {
+   "run": "jaw-shadow-eve-a-r2-20260930/run_00_evening_tree1_v14944_baseline",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "S",
+    "bridged": "S",
+    "around": "S"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   }
+  },
+  {
+   "run": "strategy-tool-axis-20260923/run_00_source_tree0_v530_tool_axis_standoff",
+   "spur": "tree0_530",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "GGS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGS",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "depth-loop-eve-r1-20261001/run_00_evening_tree1_v14944_baseline_depth_appearance",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "S",
+    "bridged": "S",
+    "around": "S"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   }
+  },
+  {
+   "run": "jaw-shadow-eve-b-r1-20260930/run_00_evening_tree1_v14944_jaw_no_shadow",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "strategy-tool-axis-20260923/run_03_source_tree0_v8353_tool_axis_standoff",
+   "spur": "tree0_8353",
+   "judged": true,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "GGS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "depth-loop-eve-r2-20261001/run_00_evening_tree1_v14944_baseline_depth_appearance",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "S",
+    "bridged": "S",
+    "around": "S"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   }
+  },
+  {
+   "run": "jaw-shadow-eve-b-r2-20260930/run_00_evening_tree1_v14944_jaw_no_shadow",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "GGS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "targets-morning-20260923/run_00_morning_tree0_v530",
+   "spur": "tree0_530",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "depth-loop-src-20261001/run_00_source_tree1_v14944_baseline_depth_appearance",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "live-options-smoke-20261226/run_00_source_tree1_v14884_baseline_ground_ros2_delay0_jaw8mm_tofeach4",
+   "spur": "tree1_14884",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "SSS"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SSG",
+    "around": "SSS"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "SSS"
+   }
+  },
+  {
+   "run": "targets-morning-20260923/run_03_morning_tree0_v8353",
+   "spur": "tree0_8353",
+   "judged": true,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "fresh-hold-tree0-20261216/run_00_source_tree0_v8175_planned_pose_jaw_hold_ground",
+   "spur": "tree0_8175",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   }
+  },
+  {
+   "run": "live-options-smoke-20261226/run_01_source_tree1_v14884_baseline_ground_ros2_delay0_jaw8mm_gatekill40",
+   "spur": "tree1_14884",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "targets-source-20260923/run_00_source_tree0_v530",
+   "spur": "tree0_530",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "fresh-hold-tree0-20261216/run_02_source_tree0_v12321_planned_pose_jaw_hold_ground",
+   "spur": "tree0_12321",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "perc-both-tree0-20260926/run_00_source_tree0_v530_similarity_mount",
+   "spur": "tree0_530",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "targets-source-20260923/run_03_source_tree0_v8353",
+   "spur": "tree0_8353",
+   "judged": true,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "agree-eve-r1-20261003/run_00_evening_tree1_v14944_baseline_depth_agreement",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "S",
+    "bridged": "S",
+    "around": "S"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   }
+  },
+  {
+   "run": "ros2-loop-delay-20261105/run_05_source_tree1_v14944_baseline_ros2_delay2",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "fresh-hold-tree0-20261216/run_03_source_tree0_v21386_planned_pose_jaw_hold_ground",
+   "spur": "tree0_21386",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "GSG"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "perc-both-tree0-20260926/run_03_source_tree0_v8353_similarity_mount",
+   "spur": "tree0_8353",
+   "judged": true,
+   "clean": {
+    "confirmed": "W",
+    "bridged": "W",
+    "around": "W"
+   },
+   "holes_1": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "holes_2": {
+    "confirmed": "SWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "all_1": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   }
+  },
+  {
+   "run": "tof-per-sensor-live-20261226/run_00_source_tree1_v14944_baseline_ground_ros2_delay0_jaw8mm_tofeach4",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SGS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "fresh-hold-tree0-20261216/run_04_source_tree0_v28610_planned_pose_jaw_hold_ground",
+   "spur": "tree0_28610",
+   "judged": true,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "GSG"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "perc-both-tree1-20260926/run_00_source_tree1_v14884_similarity_mount",
+   "spur": "tree1_14884",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   }
+  },
+  {
+   "run": "tree1-listed-baseline-20260923/run_00_source_tree1_v14884_baseline",
+   "spur": "tree1_14884",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "SSS"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "SSS"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGS",
+    "around": "SSS"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "SSS"
+   }
+  },
+  {
+   "run": "fresh-hold-tree1-20261216/run_00_source_tree1_v14944_planned_pose_jaw_hold_ground",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "perc-both-tree1-20260926/run_01_source_tree1_v14944_similarity_mount",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SGS",
+    "bridged": "SGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "tree1-listed-baseline-20260923/run_01_source_tree1_v14944_baseline",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SGS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "fresh-straight-20261216/run_01_source_tree1_v14884_baseline_ground",
+   "spur": "tree1_14884",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "SSS"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "GSG",
+    "around": "SSS"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SSG",
+    "around": "SSS"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "SSS"
+   }
+  },
+  {
+   "run": "perc-mount-flip-20260926/run_00_source_tree0_v8353_mount_side",
+   "spur": "tree0_8353",
+   "judged": true,
+   "clean": {
+    "confirmed": "W",
+    "bridged": "W",
+    "around": "W"
+   },
+   "holes_1": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "holes_2": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "holes_3": {
+    "confirmed": "SWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "all_1": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   }
+  },
+  {
+   "run": "tree1-listed-evening-20260926/run_00_evening_tree1_v14884_baseline",
+   "spur": "tree1_14884",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "SSS"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "SSS"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGS",
+    "around": "SSS"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "SSS"
+   }
+  },
+  {
+   "run": "gate-kill-live-20261226/run_00_source_tree1_v14944_baseline_ground_ros2_delay0_jaw8mm_gatekill40",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "perc-similarity-tree0-20260926/run_00_source_tree0_v530_similarity_tracker",
+   "spur": "tree0_530",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "GSG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "tree1-listed-evening-20260926/run_01_evening_tree1_v14944_baseline",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "S",
+    "bridged": "S",
+    "around": "S"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   }
+  },
+  {
+   "run": "ground-stop-530-20261216/run_00_source_tree0_v530_planned_pose_jaw_hold_ground",
+   "spur": "tree0_530",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "GSG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "GGS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "perc-similarity-tree0-20260926/run_03_source_tree0_v8353_similarity_tracker",
+   "spur": "tree0_8353",
+   "judged": true,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "GSG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "tree1-listed-morning-20260926/run_00_morning_tree1_v14884_baseline",
+   "spur": "tree1_14884",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   }
+  },
+  {
+   "run": "hold-gen-ctl-20261004/run_00_source_tree0_v530_planned_pose_jaw_hold_gen",
+   "spur": "tree0_530",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "perc-similarity-tree1-20260926/run_00_source_tree1_v14884_similarity_tracker",
+   "spur": "tree1_14884",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   }
+  },
+  {
+   "run": "tree1-listed-morning-20260926/run_01_morning_tree1_v14944_baseline",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "hold-gen-ctl-20261004/run_01_source_tree1_v14944_planned_pose_jaw_hold_gen",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "perc-similarity-tree1-20260926/run_01_source_tree1_v14944_similarity_tracker",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "GGS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "tree1-listed-repeat-r1-20260926/run_00_source_tree1_v14884_baseline",
+   "spur": "tree1_14884",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   }
+  },
+  {
+   "run": "planned-pose-gpu-r1-20260929/run_00_source_tree0_v530_planned_pose",
+   "spur": "tree0_530",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "tree1-listed-repeat-r1-20260926/run_01_source_tree1_v14944_baseline",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "GSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "hold-sweep-20261006/run_01_source_tree0_v7049_planned_pose_jaw_hold_sweep",
+   "spur": "tree0_7049",
+   "judged": true,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   }
+  },
+  {
+   "run": "planned-pose-gpu-r1-20260929/run_02_source_tree1_v14944_planned_pose",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "tree1-listed-repeat-r2-20260926/run_00_source_tree1_v14884_baseline",
+   "spur": "tree1_14884",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "SSS"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "SSG",
+    "around": "SSS"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SGG",
+    "around": "SSS"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "SSS"
+   }
+  },
+  {
+   "run": "agree-eve-r2-20261003/run_00_evening_tree1_v14944_baseline_depth_agreement",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "S",
+    "bridged": "S",
+    "around": "S"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   }
+  },
+  {
+   "run": "hold-sweep-20261006/run_20_source_tree1_v20698_planned_pose_jaw_hold_sweep",
+   "spur": "tree1_20698",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "ros2-loop-delay-20261105/run_06_source_tree1_v14944_baseline_ros2_delay4",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "W",
+    "bridged": "W",
+    "around": "W"
+   },
+   "holes_1": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "holes_2": {
+    "confirmed": "SWS",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "all_1": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   }
+  },
+  {
+   "run": "hold-sweep-20261006/run_04_source_tree0_v8175_planned_pose_jaw_hold_sweep",
+   "spur": "tree0_8175",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "SSW",
+    "around": "SGW"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SWS",
+    "around": "SWG"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "GSS"
+   }
+  },
+  {
+   "run": "planned-pose-gpu-r2-20260929/run_00_source_tree0_v530_planned_pose",
+   "spur": "tree0_530",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "tree1-listed-repeat-r2-20260926/run_01_source_tree1_v14944_baseline",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "hold-sweep-20261006/run_09_source_tree0_v12321_planned_pose_jaw_hold_sweep",
+   "spur": "tree0_12321",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "planned-pose-gpu-r2-20260929/run_02_source_tree1_v14944_planned_pose",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "tree1-listed-repeat-r3-20260926/run_00_source_tree1_v14884_baseline",
+   "spur": "tree1_14884",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "SSS"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "SGS",
+    "around": "SSS"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SGG",
+    "around": "SSS"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "SSS"
+   }
+  },
+  {
+   "run": "hold-sweep-20261006/run_10_source_tree0_v12381_planned_pose_jaw_hold_sweep",
+   "spur": "tree0_12381",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "planned-pose-gpu-r3-20260929/run_00_source_tree0_v530_planned_pose",
+   "spur": "tree0_530",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "tree1-listed-repeat-r3-20260926/run_01_source_tree1_v14944_baseline",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "hold-sweep-20261006/run_12_source_tree0_v16660_planned_pose_jaw_hold_sweep",
+   "spur": "tree0_16660",
+   "judged": true,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "planned-pose-gpu-r3-20260929/run_02_source_tree1_v14944_planned_pose",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "tree1-seeded-ten-20260926/run_05_source_tree1_v15599_baseline",
+   "spur": "tree1_15599",
+   "judged": true,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "GGS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "hold-sweep-20261006/run_14_source_tree0_v21386_planned_pose_jaw_hold_sweep",
+   "spur": "tree0_21386",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "GSG"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "ros2-loop-delay-20261105/run_00_source_tree1_v14944_baseline_ros2_delay0",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "tree1-seeded30-20260926/run_05_source_tree1_v3493_baseline",
+   "spur": "tree1_3493",
+   "judged": true,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SGS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "hold-sweep-20261006/run_15_source_tree0_v28493_planned_pose_jaw_hold_sweep",
+   "spur": "tree0_28493",
+   "judged": true,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "ros2-loop-delay-20261105/run_01_source_tree1_v14944_baseline_ros2_delay2",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "tree1-seeded30-20260926/run_15_source_tree1_v14944_baseline",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "GSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "hold-sweep-20261006/run_16_source_tree0_v28610_planned_pose_jaw_hold_sweep",
+   "spur": "tree0_28610",
+   "judged": true,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "ros2-loop-delay-20261105/run_02_source_tree1_v14944_baseline_ros2_delay4",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "W",
+    "bridged": "W",
+    "around": "W"
+   },
+   "holes_1": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "holes_2": {
+    "confirmed": "WSS",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "all_1": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   }
+  },
+  {
+   "run": "tree1-seeded30-20260926/run_16_source_tree1_v17723_baseline",
+   "spur": "tree1_17723",
+   "judged": true,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "GSG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "hold-sweep-20261006/run_17_source_tree0_v29554_planned_pose_jaw_hold_sweep",
+   "spur": "tree0_29554",
+   "judged": true,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   }
+  },
+  {
+   "run": "ros2-loop-delay-20261105/run_03_source_tree1_v14944_baseline_ros2_delay6",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "W",
+    "bridged": "W",
+    "around": "W"
+   },
+   "holes_1": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "holes_2": {
+    "confirmed": "WSS",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SWW",
+    "around": "WWW"
+   },
+   "all_1": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   }
+  },
+  {
+   "run": "tree1-seeded30-20260926/run_17_source_tree1_v19504_baseline",
+   "spur": "tree1_19504",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "ros2-loop-delay-20261105/run_04_source_tree1_v14944_baseline_ros2_delay0",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SGS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "tree1-seeded30-20260926/run_23_source_tree1_v30283_baseline",
+   "spur": "tree1_30283",
+   "judged": true,
+   "clean": {
+    "confirmed": "W",
+    "bridged": "W",
+    "around": "W"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "WGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "GGW"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "WGG"
+   }
+  },
+  {
+   "run": "agree-eve-r3-20261003/run_00_evening_tree1_v14944_baseline_depth_agreement",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "S",
+    "bridged": "S",
+    "around": "S"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   }
+  },
+  {
+   "run": "hold-sweep-20261006/run_22_source_tree1_v21648_planned_pose_jaw_hold_sweep",
+   "spur": "tree1_21648",
+   "judged": true,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "GSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "ros2-loop-delay-20261105/run_07_source_tree1_v14944_baseline_ros2_delay6",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "W",
+    "bridged": "W",
+    "around": "W"
+   },
+   "holes_1": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "holes_2": {
+    "confirmed": "WSS",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "all_1": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   }
+  },
+  {
+   "run": "agree-eve-r4-20261003/run_00_evening_tree1_v14944_baseline_depth_agreement",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "S",
+    "bridged": "S",
+    "around": "S"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "SSS"
+   }
+  },
+  {
+   "run": "hold-sweep-20261006/run_23_source_tree1_v26425_planned_pose_jaw_hold_sweep",
+   "spur": "tree1_26425",
+   "judged": true,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "ros2-loop-delay-20261105/run_08_source_tree1_v14944_baseline_ros2_delay0",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "control-rerun-a-20261125/run_00_source_tree0_v21386_planned_pose_jaw_hold_ctl",
+   "spur": "tree0_21386",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "GSS"
+   }
+  },
+  {
+   "run": "hold-sweep-ctl-20261006/run_00_source_tree0_v530_planned_pose_jaw_hold_sweep",
+   "spur": "tree0_530",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "ros2-loop-delay-20261105/run_09_source_tree1_v14944_baseline_ros2_delay2",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SSG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "control-rerun-b-20261125/run_00_source_tree0_v21386_planned_pose_jaw_hold_ctl",
+   "spur": "tree0_21386",
+   "judged": false,
+   "clean": {
+    "confirmed": "H",
+    "bridged": "H",
+    "around": "H"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "HHH"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "GHH"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "HHH"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "HGG"
+   }
+  },
+  {
+   "run": "hold-sweep-ctl-20261006/run_01_source_tree1_v14944_planned_pose_jaw_hold_sweep",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "ros2-loop-delay-20261105/run_10_source_tree1_v14944_baseline_ros2_delay4",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "W",
+    "bridged": "W",
+    "around": "W"
+   },
+   "holes_1": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "holes_2": {
+    "confirmed": "SSW",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "WSW",
+    "around": "WWW"
+   },
+   "all_1": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   }
+  },
+  {
+   "run": "control-rerun-c-20261125/run_00_source_tree0_v21386_planned_pose_jaw_hold_ctl",
+   "spur": "tree0_21386",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "HHH"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "GHH"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "GHH"
+   },
+   "all_1": {
+    "confirmed": "SSS",
+    "bridged": "SSS",
+    "around": "GHG"
+   }
+  },
+  {
+   "run": "jaw-hold-a-20261001/run_00_source_tree0_v530_planned_pose_jaw_hold",
+   "spur": "tree0_530",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "ros2-loop-delay-20261105/run_11_source_tree1_v14944_baseline_ros2_delay6",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "W",
+    "bridged": "W",
+    "around": "W"
+   },
+   "holes_1": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "holes_2": {
+    "confirmed": "SSS",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "all_1": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   }
+  },
+  {
+   "run": "control-rerun-tof-ground-20261125/run_00_source_tree1_v14944_planned_pose_jaw_hold_ctl_tof_ground",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SGS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "jaw-hold-b-20261001/run_00_source_tree0_v530_planned_pose_jaw_hold",
+   "spur": "tree0_530",
+   "judged": false,
+   "clean": {
+    "confirmed": "S",
+    "bridged": "S",
+    "around": "S"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "SSG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "ros2-loop-delay-20261105/run_12_source_tree1_v14944_baseline_ros2_delay0_panel_hold",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "GSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "SGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "delay-episode-20261125/run_00_source_tree1_v14944_baseline_ros2_delay4",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "W",
+    "bridged": "W",
+    "around": "W"
+   },
+   "holes_1": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "holes_2": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "WWW",
+    "around": "WWW"
+   },
+   "all_1": {
+    "confirmed": "WWW",
+    "bridged": "WWW",
+    "around": "WWW"
+   }
+  },
+  {
+   "run": "jaw-hold-b-20261001/run_01_source_tree1_v14944_planned_pose_jaw_hold",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "GGS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  },
+  {
+   "run": "ros2-loop-smoke-20261105/run_00_source_tree1_v14944_baseline_ros2_delay0",
+   "spur": "tree1_14944",
+   "judged": false,
+   "clean": {
+    "confirmed": "G",
+    "bridged": "G",
+    "around": "G"
+   },
+   "holes_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_2": {
+    "confirmed": "GSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "holes_3": {
+    "confirmed": "SSS",
+    "bridged": "GGG",
+    "around": "GGG"
+   },
+   "all_1": {
+    "confirmed": "GGG",
+    "bridged": "GGG",
+    "around": "GGG"
+   }
+  }
+ ]
+}

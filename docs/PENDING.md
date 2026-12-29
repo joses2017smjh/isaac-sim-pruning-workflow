@@ -38,6 +38,9 @@ and results in the [roadmap](ROADMAP.md).
 - **Done, on recordings: [a camera that is not perfect](EVAL_PROTOCOL_SENSOR_ERRORS_2026-12-28.md).** Missing depth is
   what ends runs. **Open:** a tracker that reads the depth from the wood around its pixel; why the appearance check
   refuses right after a gap; the live part, which needs a GPU budget.
+  On December 29 a tracker that [reads the depth beside its pixel](EVAL_PROTOCOL_DEPTH_AROUND_2026-12-29.md) followed 9.4 of 12
+  held-back spurs with 2% of the wood missing, against 4.7. It kept 87.6% of what clean images allow, and the rule asked for
+  90%, so it stays a study.
 - **Done, geometry and replay: [closing on the middle of the jaws](EVAL_PROTOCOL_CLOSING_POINT_2026-12-28.md).** Mixed.
   Off by default, and no live run is proposed.
 - **Done: [a trained branch network](EVAL_PROTOCOL_BRANCH_NETWORK_2026-12-28.md) on the wrist images**, and as a
