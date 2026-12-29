@@ -11,6 +11,9 @@ and results in the [roadmap](ROADMAP.md).
 - **Done: a limit for the jaw's cover, from data.** [Confirmed](EVAL_PROTOCOL_JAW_RULE_2026-12-28.md#result-on-the-held-out-half--december-28-2026) on
   held-back spurs: 0.7% of wrong places accepted, 92.8% of right ones kept. It should be
   switched on together with the new tracker, in the same runs.
+- **Done: the tracker in C++**, with the [same answers as Python](ROS2_SIL.md#december-28-the-point-tracker-in-c)
+  on 237 recordings. **Open:** a live run that uses it. The jaw's mask has to reach the node
+  first, and both trackers have to get the camera's pose in the same form.
 - **Open question:** with the whole patch in view the tracker's own match limit, 0.35,
   accepts 18 to 25% of wrong places. A higher limit refuses more right ones, and every
   refusal ends a run. It needs its own protocol.

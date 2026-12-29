@@ -1,0 +1,25 @@
+# pruning_sil_humble.def plus OpenCV's C++ headers, for the tracker in ros2/pruning_tracker_cpp.
+#
+# Kept apart from the image the live runs use, so that adding a build dependency
+# does not change what a recorded run ran on. The library version is the one
+# python3-opencv in the base image already has, so the Python reference and the
+# C++ port call the same OpenCV.
+#
+#   APPTAINER_CACHEDIR=/nfs/hpc/share/$USER/apptainer-cache \
+#   APPTAINER_TMPDIR=/nfs/hpc/share/$USER/apptainer-tmp \
+#   apptainer build --fakeroot pruning_sil_humble_cv.sif pruning_sil_humble_cv.def
+
+Bootstrap: localimage
+From: pruning_sil_humble.sif
+
+%post
+    set -eux
+    apt-get update
+    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends libopencv-dev
+    rm -rf /var/lib/apt/lists/*
+    python3 -c "import cv2; print('python', cv2.__version__)"
+    pkg-config --modversion opencv4
+
+%labels
+    Purpose Building and testing the C++ tracker against its Python reference
+    NotHIL  This image replays recorded data; it does not drive hardware

@@ -914,6 +914,71 @@ tested with a recorded run played into the live graph, not yet in a simulator ru
 
 The recorder is off by default, so runs under a registered protocol stay as they are.
 
+### December 28: the point tracker in C++
+
+The tracker that follows the spur in the wrist camera's pictures was Python only.
+[`ros2/pruning_tracker_cpp`](../ros2/pruning_tracker_cpp) now has it in C++17: a library, a
+ROS 2 node, and a plain C interface through which the comparison calls it. It has three
+versions of the tracker: the one in use, the one [confirmed on
+recordings](EVAL_PROTOCOL_TRACKING_BENCHMARK_2026-12-28.md#result-on-the-held-out-half--december-28-2026),
+and that one with the [rule for the jaw's
+cover](EVAL_PROTOCOL_JAW_RULE_2026-12-28.md#result-on-the-held-out-half--december-28-2026).
+No live run uses it yet.
+
+**Is it the same tracker?** `tools/tracker_parity.py` gives both the same recorded pictures
+and compares every answer: state, reason, number of points, target, pixel, match and
+confidence ([evidence](evidence/tracker_parity_2026-12-28.json)).
+
+| Compared | Recordings | Answers | Differences |
+|---|---:|---:|---:|
+| The library, three versions | 237 | 42,711 | **0** |
+| The running node, two versions, the pictures sent as ROS messages | 32 | 4,386 | **0** |
+
+The tolerance is 0.01 mm for the target. The largest difference found in the library is
+smaller than a nanometre, because both call the same OpenCV 4.5.4. 14 more recordings have
+no start, because the spur was not visible. The jaw's mask is given to the library only.
+Two older variants are not in C++: the similarity motion model and the CLAHE contrast step.
+28 of the 237 recordings were made with one of them, and both trackers replay those without
+it.
+
+**A small input change can show.** The node first seemed to differ on one recording, by 0.16
+mm in one frame. A ROS message carries the camera's direction as a quaternion, and the
+recorded matrix is off a pure rotation by 3 parts in 10 million. Given the pose as the
+message carries it, Python gives the node's number exactly. So a rounding error in the
+input can move this tracker's answer by a sixth of a millimetre in a single frame. It also
+matters for a live comparison: the Python controller takes the full matrix from the
+simulator's cycle message, and the node takes the quaternion.
+
+**How long it takes.** One frame, one thread, Intel Xeon Silver 4114 at 2.2 GHz, four
+comparisons running side by side. A new picture comes every 100 ms:
+
+| Tracker | | Median | 95% | 99% | Longest |
+|---|---|---:|---:|---:|---:|
+| In use | Python | 3.1 ms | 7.5 ms | 8.1 ms | 70.6 ms |
+| | C++ | 1.5 ms | 5.3 ms | 5.7 ms | 8.4 ms |
+| Confirmed on recordings | Python | 4.7 ms | 9.5 ms | 10.9 ms | 12.4 ms |
+| | C++ | 2.0 ms | 6.1 ms | 7.0 ms | 8.3 ms |
+
+- **Python was fast enough already.** Both stay far below 100 ms, so speed is no reason to
+  switch. The slow frames are the ones that look for new points: 97% of the slowest 5% in
+  eight recordings.
+- In the node, from the last part of a bundle to the estimate, the longest frame took 30 ms.
+- **These are measured times on a shared computer, not a worst case**, and no camera driver
+  or network is in them.
+
+**The node.** It reads the picture, the depth, the calibration and the camera's pose, and
+measures a bundle when all four parts with one stamp are there. It drops an incomplete
+bundle once a later one is complete, and measures none twice. If one part stops coming, it
+keeps ten bundles and says which part is missing. A picture it cannot use gives an estimate
+marked invalid. It asks for reliable delivery and for `/pruning/wrist/camera_pose`, which the
+live simulator bridge sends and the replay player does not. It publishes on `/pruning/perception/target_cpp`, beside the
+Python controller's estimate, and not on the topic the gate reads. It starts on one spur,
+given as a pixel, and does not start again on its own.
+
+**In CI:** the unit tests, the same comparison on two made-up scenes, and a sweep that
+changes each of the 30 settings in the C++ tracker alone. All 30 changes are noticed.
+The live runs' image has no OpenCV headers, so their build leaves this package out.
+
 ## Running it
 
 Everything runs in an Apptainer image built from the official ROS 2 Humble
@@ -1010,6 +1075,8 @@ viewer should never mistake it for something the robot executed.
 | `/pruning/tof/{left,right}/range_image` | `sensor_msgs/Image` (`32FC1` 8×8, metres, NaN = no usable zone) | `mock_pruner__tof{0,1}` | reliable |
 | `/pruning/contact/wrench` | `geometry_msgs/WrenchStamped` (largest arm contact force) | `world` | reliable |
 | `/pruning/perception/target` | `pruning_sil_msgs/TargetEstimate` | `world` | reliable |
+| `/pruning/wrist/camera_pose` | `geometry_msgs/PoseStamped`, the camera's optical frame in the world; sent in live runs only | `world` | reliable |
+| `/pruning/perception/target_cpp` | `pruning_sil_msgs/TargetEstimate`, from the C++ tracker; nothing reads it yet | `world` | reliable |
 | `/pruning/proposed/proposal` | `pruning_sil_msgs/ControllerProposal` | `world` | reliable |
 | `/pruning/jaw/presence` | `pruning_sil_msgs/JawPresence` (nine beam flags); read only when `jaw_presence_min_beams` is above 0 | `mock_pruner__tool0` | reliable |
 | `/pruning/jaw/ranges` | `pruning_sil_msgs/JawRanges` (gap and per-beam near and far ranges, metres, -1 = no return); read only when `jaw_reading_enabled` is true. In a live run `pruning_sil.jaw_range_relay` publishes it | `mock_pruner__tool0` | reliable |
@@ -1097,6 +1164,8 @@ Those are different numbers and neither is a latency claim.
 
 ## C++ component
 
+The point tracker is a package of its own, described [above](#december-28-the-point-tracker-in-c).
+
 `ros2/pruning_sil_cpp` holds two C++17 parts, built with `ament_cmake` and
 tested with gtest: the safety gate above (`safety_gates`, `safety_gate_node`)
 and the time-of-flight deprojection
@@ -1116,7 +1185,7 @@ the origin"; silently substituting a number erases that difference.
 ## Continuous integration
 
 [`.github/workflows/ros2.yml`](../.github/workflows/ros2.yml) runs `colcon build`
-and `colcon test` on both packages in a `ros:humble-ros-base` container.
+and `colcon test` on all packages in a `ros:humble-ros-base` container.
 `ros-base` rather than `ros:humble`, because rosbag2 is not in the core image.
 
 Tests run against the procedural fixture in `ros2/pruning_sil/test/fixture.py`,

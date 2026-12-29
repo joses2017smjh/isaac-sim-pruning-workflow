@@ -18,7 +18,8 @@ apptainer exec --cleanenv --no-home --bind /nfs/hpc/share/$USER --env PYTHONNOUS
   set -eo pipefail
   source /opt/ros/humble/setup.bash
   cd $BUILD
-  colcon build --base-paths $BATCH/code/ros2 --build-base $BUILD/build --install-base $BATCH/ros2_ws/install \
+  # The C++ tracker needs OpenCV's headers, which this image does not have, and no live run uses it yet.
+  colcon build --packages-skip pruning_tracker_cpp --base-paths $BATCH/code/ros2 --build-base $BUILD/build --install-base $BATCH/ros2_ws/install \
     --event-handlers console_direct- --cmake-args -DCMAKE_BUILD_TYPE=RelWithDebInfo -DBUILD_TESTING=OFF
 "
 test -x "$BATCH/ros2_ws/install/pruning_sil_cpp/lib/pruning_sil_cpp/safety_gate_node"

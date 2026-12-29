@@ -1,0 +1,1090 @@
+{
+ "schema_version": 1,
+ "kind": "tracker_parity",
+ "tolerances": {
+  "target_m": 1e-05,
+  "pixel": 0.001,
+  "score": 1e-05
+ },
+ "opencv": "4.5.4",
+ "numpy": "1.21.5",
+ "cpu": [
+  "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz"
+ ],
+ "skipped": [
+  "hold-sweep-20261006/run_19_source_tree1_v3673_planned_pose_jaw_hold_sweep",
+  "tree1-listed-evening-20260926/run_04_evening_tree1_v19264_baseline",
+  "tree1-listed-repeat-r1-20260926/run_04_source_tree1_v19264_baseline",
+  "tree1-listed-repeat-r3-20260926/run_04_source_tree1_v19264_baseline",
+  "hold-gen-a-r1-20261004/run_00_source_tree0_v3721_planned_pose_jaw_hold_gen",
+  "hold-gen-a-r3-20261004/run_00_source_tree0_v3721_planned_pose_jaw_hold_gen",
+  "hold-sweep-20261006/run_00_source_tree0_v4438_planned_pose_jaw_hold_sweep",
+  "perc-similarity-tree1-20260926/run_04_source_tree1_v19264_similarity_tracker",
+  "tree1-listed-baseline-20260923/run_04_source_tree1_v19264_baseline",
+  "tree1-listed-morning-20260926/run_04_morning_tree1_v19264_baseline",
+  "tree1-listed-repeat-r2-20260926/run_04_source_tree1_v19264_baseline",
+  "hold-gen-a-r2-20261004/run_00_source_tree0_v3721_planned_pose_jaw_hold_gen",
+  "hold-sweep-20261006/run_18_source_tree1_v3433_planned_pose_jaw_hold_sweep",
+  "tree1-seeded30-20260926/run_12_source_tree1_v10737_baseline"
+ ],
+ "summary": {
+  "baseline": {
+   "runs": 237,
+   "frames": 14237,
+   "runs_that_differ": 0,
+   "states": {
+    "tracking": 14036,
+    "tracking_lost": 142,
+    "jaw_mask_occluded": 9,
+    "invalid_depth": 50
+   },
+   "largest_target_m": 2.5438405243138006e-16,
+   "largest_pixel": 0.0,
+   "largest_match": 3.1447802850692597e-07,
+   "python_ms": {
+    "p50": 3.133822465315461,
+    "p95": 7.509323535487056,
+    "p99": 8.090525320731103,
+    "max": 70.58798894286156
+   },
+   "cpp_ms": {
+    "p50": 1.5437545,
+    "p95": 5.25857075,
+    "p99": 5.694597940000001,
+    "max": 8.369578
+   }
+  },
+  "combined": {
+   "runs": 237,
+   "frames": 14237,
+   "runs_that_differ": 0,
+   "states": {
+    "tracking": 14071,
+    "tracking_lost": 126,
+    "jaw_mask_occluded": 8,
+    "invalid_depth": 32
+   },
+   "largest_target_m": 2.5438405243138006e-16,
+   "largest_pixel": 0.0,
+   "largest_match": 3.227014898632419e-07,
+   "python_ms": {
+    "p50": 4.718872485682368,
+    "p95": 9.507245267741382,
+    "p99": 10.915605672635138,
+    "max": 13.425977900624275
+   },
+   "cpp_ms": {
+    "p50": 2.0392905,
+    "p95": 6.148923299999999,
+    "p99": 7.010794430000001,
+    "max": 10.327635
+   }
+  },
+  "prior_dense_depth": {
+   "runs": 237,
+   "frames": 14237,
+   "runs_that_differ": 0,
+   "states": {
+    "tracking": 14103,
+    "tracking_lost": 101,
+    "invalid_depth": 33
+   },
+   "largest_target_m": 2.5438405243138006e-16,
+   "largest_pixel": 0.0,
+   "largest_match": 3.227014898632419e-07,
+   "python_ms": {
+    "p50": 4.722239216789603,
+    "p95": 9.535422339104116,
+    "p99": 10.91265803668648,
+    "max": 12.356390245258808
+   },
+   "cpp_ms": {
+    "p50": 2.042305,
+    "p95": 6.141564049999999,
+    "p99": 7.00788838,
+    "max": 8.254168
+   }
+  }
+ },
+ "budget_ms": 100.0,
+ "differ": [],
+ "node": {
+  "runs": 32,
+  "comparisons": 64,
+  "frames": 4386,
+  "that_differ": 0,
+  "rows": [
+   {
+    "run": "arm-repeats-planned-20261228/run_00_source_tree0_v12261_planned_pose_jaw_hold_ground_light_frames_v1",
+    "tracker": "baseline",
+    "frames": 75,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 75
+    },
+    "node_says": "measured 75 frames; from complete bundle to estimate: median 1.43 ms, 95% 9.71 ms, most 20.87 ms"
+   },
+   {
+    "run": "arm-repeats-planned-20261228/run_00_source_tree0_v12261_planned_pose_jaw_hold_ground_light_frames_v1",
+    "tracker": "prior_dense_depth",
+    "frames": 75,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 75
+    },
+    "node_says": "measured 75 frames; from complete bundle to estimate: median 1.95 ms, 95% 10.55 ms, most 19.10 ms"
+   },
+   {
+    "run": "arm-repeats-planned-20261228/run_01_source_tree0_v21386_planned_pose_jaw_hold_ground_light_frames_v1",
+    "tracker": "baseline",
+    "frames": 76,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 76
+    },
+    "node_says": "measured 76 frames; from complete bundle to estimate: median 1.59 ms, 95% 9.41 ms, most 18.44 ms"
+   },
+   {
+    "run": "arm-repeats-planned-20261228/run_01_source_tree0_v21386_planned_pose_jaw_hold_ground_light_frames_v1",
+    "tracker": "prior_dense_depth",
+    "frames": 76,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 76
+    },
+    "node_says": "measured 76 frames; from complete bundle to estimate: median 2.26 ms, 95% 10.68 ms, most 23.02 ms"
+   },
+   {
+    "run": "arm-repeats-straight-20261228/run_00_source_tree0_v8235_baseline_ground_light_frames_v1",
+    "tracker": "baseline",
+    "frames": 75,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 75
+    },
+    "node_says": "measured 75 frames; from complete bundle to estimate: median 1.90 ms, 95% 9.81 ms, most 25.39 ms"
+   },
+   {
+    "run": "arm-repeats-straight-20261228/run_00_source_tree0_v8235_baseline_ground_light_frames_v1",
+    "tracker": "prior_dense_depth",
+    "frames": 75,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 75
+    },
+    "node_says": "measured 75 frames; from complete bundle to estimate: median 3.26 ms, 95% 12.12 ms, most 28.33 ms"
+   },
+   {
+    "run": "depth-loop-ctl-19444-20261001/run_00_source_tree1_v19444_planned_pose_depth_appearance",
+    "tracker": "baseline",
+    "frames": 72,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 71,
+     "tracking_lost": 1
+    },
+    "node_says": "measured 72 frames; from complete bundle to estimate: median 1.57 ms, 95% 9.53 ms, most 11.95 ms"
+   },
+   {
+    "run": "depth-loop-ctl-19444-20261001/run_00_source_tree1_v19444_planned_pose_depth_appearance",
+    "tracker": "prior_dense_depth",
+    "frames": 72,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 70,
+     "tracking_lost": 2
+    },
+    "node_says": "measured 72 frames; from complete bundle to estimate: median 3.07 ms, 95% 11.01 ms, most 24.47 ms"
+   },
+   {
+    "run": "depth-loop-eve-r1-20261001/run_01_evening_tree1_v15004_baseline_depth_appearance",
+    "tracker": "baseline",
+    "frames": 74,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 68,
+     "tracking_lost": 6
+    },
+    "node_says": "measured 74 frames; from complete bundle to estimate: median 1.54 ms, 95% 8.08 ms, most 21.46 ms"
+   },
+   {
+    "run": "depth-loop-eve-r1-20261001/run_01_evening_tree1_v15004_baseline_depth_appearance",
+    "tracker": "prior_dense_depth",
+    "frames": 74,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 69,
+     "tracking_lost": 5
+    },
+    "node_says": "measured 74 frames; from complete bundle to estimate: median 2.20 ms, 95% 10.33 ms, most 19.43 ms"
+   },
+   {
+    "run": "fresh-hold-tree0-20261216/run_00_source_tree0_v8175_planned_pose_jaw_hold_ground",
+    "tracker": "baseline",
+    "frames": 74,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 74
+    },
+    "node_says": "measured 74 frames; from complete bundle to estimate: median 2.47 ms, 95% 10.74 ms, most 21.08 ms"
+   },
+   {
+    "run": "fresh-hold-tree0-20261216/run_00_source_tree0_v8175_planned_pose_jaw_hold_ground",
+    "tracker": "prior_dense_depth",
+    "frames": 74,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 74
+    },
+    "node_says": "measured 74 frames; from complete bundle to estimate: median 8.71 ms, 95% 11.74 ms, most 25.73 ms"
+   },
+   {
+    "run": "fresh-hold-tree0-20261216/run_02_source_tree0_v12321_planned_pose_jaw_hold_ground",
+    "tracker": "baseline",
+    "frames": 74,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 74
+    },
+    "node_says": "measured 74 frames; from complete bundle to estimate: median 1.48 ms, 95% 9.56 ms, most 24.75 ms"
+   },
+   {
+    "run": "fresh-hold-tree0-20261216/run_02_source_tree0_v12321_planned_pose_jaw_hold_ground",
+    "tracker": "prior_dense_depth",
+    "frames": 74,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 74
+    },
+    "node_says": "measured 74 frames; from complete bundle to estimate: median 1.92 ms, 95% 10.26 ms, most 19.65 ms"
+   },
+   {
+    "run": "fresh-hold-tree0-20261216/run_04_source_tree0_v28610_planned_pose_jaw_hold_ground",
+    "tracker": "baseline",
+    "frames": 75,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 75
+    },
+    "node_says": "measured 75 frames; from complete bundle to estimate: median 1.52 ms, 95% 9.05 ms, most 13.98 ms"
+   },
+   {
+    "run": "fresh-hold-tree0-20261216/run_04_source_tree0_v28610_planned_pose_jaw_hold_ground",
+    "tracker": "prior_dense_depth",
+    "frames": 75,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 75
+    },
+    "node_says": "measured 75 frames; from complete bundle to estimate: median 1.81 ms, 95% 8.85 ms, most 18.90 ms"
+   },
+   {
+    "run": "fresh-hold-tree1-20261216/run_02_source_tree1_v36786_planned_pose_jaw_hold_ground",
+    "tracker": "baseline",
+    "frames": 74,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 74
+    },
+    "node_says": "measured 74 frames; from complete bundle to estimate: median 1.84 ms, 95% 9.63 ms, most 20.53 ms"
+   },
+   {
+    "run": "fresh-hold-tree1-20261216/run_02_source_tree1_v36786_planned_pose_jaw_hold_ground",
+    "tracker": "prior_dense_depth",
+    "frames": 74,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 74
+    },
+    "node_says": "measured 74 frames; from complete bundle to estimate: median 2.52 ms, 95% 10.34 ms, most 18.91 ms"
+   },
+   {
+    "run": "gate-kill-live-20261226/run_00_source_tree1_v14944_baseline_ground_ros2_delay0_jaw8mm_gatekill40",
+    "tracker": "baseline",
+    "frames": 201,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 201
+    },
+    "node_says": "measured 201 frames; from complete bundle to estimate: median 1.42 ms, 95% 1.53 ms, most 30.20 ms"
+   },
+   {
+    "run": "gate-kill-live-20261226/run_00_source_tree1_v14944_baseline_ground_ros2_delay0_jaw8mm_gatekill40",
+    "tracker": "prior_dense_depth",
+    "frames": 201,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 201
+    },
+    "node_says": "measured 201 frames; from complete bundle to estimate: median 1.83 ms, 95% 1.92 ms, most 12.74 ms"
+   },
+   {
+    "run": "hold-gen-a-r1-20261004/run_01_source_tree1_v36196_planned_pose_jaw_hold_gen",
+    "tracker": "baseline",
+    "frames": 71,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 62,
+     "tracking_lost": 9
+    },
+    "node_says": "measured 71 frames; from complete bundle to estimate: median 1.14 ms, 95% 1.64 ms, most 12.11 ms"
+   },
+   {
+    "run": "hold-gen-a-r1-20261004/run_01_source_tree1_v36196_planned_pose_jaw_hold_gen",
+    "tracker": "prior_dense_depth",
+    "frames": 71,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 71
+    },
+    "node_says": "measured 71 frames; from complete bundle to estimate: median 1.13 ms, 95% 7.17 ms, most 11.41 ms"
+   },
+   {
+    "run": "hold-sweep-20261006/run_01_source_tree0_v7049_planned_pose_jaw_hold_sweep",
+    "tracker": "baseline",
+    "frames": 69,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 69
+    },
+    "node_says": "measured 69 frames; from complete bundle to estimate: median 1.58 ms, 95% 9.35 ms, most 12.03 ms"
+   },
+   {
+    "run": "hold-sweep-20261006/run_01_source_tree0_v7049_planned_pose_jaw_hold_sweep",
+    "tracker": "prior_dense_depth",
+    "frames": 69,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 69
+    },
+    "node_says": "measured 69 frames; from complete bundle to estimate: median 2.04 ms, 95% 10.66 ms, most 20.63 ms"
+   },
+   {
+    "run": "hold-sweep-20261006/run_05_source_tree0_v8532_planned_pose_jaw_hold_sweep",
+    "tracker": "baseline",
+    "frames": 2,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 1,
+     "tracking_lost": 1
+    },
+    "node_says": "measured 2 frames; from complete bundle to estimate: median 2.23 ms, 95% 2.23 ms, most 27.28 ms"
+   },
+   {
+    "run": "hold-sweep-20261006/run_05_source_tree0_v8532_planned_pose_jaw_hold_sweep",
+    "tracker": "prior_dense_depth",
+    "frames": 2,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 2
+    },
+    "node_says": "measured 2 frames; from complete bundle to estimate: median 9.29 ms, 95% 9.29 ms, most 19.08 ms"
+   },
+   {
+    "run": "hold-sweep-20261006/run_06_source_tree0_v11607_planned_pose_jaw_hold_sweep",
+    "tracker": "baseline",
+    "frames": 61,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 60,
+     "tracking_lost": 1
+    },
+    "node_says": "measured 61 frames; from complete bundle to estimate: median 1.93 ms, 95% 10.20 ms, most 27.90 ms"
+   },
+   {
+    "run": "hold-sweep-20261006/run_06_source_tree0_v11607_planned_pose_jaw_hold_sweep",
+    "tracker": "prior_dense_depth",
+    "frames": 61,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 61
+    },
+    "node_says": "measured 61 frames; from complete bundle to estimate: median 9.64 ms, 95% 10.92 ms, most 14.37 ms"
+   },
+   {
+    "run": "hold-sweep-20261006/run_11_source_tree0_v13213_planned_pose_jaw_hold_sweep",
+    "tracker": "baseline",
+    "frames": 7,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 6,
+     "invalid_depth": 1
+    },
+    "node_says": "measured 7 frames; from complete bundle to estimate: median 2.30 ms, 95% 8.22 ms, most 12.36 ms"
+   },
+   {
+    "run": "hold-sweep-20261006/run_11_source_tree0_v13213_planned_pose_jaw_hold_sweep",
+    "tracker": "prior_dense_depth",
+    "frames": 7,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 5,
+     "tracking_lost": 2
+    },
+    "node_says": "measured 7 frames; from complete bundle to estimate: median 8.56 ms, 95% 8.85 ms, most 21.32 ms"
+   },
+   {
+    "run": "hold-sweep-20261006/run_13_source_tree0_v21268_planned_pose_jaw_hold_sweep",
+    "tracker": "baseline",
+    "frames": 73,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 73
+    },
+    "node_says": "measured 73 frames; from complete bundle to estimate: median 1.73 ms, 95% 20.56 ms, most 26.52 ms"
+   },
+   {
+    "run": "hold-sweep-20261006/run_13_source_tree0_v21268_planned_pose_jaw_hold_sweep",
+    "tracker": "prior_dense_depth",
+    "frames": 73,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 68,
+     "tracking_lost": 5
+    },
+    "node_says": "measured 73 frames; from complete bundle to estimate: median 2.31 ms, 95% 12.89 ms, most 21.29 ms"
+   },
+   {
+    "run": "hold-sweep-20261006/run_15_source_tree0_v28493_planned_pose_jaw_hold_sweep",
+    "tracker": "baseline",
+    "frames": 13,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 12,
+     "invalid_depth": 1
+    },
+    "node_says": "measured 13 frames; from complete bundle to estimate: median 1.50 ms, 95% 2.18 ms, most 13.48 ms"
+   },
+   {
+    "run": "hold-sweep-20261006/run_15_source_tree0_v28493_planned_pose_jaw_hold_sweep",
+    "tracker": "prior_dense_depth",
+    "frames": 13,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 13
+    },
+    "node_says": "measured 13 frames; from complete bundle to estimate: median 1.27 ms, 95% 7.92 ms, most 25.79 ms"
+   },
+   {
+    "run": "hold-sweep-20261006/run_17_source_tree0_v29554_planned_pose_jaw_hold_sweep",
+    "tracker": "baseline",
+    "frames": 70,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 70
+    },
+    "node_says": "measured 70 frames; from complete bundle to estimate: median 1.72 ms, 95% 7.99 ms, most 11.69 ms"
+   },
+   {
+    "run": "hold-sweep-20261006/run_17_source_tree0_v29554_planned_pose_jaw_hold_sweep",
+    "tracker": "prior_dense_depth",
+    "frames": 70,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 70
+    },
+    "node_says": "measured 70 frames; from complete bundle to estimate: median 2.23 ms, 95% 11.63 ms, most 16.35 ms"
+   },
+   {
+    "run": "hold-sweep-20261006/run_20_source_tree1_v20698_planned_pose_jaw_hold_sweep",
+    "tracker": "baseline",
+    "frames": 19,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 18,
+     "invalid_depth": 1
+    },
+    "node_says": "measured 19 frames; from complete bundle to estimate: median 1.57 ms, 95% 11.66 ms, most 17.65 ms"
+   },
+   {
+    "run": "hold-sweep-20261006/run_20_source_tree1_v20698_planned_pose_jaw_hold_sweep",
+    "tracker": "prior_dense_depth",
+    "frames": 19,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 19
+    },
+    "node_says": "measured 19 frames; from complete bundle to estimate: median 2.33 ms, 95% 8.88 ms, most 17.44 ms"
+   },
+   {
+    "run": "hold-sweep-20261006/run_21_source_tree1_v20995_planned_pose_jaw_hold_sweep",
+    "tracker": "baseline",
+    "frames": 71,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 71
+    },
+    "node_says": "measured 71 frames; from complete bundle to estimate: median 1.19 ms, 95% 7.49 ms, most 13.19 ms"
+   },
+   {
+    "run": "hold-sweep-20261006/run_21_source_tree1_v20995_planned_pose_jaw_hold_sweep",
+    "tracker": "prior_dense_depth",
+    "frames": 71,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 71
+    },
+    "node_says": "measured 71 frames; from complete bundle to estimate: median 1.38 ms, 95% 8.21 ms, most 12.34 ms"
+   },
+   {
+    "run": "lighting-20260919/run_00_source_raw",
+    "tracker": "baseline",
+    "frames": 74,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 74
+    },
+    "node_says": "measured 74 frames; from complete bundle to estimate: median 1.98 ms, 95% 13.97 ms, most 21.56 ms"
+   },
+   {
+    "run": "lighting-20260919/run_00_source_raw",
+    "tracker": "prior_dense_depth",
+    "frames": 74,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 74
+    },
+    "node_says": "measured 74 frames; from complete bundle to estimate: median 6.82 ms, 95% 17.26 ms, most 25.26 ms"
+   },
+   {
+    "run": "lighting-20260919/run_01_source_clahe",
+    "tracker": "baseline",
+    "frames": 74,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 74
+    },
+    "node_says": "measured 74 frames; from complete bundle to estimate: median 1.97 ms, 95% 9.98 ms, most 12.67 ms"
+   },
+   {
+    "run": "lighting-20260919/run_01_source_clahe",
+    "tracker": "prior_dense_depth",
+    "frames": 74,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 74
+    },
+    "node_says": "measured 74 frames; from complete bundle to estimate: median 3.19 ms, 95% 12.07 ms, most 13.48 ms"
+   },
+   {
+    "run": "lighting-20260919/run_02_morning_raw",
+    "tracker": "baseline",
+    "frames": 74,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 74
+    },
+    "node_says": "measured 74 frames; from complete bundle to estimate: median 1.48 ms, 95% 7.91 ms, most 13.10 ms"
+   },
+   {
+    "run": "lighting-20260919/run_02_morning_raw",
+    "tracker": "prior_dense_depth",
+    "frames": 74,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 66,
+     "tracking_lost": 8
+    },
+    "node_says": "measured 74 frames; from complete bundle to estimate: median 3.25 ms, 95% 12.11 ms, most 19.74 ms"
+   },
+   {
+    "run": "lighting-20260919/run_03_morning_clahe",
+    "tracker": "baseline",
+    "frames": 74,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 66,
+     "tracking_lost": 8
+    },
+    "node_says": "measured 74 frames; from complete bundle to estimate: median 1.41 ms, 95% 1.99 ms, most 22.91 ms"
+   },
+   {
+    "run": "lighting-20260919/run_03_morning_clahe",
+    "tracker": "prior_dense_depth",
+    "frames": 74,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 66,
+     "tracking_lost": 8
+    },
+    "node_says": "measured 74 frames; from complete bundle to estimate: median 2.15 ms, 95% 11.70 ms, most 16.02 ms"
+   },
+   {
+    "run": "lighting-20260919/run_04_evening_raw",
+    "tracker": "baseline",
+    "frames": 74,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 74
+    },
+    "node_says": "measured 74 frames; from complete bundle to estimate: median 1.88 ms, 95% 8.38 ms, most 13.36 ms"
+   },
+   {
+    "run": "lighting-20260919/run_04_evening_raw",
+    "tracker": "prior_dense_depth",
+    "frames": 74,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 74
+    },
+    "node_says": "measured 74 frames; from complete bundle to estimate: median 2.24 ms, 95% 9.14 ms, most 12.34 ms"
+   },
+   {
+    "run": "lighting-20260919/run_05_evening_clahe",
+    "tracker": "baseline",
+    "frames": 73,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 73
+    },
+    "node_says": "measured 73 frames; from complete bundle to estimate: median 1.85 ms, 95% 10.70 ms, most 15.37 ms"
+   },
+   {
+    "run": "lighting-20260919/run_05_evening_clahe",
+    "tracker": "prior_dense_depth",
+    "frames": 73,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 73
+    },
+    "node_says": "measured 73 frames; from complete bundle to estimate: median 3.42 ms, 95% 12.32 ms, most 17.09 ms"
+   },
+   {
+    "run": "live-options-smoke-20261226/run_01_source_tree1_v14884_baseline_ground_ros2_delay0_jaw8mm_gatekill40",
+    "tracker": "baseline",
+    "frames": 201,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 201
+    },
+    "node_says": "measured 201 frames; from complete bundle to estimate: median 1.43 ms, 95% 1.54 ms, most 13.36 ms"
+   },
+   {
+    "run": "live-options-smoke-20261226/run_01_source_tree1_v14884_baseline_ground_ros2_delay0_jaw8mm_gatekill40",
+    "tracker": "prior_dense_depth",
+    "frames": 201,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 201
+    },
+    "node_says": "measured 201 frames; from complete bundle to estimate: median 1.97 ms, 95% 2.23 ms, most 23.18 ms"
+   },
+   {
+    "run": "perc-both-tree0-20260926/run_02_source_tree0_v7524_similarity_mount",
+    "tracker": "baseline",
+    "frames": 11,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 11
+    },
+    "node_says": "measured 11 frames; from complete bundle to estimate: median 1.80 ms, 95% 8.37 ms, most 12.16 ms"
+   },
+   {
+    "run": "perc-both-tree0-20260926/run_02_source_tree0_v7524_similarity_mount",
+    "tracker": "prior_dense_depth",
+    "frames": 11,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 11
+    },
+    "node_says": "measured 11 frames; from complete bundle to estimate: median 2.43 ms, 95% 10.34 ms, most 16.21 ms"
+   },
+   {
+    "run": "perc-mount-flip-20260926/run_00_source_tree0_v8353_mount_side",
+    "tracker": "baseline",
+    "frames": 75,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 75
+    },
+    "node_says": "measured 75 frames; from complete bundle to estimate: median 1.40 ms, 95% 9.34 ms, most 12.49 ms"
+   },
+   {
+    "run": "perc-mount-flip-20260926/run_00_source_tree0_v8353_mount_side",
+    "tracker": "prior_dense_depth",
+    "frames": 75,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 64,
+     "tracking_lost": 11
+    },
+    "node_says": "measured 75 frames; from complete bundle to estimate: median 1.48 ms, 95% 9.06 ms, most 11.58 ms"
+   },
+   {
+    "run": "strategy-fine-step-20260923/run_00_source_tree0_v530_fine_step",
+    "tracker": "baseline",
+    "frames": 132,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 132
+    },
+    "node_says": "measured 132 frames; from complete bundle to estimate: median 1.66 ms, 95% 1.71 ms, most 12.18 ms"
+   },
+   {
+    "run": "strategy-fine-step-20260923/run_00_source_tree0_v530_fine_step",
+    "tracker": "prior_dense_depth",
+    "frames": 132,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 132
+    },
+    "node_says": "measured 132 frames; from complete bundle to estimate: median 2.70 ms, 95% 2.88 ms, most 21.00 ms"
+   },
+   {
+    "run": "tree1-seeded30-20260926/run_16_source_tree1_v17723_baseline",
+    "tracker": "baseline",
+    "frames": 3,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 3
+    },
+    "node_says": "measured 3 frames; from complete bundle to estimate: median 1.52 ms, 95% 1.52 ms, most 11.91 ms"
+   },
+   {
+    "run": "tree1-seeded30-20260926/run_16_source_tree1_v17723_baseline",
+    "tracker": "prior_dense_depth",
+    "frames": 3,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking": 3
+    },
+    "node_says": "measured 3 frames; from complete bundle to estimate: median 8.42 ms, 95% 8.42 ms, most 12.32 ms"
+   },
+   {
+    "run": "tree1-seeded30-20260926/run_24_source_tree1_v31828_baseline",
+    "tracker": "baseline",
+    "frames": 2,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking_lost": 2
+    },
+    "node_says": "measured 2 frames; from complete bundle to estimate: median 0.05 ms, 95% 0.05 ms, most 2.72 ms"
+   },
+   {
+    "run": "tree1-seeded30-20260926/run_24_source_tree1_v31828_baseline",
+    "tracker": "prior_dense_depth",
+    "frames": 2,
+    "differs_at": null,
+    "difference": null,
+    "states": {
+     "tracking_lost": 2
+    },
+    "node_says": "measured 2 frames; from complete bundle to estimate: median 0.04 ms, 95% 0.04 ms, most 2.68 ms"
+   }
+  ]
+ },
+ "source_sha256": {
+  "source/isaaclab_pruning/isaaclab_pruning/perception/visual_servo.py": "6e5dd0264b63411520728bd3109cd65903cee368254fc2874a8877b066d6e7d7",
+  "source/isaaclab_pruning/isaaclab_pruning/perception/tracker_repairs.py": "958f03170ad3620ac9eb93d5ba220c76ccca154752577525cfebd053629eee16",
+  "tools/tracker_parity.py": "1b60a5000e5499eae6c2e2d15039550dd1a84b3c65bc8db6bb866931cddf2e18",
+  "ros2/pruning_tracker_cpp/CMakeLists.txt": "58c90cc270b3ee0ae51b486306a153b39d21b50d7f899051d4a51747d6e59058",
+  "ros2/pruning_tracker_cpp/include/pruning_tracker_cpp/config_by_name.hpp": "66c9506070f6a4d52ed56cc542495a4477a7635c0e17291b1b8efa9b3960d1c8",
+  "ros2/pruning_tracker_cpp/include/pruning_tracker_cpp/point_tracker.hpp": "47e3be5ce1ee559340d59fb00f628721f2f3f33cf871044c79204a1d4bb70e80",
+  "ros2/pruning_tracker_cpp/src/c_interface.cpp": "dd4d0d0782d9f12b751e7fdb04004fc4b58edf62b2b66f5acd725886b18aa001",
+  "ros2/pruning_tracker_cpp/src/config_by_name.cpp": "5e2b9174d3b9e6bbae4892a3816058bc9b2abb41d93ea36e2427285c2246feaf",
+  "ros2/pruning_tracker_cpp/src/point_tracker.cpp": "35adb41ee4c5a3b938c607ed6aa6d983c3c19305a020fe7a18fce3d23e27a4cf",
+  "ros2/pruning_tracker_cpp/src/point_tracker_node.cpp": "80878ad561886ce572ad70a599cdb5a6d495d9ee4448259feedea53b8cd00647"
+ },
+ "runs": [
+  "agree-ctl-12142-20261003/run_00_source_tree0_v12142_tool_axis_standoff_depth_agreement",
+  "agree-ctl-19444-20261003/run_00_source_tree1_v19444_planned_pose_depth_agreement",
+  "agree-eve-r1-20261003/run_00_evening_tree1_v14944_baseline_depth_agreement",
+  "agree-eve-r2-20261003/run_00_evening_tree1_v14944_baseline_depth_agreement",
+  "agree-eve-r3-20261003/run_00_evening_tree1_v14944_baseline_depth_agreement",
+  "agree-eve-r4-20261003/run_00_evening_tree1_v14944_baseline_depth_agreement",
+  "arm-repeats-planned-20261228/run_00_source_tree0_v12261_planned_pose_jaw_hold_ground_light_frames_v1",
+  "arm-repeats-planned-20261228/run_01_source_tree0_v21386_planned_pose_jaw_hold_ground_light_frames_v1",
+  "arm-repeats-straight-20261228/run_00_source_tree0_v8235_baseline_ground_light_frames_v1",
+  "arm-repeats-straight-20261228/run_01_source_tree1_v14884_baseline_ground_light_frames_v1",
+  "control-rerun-a-20261125/run_00_source_tree0_v21386_planned_pose_jaw_hold_ctl",
+  "control-rerun-b-20261125/run_00_source_tree0_v21386_planned_pose_jaw_hold_ctl",
+  "control-rerun-c-20261125/run_00_source_tree0_v21386_planned_pose_jaw_hold_ctl",
+  "control-rerun-tof-ground-20261125/run_00_source_tree1_v14944_planned_pose_jaw_hold_ctl_tof_ground",
+  "delay-episode-20261125/run_00_source_tree1_v14944_baseline_ros2_delay4",
+  "delay-episode-20261125/run_01_source_tree1_v14944_baseline_ros2_delay6",
+  "delay-episode-20261125/run_02_source_tree1_v14944_baseline_ros2_delay4",
+  "delay-episode-20261125/run_03_source_tree1_v14944_baseline_ros2_delay6",
+  "delay-episode-20261125/run_04_source_tree1_v14944_baseline_ros2_delay4",
+  "delay-episode-20261125/run_05_source_tree1_v14944_baseline_ros2_delay6",
+  "depth-loop-ctl-12142-20261001/run_00_source_tree0_v12142_tool_axis_standoff_depth_appearance",
+  "depth-loop-ctl-19444-20261001/run_00_source_tree1_v19444_planned_pose_depth_appearance",
+  "depth-loop-eve-r1-20261001/run_00_evening_tree1_v14944_baseline_depth_appearance",
+  "depth-loop-eve-r1-20261001/run_01_evening_tree1_v15004_baseline_depth_appearance",
+  "depth-loop-eve-r2-20261001/run_00_evening_tree1_v14944_baseline_depth_appearance",
+  "depth-loop-eve-r2-20261001/run_01_evening_tree1_v15004_baseline_depth_appearance",
+  "depth-loop-mor-r1-20261001/run_00_morning_tree1_v15004_baseline_depth_appearance",
+  "depth-loop-mor-r2-20261001/run_00_morning_tree1_v15004_baseline_depth_appearance",
+  "depth-loop-src-20261001/run_00_source_tree1_v14944_baseline_depth_appearance",
+  "depth-loop-src-20261001/run_01_source_tree1_v15004_baseline_depth_appearance",
+  "fresh-hold-tree0-20261216/run_00_source_tree0_v8175_planned_pose_jaw_hold_ground",
+  "fresh-hold-tree0-20261216/run_01_source_tree0_v12261_planned_pose_jaw_hold_ground",
+  "fresh-hold-tree0-20261216/run_02_source_tree0_v12321_planned_pose_jaw_hold_ground",
+  "fresh-hold-tree0-20261216/run_03_source_tree0_v21386_planned_pose_jaw_hold_ground",
+  "fresh-hold-tree0-20261216/run_04_source_tree0_v28610_planned_pose_jaw_hold_ground",
+  "fresh-hold-tree1-20261216/run_00_source_tree1_v14944_planned_pose_jaw_hold_ground",
+  "fresh-hold-tree1-20261216/run_01_source_tree1_v15004_planned_pose_jaw_hold_ground",
+  "fresh-hold-tree1-20261216/run_02_source_tree1_v36786_planned_pose_jaw_hold_ground",
+  "fresh-straight-20261216/run_00_source_tree0_v8235_baseline_ground",
+  "fresh-straight-20261216/run_01_source_tree1_v14884_baseline_ground",
+  "gate-kill-live-20261226/run_00_source_tree1_v14944_baseline_ground_ros2_delay0_jaw8mm_gatekill40",
+  "ground-stop-530-20261216/run_00_source_tree0_v530_planned_pose_jaw_hold_ground",
+  "hold-gen-18143-r1-20261004/run_00_source_tree1_v18143_planned_pose_jaw_hold_gen_s100",
+  "hold-gen-18143-r2-20261004/run_00_source_tree1_v18143_planned_pose_jaw_hold_gen_s100",
+  "hold-gen-18143-r3-20261004/run_00_source_tree1_v18143_planned_pose_jaw_hold_gen_s100",
+  "hold-gen-a-r1-20261004/run_01_source_tree1_v36196_planned_pose_jaw_hold_gen",
+  "hold-gen-a-r2-20261004/run_01_source_tree1_v36196_planned_pose_jaw_hold_gen",
+  "hold-gen-a-r3-20261004/run_01_source_tree1_v36196_planned_pose_jaw_hold_gen",
+  "hold-gen-ctl-20261004/run_00_source_tree0_v530_planned_pose_jaw_hold_gen",
+  "hold-gen-ctl-20261004/run_01_source_tree1_v14944_planned_pose_jaw_hold_gen",
+  "hold-sweep-20261006/run_01_source_tree0_v7049_planned_pose_jaw_hold_sweep",
+  "hold-sweep-20261006/run_02_source_tree0_v7644_planned_pose_jaw_hold_sweep",
+  "hold-sweep-20261006/run_03_source_tree0_v7760_planned_pose_jaw_hold_sweep",
+  "hold-sweep-20261006/run_04_source_tree0_v8175_planned_pose_jaw_hold_sweep",
+  "hold-sweep-20261006/run_05_source_tree0_v8532_planned_pose_jaw_hold_sweep",
+  "hold-sweep-20261006/run_06_source_tree0_v11607_planned_pose_jaw_hold_sweep",
+  "hold-sweep-20261006/run_07_source_tree0_v11727_planned_pose_jaw_hold_sweep",
+  "hold-sweep-20261006/run_08_source_tree0_v12261_planned_pose_jaw_hold_sweep",
+  "hold-sweep-20261006/run_09_source_tree0_v12321_planned_pose_jaw_hold_sweep",
+  "hold-sweep-20261006/run_10_source_tree0_v12381_planned_pose_jaw_hold_sweep",
+  "hold-sweep-20261006/run_11_source_tree0_v13213_planned_pose_jaw_hold_sweep",
+  "hold-sweep-20261006/run_12_source_tree0_v16660_planned_pose_jaw_hold_sweep",
+  "hold-sweep-20261006/run_13_source_tree0_v21268_planned_pose_jaw_hold_sweep",
+  "hold-sweep-20261006/run_14_source_tree0_v21386_planned_pose_jaw_hold_sweep",
+  "hold-sweep-20261006/run_15_source_tree0_v28493_planned_pose_jaw_hold_sweep",
+  "hold-sweep-20261006/run_16_source_tree0_v28610_planned_pose_jaw_hold_sweep",
+  "hold-sweep-20261006/run_17_source_tree0_v29554_planned_pose_jaw_hold_sweep",
+  "hold-sweep-20261006/run_20_source_tree1_v20698_planned_pose_jaw_hold_sweep",
+  "hold-sweep-20261006/run_21_source_tree1_v20995_planned_pose_jaw_hold_sweep",
+  "hold-sweep-20261006/run_22_source_tree1_v21648_planned_pose_jaw_hold_sweep",
+  "hold-sweep-20261006/run_23_source_tree1_v26425_planned_pose_jaw_hold_sweep",
+  "hold-sweep-20261006/run_24_source_tree1_v27362_planned_pose_jaw_hold_sweep",
+  "hold-sweep-20261006/run_25_source_tree1_v33128_planned_pose_jaw_hold_sweep",
+  "hold-sweep-20261006/run_26_source_tree1_v34125_planned_pose_jaw_hold_sweep",
+  "hold-sweep-20261006/run_27_source_tree1_v36786_planned_pose_jaw_hold_sweep",
+  "hold-sweep-ctl-20261006/run_00_source_tree0_v530_planned_pose_jaw_hold_sweep",
+  "hold-sweep-ctl-20261006/run_01_source_tree1_v14944_planned_pose_jaw_hold_sweep",
+  "jaw-hold-a-20261001/run_00_source_tree0_v530_planned_pose_jaw_hold",
+  "jaw-hold-a-20261001/run_01_source_tree1_v19444_planned_pose_jaw_hold",
+  "jaw-hold-b-20261001/run_00_source_tree0_v530_planned_pose_jaw_hold",
+  "jaw-hold-b-20261001/run_01_source_tree1_v14944_planned_pose_jaw_hold",
+  "jaw-hold-c-20261001/run_00_source_tree0_v530_planned_pose_jaw_hold",
+  "jaw-hold-c-20261001/run_01_source_tree1_v15004_planned_pose_jaw_hold",
+  "jaw-reading-live-20261226/run_00_source_tree1_v14944_baseline_ground_ros2_delay0_jaw8mm",
+  "jaw-reading-live-20261226/run_01_source_tree0_v8235_baseline_ground_ros2_delay0_jaw8mm",
+  "jaw-reading-smoke-20261226/run_00_source_tree1_v14884_baseline_ground_ros2_delay0_jaw8mm",
+  "jaw-shadow-eve-a-r1-20260930/run_00_evening_tree1_v14944_baseline",
+  "jaw-shadow-eve-a-r1-20260930/run_01_evening_tree1_v15004_baseline",
+  "jaw-shadow-eve-a-r2-20260930/run_00_evening_tree1_v14944_baseline",
+  "jaw-shadow-eve-a-r2-20260930/run_01_evening_tree1_v15004_baseline",
+  "jaw-shadow-eve-b-r1-20260930/run_00_evening_tree1_v14944_jaw_no_shadow",
+  "jaw-shadow-eve-b-r1-20260930/run_01_evening_tree1_v15004_jaw_no_shadow",
+  "jaw-shadow-eve-b-r2-20260930/run_00_evening_tree1_v14944_jaw_no_shadow",
+  "jaw-shadow-eve-b-r2-20260930/run_01_evening_tree1_v15004_jaw_no_shadow",
+  "jaw-shadow-mor-a-r1-20260930/run_00_morning_tree1_v15004_baseline",
+  "jaw-shadow-mor-a-r2-20260930/run_00_morning_tree1_v15004_baseline",
+  "jaw-shadow-mor-b-r1-20260930/run_00_morning_tree1_v15004_jaw_no_shadow",
+  "jaw-shadow-mor-b-r2-20260930/run_00_morning_tree1_v15004_jaw_no_shadow",
+  "lighting-20260919/run_00_source_raw",
+  "lighting-20260919/run_01_source_clahe",
+  "lighting-20260919/run_02_morning_raw",
+  "lighting-20260919/run_03_morning_clahe",
+  "lighting-20260919/run_04_evening_raw",
+  "lighting-20260919/run_05_evening_clahe",
+  "live-options-smoke-20261226/run_00_source_tree1_v14884_baseline_ground_ros2_delay0_jaw8mm_tofeach4",
+  "live-options-smoke-20261226/run_01_source_tree1_v14884_baseline_ground_ros2_delay0_jaw8mm_gatekill40",
+  "perc-both-tree0-20260926/run_00_source_tree0_v530_similarity_mount",
+  "perc-both-tree0-20260926/run_01_source_tree0_v590_similarity_mount",
+  "perc-both-tree0-20260926/run_02_source_tree0_v7524_similarity_mount",
+  "perc-both-tree0-20260926/run_03_source_tree0_v8353_similarity_mount",
+  "perc-both-tree0-20260926/run_06_source_tree0_v12142_similarity_mount",
+  "perc-both-tree0-20260926/run_07_source_tree0_v18669_similarity_mount",
+  "perc-both-tree0-20260926/run_08_source_tree0_v22988_similarity_mount",
+  "perc-both-tree1-20260926/run_00_source_tree1_v14884_similarity_mount",
+  "perc-both-tree1-20260926/run_01_source_tree1_v14944_similarity_mount",
+  "perc-both-tree1-20260926/run_02_source_tree1_v15004_similarity_mount",
+  "perc-both-tree1-20260926/run_04_source_tree1_v19264_similarity_mount",
+  "perc-both-tree1-20260926/run_05_source_tree1_v19384_similarity_mount",
+  "perc-both-tree1-20260926/run_06_source_tree1_v19444_similarity_mount",
+  "perc-mount-flip-20260926/run_00_source_tree0_v8353_mount_side",
+  "perc-mount-flip-20260926/run_01_source_tree1_v19264_mount_side",
+  "perc-similarity-tree0-20260926/run_00_source_tree0_v530_similarity_tracker",
+  "perc-similarity-tree0-20260926/run_01_source_tree0_v590_similarity_tracker",
+  "perc-similarity-tree0-20260926/run_02_source_tree0_v7524_similarity_tracker",
+  "perc-similarity-tree0-20260926/run_03_source_tree0_v8353_similarity_tracker",
+  "perc-similarity-tree0-20260926/run_06_source_tree0_v12142_similarity_tracker",
+  "perc-similarity-tree0-20260926/run_07_source_tree0_v18669_similarity_tracker",
+  "perc-similarity-tree0-20260926/run_08_source_tree0_v22988_similarity_tracker",
+  "perc-similarity-tree1-20260926/run_00_source_tree1_v14884_similarity_tracker",
+  "perc-similarity-tree1-20260926/run_01_source_tree1_v14944_similarity_tracker",
+  "perc-similarity-tree1-20260926/run_02_source_tree1_v15004_similarity_tracker",
+  "perc-similarity-tree1-20260926/run_05_source_tree1_v19384_similarity_tracker",
+  "perc-similarity-tree1-20260926/run_06_source_tree1_v19444_similarity_tracker",
+  "planned-pose-gpu-r1-20260929/run_00_source_tree0_v530_planned_pose",
+  "planned-pose-gpu-r1-20260929/run_01_source_tree1_v19444_planned_pose",
+  "planned-pose-gpu-r1-20260929/run_02_source_tree1_v14944_planned_pose",
+  "planned-pose-gpu-r1-20260929/run_03_source_tree1_v15004_planned_pose",
+  "planned-pose-gpu-r2-20260929/run_00_source_tree0_v530_planned_pose",
+  "planned-pose-gpu-r2-20260929/run_01_source_tree1_v19444_planned_pose",
+  "planned-pose-gpu-r2-20260929/run_02_source_tree1_v14944_planned_pose",
+  "planned-pose-gpu-r2-20260929/run_03_source_tree1_v15004_planned_pose",
+  "planned-pose-gpu-r3-20260929/run_00_source_tree0_v530_planned_pose",
+  "planned-pose-gpu-r3-20260929/run_01_source_tree1_v19444_planned_pose",
+  "planned-pose-gpu-r3-20260929/run_02_source_tree1_v14944_planned_pose",
+  "planned-pose-gpu-r3-20260929/run_03_source_tree1_v15004_planned_pose",
+  "ros2-loop-delay-20261105/run_00_source_tree1_v14944_baseline_ros2_delay0",
+  "ros2-loop-delay-20261105/run_01_source_tree1_v14944_baseline_ros2_delay2",
+  "ros2-loop-delay-20261105/run_02_source_tree1_v14944_baseline_ros2_delay4",
+  "ros2-loop-delay-20261105/run_03_source_tree1_v14944_baseline_ros2_delay6",
+  "ros2-loop-delay-20261105/run_04_source_tree1_v14944_baseline_ros2_delay0",
+  "ros2-loop-delay-20261105/run_05_source_tree1_v14944_baseline_ros2_delay2",
+  "ros2-loop-delay-20261105/run_06_source_tree1_v14944_baseline_ros2_delay4",
+  "ros2-loop-delay-20261105/run_07_source_tree1_v14944_baseline_ros2_delay6",
+  "ros2-loop-delay-20261105/run_08_source_tree1_v14944_baseline_ros2_delay0",
+  "ros2-loop-delay-20261105/run_09_source_tree1_v14944_baseline_ros2_delay2",
+  "ros2-loop-delay-20261105/run_10_source_tree1_v14944_baseline_ros2_delay4",
+  "ros2-loop-delay-20261105/run_11_source_tree1_v14944_baseline_ros2_delay6",
+  "ros2-loop-delay-20261105/run_12_source_tree1_v14944_baseline_ros2_delay0_panel_hold",
+  "ros2-loop-smoke-20261105/run_00_source_tree1_v14944_baseline_ros2_delay0",
+  "smoke-ground-default-20261216/run_00_source_tree1_v18143_planned_pose_jaw_hold_ground",
+  "strategy-fine-step-20260923/run_00_source_tree0_v530_fine_step",
+  "strategy-fine-step-20260923/run_01_source_tree0_v590_fine_step",
+  "strategy-fine-step-20260923/run_02_source_tree0_v7524_fine_step",
+  "strategy-fine-step-20260923/run_03_source_tree0_v8353_fine_step",
+  "strategy-fine-step-20260923/run_06_source_tree0_v12142_fine_step",
+  "strategy-fine-step-20260923/run_07_source_tree0_v18669_fine_step",
+  "strategy-fine-step-20260923/run_08_source_tree0_v22988_fine_step",
+  "strategy-horizontal-20260923/run_00_source_tree0_v530_horizontal_standoff",
+  "strategy-horizontal-20260923/run_01_source_tree0_v590_horizontal_standoff",
+  "strategy-horizontal-20260923/run_02_source_tree0_v7524_horizontal_standoff",
+  "strategy-horizontal-20260923/run_03_source_tree0_v8353_horizontal_standoff",
+  "strategy-horizontal-20260923/run_06_source_tree0_v12142_horizontal_standoff",
+  "strategy-horizontal-20260923/run_07_source_tree0_v18669_horizontal_standoff",
+  "strategy-horizontal-20260923/run_08_source_tree0_v22988_horizontal_standoff",
+  "strategy-tool-axis-20260923/run_00_source_tree0_v530_tool_axis_standoff",
+  "strategy-tool-axis-20260923/run_01_source_tree0_v590_tool_axis_standoff",
+  "strategy-tool-axis-20260923/run_02_source_tree0_v7524_tool_axis_standoff",
+  "strategy-tool-axis-20260923/run_03_source_tree0_v8353_tool_axis_standoff",
+  "strategy-tool-axis-20260923/run_06_source_tree0_v12142_tool_axis_standoff",
+  "strategy-tool-axis-20260923/run_07_source_tree0_v18669_tool_axis_standoff",
+  "strategy-tool-axis-20260923/run_08_source_tree0_v22988_tool_axis_standoff",
+  "targets-morning-20260923/run_00_morning_tree0_v530",
+  "targets-morning-20260923/run_01_morning_tree0_v590",
+  "targets-morning-20260923/run_02_morning_tree0_v7524",
+  "targets-morning-20260923/run_03_morning_tree0_v8353",
+  "targets-morning-20260923/run_06_morning_tree0_v12142",
+  "targets-morning-20260923/run_07_morning_tree0_v18669",
+  "targets-morning-20260923/run_08_morning_tree0_v22988",
+  "targets-source-20260923/run_00_source_tree0_v530",
+  "targets-source-20260923/run_01_source_tree0_v590",
+  "targets-source-20260923/run_02_source_tree0_v7524",
+  "targets-source-20260923/run_03_source_tree0_v8353",
+  "targets-source-20260923/run_06_source_tree0_v12142",
+  "targets-source-20260923/run_07_source_tree0_v18669",
+  "targets-source-20260923/run_08_source_tree0_v22988",
+  "tof-per-sensor-live-20261226/run_00_source_tree1_v14944_baseline_ground_ros2_delay0_jaw8mm_tofeach4",
+  "tree1-listed-baseline-20260923/run_00_source_tree1_v14884_baseline",
+  "tree1-listed-baseline-20260923/run_01_source_tree1_v14944_baseline",
+  "tree1-listed-baseline-20260923/run_02_source_tree1_v15004_baseline",
+  "tree1-listed-baseline-20260923/run_05_source_tree1_v19384_baseline",
+  "tree1-listed-baseline-20260923/run_06_source_tree1_v19444_baseline",
+  "tree1-listed-evening-20260926/run_00_evening_tree1_v14884_baseline",
+  "tree1-listed-evening-20260926/run_01_evening_tree1_v14944_baseline",
+  "tree1-listed-evening-20260926/run_02_evening_tree1_v15004_baseline",
+  "tree1-listed-evening-20260926/run_05_evening_tree1_v19384_baseline",
+  "tree1-listed-evening-20260926/run_06_evening_tree1_v19444_baseline",
+  "tree1-listed-morning-20260926/run_00_morning_tree1_v14884_baseline",
+  "tree1-listed-morning-20260926/run_01_morning_tree1_v14944_baseline",
+  "tree1-listed-morning-20260926/run_02_morning_tree1_v15004_baseline",
+  "tree1-listed-morning-20260926/run_05_morning_tree1_v19384_baseline",
+  "tree1-listed-morning-20260926/run_06_morning_tree1_v19444_baseline",
+  "tree1-listed-repeat-r1-20260926/run_00_source_tree1_v14884_baseline",
+  "tree1-listed-repeat-r1-20260926/run_01_source_tree1_v14944_baseline",
+  "tree1-listed-repeat-r1-20260926/run_02_source_tree1_v15004_baseline",
+  "tree1-listed-repeat-r1-20260926/run_05_source_tree1_v19384_baseline",
+  "tree1-listed-repeat-r1-20260926/run_06_source_tree1_v19444_baseline",
+  "tree1-listed-repeat-r2-20260926/run_00_source_tree1_v14884_baseline",
+  "tree1-listed-repeat-r2-20260926/run_01_source_tree1_v14944_baseline",
+  "tree1-listed-repeat-r2-20260926/run_02_source_tree1_v15004_baseline",
+  "tree1-listed-repeat-r2-20260926/run_05_source_tree1_v19384_baseline",
+  "tree1-listed-repeat-r2-20260926/run_06_source_tree1_v19444_baseline",
+  "tree1-listed-repeat-r3-20260926/run_00_source_tree1_v14884_baseline",
+  "tree1-listed-repeat-r3-20260926/run_01_source_tree1_v14944_baseline",
+  "tree1-listed-repeat-r3-20260926/run_02_source_tree1_v15004_baseline",
+  "tree1-listed-repeat-r3-20260926/run_05_source_tree1_v19384_baseline",
+  "tree1-listed-repeat-r3-20260926/run_06_source_tree1_v19444_baseline",
+  "tree1-seeded-ten-20260926/run_05_source_tree1_v15599_baseline",
+  "tree1-seeded-ten-20260926/run_08_source_tree1_v37023_baseline",
+  "tree1-seeded-ten-20260926/run_09_source_tree1_v37796_baseline",
+  "tree1-seeded30-20260926/run_05_source_tree1_v3493_baseline",
+  "tree1-seeded30-20260926/run_13_source_tree1_v11094_baseline",
+  "tree1-seeded30-20260926/run_15_source_tree1_v14944_baseline",
+  "tree1-seeded30-20260926/run_16_source_tree1_v17723_baseline",
+  "tree1-seeded30-20260926/run_17_source_tree1_v19504_baseline",
+  "tree1-seeded30-20260926/run_23_source_tree1_v30283_baseline",
+  "tree1-seeded30-20260926/run_24_source_tree1_v31828_baseline",
+  "tree1-seeded30-20260926/run_25_source_tree1_v32536_baseline"
+ ]
+}

@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>pruning_tracker_cpp</name>
+  <version>0.1.0</version>
+  <description>
+    The point tracker that follows the spur in the wrist camera, in C++17 with
+    OpenCV, checked against the Python original on recorded runs. A package of
+    its own, so that the safety gate does not depend on OpenCV. It drives no
+    hardware.
+  </description>
+  <maintainer email="joses2017smjh@users.noreply.github.com">Jose Sanchez</maintainer>
+  <license>BSD-3-Clause</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>libopencv-dev</depend>
+  <depend>rclcpp</depend>
+  <depend>geometry_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>pruning_sil_msgs</depend>
+  <test_depend>ament_cmake_gtest</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
