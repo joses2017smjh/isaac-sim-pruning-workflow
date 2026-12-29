@@ -107,11 +107,20 @@ something that a line through points cannot do, such as wood in the way, a spur
 that moves, or a tool that has to turn. The first can be built and checked on a
 CPU.
 
+### The held-out shoots
+
+Added the same evening: the three pieces of the two held-out shoots, four copies
+each, job `22570343` from a clean clone of `c55685a`
+([evidence](evidence/training_env_held_out_2026-12-28.json)). **12 of 12** with
+the truth, **6 of 12** from the told place, **12 of 12** with the remembering
+script, at most 5.6 mm off the piece. Nothing of the script was set with these
+shoots in the simulator; they were part of the ray-cast trial it was written
+with. They stand on the same tree.
+
 ## What this does not say
 
 - **It is one tree**, with thin wood (3 mm radius for most spurs) and ten shoots.
-  Whether the script holds elsewhere is not measured. The two held-out shoots have
-  not been tried. The tree is on the project's list of trees that are never used to
+  Whether the script holds on another tree is not measured. The tree is on the project's list of trees that are never used to
   judge anything.
 - **Spurs do not collide** with the arm in this scene. Only trunk and branches do.
 - **Success says that the jaws would start to close.** The recorded runs are
