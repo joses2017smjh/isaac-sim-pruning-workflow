@@ -258,3 +258,10 @@ because I counted about seven spurs with room to improve. Eleven improved.
 **What changes now.** Nothing in the runs: the default tracker stays until new runs in
 the simulator show that better following gives more finished cuts (P1.4). That needs GPU
 time.
+
+# Addendum (later on December 28, 2026): the spurs are pieces of shoots
+
+A target here is one piece of a longer shoot ([audit](AUDIT_SPUR_PIECES_2026-12-28.md)). The 56 targets lie on 40 shoots, and 10 of the 24
+held-back ones share a shoot with a development target. So the held-back half was not as independent as this protocol
+says. Judged again with whole shoots as units, and only on the 11 held-back shoots without a development target, all
+three conditions hold: 9.75 good against 4.67, 6 better and none worse, p = 0.016, in 20 recordings. The verdict stands.

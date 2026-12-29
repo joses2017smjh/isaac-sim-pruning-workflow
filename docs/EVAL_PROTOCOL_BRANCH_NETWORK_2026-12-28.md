@@ -142,3 +142,20 @@ read already, and the tool refuses it.
 Upright, the network says "spur" more often where there is one. It finds no more spurs and hits no more of
 them. So the turn is not why it hits none, and the two conclusions stand. A network trained for this camera
 should still be trained and used upright.
+
+One more sentence of the result does not hold for upright pictures. As they came, the depth of the training
+camera was worse than the true depth at every size. Upright and at 2 times the size, both find 25 of 30, with
+2 and 0 hits. By the registered way of choosing, the training camera's depth would have been chosen there.
+
+### Correction (later on December 28, 2026): the truth is the middle of a piece
+
+A target is one piece, usually 50 mm long, of a shoot of about 200 mm ([audit](AUDIT_SPUR_PIECES_2026-12-28.md)). So the "true centre" is not the
+middle of the spur that a person would see, and its ends show at most as a slight bend. This changes how the result has
+to be read:
+
+- "Where the spur ends" is **not** what the network lacks. It may well have found whole shoots, whose middle is
+  somewhere else. "It often joins the spur to its branch" was not checked against the shoots, and it is withdrawn.
+- A hit asked for a point that a picture hardly shows. The zero hits say little about the network.
+- "Found" stays: the axis of the true piece was within 8 mm of an axis the network found, for 16 of 21.
+
+A second finder should be asked for a point on the axis of the shoot that a map names, not for this middle.

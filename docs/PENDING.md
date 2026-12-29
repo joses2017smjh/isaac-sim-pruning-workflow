@@ -3,6 +3,21 @@
 Updated December 28, 2026. Job details are in [SLURM_JOBS.md](../SLURM_JOBS.md)
 and results in the [roadmap](ROADMAP.md).
 
+## December 28, 2026, night: what a spur is, and sensors that are not perfect
+
+- **Found: the targets are pieces of shoots** ([audit](AUDIT_SPUR_PIECES_2026-12-28.md)). 709 pieces, 239 shoots.
+  Two confirmed results were judged again and hold. **Open:** new studies have to draw and split whole shoots, and
+  a second branch finder needs a target that a picture shows: the axis of the shoot, and a cut rule on top.
+- **Done, on recordings: [images that arrive late](EVAL_PROTOCOL_LATE_IMAGES_2026-12-28.md).** A stalled camera is
+  noticed by nothing. The rule against it exists and is off. Its live test is not proposed, by the protocol's own line.
+- **Done, on recordings: [a camera that is not perfect](EVAL_PROTOCOL_SENSOR_ERRORS_2026-12-28.md).** Missing depth is
+  what ends runs. **Open:** a tracker that reads the depth from the wood around its pixel; why the appearance check
+  refuses right after a gap; the live part, which needs a GPU budget.
+- **Done, geometry and replay: [closing on the middle of the jaws](EVAL_PROTOCOL_CLOSING_POINT_2026-12-28.md).** Mixed.
+  Off by default, and no live run is proposed.
+- **Done: [a trained branch network](EVAL_PROTOCOL_BRANCH_NETWORK_2026-12-28.md) on the wrist images**, and as a
+  [C++ node](ROS2_SIL.md) with the same answers. It sees the wood, upside down as the pictures are.
+
 ## December 28, 2026, evening: the tracker, and bags for the gate
 
 - **Done: a better tracker on recordings.** [Confirmed on held-back spurs](EVAL_PROTOCOL_TRACKING_BENCHMARK_2026-12-28.md#result-on-the-held-out-half--december-28-2026),

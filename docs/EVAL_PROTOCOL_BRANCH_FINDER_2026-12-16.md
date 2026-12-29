@@ -327,3 +327,10 @@ Both earlier runs and the clean one give the same pooled numbers.
   would make the network generalise is not shown here.
 
 Changing a setting and training again on these folds is not done.
+
+## Addendum (December 28, 2026): what a hit asked for
+
+The targets are single pieces, usually 50 mm long, of longer shoots ([audit](AUDIT_SPUR_PIECES_2026-12-28.md)). A hit asked for the middle of
+such a piece within 8 mm. A picture hardly shows where a piece begins and ends. The numbers above stay as measured, and
+the 80% bar was not met. But they do not show that a network cannot find spurs: the question was partly one that the
+picture does not answer. The split was by tree, so no shoot was on both sides.

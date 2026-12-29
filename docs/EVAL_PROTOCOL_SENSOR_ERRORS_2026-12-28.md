@@ -137,3 +137,16 @@ for both.
 
 The tool was changed after the run in one way: the evidence file keeps a letter for each draw instead of
 every number of it. The summary is the same.
+
+### Correction (later on December 28, 2026): why the bridge does not help at holes 1
+
+The result says that the bridge does not help there because the strip stays beside the same edge for longer
+than two images. That was not checked, and it is not the main reason. Of the 99 draws in which missing
+depth stopped the confirmed tracker, the bridged one
+
+- got over the gap and was then stopped by the appearance check within three images: **57**;
+- still had no depth after two images: **36**;
+- was never stopped: 6.
+
+Why the appearance check refuses so soon after the gap was not tested. At holes 2 it is different: of 468
+such draws the bridged one is never stopped in 303.

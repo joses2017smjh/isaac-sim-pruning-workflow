@@ -144,3 +144,9 @@ committed (`5a80204`): 21 spurs in 114 recordings.
 sees more of the jaw. With the old count it stops on 21386 up to six frames earlier than
 with this rule. The next simulator runs (P1.4) should switch on both, and the default
 stays until then.
+
+# Addendum (later on December 28, 2026): the spurs are pieces of shoots
+
+This split is the tracking benchmark's, and 10 of its 24 held-back targets share a shoot with a development target
+([audit](AUDIT_SPUR_PIECES_2026-12-28.md)). On the 11 held-back shoots without one, conditions 1 and 2 hold: 0.7% of wrong places accepted and
+89.3% of right ones kept. Condition 3 was not judged again.
