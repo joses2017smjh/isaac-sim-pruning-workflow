@@ -121,7 +121,7 @@ def follow(path, repairs):
         tracker_reason=measured.get("flow_reason") or measured.get("depth_reason") or measured.get("reason"),
         closing=evidence["cut"]["closure_progress"],
         held=bool(hold.get("held")),
-        mouth_to_true_point_m=float(np.linalg.norm(np.asarray(frame["tool_position_m"]) - truth)),
+        tool_to_true_point_m=float(np.linalg.norm(np.asarray(frame["tool_position_m"]) - truth)),
     )
     return out, frames[index]["live_vision"]["cut"]["phase"]
 

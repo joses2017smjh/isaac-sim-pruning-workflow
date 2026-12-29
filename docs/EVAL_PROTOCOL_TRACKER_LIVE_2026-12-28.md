@@ -137,3 +137,27 @@ does to these runs.
 **What it can and cannot change.** Part A stays failed. Its rule says that no simulator time
 is asked for with this set after that. If the second test passes, the person who decides
 about GPU time is given both results and that sentence, and decides.
+
+## Result of the second test (December 28, 2026)
+
+**The second test passes** ([all runs](evidence/closures_second_test_2026-12-28.json), code
+`a5b5c30`, run once).
+
+| Rule | Result |
+|---|---|
+| S1, the option off gives the recording | Holds: 31 of 31 runs |
+| S2, every closure that starts in step is finished | Holds: 30 of 30, on four spurs (needed 8 on 3) |
+| S3, no wrong point while closing | Holds: the largest error is 3.6 mm (default tracker: 6.9 mm) |
+
+In the remaining run (`tree1-listed-repeat-r3-20260926`, tree1 14884) the controller with
+`live_v1` was still approaching when the recorded jaw began to close. The recorded arm was
+steered by the default tracker, so from there the replay cannot say what would have happened.
+
+**What this is worth.** The point stays on the branch through a closure on these four spurs.
+Three of them (14884, 14944, 15004) have been cut in most of this project's runs, so they are
+easy ones. The test says nothing about whether an arm steered by `live_v1` reaches a
+closure. Part A stays failed, and tree0 21386 and tree0 8175 are still expected to be lost.
+
+**A field with the wrong name.** In both evidence files `mouth_to_true_point_m` is measured
+from the tool's origin, which is 70 mm behind the mouth. No rule reads it. The tool now
+writes it as `tool_to_true_point_m`. The files are left as they were produced.
