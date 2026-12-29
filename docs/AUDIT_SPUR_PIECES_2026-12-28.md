@@ -78,3 +78,22 @@ the next piece of the right one. Occlusion is not in these numbers.
 - *Where* along the shoot to cut is a pruning rule, for example a distance from the branch. Both the base and the
   branch can be seen.
 - Its test splits by shoot.
+
+## Added later the same evening: a bent piece is recorded as too thick
+
+Found while a scorer was being checked: a target of ordinary wood had a recorded radius of 8.7 mm. The export takes
+the radius of a piece as the distance of its farthest surface point from **one straight line** through the piece, and
+the direction of that line as its axis. 447 of the 709 pieces are a single cylinder, and for them that is right. The
+other **262 are rows of two to six cylinders, most of them bent**, and for them the "radius" holds the bend.
+[The numbers](evidence/spur_shapes_2026-12-28.json) are from the end rings in the mesh.
+
+- **Recorded targets:** 21 of 88 are such pieces (47 runs). Their recorded radius is too large by 2.0 mm in the
+  median and 7.1 mm at most. A cylinder of the piece runs up to 15.5 degrees off the recorded axis.
+- **Targets that were never offered:** 265 pieces count as too thick for the jaw's limit of 12 mm. 41 of them are thin
+  enough everywhere.
+- **Where the number goes:** the limit in the cut certificate, and how far the drawn jaws close (to twice the radius).
+  A radius that is too large errs on the careful side of the limit. It closes the drawn jaws too little.
+  The recorded axis goes into the certificate's check that the jaws stand across the wood, which allows 15 degrees.
+- **What it does not touch:** the tracker, the gate, the clearances and the distance to the target do not use it.
+- **Not changed.** Recorded runs keep the numbers they were made with. New studies take radius and direction from the
+  cylinders. Correcting the export would add targets and change 21, so it needs a protocol of its own.

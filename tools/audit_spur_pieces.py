@@ -19,6 +19,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,6 +32,8 @@ SPLIT = EVIDENCE / "tracking_benchmark_split_2026-12-28.json"
 TRACKING = EVIDENCE / "tracking_benchmark_held_out_2026-12-28.json"
 JAW_RULE = EVIDENCE / "jaw_rule_verdict_2026-12-28.json"
 JOINT_M = 0.002
+#: Longer than any edge inside an end ring, shorter than a cylinder.
+RING_EDGE_M = 0.030
 END_SLICE_M = 0.004
 MAP_ERRORS_MM = (5, 10, 15, 20, 30, 50)
 DRAWS = 60
@@ -60,6 +64,61 @@ def shoots(pieces, joint_m=JOINT_M):
         a, b = top(one // 2), top(other // 2)
         head[max(a, b)] = min(a, b)
     return {name: names[top(k)] for k, name in enumerate(names)}
+
+
+def cylinders(vertices, triangles):
+    """``[(start, end, radius)]``: the 50 mm cylinders a component is made of.
+
+    A cylinder's surface has points only on its two end rings. Short edges stay inside a ring, long ones join two rings.
+    """
+    vertices, triangles = np.asarray(vertices, float), np.asarray(triangles)
+    edges = np.unique(np.sort(triangles[:, [[0, 1], [1, 2], [2, 0]]].reshape(-1, 2), axis=1), axis=0)
+    long = np.linalg.norm(vertices[edges[:, 0]] - vertices[edges[:, 1]], axis=1) >= RING_EDGE_M
+    short = edges[~long]
+    graph = coo_matrix((np.ones(len(short)), (short[:, 0], short[:, 1])), shape=(len(vertices),) * 2)
+    count, ring = connected_components(graph, directed=False)
+    centres = np.array([vertices[ring == k].mean(0) for k in range(count)])
+    radii = [float(np.linalg.norm(vertices[ring == k] - centres[k], axis=1).max()) for k in range(count)]
+    pairs = np.unique(np.sort(ring[edges[long]], axis=1), axis=0)
+    return [(centres[a], centres[b], max(radii[a], radii[b])) for a, b in pairs if a != b]
+
+
+def shape(vertices, triangles):
+    """What the export says about a piece (one straight line through it), and what its cylinders say."""
+    vertices, parts = np.asarray(vertices, float), cylinders(vertices, triangles)
+    centre = vertices.mean(0)
+    axis = np.linalg.svd(vertices - centre, full_matrices=False)[2][0]
+    off = vertices - centre - np.outer((vertices - centre) @ axis, axis)
+    turned = [np.degrees(np.arccos(min(1.0, abs((b - a) @ axis) / np.linalg.norm(b - a)))) for a, b, _ in parts]
+    return {
+        "cylinders": len(parts),
+        "exported_radius_mm": round(1000 * float(np.linalg.norm(off, axis=1).max()), 2),
+        "thickest_cylinder_mm": round(1000 * max(part[2] for part in parts), 2),
+        "most_turned_cylinder_deg": round(float(max(turned)), 1),
+    }
+
+
+def shapes_audit(found, recorded, jaw_mm=12.0):
+    """``found`` is ``{piece: shape}``. How often the exported radius is a bend and not a thickness."""
+    bent = {name for name, row in found.items() if row["cylinders"] > 1}
+    more = [
+        found[name]["exported_radius_mm"] - found[name]["thickest_cylinder_mm"] for name in recorded if name in bent
+    ]
+    return {
+        "schema_version": 1,
+        "kind": "spur_shapes",
+        "pieces": len(found),
+        "pieces_of_n_cylinders": dict(sorted(Counter(row["cylinders"] for row in found.values()).items())),
+        "exported_as_too_thick_for_the_jaw": sum(row["exported_radius_mm"] > jaw_mm for row in found.values()),
+        "of_those_thin_enough": sum(
+            row["exported_radius_mm"] > jaw_mm >= row["thickest_cylinder_mm"] for row in found.values()
+        ),
+        "recorded_targets": len(recorded),
+        "recorded_targets_bent": len(more),
+        "runs_on_bent_targets": sum(count for name, count in recorded.items() if name in bent),
+        "radius_too_large_by_mm_median_max": [round(float(np.median(more)), 2), round(max(more), 2)] if more else None,
+        "targets": {name: {**found[name], "recorded_runs": count} for name, count in sorted(recorded.items())},
+    }
 
 
 def gaps_m(pieces):
@@ -172,6 +231,35 @@ def read_orchard():
     return out
 
 
+def components(vertices, triangles, labels):
+    """``{first vertex: (vertices, triangles)}``, each component with its own numbering."""
+    out = {}
+    for value in np.unique(labels):
+        mine = np.flatnonzero(labels == value)
+        number = np.full(len(vertices), -1)
+        number[mine] = np.arange(len(mine))
+        out[int(mine[0])] = vertices[mine], number[triangles[labels[triangles[:, 0]] == value]]
+    return out
+
+
+def read_shapes():
+    """``{piece: shape}`` of both trees."""
+    import known_map_planner as kmp
+
+    export = kmp.stream_export(kmp.EXPORT_DEFAULT, kmp.ISAAC_PYTHON_DEFAULT, {})
+    out = {}
+    for index, name in enumerate(str(name) for name in export["names"]):
+        label = re.fullmatch(r"(tree\d)_SPUR", kmp.mesh_label(name))
+        if label:
+            mesh = (
+                np.asarray(export[f"v{index}"], float),
+                np.asarray(export[f"t{index}"]),
+                np.asarray(export[f"c{index}"]),
+            )
+            out.update({f"{label[1]}_{number}": shape(*part) for number, part in components(*mesh).items()})
+    return out
+
+
 def audit(trees, recorded, split, tracking, jaw_rule):
     def called(key):
         return f"{key[0]}_{key[1]}"
@@ -228,7 +316,14 @@ def audit(trees, recorded, split, tracking, jaw_rule):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--shapes", action="store_true", help="the radius and the bend of the pieces instead")
     args = parser.parse_args(argv)
+    if args.shapes:
+        found = shapes_audit(read_shapes(), recorded_targets())
+        rows = ",\n".join(f"  {json.dumps(name)}: {json.dumps(row)}" for name, row in found.pop("targets").items())
+        args.output.write_text(json.dumps(found, indent=1)[:-2] + f',\n "targets": {{\n{rows}\n }}\n}}\n')
+        print(json.dumps(found, indent=1))
+        return 0
     split, tracking, jaw_rule = (json.loads(path.read_text()) for path in (SPLIT, TRACKING, JAW_RULE))
     found = audit(read_orchard(), recorded_targets(), split, tracking, jaw_rule)
     args.output.write_text(json.dumps(found, indent=1) + "\n")

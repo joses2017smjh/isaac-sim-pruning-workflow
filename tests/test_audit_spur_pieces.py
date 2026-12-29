@@ -86,3 +86,49 @@ def test_two_targets_on_one_shoot_count_once_and_seen_shoots_can_be_left_out(too
     again = tool.jaw_rule_again({"by_spur": shares}, split, shoot_of)
     assert again["whole_shoots"]["wrong_accepted"] == pytest.approx((0.03 + 0.18 + 0.24) / 3)
     assert again["whole_shoots_without_a_development_target"]["shoots"] == 2
+
+
+def tube(nodes, radius, sides=12):
+    """Cylinders end to end, meshed as in the orchard: points on the end rings only, and rings shared at the joints."""
+    nodes = np.asarray(nodes, float)
+    angle = np.linspace(0, 2 * np.pi, sides, endpoint=False)
+    vertices = np.concatenate([node + radius * np.c_[np.cos(angle), np.sin(angle), 0 * angle] for node in nodes])
+    triangles = []
+    for k in range(len(nodes) - 1):
+        for i in range(sides):
+            a, b = k * sides + i, k * sides + (i + 1) % sides
+            triangles += [(a, b, a + sides), (b, a + sides, b + sides)]
+    return vertices, np.array(triangles)
+
+
+def test_a_bent_piece_is_as_thick_as_its_cylinders_and_not_as_its_bend(tool):
+    straight = tool.shape(*tube([(0, 0, 0), (0, 0, 0.05)], 0.004))
+    assert straight == {
+        "cylinders": 1,
+        "exported_radius_mm": 4.0,
+        "thickest_cylinder_mm": 4.0,
+        "most_turned_cylinder_deg": 0.0,
+    }
+    bent = tool.shape(*tube([(0, 0, 0), (0, 0, 0.05), (0.025, 0, 0.093)], 0.004))
+    assert bent["cylinders"] == 2
+    assert bent["thickest_cylinder_mm"] == 4.0
+    assert bent["exported_radius_mm"] > 7
+    assert 10 < bent["most_turned_cylinder_deg"] < 20
+
+
+def test_components_are_renumbered(tool):
+    one, two = tube([(0, 0, 0), (0, 0, 0.05)], 0.004), tube([(1, 0, 0), (1, 0, 0.05)], 0.006)
+    vertices = np.concatenate([one[0], two[0]])
+    triangles = np.concatenate([one[1], two[1] + len(one[0])])
+    parts = tool.components(vertices, triangles, np.repeat([5, 2], len(one[0])))
+    assert sorted(parts) == [0, len(one[0])]
+    assert tool.shape(*parts[len(one[0])])["thickest_cylinder_mm"] == 6.0
+
+
+def test_the_shape_audit_counts_runs_on_bent_targets(tool):
+    row = {"cylinders": 1, "exported_radius_mm": 5.0, "thickest_cylinder_mm": 5.0}
+    bent = {"cylinders": 2, "exported_radius_mm": 13.0, "thickest_cylinder_mm": 6.0}
+    found = tool.shapes_audit({"a": row, "b": bent, "c": bent}, {"a": 4, "b": 3})
+    assert (found["exported_as_too_thick_for_the_jaw"], found["of_those_thin_enough"]) == (2, 2)
+    assert (found["recorded_targets_bent"], found["runs_on_bent_targets"]) == (1, 3)
+    assert found["radius_too_large_by_mm_median_max"] == [7.0, 7.0]
