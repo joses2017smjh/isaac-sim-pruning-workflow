@@ -235,6 +235,48 @@ struct GateVerdict
 /// reports nothing while the other still sees something. With the rule on, either sensor
 /// going that many consecutive cycles without a usable zone stops the arm. It adds a stop
 /// and removes none.
+/// What is known of a control cycle some of whose messages have not come.
+struct HoleView
+{
+  /// A later cycle has all its messages. Every topic keeps its order, so what is missing here is lost.
+  bool newer_whole{false};
+  /// A message came that cannot be used. That is worse than one that did not come.
+  bool malformed{false};
+  /// The largest contact force, if that message came.
+  std::optional<double> contact_n;
+  /// Every range that came; NaN where a zone has no reading.
+  std::vector<double> ranges;
+};
+
+/// Whether the gate waits for a cycle with a hole, holds because of what did come, or passes over it.
+/// Off it always waits. On, never two in a row. A cycle passed over gives the arm and the jaw no command:
+/// the arm ends the step it is in, and the jaw stays where it is.
+class HoleRule
+{
+public:
+  enum class Answer {kWait, kPassOver, kHold};
+  struct Verdict
+  {
+    Answer answer{Answer::kWait};
+    std::string reason;
+  };
+
+  explicit HoleRule(
+    bool on = false, double minimum_clearance_m = kMinimumClearanceM,
+    double hazard_force_n = kHazardContactForceN)
+  : on_(on), minimum_clearance_m_(minimum_clearance_m), hazard_force_n_(hazard_force_n) {}
+
+  Verdict judge(const HoleView & view) const;
+  void passed_over() {last_was_passed_over_ = true;}
+  void decided() {last_was_passed_over_ = false;}
+
+private:
+  bool on_;
+  double minimum_clearance_m_;
+  double hazard_force_n_;
+  bool last_was_passed_over_{false};
+};
+
 class SafetyGate
 {
 public:

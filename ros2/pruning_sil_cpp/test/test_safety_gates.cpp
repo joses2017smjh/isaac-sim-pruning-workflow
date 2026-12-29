@@ -642,3 +642,67 @@ TEST(SafetyGateParity, MatchesThePythonChecksOnRecordedCycles)
   std::cout << "[parity] " << segments << " segments, " << cycles << " cycles, " << holds
             << " holds\n";
 }
+
+using pruning_sil_cpp::HoleRule;
+using pruning_sil_cpp::HoleView;
+
+HoleView quiet_hole()
+{
+  HoleView view;
+  view.newer_whole = true;
+  view.contact_n = 0.2;
+  view.ranges = {0.35, kNan, 0.061};
+  return view;
+}
+
+TEST(HoleRule, OffItOnlyEverWaits)
+{
+  HoleView view = quiet_hole();
+  EXPECT_EQ(HoleRule().judge(view).answer, HoleRule::Answer::kWait);
+  view.contact_n = 100.0;
+  EXPECT_EQ(HoleRule().judge(view).answer, HoleRule::Answer::kWait);
+}
+
+TEST(HoleRule, NothingIsPassedOverUntilALaterCycleIsWhole)
+{
+  HoleView view = quiet_hole();
+  view.newer_whole = false;
+  EXPECT_EQ(HoleRule(true).judge(view).answer, HoleRule::Answer::kWait);
+  view.newer_whole = true;
+  EXPECT_EQ(HoleRule(true).judge(view).answer, HoleRule::Answer::kPassOver);
+}
+
+TEST(HoleRule, NeverTwoInARow)
+{
+  HoleRule rule(true);
+  ASSERT_EQ(rule.judge(quiet_hole()).answer, HoleRule::Answer::kPassOver);
+  rule.passed_over();
+  EXPECT_EQ(rule.judge(quiet_hole()).answer, HoleRule::Answer::kWait);
+  rule.decided();
+  EXPECT_EQ(rule.judge(quiet_hole()).answer, HoleRule::Answer::kPassOver);
+}
+
+TEST(HoleRule, ContactThatDidComeStillStops)
+{
+  HoleView view = quiet_hole();
+  view.contact_n = 5.1;
+  const auto verdict = HoleRule(true).judge(view);
+  EXPECT_EQ(verdict.answer, HoleRule::Answer::kHold);
+  EXPECT_EQ(verdict.reason, "hazard_contact");
+}
+
+TEST(HoleRule, ARangeThatDidComeStillStops)
+{
+  HoleView view = quiet_hole();
+  view.ranges.push_back(0.059);
+  const auto verdict = HoleRule(true).judge(view);
+  EXPECT_EQ(verdict.answer, HoleRule::Answer::kHold);
+  EXPECT_EQ(verdict.reason, "tof_minimum_clearance");
+}
+
+TEST(HoleRule, NotPastABrokenMessage)
+{
+  HoleView broken = quiet_hole();
+  broken.malformed = true;
+  EXPECT_EQ(HoleRule(true).judge(broken).answer, HoleRule::Answer::kWait);
+}

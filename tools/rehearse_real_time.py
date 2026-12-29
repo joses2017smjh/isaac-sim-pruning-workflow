@@ -33,14 +33,25 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import rehearse_arm_side as arm_side  # noqa: E402
 
+#: Messages in a bundle, in the order the bench sends them, and which of them is the contact force.
+BUNDLE, CONTACT = 6, 3
+
 
 @dataclass(frozen=True)
 class Network:
-    """Every message takes ``delay_s`` plus an even draw up to ``jitter_s``. A sensor message is lost with ``loss``."""
+    """Every message takes ``delay_s`` plus an even draw up to ``jitter_s``. A sensor message is lost with ``loss``.
+
+    ``holes`` are bundles that lose their contact message for certain, counted from the first one.
+    """
 
     delay_s: float = 0.0
     jitter_s: float = 0.0
     loss: float = 0.0
+    holes: tuple = ()
+
+    def digs(self, number):
+        """Whether the ``number``-th message (from 0) is one of those."""
+        return number // BUNDLE in self.holes and number % BUNDLE == CONTACT
 
     def draw(self, rng, may_be_lost=True):
         """Seconds under way, or ``None`` for a lost message. Always two numbers, so runs stay comparable."""
@@ -61,7 +72,15 @@ LEVELS = {
     "loss_5": Network(0.0, 0.0, 0.05),
     "mixed": Network(0.050, 0.050, 0.001),
 }
+#: Not part of any study: one hole, two apart, and two in a row, to see the rule at work without chance.
+HOLES = {
+    "hole": Network(holes=(12,)),
+    "holes_apart": Network(holes=(12, 14)),
+    "holes_in_a_row": Network(holes=(12, 13)),
+}
 KINDS = ("press/gate", "press/arm", "undisturbed/gate", "undisturbed/arm")
+#: The same through a gate that passes over a bundle with a hole (docs/EVAL_PROTOCOL_HOLES_2026-12-28.md).
+PASS_KINDS = ("press/pass", "undisturbed/pass")
 #: At rest: less than this between two updates, which is 1 mm/s.
 REST_M = 1e-5
 #: How long the arm is watched after the press.
@@ -78,6 +97,8 @@ class LateLink:
 
     def publish(self, message):
         late = self.bench.network.draw(self.bench.draws, self.may_be_lost)
+        if self.may_be_lost and self.bench.network.digs(self.bench.sent):
+            late = None
         self.bench.sent += 1
         if late is None:
             self.bench.lost += 1
@@ -90,8 +111,10 @@ class LateLink:
 
 
 class LateBench(arm_side.Bench):
-    def __init__(self, install, folder, network, seed, stop_at_the_arm):
-        super().__init__(install, folder)
+    def __init__(self, install, folder, network, seed, stop_at_the_arm, pass_over=False, deadline_s=None):
+        super().__init__(
+            install, folder, deadline_s, gate_parameters={"pass_over_holes": "true"} if pass_over else None
+        )
         from pruning_sil_msgs.msg import OperatorHold
         from rclpy.qos import DurabilityPolicy, QoSProfile
 
@@ -191,19 +214,25 @@ def undisturbed(bench, rng):
     }
 
 
-def play(level, kind, seed, install, keep=None):
+def play(level, kind, seed, install, keep=None, deadline_s=None):
     what, where = kind.split("/")
     with tempfile.TemporaryDirectory(prefix="real-time.") as folder:
-        bench = LateBench(install, keep or folder, LEVELS[level], seed, where == "arm")
+        bench = LateBench(
+            install, keep or folder, {**LEVELS, **HOLES}[level], seed, where == "arm", where == "pass", deadline_s
+        )
         try:
             row = {"press": press, "undisturbed": undisturbed}[what](bench, random.Random(seed))
         except (AssertionError, RuntimeError) as problem:
             row = {"error": str(problem) or repr(problem)}
         finally:
             bench.close()
+        gate_log = "".join(path.read_text() for path in Path(keep or folder).glob("safety_gate_node_*.log"))
         if keep:
             (Path(keep) / "status.json").write_text(json.dumps(bench.status))
-    return {"level": level, "kind": kind, "seed": seed, **row, "sent": bench.sent, "lost": bench.lost}
+    counts = {"sent": bench.sent, "lost": bench.lost}
+    if where == "pass":
+        counts["passed_over"] = gate_log.count(" passed over, without ")
+    return {"level": level, "kind": kind, "seed": seed, **row, **counts}
 
 
 def spread(values):
@@ -217,7 +246,7 @@ def summary(rows):
     out = {}
     for level in LEVELS:
         one = {}
-        for kind in KINDS:
+        for kind in KINDS + PASS_KINDS:
             mine = [row for row in rows if row["level"] == level and row["kind"] == kind]
             if not mine:
                 continue
@@ -235,6 +264,8 @@ def summary(rows):
                     stopped_before=dict(Counter(row["stopped_before"] for row in fine if not row["pressed"])),
                 )
             else:
+                if kind.endswith("/pass"):
+                    it["bundles_passed_over"] = sum(row["passed_over"] for row in fine)
                 it.update(
                     cut_and_back=sum(row["cut_and_back"] for row in fine),
                     stopped_by=dict(Counter(row["stopped_by"] for row in fine if row["stopped_by"])),
@@ -247,11 +278,13 @@ def summary(rows):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--install", type=Path)
-    parser.add_argument("--level", choices=("all", *LEVELS), default="all")
-    parser.add_argument("--kind", choices=("all", *KINDS), default="all")
+    parser.add_argument("--level", choices=("all", *LEVELS, *HOLES), default="all")
+    parser.add_argument("--kind", choices=("all", "holes", *KINDS, *PASS_KINDS), default="all")
     parser.add_argument("--repeats", type=int, default=1)
     parser.add_argument("--seed", type=int, default=20261228)
     parser.add_argument("--shard", default="1/1")
+    parser.add_argument("--arm-deadline", type=float, help="another deadline for the arm's own watch; for CI")
+    parser.add_argument("--expect", choices=("cut_and_back", "stopped"), help="for undisturbed runs: fail otherwise")
     parser.add_argument("--keep", type=Path, help="a folder for the logs and every status message; one run only")
     parser.add_argument("--join", type=Path, nargs="+")
     parser.add_argument("--output", type=Path)
@@ -274,18 +307,19 @@ def main(argv=None):
         print(json.dumps(found, indent=1))
         return 0
     levels = list(LEVELS) if args.level == "all" else [args.level]
-    kinds = KINDS if args.kind == "all" else [args.kind]
+    kinds = {"all": KINDS, "holes": ("press/gate", "undisturbed/gate", *PASS_KINDS)}.get(args.kind, [args.kind])
     k, n = map(int, args.shard.split("/"))
     todo = [(level, kind, args.seed + index) for index in range(args.repeats) for level in levels for kind in kinds]
     rows = []
     for level, kind, seed in todo[k - 1 :: n]:
         if args.keep:
             args.keep.mkdir(parents=True, exist_ok=True)
-        rows.append(play(level, kind, seed, args.install, args.keep))
+        rows.append(play(level, kind, seed, args.install, args.keep, args.arm_deadline))
         print(json.dumps(rows[-1]), flush=True)
     if args.output:
         args.output.write_text(json.dumps({**head, "host": os.uname().nodename, "rows": rows}, indent=1) + "\n")
-    return int(any("error" in row for row in rows))
+    surprises = [row for row in rows if args.expect and row.get("cut_and_back") != (args.expect == "cut_and_back")]
+    return int(any("error" in row for row in rows) or bool(surprises))
 
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@ This page is **structured like** a safety case, with hazards, requirements, test
 evidence that point to each other. It does not claim compliance with any safety
 standard, and nothing here has been checked on a real machine.
 
-**All 56 pairs of a rule and its named test were checked by deleting the rule: 56 tests
+**All 60 pairs of a rule and its named test were checked by deleting the rule: 60 tests
 then failed, as they should.** ([Result](evidence/requirements_mutation_2026-12-28.json)) CI repeats this for
 the Python gate on every push. A stop reason that is added to either gate or to the
 arm's side without a requirement and a test fails the build.
@@ -54,6 +54,7 @@ this rule's reason ([how the runs ended](FAILURES.md)).
 | SR-20 | **A person's hold.** The arm stops when a person holds it, whatever else is true. | H7 | `test_safety_gate.py::test_operator_hold_wins`<br>`SafetyGate.OperatorHoldWinsAndLatches` | [ros2_live_loop_rehearsal_2026-11-05](evidence/ros2_live_loop_rehearsal_2026-11-05.json) | 1 |
 | SR-21 | **Stops stay stopped.** After the first stop the gate does not let the arm move again, even if the cause is gone. | H7 | `test_safety_gate.py::test_tof_stops_before_the_cut_check_and_latches`<br>`SafetyGate.LatchesTheFirstHoldWithTheRecorderPrecedence` | tests only | – |
 | SR-22 | **The gate itself is silent.** The arm's side holds the measured pose when the gate's answer does not come in time. | H7 | `test_ros2_loop_gate_loss.py::test_the_arm_side_holds_at_the_measured_pose_when_no_gated_command_arrives` | [gate_kill_live_verdicts_2026-12-26](evidence/gate_kill_live_verdicts_2026-12-26.json) | 2 |
+| SR-23 | **A lost message.** With the switch for it on, a bundle that lost a message is passed over only when a later one is whole, never two in a row, and not when what did come shows contact or wood inside the clearance. Nothing is commanded for it. *Optional, off by default.* *C++ only: The Python gate is handed whole bundles and never waits for a message.* | H6 | `HoleRule.NeverTwoInARow`<br>`HoleRule.ContactThatDidComeStillStops`<br>`HoleRule.ARangeThatDidComeStillStops`<br>`HoleRule.NotPastABrokenMessage` | tests only | – |
 
 SR-07, SR-11, SR-16, SR-18 have never acted in a recorded run. Only their tests have
 exercised them. SR-13 and SR-14 hold the jaw and do not stop the arm, so no run ends
@@ -89,6 +90,7 @@ processes, not by deleting a rule.
 | A range sensor dies | No usable reading for 4 cycles | Stop (SR-03, SR-04) | yes |
 | The tracker loses the spur and says so | The tracker's own checks | Stop (SR-05) | yes |
 | The camera or its topic freezes | The target estimate grows old | Stop after 0.25 s (SR-06) | yes |
+| A message to the gate is lost | The bundle stays incomplete | The gate holds after 0.25 s, and the arm's own watch usually first (AR-01). With the switch for it on, one such bundle is passed over (SR-23) | yes |
 | The gate's process dies | No answer in time | The arm's side holds: in the simulator after its wait (SR-22), on the arm's own controller after 0.25 s (AR-01) | yes |
 | A new gate is started after the old one died | Not needed | The arm stays held, in the simulator (SR-22) and on its own controller (AR-08) | yes |
 | A person sees something wrong | The hold button | Stop (SR-20) | yes |

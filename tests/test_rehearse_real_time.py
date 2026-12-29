@@ -37,6 +37,12 @@ def test_the_same_seed_loses_the_same_messages_at_any_delay():
     assert lost[0] == lost[1]
 
 
+def test_a_hole_is_the_contact_message_of_that_bundle_and_nothing_else():
+    network = real_time.HOLES["holes_apart"]
+    assert [number for number in range(200) if network.digs(number)] == [12 * 6 + 3, 14 * 6 + 3]
+    assert not any(real_time.LEVELS["loss_5"].digs(number) for number in range(200))
+
+
 def log(places, start=10.0, state="following"):
     return [
         {"at": start + 0.01 * k, "measured": [0.0, 0.0, z], "state": state, "reason": "none"}

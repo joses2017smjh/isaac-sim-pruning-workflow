@@ -799,6 +799,42 @@
    "evidence": [
     "docs/evidence/gate_kill_live_verdicts_2026-12-26.json"
    ]
+  },
+  {
+   "id": "SR-23",
+   "title": "A lost message",
+   "requirement": "With the switch for it on, a bundle that lost a message is passed over only when a later one is whole, never two in a row, and not when what did come shows contact or wood inside the clearance. Nothing is commanded for it.",
+   "hazard": "H6",
+   "in_force": "optional, off by default",
+   "blocks": "motion",
+   "reasons": [],
+   "only_in_cpp": "The Python gate is handed whole bundles and never waits for a message.",
+   "remove": [],
+   "python_tests": [],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_sil_cpp/src/safety_gates.cpp",
+     "find": "    return {Answer::kHold, \"hazard_contact\"};",
+     "replace": "    (void)0;"
+    },
+    {
+     "file": "ros2/pruning_sil_cpp/src/safety_gates.cpp",
+     "find": "      return {Answer::kHold, \"tof_minimum_clearance\"};",
+     "replace": "      (void)0;"
+    },
+    {
+     "file": "ros2/pruning_sil_cpp/src/safety_gates.cpp",
+     "find": "  if (view.malformed || last_was_passed_over_) {",
+     "replace": "  if (false) {"
+    }
+   ],
+   "cpp_tests": [
+    "HoleRule.NeverTwoInARow",
+    "HoleRule.ContactThatDidComeStillStops",
+    "HoleRule.ARangeThatDidComeStillStops",
+    "HoleRule.NotPastABrokenMessage"
+   ],
+   "evidence": []
   }
  ],
  "arm_side": [
@@ -1005,6 +1041,12 @@
    "what": "The camera or its topic freezes",
    "detected": "The target estimate grows old",
    "then": "Stop after 0.25 s (SR-06)",
+   "covered": "yes"
+  },
+  {
+   "what": "A message to the gate is lost",
+   "detected": "The bundle stays incomplete",
+   "then": "The gate holds after 0.25 s, and the arm's own watch usually first (AR-01). With the switch for it on, one such bundle is passed over (SR-23)",
    "covered": "yes"
   },
   {

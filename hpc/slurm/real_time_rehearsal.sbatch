@@ -13,6 +13,7 @@ CODE="${1:?requires a clean clone}"
 OUT="${2:?requires an output folder}"
 FIRST_SEED="${FIRST_SEED:-20261228}"
 REPEATS="${REPEATS:-20}"
+KIND="${KIND:-all}"  # all, or holes for docs/EVAL_PROTOCOL_HOLES_2026-12-28.md
 IMAGE="${IMAGE:-/nfs/hpc/share/$USER/containers/pruning_sil_humble_control.sif}"
 test -z "$(git -C "$CODE" status --porcelain --untracked-files=no)" || { echo "the clone has changes" >&2; exit 2; }
 test ! -e "$OUT" || { echo "$OUT exists; refusing to overwrite" >&2; exit 2; }
@@ -32,7 +33,7 @@ apptainer exec --cleanenv --home "$BUILD" --bind /nfs/hpc/share/"$USER" --env PY
   build/pruning_arm_control/test_command_watch
   cd $CODE
   for k in 1 2 3 4 5 6 7 8; do
-    ROS_DOMAIN_ID=\$((50 + k)) python3 tools/rehearse_real_time.py --install $BUILD/install \
+    ROS_DOMAIN_ID=\$((50 + k)) python3 tools/rehearse_real_time.py --install $BUILD/install --kind $KIND \
       --seed $FIRST_SEED --repeats $REPEATS \
       --shard \$k/8 --output $OUT/part_\$k.json > $OUT/part_\$k.log 2>&1 &
   done

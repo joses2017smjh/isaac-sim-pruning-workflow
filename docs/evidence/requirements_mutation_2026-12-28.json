@@ -235,6 +235,26 @@
    "fails_without_the_rule": true
   },
   {
+   "id": "SR-23",
+   "test": "HoleRule.NeverTwoInARow",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-23",
+   "test": "HoleRule.ContactThatDidComeStillStops",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-23",
+   "test": "HoleRule.ARangeThatDidComeStillStops",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-23",
+   "test": "HoleRule.NotPastABrokenMessage",
+   "fails_without_the_rule": true
+  },
+  {
    "id": "AR-01",
    "test": "CommandWatch.HoldsWhereTheArmIsOnceTheDeadlineHasPassed",
    "fails_without_the_rule": true

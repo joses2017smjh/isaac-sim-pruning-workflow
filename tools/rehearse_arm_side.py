@@ -47,7 +47,7 @@ def stamp_of(ns):
 class Bench:
     """One run: the processes, the made-up sensors and what the arm's controller says in every update."""
 
-    def __init__(self, install, folder, deadline_s=None):
+    def __init__(self, install, folder, deadline_s=None, gate_parameters=None):
         import rclpy
         from geometry_msgs.msg import PoseStamped, WrenchStamped
         from pruning_sil_msgs.msg import ArmStatus, ControllerProposal, SafetyDecision, TargetEstimate
@@ -55,6 +55,7 @@ class Bench:
 
         self.rclpy, self.install, self.folder = rclpy, Path(install), Path(folder)
         self.deadline_s, self.arm_parameters = deadline_s, {}
+        self.gate_parameters = {**GATE_PARAMETERS, **(gate_parameters or {})}
         self.types = {"pose": PoseStamped, "jaw": JointState, "wrench": WrenchStamped, "image": Image}
         self.types.update(target=TargetEstimate, proposal=ControllerProposal)
         rclpy.init()
@@ -85,7 +86,7 @@ class Bench:
     def gate(self, managed=False):
         name = "managed_safety_gate_node" if managed else "safety_gate_node"
         command = [self.install / "pruning_sil_cpp/lib/pruning_sil_cpp" / name, "--ros-args"]
-        for key, value in GATE_PARAMETERS.items():
+        for key, value in self.gate_parameters.items():
             command += ["-p", f"{key}:={value}"]
         return self.start(name, command)
 

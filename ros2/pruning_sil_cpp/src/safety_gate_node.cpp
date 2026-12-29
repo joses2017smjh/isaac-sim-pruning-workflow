@@ -18,6 +18,8 @@
 //                                          recorder, whose bundled rclpy cannot load custom messages
 // An operator hold (/pruning/operator/hold) latches a hold for the run. A missing,
 // malformed or out-of-order input latches a hold too: the gate never guesses.
+// With pass_over_holes (off by default) one cycle that lost a message is passed over, without a
+// command, when a later one is whole: see HoleRule in safety_gates.hpp.
 //
 // Nothing here drives hardware. In this repository the arm it gates is the
 // simulated UR5e in Isaac Sim, or a recorded capture being replayed.
@@ -212,6 +214,9 @@ public:
     if (tof_sensor_missing_frames_ < 0) {
       throw std::invalid_argument("tof_sensor_missing_frames must be non-negative");
     }
+    // A cycle that lost a message: off (the default) the gate waits input_timeout_s and then holds.
+    // On, it passes over one such cycle as soon as a later one is whole.
+    hole_rule_ = HoleRule(declare_parameter<bool>("pass_over_holes", false), clearance, hazard_force_n_);
     gate_ = std::make_unique<SafetyGate>(
       config, clearance, initial_missing, std::string(), jaw_min_beams_, jaw_reading,
       tof_sensor_missing_frames_);
@@ -277,9 +282,10 @@ public:
   {
     RCLCPP_INFO(
       get_logger(), "Gate summary: %lu cycles, %lu passed, %lu held, %lu stale inputs ignored, "
-      "latched reason '%s'", static_cast<unsigned long>(cycles_),
+      "%lu passed over, latched reason '%s'", static_cast<unsigned long>(cycles_),
       static_cast<unsigned long>(passed_), static_cast<unsigned long>(cycles_ - passed_),
-      static_cast<unsigned long>(stale_inputs_), gate_->latched_reason().c_str());
+      static_cast<unsigned long>(stale_inputs_), static_cast<unsigned long>(passed_over_),
+      gate_->latched_reason().c_str());
   }
 
 private:
@@ -355,6 +361,19 @@ private:
       Pending & cycle = it->second;
       const int64_t stamp = it->first;
       if (!cycle.complete()) {
+        const auto hole = hole_rule_.judge(hole_view(it));
+        if (hole.answer == HoleRule::Answer::kPassOver) {
+          pass_over(stamp, cycle);
+          last_processed_ = stamp;
+          pending_.erase(it);
+          continue;
+        }
+        if (hole.answer == HoleRule::Answer::kHold) {
+          decide_fault(stamp, cycle, hole.reason);
+          last_processed_ = stamp;
+          pending_.erase(it);
+          continue;
+        }
         const double waited = (get_clock()->now() - cycle.first_seen).seconds();
         if (waited < input_timeout_s_) {
           return;  // keep waiting, in order: a later cycle never overtakes an earlier one
@@ -363,9 +382,49 @@ private:
       } else {
         decide(stamp, cycle);
       }
+      hole_rule_.decided();
       last_processed_ = stamp;
       pending_.erase(it);
     }
+  }
+
+  HoleView hole_view(std::map<int64_t, Pending>::const_iterator it) const
+  {
+    const Pending & cycle = it->second;
+    HoleView view;
+    view.newer_whole = std::any_of(
+      std::next(it), pending_.end(), [](const auto & later) {return later.second.complete();});
+    if (cycle.contact) {
+      const auto & f = cycle.contact->wrench.force;
+      view.contact_n = std::sqrt(f.x * f.x + f.y * f.y + f.z * f.z);
+      view.malformed = !std::isfinite(*view.contact_n);
+    }
+    view.malformed = view.malformed || (cycle.pose && !pose_usable(*cycle.pose));
+    for (const auto & image : cycle.tof) {
+      if (!image) {
+        continue;
+      }
+      const auto decoded = decode_range_image(*image);
+      if (!decoded) {
+        view.malformed = true;
+        continue;
+      }
+      view.ranges.insert(view.ranges.end(), decoded->begin(), decoded->end());
+    }
+    return view;
+  }
+
+  // No decision and no command: the arm goes on toward the last one, watched by its own deadline.
+  void pass_over(int64_t stamp, const Pending & cycle)
+  {
+    hole_rule_.passed_over();
+    ++passed_over_;
+    if (cycle.proposal) {
+      prior_phase_ = cycle.proposal->cut_phase.empty() ? prior_phase_ : cycle.proposal->cut_phase;
+      prior_detached_ = cycle.proposal->cut_detached;
+    }
+    RCLCPP_WARN(get_logger(), "Cycle %ld passed over, without %s", static_cast<long>(stamp),
+      cycle.missing().c_str());
   }
 
   // The measured pose to hold at, or nothing when this cycle's pose is unusable.
@@ -654,6 +713,7 @@ private:
         << ",\"jaw_reading_spur_beams\":" << (last_reading_ ? last_reading_->spur_beams : -1)
         << ",\"jaw_reading_foreign_beams\":" << (last_reading_ ? last_reading_->foreign_beams : -1)
         << ",\"jaw_reading_accept\":" << (last_reading_ && last_reading_->accept ? "true" : "false")
+        << ",\"cycles_passed_over\":" << passed_over_
         << ",\"evaluation_latency_s\":" << json_number(d.evaluation_latency_s)
         << ",\"operator_hold_stamp_ns\":" << operator_hold_stamp_ns_
         << ",\"publish_wall_ns\":" << wall << "}";
@@ -696,6 +756,8 @@ private:
   std::size_t passed_{0};
   std::size_t stale_inputs_{0};
   std::size_t closure_rule_holds_{0};
+  HoleRule hole_rule_;
+  std::size_t passed_over_{0};
 
   std::array<rclcpp::Subscription<Image>::SharedPtr, 2> tof_subscriptions_;
   rclcpp::Subscription<PoseStamped>::SharedPtr pose_subscription_;

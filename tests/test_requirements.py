@@ -32,7 +32,9 @@ def test_the_limits_in_the_text_are_the_ones_the_runs_used(matrix):
 def test_every_named_test_fails_once_its_rule_is_deleted(matrix):
     rows = check.mutate(matrix)
     assert [row for row in rows if not row["fails_without_the_rule"]] == []
-    assert {row["id"] for row in rows} == {requirement["id"] for requirement in matrix["requirements"]}
+    in_python = [one for one in matrix["requirements"] if not one.get("only_in_cpp")]
+    assert {row["id"] for row in rows} == {one["id"] for one in in_python}
+    assert [one["id"] for one in matrix["requirements"] if one not in in_python] == ["SR-23"]
 
 
 def test_a_new_stop_without_a_requirement_is_reported(matrix):
@@ -79,6 +81,7 @@ def test_the_arms_own_side_is_traced_too(matrix):
     "change,message",
     [
         ({"python_tests": []}, "has no Python test"),
+        ({"only_in_cpp": "a reason", "cpp_tests": []}, "has no C++ test"),
         ({"cpp_tests": []}, "has no C++ test"),
         ({"python_tests": ["tests/test_safety_gate.py::test_imagined"]}, "does not exist"),
         ({"hazard": "H99"}, "names no known hazard"),

@@ -108,6 +108,11 @@ jobs:
           done
           # A stop asked for at the arm itself, over a network that is 100 ms late. Fails if a process does not start.
           python3 tools/rehearse_real_time.py --install ws/install --level delay_100 --kind press/arm
+          # A bundle that loses its contact message. The arm's own watch gets a second here, so that only the gate decides.
+          holes() { python3 tools/rehearse_real_time.py --install ws/install --arm-deadline 1.0 "$@"; }
+          holes --level hole --kind undisturbed/gate --expect stopped
+          holes --level holes_apart --kind undisturbed/pass --expect cut_and_back
+          holes --level holes_in_a_row --kind undisturbed/pass --expect stopped
 
       - name: C++ tracker against the Python tracker
         shell: bash

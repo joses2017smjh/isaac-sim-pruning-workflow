@@ -180,7 +180,7 @@ def problems(matrix, sources=None, root=ROOT):
             listed[reason] = name
         if requirement["hazard"] not in matrix["hazards"]:
             out.append(f"{name} names no known hazard")
-        if not requirement["python_tests"] or not requirement["remove"]:
+        if not requirement.get("only_in_cpp") and not (requirement["python_tests"] and requirement["remove"]):
             out.append(f"{name} has no Python test, or does not say how to remove its rule")
         for test in requirement["python_tests"]:
             file, function = test.split("::")
@@ -313,6 +313,7 @@ def page(matrix, mutation, stops):
         evidence = ", ".join(f"[{Path(f).stem}]({os.path.relpath(f, 'docs')})" for f in one["evidence"]) or "tests only"
         count = sum(stops.get(reason, 0) for reason in one["reasons"])
         on = "" if one["in_force"] == "always" else " *Optional, off by default.*"
+        on += f" *C++ only: {one['only_in_cpp']}*" if one.get("only_in_cpp") else ""
         lines.append(
             f"| {one['id']} | **{one['title']}.** {one['requirement']}{on} | {one['hazard']} | {'<br>'.join(tests)} "
             f"| {evidence} | {count if one['reasons'] else '–'} |"

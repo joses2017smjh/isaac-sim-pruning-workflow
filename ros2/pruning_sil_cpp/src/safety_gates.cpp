@@ -331,6 +331,26 @@ JawReadingResult read_jaw_ranges(
   return result;
 }
 
+HoleRule::Verdict HoleRule::judge(const HoleView & view) const
+{
+  if (!on_ || !view.newer_whole) {
+    return {};
+  }
+  // What did come is held to the same limits as in a whole cycle.
+  if (view.contact_n && *view.contact_n > hazard_force_n_) {
+    return {Answer::kHold, "hazard_contact"};
+  }
+  for (const double range : view.ranges) {
+    if (range > 0.0 && range < minimum_clearance_m_) {
+      return {Answer::kHold, "tof_minimum_clearance"};
+    }
+  }
+  if (view.malformed || last_was_passed_over_) {
+    return {};
+  }
+  return {Answer::kPassOver, ""};
+}
+
 SafetyGate::SafetyGate(
   CutConfig config, double minimum_clearance_m, int initial_missing,
   std::string initial_latched_reason, int jaw_presence_min_beams,
