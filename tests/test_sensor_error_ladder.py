@@ -253,3 +253,21 @@ def test_noisy_ranges_stop_a_run_that_comes_near_and_not_one_that_stays_away(too
     # Ten tries at 2.25 sigma: 1 - (1 - 0.0122)^10 = 0.116. One error for all: 0.0122.
     assert found["1"]["each"] == pytest.approx(0.116, abs=0.025) and found["1"]["all"] == pytest.approx(0.012, abs=0.01)
     assert found["1"]["each_twice"] < 0.01 < found["1"]["each"] < found["2"]["each"] < found["3"]["each"]
+
+
+def test_the_evidence_file_keeps_a_letter_for_every_draw(tool):
+    def found(wrong=0, hidden=0, good=False):
+        return {"wrong": wrong, "hidden": hidden, "good": good}
+
+    def draw(one, bias_m):
+        return {"bias_m": bias_m, **{name: one for name in tool.TRACKERS}}
+
+    draws = [
+        draw(found(good=True), 0.0012345),
+        draw(found(wrong=2, hidden=1), 0.0),
+        draw(found(hidden=1), 0.0),
+        draw(found(), 0.0),
+    ]
+    row = tool.short({"run": "a", "spur": "b", "rungs": {"noise_1": draws}})
+    assert row["rungs"]["noise_1"]["today"] == "GWHS" and row["rungs"]["noise_1"]["bias_mm"][0] == 1.23
+    assert tool.short({"run": "a", "skipped": "why"}) == {"run": "a", "skipped": "why"}

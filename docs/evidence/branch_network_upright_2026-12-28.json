@@ -1,0 +1,224 @@
+{
+ "schema_version": 1,
+ "kind": "branch_network_previews",
+ "half": "development",
+ "network": {
+  "checkpoint": "21566536/best.pt",
+  "sha256": "de5408fa39ec3ea7074d1ddb7e7075606c093de1e71c325b10448214e3c73964",
+  "assembly": {
+   "orphan_cost": 1.2,
+   "junction_bonus": 0.0,
+   "depth_percentile": 50.0,
+   "cut_axis": "fit",
+   "cut_fit_lo_m": 0.03,
+   "cut_fit_hi_m": 0.15
+  },
+  "image_turned_by_180_degrees": true
+ },
+ "usual_xy": [
+  253.12588012846857,
+  107.45313868005321
+ ],
+ "spread_xy": [
+  35.73467757062383,
+  21.070763189426806
+ ],
+ "chosen": {
+  "scale": 2.0,
+  "depth": "as_trained",
+  "spurs": 30,
+  "found": 25,
+  "hit": 2
+ },
+ "table": [
+  {
+   "scale": 0.35,
+   "depth": "as_trained",
+   "spurs": 30,
+   "found": 4,
+   "hit": 1
+  },
+  {
+   "scale": 0.35,
+   "depth": "none",
+   "spurs": 30,
+   "found": 3,
+   "hit": 1
+  },
+  {
+   "scale": 0.35,
+   "depth": "true",
+   "spurs": 30,
+   "found": 11,
+   "hit": 3
+  },
+  {
+   "scale": 0.5,
+   "depth": "as_trained",
+   "spurs": 30,
+   "found": 8,
+   "hit": 1
+  },
+  {
+   "scale": 0.5,
+   "depth": "none",
+   "spurs": 30,
+   "found": 7,
+   "hit": 1
+  },
+  {
+   "scale": 0.5,
+   "depth": "true",
+   "spurs": 30,
+   "found": 17,
+   "hit": 1
+  },
+  {
+   "scale": 0.7,
+   "depth": "as_trained",
+   "spurs": 30,
+   "found": 10,
+   "hit": 0
+  },
+  {
+   "scale": 0.7,
+   "depth": "none",
+   "spurs": 30,
+   "found": 10,
+   "hit": 3
+  },
+  {
+   "scale": 0.7,
+   "depth": "true",
+   "spurs": 30,
+   "found": 22,
+   "hit": 1
+  },
+  {
+   "scale": 1.0,
+   "depth": "as_trained",
+   "spurs": 30,
+   "found": 15,
+   "hit": 0
+  },
+  {
+   "scale": 1.0,
+   "depth": "none",
+   "spurs": 30,
+   "found": 11,
+   "hit": 0
+  },
+  {
+   "scale": 1.0,
+   "depth": "true",
+   "spurs": 30,
+   "found": 21,
+   "hit": 2
+  },
+  {
+   "scale": 1.4,
+   "depth": "as_trained",
+   "spurs": 30,
+   "found": 20,
+   "hit": 2
+  },
+  {
+   "scale": 1.4,
+   "depth": "none",
+   "spurs": 30,
+   "found": 13,
+   "hit": 0
+  },
+  {
+   "scale": 1.4,
+   "depth": "true",
+   "spurs": 30,
+   "found": 24,
+   "hit": 2
+  },
+  {
+   "scale": 2.0,
+   "depth": "as_trained",
+   "spurs": 30,
+   "found": 25,
+   "hit": 2
+  },
+  {
+   "scale": 2.0,
+   "depth": "none",
+   "spurs": 30,
+   "found": 11,
+   "hit": 0
+  },
+  {
+   "scale": 2.0,
+   "depth": "true",
+   "spurs": 30,
+   "found": 25,
+   "hit": 0
+  }
+ ],
+ "note": "Table: all 18 ways. Rows: true depth at 1 and 2 times the size. The same for the pictures as they came: see the committed tool, without --turn.",
+ "rows": [
+  {"run": "perc-both-tree0-20260926/run_02_source_tree0_v7524_similarity_mount", "spur": "tree0_SPUR_component_7524", "scale": 1.0, "depth": "true", "label_at_seed": 4, "parts": 14, "spur_parts": 11, "nearest": {"axis_to_centre_m": 0.00228, "found": true, "found_and_square": false, "found_and_called_spur": true, "angle_deg": 17.77284, "radius_error_m": -0.00304}, "picked": {"pixel_xy": [236.48631, 121.72946], "seed_error_px": 32.58295, "position_error_m": 0.04607, "angle_deg": 17.77284, "radius_error_m": -0.00273, "hit": false}},
+  {"run": "perc-both-tree0-20260926/run_02_source_tree0_v7524_similarity_mount", "spur": "tree0_SPUR_component_7524", "scale": 2.0, "depth": "true", "label_at_seed": 4, "parts": 14, "spur_parts": 11, "nearest": {"axis_to_centre_m": 0.00389, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 10.20047, "radius_error_m": -0.00398}, "picked": {"pixel_xy": [237.51788, 124.77682], "seed_error_px": 35.67581, "position_error_m": 0.05164, "angle_deg": 10.20047, "radius_error_m": -0.00288, "hit": false}},
+  {"run": "hold-sweep-20261006/run_24_source_tree1_v27362_planned_pose_jaw_hold_sweep", "spur": "tree1_SPUR_component_27362", "scale": 1.0, "depth": "true", "label_at_seed": 4, "parts": 33, "spur_parts": 16, "nearest": {"axis_to_centre_m": 0.00245, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 3.39707, "radius_error_m": -0.00586}, "picked": {"pixel_xy": [236.3184, 127.0448], "seed_error_px": 37.41921, "position_error_m": 0.06281, "angle_deg": 14.727, "radius_error_m": -0.00822, "hit": false}},
+  {"run": "hold-sweep-20261006/run_24_source_tree1_v27362_planned_pose_jaw_hold_sweep", "spur": "tree1_SPUR_component_27362", "scale": 2.0, "depth": "true", "label_at_seed": 3, "parts": 52, "spur_parts": 26, "nearest": {"axis_to_centre_m": 0.00391, "found": true, "found_and_square": true, "found_and_called_spur": false, "angle_deg": 5.89164, "radius_error_m": -0.00831}, "picked": {"pixel_xy": [287.11697, 99.44151], "seed_error_px": 43.23128, "position_error_m": 0.09782, "angle_deg": 70.38336, "radius_error_m": -0.00818, "hit": false}},
+  {"run": "hold-sweep-20261006/run_02_source_tree0_v7644_planned_pose_jaw_hold_sweep", "spur": "tree0_SPUR_component_7644", "scale": 1.0, "depth": "true", "label_at_seed": 4, "parts": 34, "spur_parts": 23, "nearest": {"axis_to_centre_m": 5e-05, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 0.86272, "radius_error_m": -0.00166}, "picked": {"pixel_xy": [256.04266, 130.97867], "seed_error_px": 52.82273, "position_error_m": 0.08353, "angle_deg": 61.31, "radius_error_m": 0.00673, "hit": false}},
+  {"run": "hold-sweep-20261006/run_02_source_tree0_v7644_planned_pose_jaw_hold_sweep", "spur": "tree0_SPUR_component_7644", "scale": 2.0, "depth": "true", "label_at_seed": 4, "parts": 64, "spur_parts": 41, "nearest": {"axis_to_centre_m": 0.0012, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 0.26187, "radius_error_m": -0.00287}, "picked": {"pixel_xy": [273.99217, 116.00783], "seed_error_px": 60.62846, "position_error_m": 0.10713, "angle_deg": 58.60781, "radius_error_m": -0.00226, "hit": false}},
+  {"run": "tree1-seeded30-20260926/run_24_source_tree1_v31828_baseline", "spur": "tree1_SPUR_component_31828", "scale": 1.0, "depth": "true", "label_at_seed": 0, "parts": 18, "spur_parts": 17, "nearest": {"axis_to_centre_m": 0.13953, "found": false, "found_and_square": false, "found_and_called_spur": false, "angle_deg": 41.96837, "radius_error_m": -0.00619}, "picked": {"pixel_xy": [288.73362, 141.63319], "seed_error_px": 52.52575, "position_error_m": 0.3333, "angle_deg": 85.37941, "radius_error_m": 0.00436, "hit": false}},
+  {"run": "tree1-seeded30-20260926/run_24_source_tree1_v31828_baseline", "spur": "tree1_SPUR_component_31828", "scale": 2.0, "depth": "true", "label_at_seed": 4, "parts": 25, "spur_parts": 20, "nearest": {"axis_to_centre_m": 0.00487, "found": true, "found_and_square": false, "found_and_called_spur": false, "angle_deg": 23.78718, "radius_error_m": -0.00608}, "picked": {"pixel_xy": [310.36473, 122.63527], "seed_error_px": 53.30005, "position_error_m": 0.38565, "angle_deg": 71.77289, "radius_error_m": 0.00339, "hit": false}},
+  {"run": "hold-sweep-20261006/run_03_source_tree0_v7760_planned_pose_jaw_hold_sweep", "spur": "tree0_SPUR_component_7760", "scale": 1.0, "depth": "true", "label_at_seed": 4, "parts": 31, "spur_parts": 23, "nearest": {"axis_to_centre_m": 0.00244, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 7.04884, "radius_error_m": -0.00281}, "picked": {"pixel_xy": [231.30762, 132.61523], "seed_error_px": 39.88994, "position_error_m": 0.05879, "angle_deg": 7.04884, "radius_error_m": -0.00134, "hit": false}},
+  {"run": "hold-sweep-20261006/run_03_source_tree0_v7760_planned_pose_jaw_hold_sweep", "spur": "tree0_SPUR_component_7760", "scale": 2.0, "depth": "true", "label_at_seed": 4, "parts": 34, "spur_parts": 26, "nearest": {"axis_to_centre_m": 0.00201, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 7.92939, "radius_error_m": -0.0022}, "picked": {"pixel_xy": [255.89701, 92.20598], "seed_error_px": 46.2353, "position_error_m": 1.75161, "angle_deg": 66.301, "radius_error_m": -0.00065, "hit": false}},
+  {"run": "tree1-seeded30-20260926/run_25_source_tree1_v32536_baseline", "spur": "tree1_SPUR_component_32536", "scale": 1.0, "depth": "true", "label_at_seed": 0, "parts": 23, "spur_parts": 15, "nearest": {"axis_to_centre_m": 0.01066, "found": false, "found_and_square": false, "found_and_called_spur": false, "angle_deg": 65.33935, "radius_error_m": -0.00493}, "picked": {"pixel_xy": [261.46069, 113.38206], "seed_error_px": 37.57704, "position_error_m": 0.12208, "angle_deg": 19.39647, "radius_error_m": -0.00361, "hit": false}},
+  {"run": "tree1-seeded30-20260926/run_25_source_tree1_v32536_baseline", "spur": "tree1_SPUR_component_32536", "scale": 2.0, "depth": "true", "label_at_seed": 3, "parts": 28, "spur_parts": 12, "nearest": {"axis_to_centre_m": 0.00314, "found": true, "found_and_square": false, "found_and_called_spur": true, "angle_deg": 67.38869, "radius_error_m": -0.0029}, "picked": {"pixel_xy": [297.0, 116.83886], "seed_error_px": 6.64166, "position_error_m": 0.31194, "angle_deg": 22.22656, "radius_error_m": -0.0052, "hit": false}},
+  {"run": "hold-sweep-20261006/run_06_source_tree0_v11607_planned_pose_jaw_hold_sweep", "spur": "tree0_SPUR_component_11607", "scale": 1.0, "depth": "true", "label_at_seed": 0, "parts": 28, "spur_parts": 22, "nearest": {"axis_to_centre_m": 0.01806, "found": false, "found_and_square": false, "found_and_called_spur": false, "angle_deg": 44.48051, "radius_error_m": -0.00806}, "picked": {"pixel_xy": [261.57655, 142.27035], "seed_error_px": 40.75482, "position_error_m": 0.06776, "angle_deg": 10.81367, "radius_error_m": -0.00591, "hit": false}},
+  {"run": "hold-sweep-20261006/run_06_source_tree0_v11607_planned_pose_jaw_hold_sweep", "spur": "tree0_SPUR_component_11607", "scale": 2.0, "depth": "true", "label_at_seed": 4, "parts": 35, "spur_parts": 21, "nearest": {"axis_to_centre_m": 0.00585, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 10.96485, "radius_error_m": -0.00658}, "picked": {"pixel_xy": [208.21948, 130.39026], "seed_error_px": 90.86171, "position_error_m": 0.18713, "angle_deg": 51.48626, "radius_error_m": -0.0062, "hit": false}},
+  {"run": "arm-repeats-straight-20261228/run_00_source_tree0_v8235_baseline_ground_light_frames_v1", "spur": "tree0_SPUR_component_8235", "scale": 1.0, "depth": "true", "label_at_seed": 4, "parts": 35, "spur_parts": 25, "nearest": {"axis_to_centre_m": 0.0091, "found": false, "found_and_square": false, "found_and_called_spur": false, "angle_deg": 14.43811, "radius_error_m": 0.00331}, "picked": {"pixel_xy": [302.91434, 139.91434], "seed_error_px": 101.25434, "position_error_m": 0.97105, "angle_deg": 78.65872, "radius_error_m": 0.00562, "hit": false}},
+  {"run": "arm-repeats-straight-20261228/run_00_source_tree0_v8235_baseline_ground_light_frames_v1", "spur": "tree0_SPUR_component_8235", "scale": 2.0, "depth": "true", "label_at_seed": 0, "parts": 65, "spur_parts": 41, "nearest": {"axis_to_centre_m": 0.0067, "found": true, "found_and_square": false, "found_and_called_spur": false, "angle_deg": 17.46475, "radius_error_m": -0.00378}, "picked": {"pixel_xy": [303.80756, 139.60252], "seed_error_px": 101.96498, "position_error_m": 0.96674, "angle_deg": 77.88184, "radius_error_m": 0.00678, "hit": false}},
+  {"run": "hold-sweep-20261006/run_25_source_tree1_v33128_planned_pose_jaw_hold_sweep", "spur": "tree1_SPUR_component_33128", "scale": 1.0, "depth": "true", "label_at_seed": 0, "parts": 31, "spur_parts": 26, "nearest": {"axis_to_centre_m": 0.01948, "found": false, "found_and_square": false, "found_and_called_spur": false, "angle_deg": 84.33518, "radius_error_m": -0.00592}, "picked": {"pixel_xy": [258.92222, 72.11667], "seed_error_px": 72.2964, "position_error_m": 0.24445, "angle_deg": 17.27804, "radius_error_m": -0.00168, "hit": false}},
+  {"run": "hold-sweep-20261006/run_25_source_tree1_v33128_planned_pose_jaw_hold_sweep", "spur": "tree1_SPUR_component_33128", "scale": 2.0, "depth": "true", "label_at_seed": 0, "parts": 28, "spur_parts": 16, "nearest": {"axis_to_centre_m": 0.05156, "found": false, "found_and_square": false, "found_and_called_spur": false, "angle_deg": 25.12862, "radius_error_m": -0.00585}, "picked": {"pixel_xy": [259.49667, 74.25166], "seed_error_px": 70.22992, "position_error_m": 0.25158, "angle_deg": 26.18773, "radius_error_m": -0.00322, "hit": false}},
+  {"run": "hold-sweep-20261006/run_07_source_tree0_v11727_planned_pose_jaw_hold_sweep", "spur": "tree0_SPUR_component_11727", "scale": 1.0, "depth": "true", "label_at_seed": 4, "parts": 28, "spur_parts": 20, "nearest": {"axis_to_centre_m": 0.00604, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 11.80328, "radius_error_m": -0.006}, "picked": {"pixel_xy": [185.28876, 77.23708], "seed_error_px": 126.13179, "position_error_m": 0.95517, "angle_deg": 19.4951, "radius_error_m": -0.00465, "hit": false}},
+  {"run": "hold-sweep-20261006/run_07_source_tree0_v11727_planned_pose_jaw_hold_sweep", "spur": "tree0_SPUR_component_11727", "scale": 2.0, "depth": "true", "label_at_seed": 4, "parts": 48, "spur_parts": 27, "nearest": {"axis_to_centre_m": 0.00392, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 3.44466, "radius_error_m": -0.00358}, "picked": {"pixel_xy": [185.0, 104.33207], "seed_error_px": 117.90137, "position_error_m": 0.97718, "angle_deg": 64.07107, "radius_error_m": 0.01145, "hit": false}},
+  {"run": "hold-sweep-20261006/run_05_source_tree0_v8532_planned_pose_jaw_hold_sweep", "spur": "tree0_SPUR_component_8532", "scale": 1.0, "depth": "true", "label_at_seed": 4, "parts": 36, "spur_parts": 25, "nearest": {"axis_to_centre_m": 0.00135, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 8.62655, "radius_error_m": -0.00254}, "picked": {"pixel_xy": [239.85976, 112.57929], "seed_error_px": 22.03754, "position_error_m": 0.03147, "angle_deg": 8.62655, "radius_error_m": -0.0027, "hit": false}},
+  {"run": "hold-sweep-20261006/run_05_source_tree0_v8532_planned_pose_jaw_hold_sweep", "spur": "tree0_SPUR_component_8532", "scale": 2.0, "depth": "true", "label_at_seed": 4, "parts": 80, "spur_parts": 53, "nearest": {"axis_to_centre_m": 0.00166, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 8.1178, "radius_error_m": -0.0025}, "picked": {"pixel_xy": [241.0, 125.49907], "seed_error_px": 35.00752, "position_error_m": 0.05102, "angle_deg": 8.1178, "radius_error_m": -0.00328, "hit": false}},
+  {"run": "hold-sweep-20261006/run_26_source_tree1_v34125_planned_pose_jaw_hold_sweep", "spur": "tree1_SPUR_component_34125", "scale": 1.0, "depth": "true", "label_at_seed": 4, "parts": 14, "spur_parts": 13, "nearest": {"axis_to_centre_m": 0.0042, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 5.8381, "radius_error_m": -0.00449}, "picked": {"pixel_xy": [258.2979, 109.43263], "seed_error_px": 32.56346, "position_error_m": 0.37996, "angle_deg": 81.04932, "radius_error_m": -0.00239, "hit": false}},
+  {"run": "hold-sweep-20261006/run_26_source_tree1_v34125_planned_pose_jaw_hold_sweep", "spur": "tree1_SPUR_component_34125", "scale": 2.0, "depth": "true", "label_at_seed": 4, "parts": 16, "spur_parts": 11, "nearest": {"axis_to_centre_m": 0.00401, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 3.69537, "radius_error_m": -0.00376}, "picked": {"pixel_xy": [258.32039, 109.1068], "seed_error_px": 32.40265, "position_error_m": 0.37625, "angle_deg": 70.70397, "radius_error_m": -0.00297, "hit": false}},
+  {"run": "agree-ctl-12142-20261003/run_00_source_tree0_v12142_tool_axis_standoff_depth_agreement", "spur": "tree0_SPUR_component_12142", "scale": 1.0, "depth": "true", "label_at_seed": 4, "parts": 44, "spur_parts": 23, "nearest": {"axis_to_centre_m": 0.00405, "found": true, "found_and_square": false, "found_and_called_spur": true, "angle_deg": 25.80935, "radius_error_m": -0.00345}, "picked": {"pixel_xy": [235.69768, 147.69768], "seed_error_px": 54.74747, "position_error_m": 0.07281, "angle_deg": 25.80935, "radius_error_m": -0.00159, "hit": false}},
+  {"run": "agree-ctl-12142-20261003/run_00_source_tree0_v12142_tool_axis_standoff_depth_agreement", "spur": "tree0_SPUR_component_12142", "scale": 2.0, "depth": "true", "label_at_seed": 4, "parts": 54, "spur_parts": 29, "nearest": {"axis_to_centre_m": 0.00219, "found": true, "found_and_square": false, "found_and_called_spur": true, "angle_deg": 19.00345, "radius_error_m": -0.00079}, "picked": {"pixel_xy": [226.66832, 139.33663], "seed_error_px": 42.44349, "position_error_m": 0.058, "angle_deg": 19.00345, "radius_error_m": -0.00079, "hit": false}},
+  {"run": "tree1-seeded30-20260926/run_13_source_tree1_v11094_baseline", "spur": "tree1_SPUR_component_11094", "scale": 1.0, "depth": "true", "label_at_seed": 4, "parts": 17, "spur_parts": 15, "nearest": {"axis_to_centre_m": 0.00138, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 4.13334, "radius_error_m": -0.00121}, "picked": {"pixel_xy": [248.72634, 112.63683], "seed_error_px": 21.72367, "position_error_m": 0.02802, "angle_deg": 4.13334, "radius_error_m": -0.00224, "hit": false}},
+  {"run": "tree1-seeded30-20260926/run_13_source_tree1_v11094_baseline", "spur": "tree1_SPUR_component_11094", "scale": 2.0, "depth": "true", "label_at_seed": 4, "parts": 16, "spur_parts": 14, "nearest": {"axis_to_centre_m": 0.00141, "found": true, "found_and_square": false, "found_and_called_spur": true, "angle_deg": 22.87458, "radius_error_m": -0.00121}, "picked": {"pixel_xy": [229.0, 157.00538], "seed_error_px": 70.21659, "position_error_m": 0.11518, "angle_deg": 22.87458, "radius_error_m": -0.00119, "hit": false}},
+  {"run": "hold-gen-a-r1-20261004/run_01_source_tree1_v36196_planned_pose_jaw_hold_gen", "spur": "tree1_SPUR_component_36196", "scale": 1.0, "depth": "true", "label_at_seed": 0, "parts": 4, "spur_parts": 2, "nearest": {"axis_to_centre_m": 0.01854, "found": false, "found_and_square": false, "found_and_called_spur": false, "angle_deg": 11.04873, "radius_error_m": -0.00347}, "picked": {"pixel_xy": [221.41628, 21.94418], "seed_error_px": 70.18596, "position_error_m": 0.09612, "angle_deg": 26.20391, "radius_error_m": 0.0011, "hit": false}},
+  {"run": "hold-gen-a-r1-20261004/run_01_source_tree1_v36196_planned_pose_jaw_hold_gen", "spur": "tree1_SPUR_component_36196", "scale": 2.0, "depth": "true", "label_at_seed": 0, "parts": 3, "spur_parts": 3, "nearest": {"axis_to_centre_m": 0.08261, "found": false, "found_and_square": false, "found_and_called_spur": false, "angle_deg": 43.27364, "radius_error_m": 0.00042}, "picked": {"pixel_xy": [248.01309, 24.97383], "seed_error_px": 69.17435, "position_error_m": 0.10252, "angle_deg": 43.27364, "radius_error_m": -0.00324, "hit": false}},
+  {"run": "arm-repeats-planned-20261228/run_00_source_tree0_v12261_planned_pose_jaw_hold_ground_light_frames_v1", "spur": "tree0_SPUR_component_12261", "scale": 1.0, "depth": "true", "label_at_seed": 4, "parts": 19, "spur_parts": 14, "nearest": {"axis_to_centre_m": 0.00361, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 5.65225, "radius_error_m": -0.00348}, "picked": {"pixel_xy": [204.07183, 133.0], "seed_error_px": 19.76104, "position_error_m": 0.02584, "angle_deg": 5.65225, "radius_error_m": -0.00109, "hit": false}},
+  {"run": "arm-repeats-planned-20261228/run_00_source_tree0_v12261_planned_pose_jaw_hold_ground_light_frames_v1", "spur": "tree0_SPUR_component_12261", "scale": 2.0, "depth": "true", "label_at_seed": 4, "parts": 38, "spur_parts": 29, "nearest": {"axis_to_centre_m": 0.00034, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 8.8399, "radius_error_m": -0.00114}, "picked": {"pixel_xy": [274.25271, 145.62094], "seed_error_px": 90.91409, "position_error_m": 0.54807, "angle_deg": 62.90788, "radius_error_m": 0.00573, "hit": false}},
+  {"run": "depth-loop-eve-r1-20261001/run_01_evening_tree1_v15004_baseline_depth_appearance", "spur": "tree1_SPUR_component_15004", "scale": 1.0, "depth": "true", "label_at_seed": 4, "parts": 2, "spur_parts": 2, "nearest": {"axis_to_centre_m": 0.0018, "found": true, "found_and_square": false, "found_and_called_spur": true, "angle_deg": 29.83073, "radius_error_m": -0.00108}, "picked": {"pixel_xy": [319.57436, 47.21282], "seed_error_px": 69.52096, "position_error_m": 0.0793, "angle_deg": 29.83073, "radius_error_m": -0.00229, "hit": false}},
+  {"run": "depth-loop-eve-r1-20261001/run_01_evening_tree1_v15004_baseline_depth_appearance", "spur": "tree1_SPUR_component_15004", "scale": 2.0, "depth": "true", "label_at_seed": 4, "parts": 7, "spur_parts": 4, "nearest": {"axis_to_centre_m": 0.00312, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 13.86003, "radius_error_m": -0.00243}, "picked": {"pixel_xy": [267.1727, 103.24094], "seed_error_px": 7.20443, "position_error_m": 0.00907, "angle_deg": 13.86003, "radius_error_m": -0.00289, "hit": false}},
+  {"run": "fresh-hold-tree1-20261216/run_02_source_tree1_v36786_planned_pose_jaw_hold_ground", "spur": "tree1_SPUR_component_36786", "scale": 1.0, "depth": "true", "label_at_seed": 0, "parts": 10, "spur_parts": 7, "nearest": {"axis_to_centre_m": 0.00438, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 1.08946, "radius_error_m": -0.00574}, "picked": {"pixel_xy": [260.50146, 97.49563], "seed_error_px": 4.80351, "position_error_m": 0.006, "angle_deg": 1.08946, "radius_error_m": -0.00579, "hit": true}},
+  {"run": "fresh-hold-tree1-20261216/run_02_source_tree1_v36786_planned_pose_jaw_hold_ground", "spur": "tree1_SPUR_component_36786", "scale": 2.0, "depth": "true", "label_at_seed": 0, "parts": 17, "spur_parts": 9, "nearest": {"axis_to_centre_m": 0.00444, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 1.00282, "radius_error_m": -0.00603}, "picked": {"pixel_xy": [265.66643, 87.50036], "seed_error_px": 7.23872, "position_error_m": 0.01215, "angle_deg": 1.00282, "radius_error_m": -0.00605, "hit": false}},
+  {"run": "hold-sweep-20261006/run_11_source_tree0_v13213_planned_pose_jaw_hold_sweep", "spur": "tree0_SPUR_component_13213", "scale": 1.0, "depth": "true", "label_at_seed": 4, "parts": 27, "spur_parts": 23, "nearest": {"axis_to_centre_m": 0.00394, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 8.78957, "radius_error_m": 0.00127}, "picked": {"pixel_xy": [264.40042, 128.79979], "seed_error_px": 30.63351, "position_error_m": 0.14592, "angle_deg": 23.59609, "radius_error_m": -0.00268, "hit": false}},
+  {"run": "hold-sweep-20261006/run_11_source_tree0_v13213_planned_pose_jaw_hold_sweep", "spur": "tree0_SPUR_component_13213", "scale": 2.0, "depth": "true", "label_at_seed": 0, "parts": 42, "spur_parts": 23, "nearest": {"axis_to_centre_m": 0.01573, "found": false, "found_and_square": false, "found_and_called_spur": false, "angle_deg": 12.25223, "radius_error_m": -0.00351}, "picked": {"pixel_xy": [302.85088, 105.0], "seed_error_px": 14.60468, "position_error_m": 0.01891, "angle_deg": 87.75012, "radius_error_m": -0.00545, "hit": false}},
+  {"run": "hold-gen-18143-r1-20261004/run_00_source_tree1_v18143_planned_pose_jaw_hold_gen_s100", "spur": "tree1_SPUR_component_18143", "scale": 1.0, "depth": "true", "label_at_seed": 4, "parts": 22, "spur_parts": 21, "nearest": {"axis_to_centre_m": 0.0029, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 5.96377, "radius_error_m": -0.00345}, "picked": {"pixel_xy": [260.0, 94.72693], "seed_error_px": 1.53832, "position_error_m": 0.00291, "angle_deg": 5.96377, "radius_error_m": -0.0028, "hit": true}},
+  {"run": "hold-gen-18143-r1-20261004/run_00_source_tree1_v18143_planned_pose_jaw_hold_gen_s100", "spur": "tree1_SPUR_component_18143", "scale": 2.0, "depth": "true", "label_at_seed": 4, "parts": 17, "spur_parts": 8, "nearest": {"axis_to_centre_m": 0.00328, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 6.24388, "radius_error_m": -0.00366}, "picked": {"pixel_xy": [265.77294, 77.22706], "seed_error_px": 16.93068, "position_error_m": 0.02268, "angle_deg": 6.24388, "radius_error_m": -0.00363, "hit": false}},
+  {"run": "tree1-seeded-ten-20260926/run_08_source_tree1_v37023_baseline", "spur": "tree1_SPUR_component_37023", "scale": 1.0, "depth": "true", "label_at_seed": 0, "parts": 14, "spur_parts": 14, "nearest": {"axis_to_centre_m": 0.02172, "found": false, "found_and_square": false, "found_and_called_spur": false, "angle_deg": 16.3343, "radius_error_m": -0.00608}, "picked": {"pixel_xy": [272.69652, 99.15174], "seed_error_px": 17.95241, "position_error_m": 0.09984, "angle_deg": 73.59637, "radius_error_m": -0.00386, "hit": false}},
+  {"run": "tree1-seeded-ten-20260926/run_08_source_tree1_v37023_baseline", "spur": "tree1_SPUR_component_37023", "scale": 2.0, "depth": "true", "label_at_seed": 4, "parts": 27, "spur_parts": 13, "nearest": {"axis_to_centre_m": 0.00548, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 4.60038, "radius_error_m": -0.00555}, "picked": {"pixel_xy": [265.78583, 104.07139], "seed_error_px": 22.26426, "position_error_m": 0.10279, "angle_deg": 65.17749, "radius_error_m": -0.00445, "hit": false}},
+  {"run": "perc-both-tree0-20260926/run_07_source_tree0_v18669_similarity_mount", "spur": "tree0_SPUR_component_18669", "scale": 1.0, "depth": "true", "label_at_seed": 4, "parts": 18, "spur_parts": 14, "nearest": {"axis_to_centre_m": 0.00086, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 14.99801, "radius_error_m": -0.00096}, "picked": {"pixel_xy": [244.72571, 134.72571], "seed_error_px": 46.12444, "position_error_m": 0.05736, "angle_deg": 14.99801, "radius_error_m": -0.00093, "hit": false}},
+  {"run": "perc-both-tree0-20260926/run_07_source_tree0_v18669_similarity_mount", "spur": "tree0_SPUR_component_18669", "scale": 2.0, "depth": "true", "label_at_seed": 4, "parts": 45, "spur_parts": 28, "nearest": {"axis_to_centre_m": 0.00182, "found": true, "found_and_square": false, "found_and_called_spur": true, "angle_deg": 17.4605, "radius_error_m": -0.0016}, "picked": {"pixel_xy": [248.86154, 140.38352], "seed_error_px": 53.07276, "position_error_m": 0.06657, "angle_deg": 17.4605, "radius_error_m": -0.00152, "hit": false}},
+  {"run": "perc-both-tree1-20260926/run_04_source_tree1_v19264_similarity_mount", "spur": "tree1_SPUR_component_19264", "scale": 1.0, "depth": "true", "label_at_seed": 4, "parts": 6, "spur_parts": 1, "nearest": {"axis_to_centre_m": 0.00315, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 4.73776, "radius_error_m": -0.00296}, "picked": {"pixel_xy": [259.21477, 161.82215], "seed_error_px": 42.05161, "position_error_m": 0.08092, "angle_deg": 4.73776, "radius_error_m": -0.00294, "hit": false}},
+  {"run": "perc-both-tree1-20260926/run_04_source_tree1_v19264_similarity_mount", "spur": "tree1_SPUR_component_19264", "scale": 2.0, "depth": "true", "label_at_seed": 0, "parts": 5, "spur_parts": 1, "nearest": {"axis_to_centre_m": 0.0173, "found": false, "found_and_square": false, "found_and_called_spur": false, "angle_deg": 5.11693, "radius_error_m": -0.00605}, "picked": {"pixel_xy": [253.61947, 156.4292], "seed_error_px": 49.69982, "position_error_m": 0.09482, "angle_deg": 5.11693, "radius_error_m": -0.00462, "hit": false}},
+  {"run": "tree1-seeded-ten-20260926/run_09_source_tree1_v37796_baseline", "spur": "tree1_SPUR_component_37796", "scale": 1.0, "depth": "true", "label_at_seed": 4, "parts": 9, "spur_parts": 5, "nearest": {"axis_to_centre_m": 0.00392, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 3.67488, "radius_error_m": -0.00447}, "picked": {"pixel_xy": [250.62494, 133.0], "seed_error_px": 42.05745, "position_error_m": 0.05648, "angle_deg": 20.80579, "radius_error_m": -0.00538, "hit": false}},
+  {"run": "tree1-seeded-ten-20260926/run_09_source_tree1_v37796_baseline", "spur": "tree1_SPUR_component_37796", "scale": 2.0, "depth": "true", "label_at_seed": 4, "parts": 13, "spur_parts": 8, "nearest": {"axis_to_centre_m": 0.00411, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 7.80961, "radius_error_m": -0.00476}, "picked": {"pixel_xy": [220.16075, 100.38692], "seed_error_px": 60.63255, "position_error_m": 0.16865, "angle_deg": 88.27719, "radius_error_m": -0.00031, "hit": false}},
+  {"run": "hold-sweep-20261006/run_13_source_tree0_v21268_planned_pose_jaw_hold_sweep", "spur": "tree0_SPUR_component_21268", "scale": 1.0, "depth": "true", "label_at_seed": 4, "parts": 16, "spur_parts": 8, "nearest": {"axis_to_centre_m": 0.00133, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 2.38134, "radius_error_m": -0.00218}, "picked": {"pixel_xy": [238.49756, 82.49268], "seed_error_px": 8.10321, "position_error_m": 0.01297, "angle_deg": 2.38134, "radius_error_m": -0.00191, "hit": false}},
+  {"run": "hold-sweep-20261006/run_13_source_tree0_v21268_planned_pose_jaw_hold_sweep", "spur": "tree0_SPUR_component_21268", "scale": 2.0, "depth": "true", "label_at_seed": 4, "parts": 21, "spur_parts": 14, "nearest": {"axis_to_centre_m": 0.00187, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 7.95594, "radius_error_m": -0.00218}, "picked": {"pixel_xy": [236.91857, 74.75571], "seed_error_px": 15.97073, "position_error_m": 0.02454, "angle_deg": 7.95594, "radius_error_m": -0.00239, "hit": false}},
+  {"run": "perc-both-tree1-20260926/run_05_source_tree1_v19384_similarity_mount", "spur": "tree1_SPUR_component_19384", "scale": 1.0, "depth": "true", "label_at_seed": 4, "parts": 12, "spur_parts": 12, "nearest": {"axis_to_centre_m": 0.00838, "found": false, "found_and_square": false, "found_and_called_spur": false, "angle_deg": 9.66944, "radius_error_m": 0.00579}, "picked": {"pixel_xy": [259.06899, 115.64367], "seed_error_px": 26.69526, "position_error_m": 0.03867, "angle_deg": 39.04742, "radius_error_m": -0.00161, "hit": false}},
+  {"run": "perc-both-tree1-20260926/run_05_source_tree1_v19384_similarity_mount", "spur": "tree1_SPUR_component_19384", "scale": 2.0, "depth": "true", "label_at_seed": 0, "parts": 17, "spur_parts": 8, "nearest": {"axis_to_centre_m": 0.00483, "found": true, "found_and_square": false, "found_and_called_spur": true, "angle_deg": 19.98677, "radius_error_m": -0.00545}, "picked": {"pixel_xy": [284.0, 95.79107], "seed_error_px": 10.59223, "position_error_m": 0.01473, "angle_deg": 4.58077, "radius_error_m": -0.00342, "hit": false}},
+  {"run": "perc-both-tree0-20260926/run_08_source_tree0_v22988_similarity_mount", "spur": "tree0_SPUR_component_22988", "scale": 1.0, "depth": "true", "label_at_seed": 0, "parts": 9, "spur_parts": 7, "nearest": {"axis_to_centre_m": 0.00529, "found": true, "found_and_square": false, "found_and_called_spur": true, "angle_deg": 87.25498, "radius_error_m": -0.00723}, "picked": {"pixel_xy": [246.14347, 99.43042], "seed_error_px": 9.17526, "position_error_m": 0.01313, "angle_deg": 8.59947, "radius_error_m": -0.00712, "hit": false}},
+  {"run": "perc-both-tree0-20260926/run_08_source_tree0_v22988_similarity_mount", "spur": "tree0_SPUR_component_22988", "scale": 2.0, "depth": "true", "label_at_seed": 0, "parts": 19, "spur_parts": 11, "nearest": {"axis_to_centre_m": 0.00605, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 10.71678, "radius_error_m": -0.00845}, "picked": {"pixel_xy": [246.02691, 95.02691], "seed_error_px": 4.9912, "position_error_m": 0.00631, "angle_deg": 10.71678, "radius_error_m": -0.00845, "hit": false}},
+  {"run": "agree-ctl-19444-20261003/run_00_source_tree1_v19444_planned_pose_depth_agreement", "spur": "tree1_SPUR_component_19444", "scale": 1.0, "depth": "true", "label_at_seed": 4, "parts": 15, "spur_parts": 11, "nearest": {"axis_to_centre_m": 0.00158, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 11.54685, "radius_error_m": -0.00109}, "picked": {"pixel_xy": [274.16697, 94.41651], "seed_error_px": 18.55535, "position_error_m": 0.02357, "angle_deg": 19.10159, "radius_error_m": -0.00462, "hit": false}},
+  {"run": "agree-ctl-19444-20261003/run_00_source_tree1_v19444_planned_pose_depth_agreement", "spur": "tree1_SPUR_component_19444", "scale": 2.0, "depth": "true", "label_at_seed": 4, "parts": 18, "spur_parts": 11, "nearest": {"axis_to_centre_m": 0.00275, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 13.56014, "radius_error_m": -0.00334}, "picked": {"pixel_xy": [256.52978, 106.49007], "seed_error_px": 29.86319, "position_error_m": 0.04207, "angle_deg": 25.48842, "radius_error_m": -0.00456, "hit": false}},
+  {"run": "perc-both-tree0-20260926/run_01_source_tree0_v590_similarity_mount", "spur": "tree0_SPUR_component_590", "scale": 1.0, "depth": "true", "label_at_seed": 4, "parts": 31, "spur_parts": 21, "nearest": {"axis_to_centre_m": 0.0024, "found": true, "found_and_square": false, "found_and_called_spur": true, "angle_deg": 26.17337, "radius_error_m": -0.00277}, "picked": {"pixel_xy": [257.52328, 88.26164], "seed_error_px": 45.61166, "position_error_m": 0.25925, "angle_deg": 61.23279, "radius_error_m": -0.00189, "hit": false}},
+  {"run": "perc-both-tree0-20260926/run_01_source_tree0_v590_similarity_mount", "spur": "tree0_SPUR_component_590", "scale": 2.0, "depth": "true", "label_at_seed": 4, "parts": 19, "spur_parts": 10, "nearest": {"axis_to_centre_m": 0.00143, "found": true, "found_and_square": true, "found_and_called_spur": true, "angle_deg": 4.37442, "radius_error_m": -0.00046}, "picked": {"pixel_xy": [258.38315, 87.38315], "seed_error_px": 45.49687, "position_error_m": 0.26702, "angle_deg": 57.62573, "radius_error_m": 0.00377, "hit": false}},
+  {"run": "hold-sweep-20261006/run_21_source_tree1_v20995_planned_pose_jaw_hold_sweep", "spur": "tree1_SPUR_component_20995", "scale": 1.0, "depth": "true", "label_at_seed": 0, "parts": 33, "spur_parts": 23, "nearest": {"axis_to_centre_m": 0.01342, "found": false, "found_and_square": false, "found_and_called_spur": false, "angle_deg": 13.92829, "radius_error_m": -0.00432}, "picked": {"pixel_xy": [304.04298, 172.12895], "seed_error_px": 127.06631, "position_error_m": 0.19676, "angle_deg": 64.86167, "radius_error_m": 0.00053, "hit": false}},
+  {"run": "hold-sweep-20261006/run_21_source_tree1_v20995_planned_pose_jaw_hold_sweep", "spur": "tree1_SPUR_component_20995", "scale": 2.0, "depth": "true", "label_at_seed": 0, "parts": 30, "spur_parts": 18, "nearest": {"axis_to_centre_m": 0.02222, "found": false, "found_and_square": false, "found_and_called_spur": false, "angle_deg": 61.46285, "radius_error_m": -0.00088}, "picked": {"pixel_xy": [294.0, 137.52807], "seed_error_px": 108.30531, "position_error_m": 0.16655, "angle_deg": 60.90807, "radius_error_m": 0.00017, "hit": false}}
+ ]
+}

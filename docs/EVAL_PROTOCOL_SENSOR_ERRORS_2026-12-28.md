@@ -86,3 +86,54 @@ python tools/sensor_error_ladder.py --parts <directory>/part_*.json --output doc
 - Real sensors. Light, wet bark, leaves and a camera that shakes are in none of these numbers.
 - Holes that stay in one place from image to image. Here they are drawn anew each time.
 - Range sensors that see nothing at thin wood. The data sheet gives no number.
+
+## Result (December 28, 2026)
+
+Run once at `e2140ee`: 251 recordings, 14 without a spur in view at the start, so 237 recordings of 51
+spurs. [Every draw](evidence/sensor_errors_2026-12-28.json), as one letter: G good, W wrong, H took an
+image with the spur hidden, S stopped too early.
+
+| Spurs followed well, of 51 | Today's | Confirmed | With the bridge |
+|---|---|---|---|
+| Clean image | 23.1 | **42.0** | 42.0 |
+| Noise 1, 2, 3 | 23.3, 22.3, 23.1 | 42.0, 42.3, 42.1 | the same |
+| Holes 1 | 19.2 | **33.9** | 34.1 |
+| Holes 2 | 5.9 | **20.0** | 31.1 |
+| Holes 3 | 1.2 | 9.0 | 23.6 |
+| Calibration 1, 2, 3 | 23.9, 23.3, 23.8 | 41.1, 40.7, 40.6 | the same |
+| `all_1` | 19.1 | 33.1 | 34.0 |
+
+| | Clean | Calibration 1 | 2 | 3 |
+|---|---|---|---|---|
+| Bias before the closure, median | 0.4 mm | 1.1 mm | 2.3 mm | 5.5 mm |
+| The largest of all draws | 0.4 mm | 2.2 mm | 4.0 mm | 9.4 mm |
+
+| Expected | Found | |
+|---|---|---|
+| S1 noise costs at most 5% at level 2 | 3.5% at most | holds |
+| S2 holes at level 2 cost today's tracker half | 74% | holds |
+| S3 calibration costs at most 10% at level 2 | 2.9% at most | holds |
+| S3 the bias stays inside the jaw at levels 1 and 2 | in every draw, at level 3 too | holds |
+| S4 the confirmed tracker stays ahead | +0.39 [0.27, 0.52] and +0.34 [0.22, 0.48] | holds |
+| **S5** the range check stops fewer than 5% at level 1 | **8.0% [0, 19.5]** | **fails** |
+
+**The bridge stays a study.** It gains with holes at level 2 (+0.22 [0.15, 0.29]). But it is wrong in more
+of the spurs than the confirmed tracker: 3.9% against 1.9% at holes 1, 7.2% against 1.8% at holes 2, and
+4.6% against 1.9% at `all_1`. A stop leaves the branch alone and a wrong point does not, so the rule asked
+for both.
+
+**What it means.**
+
+- **Missing depth is the danger, not noise or calibration.** The strip that a second imager cannot see
+  costs the confirmed tracker 19% of its spurs, with no assumption about bad pixels. The bridge does not
+  help there: the strip stays beside the same edge, longer than two images.
+- **Why it stops.** The confirmed tracker wants a depth at the one pixel it follows. In 99 of its 171 early
+  stops at holes 1, and 468 of 496 at holes 2, that pixel had none. A next version should read the depth
+  from the wood around the pixel. That is an idea, not a result.
+- **The range check stops good runs for two spurs only.** On tree0 8235 and 530 the nearest reading of a
+  clean run is 65 to 75 mm, and the limit is 60 mm. They are stopped in 40% and 48% of the draws at
+  level 1. The nine others are never stopped at levels 1 and 2. If the check asked for two readings in a
+  row, level 1 would stop 0.7%. That was counted, not registered as a change, and it would cost a cycle.
+
+The tool was changed after the run in one way: the evidence file keeps a letter for each draw instead of
+every number of it. The summary is the same.

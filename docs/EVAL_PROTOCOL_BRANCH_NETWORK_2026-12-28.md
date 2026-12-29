@@ -120,3 +120,25 @@ line, so a bent spur counts as thicker. The network's is half the visible width.
 
 It is not luck of position. But a third of all other near surfaces pass as well, so "found" says that the network maps
 the wood there. It does not say that the network singled the spur out.
+
+### Correction (later on December 28, 2026): the pictures were upside down
+
+The wrist camera hangs upside down on the tool. In all 32 development spurs with a recorded run, the top of
+the picture points down (its upward part is −0.71 to −0.95). The network was trained on upright pictures, and
+mirrored ones only from left to right. This was not noticed before the run above, so "unchanged" also meant
+"upside down". The registered numbers stay as they are.
+
+The development half was read again with the picture turned by 180°, in all 18 ways, and the answer turned
+back ([numbers](evidence/branch_network_upright_2026-12-28.json)). The held-back half was not: it had been
+read already, and the tool refuses it.
+
+| Development spurs, of 30, true depth | As it came | Upright |
+|---|---|---|
+| Found, at 1 and 2 times the size | 21, 25 | 21, 25 |
+| Found, labelled spur | 17, 20 | 21, 22 |
+| The pixel of the target labelled spur | 16, 16 | 21, 19 |
+| Hit | 1, 1 | 2, 0 |
+
+Upright, the network says "spur" more often where there is one. It finds no more spurs and hits no more of
+them. So the turn is not why it hits none, and the two conclusions stand. A network trained for this camera
+should still be trained and used upright.

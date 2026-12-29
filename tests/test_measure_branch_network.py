@@ -142,3 +142,37 @@ def test_parts_that_do_not_belong_together_are_refused(tool, tmp_path):
         tool.main(["choose", str(write("held.json", half="held_out")), "--output", str(tmp_path / "out.json")])
     with pytest.raises(SystemExit):  # the held-back half cannot be run without the choice
         tool.main(["run", "--half", "held_out", "--network-src", "x", "--checkpoint", "y", "--output", "z"])
+
+
+def test_a_turned_picture_is_seen_upright_and_the_answer_is_turned_back(tool):
+    seen = []
+
+    class Infer:
+        @staticmethod
+        def predict(model, picture, given, *_, **__):
+            seen.append((picture, given))
+            wood = given < 1.0  # what is near is a spur
+            return {"prob": np.stack([~wood, 0 * wood, 0 * wood, 0 * wood, wood]).astype(np.float32)}
+
+    class Assemble:
+        @staticmethod
+        def assemble(labels, depth, camera, conf, cfg):
+            return type("Graph", (), {"parts": {}})()
+
+    network = tool.Network.__new__(tool.Network)
+    network.infer, network.assemble, network.model, network.config, network.turn = Infer, Assemble, None, None, True
+    depth = np.full((4, 6), 2.0, np.float32)
+    depth[0, 1] = 0.4
+    rgb = np.arange(4 * 6 * 3, dtype=np.uint8).reshape(4, 6, 3)
+    _, labels = network.parts(rgb, depth, CAMERA, 1.0, "true")
+    picture, given = seen[0]
+    assert given[3, 4] == np.float32(0.4) and (picture[3, 4] == rgb[0, 1]).all()
+    assert labels[0, 1] == tool.SPUR and (labels > 0).sum() == 1
+
+
+def test_the_held_back_half_is_not_given_turned_pictures(tool, tmp_path):
+    chosen = tmp_path / "chosen.json"
+    chosen.write_text("{}")
+    asked = ["run", "--half", "held_out", "--network-src", "x", "--checkpoint", "y", "--chosen", str(chosen)]
+    with pytest.raises(SystemExit):
+        tool.main([*asked, "--turn", "--output", str(tmp_path / "out.json")])

@@ -340,6 +340,25 @@ def verdict(found):
     }
 
 
+def letter(found):
+    """One draw of one tracker: W wrong, H took an image with the spur hidden, S stopped too early, G good."""
+    return "W" if found["wrong"] else "H" if found["hidden"] else "G" if found["good"] else "S"
+
+
+def short(row):
+    """One recording for the evidence file: a letter for every draw, and the bias in millimetres."""
+    if "skipped" in row:
+        return row
+    rungs = {
+        rung: {
+            **{name: "".join(letter(draw[name]) for draw in draws) for name in TRACKERS},
+            "bias_mm": [round(1000 * draw["bias_m"], 2) for draw in draws],
+        }
+        for rung, draws in row["rungs"].items()
+    }
+    return {**row, "rungs": rungs}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--runs", type=Path, help="A JSON list of runs to follow")
@@ -353,7 +372,8 @@ def main(argv=None):
         rows = sorted((row for p in args.parts for row in json.loads(p.read_text())["rows"]), key=lambda r: r["run"])
         found = summary(rows)
         found["verdict"] = verdict(found)
-        args.output.write_text(json.dumps({"summary": found, "rows": rows}) + "\n")
+        body = ",\n".join(json.dumps(short(row)) for row in rows)
+        args.output.write_text(f'{{"summary": {json.dumps(found)},\n"rows": [\n{body}\n]}}\n')
         print(json.dumps(found, indent=1))
         return 0
     part, parts = (int(value) for value in args.shard.split("/"))

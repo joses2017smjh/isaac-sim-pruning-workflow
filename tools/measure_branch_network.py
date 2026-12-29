@@ -159,10 +159,20 @@ def hit(depth, camera, pixel_xy, seed_xy):
     return bool(np.linalg.norm(points[0] - points[1]) <= FOUND_M)
 
 
-class Network:
-    """The sibling project's network and its own assembly, imported from a frozen clone."""
+def turned(planes):
+    """The same image or label planes, turned by 180 degrees. Height and width are the two axes before the channels."""
+    return np.ascontiguousarray(planes[::-1, ::-1])
 
-    def __init__(self, source, checkpoint):
+
+class Network:
+    """The sibling project's network and its own assembly, imported from a frozen clone.
+
+    The wrist camera hangs upside down, and the network was trained on upright images. ``turn`` gives it the picture
+    the right way up and turns its answer back.
+    """
+
+    def __init__(self, source, checkpoint, turn=False):
+        self.turn = turn
         sys.path.insert(0, str(source))
         import torch
         from spur_depth.branches import assemble, infer
@@ -183,7 +193,11 @@ class Network:
         if scale != 1.0:
             picture = cv2.resize(rgb, size, interpolation=cv2.INTER_AREA if scale < 1 else cv2.INTER_CUBIC)
             given = None if given is None else cv2.resize(given, size, interpolation=cv2.INTER_NEAREST)
+        if self.turn:
+            picture, given = turned(picture), None if given is None else turned(given)
         share = self.infer.predict(self.model, picture, given, "cpu", amp=False)["prob"]
+        if self.turn:
+            share = np.moveaxis(turned(np.moveaxis(share, 0, -1)), -1, 0)
         if scale != 1.0:
             back = self.torch.nn.functional.interpolate(
                 self.torch.from_numpy(share)[None], size=(height, width), mode="bilinear", align_corners=False
@@ -335,7 +349,7 @@ def run(args):
         ways = list(dict.fromkeys([UNCHANGED, (chosen["scale"], chosen["depth"])]))
         listed = previews(args.half, args.runs_root)
     shard, shards = (int(value) for value in args.shard.split("/"))
-    network = Network(args.network_src, args.checkpoint)
+    network = Network(args.network_src, args.checkpoint, args.turn)
     usual, spread = usual_pixel(args.runs_root)
     rows = []
     for name, spur in listed[shard - 1 :: shards]:
@@ -350,6 +364,7 @@ def run(args):
         "checkpoint": f"{args.checkpoint.parent.name}/{args.checkpoint.name}",
         "sha256": hashlib.sha256(args.checkpoint.read_bytes()).hexdigest(),
         "assembly": ASSEMBLY,
+        **({"image_turned_by_180_degrees": True} if args.turn else {}),
     }
     document = {"schema_version": 1, "kind": "branch_network_previews", "half": args.half, "network": network_is}
     args.output.write_text(
@@ -368,6 +383,7 @@ def main(argv=None):
     one.add_argument("--checkpoint", type=Path, required=True)
     one.add_argument("--chosen", type=Path, help="Output of choose; needed for the held-back half")
     one.add_argument("--runs-root", type=Path, default=RUNS)
+    one.add_argument("--turn", action="store_true", help="Give it the picture the right way up (development half only)")
     one.add_argument("--shard", default="1/1")
     one.add_argument("--output", type=Path, required=True)
     for name in ("choose", "judge"):
@@ -380,6 +396,8 @@ def main(argv=None):
     if args.what == "run":
         if args.half == "held_out" and args.chosen is None:
             parser.error("the held-back half needs the choice made on the development half")
+        if args.half == "held_out" and args.turn:
+            parser.error("turned images were looked at after the held-back half was read: development half only")
         run(args)
         return 0
     head, rows = joined(args.parts)
