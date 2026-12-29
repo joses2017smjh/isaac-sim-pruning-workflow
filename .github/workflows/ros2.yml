@@ -106,6 +106,8 @@ jobs:
           for scenario in complete restart gate_late gate_stopped restart_without_the_deadline; do
             python3 tools/rehearse_arm_side.py --install ws/install --scenario "$scenario" --any-speed
           done
+          # A stop asked for at the arm itself, over a network that is 100 ms late. Fails if a process does not start.
+          python3 tools/rehearse_real_time.py --install ws/install --level delay_100 --kind press/arm
 
       - name: C++ tracker against the Python tracker
         shell: bash

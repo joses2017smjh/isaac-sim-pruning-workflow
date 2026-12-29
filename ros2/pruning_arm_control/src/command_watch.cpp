@@ -48,11 +48,15 @@ void CommandWatch::hold(const Target & measured, Reason reason)
 }
 
 const Target & CommandWatch::update(
-  const Target & measured, const std::optional<Command> & newest, std::int64_t now_ns)
+  const Target & measured, const std::optional<Command> & newest, std::int64_t now_ns, bool stop)
 {
   if (state_ == State::kHeld) {return out_;}
   if (!usable(measured.pose) || !std::isfinite(measured.jaw)) {
     hold(measured, Reason::kUnusableArm);
+    return out_;
+  }
+  if (stop) {
+    hold(measured, Reason::kStopAsked);
     return out_;
   }
   if (newest && newest->stamp_ns != seen_ns_) {

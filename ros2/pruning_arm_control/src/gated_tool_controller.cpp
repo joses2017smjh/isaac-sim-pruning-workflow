@@ -3,8 +3,12 @@
 // It is the only sender to the arm. What it does without a command is in command_watch.hpp. The gate sends the pose
 // and the jaw as two messages with one stamp; a command counts when both are there, so half a command is no command.
 //
+// With stop_at_the_arm it also listens to the operator's hold and to the gate's decision itself, and stops where the arm
+// is in that update. Without it a hold is a pose the gate sends: where the arm was when the judged bundle was measured.
+//
 // The tool's pose is commanded directly, as seven numbers. That is not one of ros2_control's usual joint interfaces:
 // on a real arm a Cartesian controller or the driver's inverse kinematics has to stand between this and the joints.
+#include <atomic>
 #include <chrono>
 #include <cmath>
 #include <memory>
@@ -17,6 +21,8 @@
 #include "pluginlib/class_list_macros.hpp"
 #include "pruning_arm_control/command_watch.hpp"
 #include "pruning_sil_msgs/msg/arm_status.hpp"
+#include "pruning_sil_msgs/msg/operator_hold.hpp"
+#include "pruning_sil_msgs/msg/safety_decision.hpp"
 #include "realtime_tools/realtime_buffer.h"
 #include "realtime_tools/realtime_publisher.h"
 #include "sensor_msgs/msg/joint_state.hpp"
@@ -28,6 +34,8 @@ using controller_interface::InterfaceConfiguration;
 using controller_interface::interface_configuration_type;
 using geometry_msgs::msg::PoseStamped;
 using pruning_sil_msgs::msg::ArmStatus;
+using pruning_sil_msgs::msg::OperatorHold;
+using pruning_sil_msgs::msg::SafetyDecision;
 using sensor_msgs::msg::JointState;
 
 namespace
@@ -63,6 +71,7 @@ public:
     auto_declare<double>("deadline_s", 0.25);
     auto_declare<double>("max_age_s", 0.35);
     auto_declare<std::string>("world_frame", "world");
+    auto_declare<bool>("stop_at_the_arm", false);
     return CallbackReturn::SUCCESS;
   }
 
@@ -94,6 +103,20 @@ public:
       "/pruning/gated/command_pose", reliable, [this](PoseStamped::ConstSharedPtr m) {pose_ = m; pair();});
     jaw_subscription_ = node->create_subscription<JointState>(
       "/pruning/gated/jaw", reliable, [this](JointState::ConstSharedPtr m) {jaw_ = m; pair();});
+    stop_ = false;
+    operator_subscription_.reset();
+    decision_subscription_.reset();
+    if (node->get_parameter("stop_at_the_arm").as_bool()) {
+      // An operator's hold is kept for late listeners, so one from before the start counts. It ends only when this
+      // controller is configured again.
+      operator_subscription_ = node->create_subscription<OperatorHold>(
+        "/pruning/operator/hold", rclcpp::QoS(rclcpp::KeepLast(1)).reliable().transient_local(),
+        [this](OperatorHold::ConstSharedPtr m) {if (m->hold) {stop_ = true;}});
+      decision_subscription_ = node->create_subscription<SafetyDecision>(
+        "/pruning/safety/decision", reliable, [this](SafetyDecision::ConstSharedPtr m) {
+          if (!m->passed) {stop_ = true;}
+        });
+    }
     status_ = node->create_publisher<ArmStatus>("/pruning/arm/status", rclcpp::QoS(rclcpp::KeepLast(200)).reliable());
     realtime_status_ = std::make_unique<realtime_tools::RealtimePublisher<ArmStatus>>(status_);
     realtime_status_->msg_.header.frame_id = world_frame_;
@@ -125,7 +148,8 @@ public:
     const Target measured = read();
     const std::int64_t obeyed = watch_->obeyed_ns();
     const State before = watch_->state();
-    const Target & out = watch_->update(measured, *newest_.readFromRT(), time.nanoseconds());
+    const Target & out = watch_->update(
+      measured, *newest_.readFromRT(), time.nanoseconds(), stop_.load());
     write(out);
     ++updates_;
     since_command_ = watch_->obeyed_ns() != obeyed ? 0 : since_command_ + 1;
@@ -186,6 +210,9 @@ private:
   realtime_tools::RealtimeBuffer<std::optional<Command>> newest_;
   rclcpp::Subscription<PoseStamped>::SharedPtr pose_subscription_;
   rclcpp::Subscription<JointState>::SharedPtr jaw_subscription_;
+  rclcpp::Subscription<OperatorHold>::SharedPtr operator_subscription_;
+  rclcpp::Subscription<SafetyDecision>::SharedPtr decision_subscription_;
+  std::atomic<bool> stop_{false};
   rclcpp::Publisher<ArmStatus>::SharedPtr status_;
   std::unique_ptr<realtime_tools::RealtimePublisher<ArmStatus>> realtime_status_;
   std::uint64_t updates_{0}, held_at_update_{0};

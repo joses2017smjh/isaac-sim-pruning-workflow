@@ -7,7 +7,7 @@ This page is **structured like** a safety case, with hazards, requirements, test
 evidence that point to each other. It does not claim compliance with any safety
 standard, and nothing here has been checked on a real machine.
 
-**All 54 pairs of a rule and its named test were checked by deleting the rule: 54 tests
+**All 56 pairs of a rule and its named test were checked by deleting the rule: 56 tests
 then failed, as they should.** ([Result](evidence/requirements_mutation_2026-12-28.json)) CI repeats this for
 the Python gate on every push. A stop reason that is added to either gate or to the
 arm's side without a requirement and a test fails the build.
@@ -76,6 +76,7 @@ no recorded run ended with one of these ([protocol](EVAL_PROTOCOL_ARM_SIDE_2026-
 | AR-06 | **An arm that is lost.** The arm is held when its own measured pose cannot be used. | H8 | `CommandWatch.AnArmThatCannotSayWhereItIsIsHeldAtTheLastTarget` |
 | AR-07 | **Where it is, not where it was sent.** A hold is at the pose the arm has reached, not at the last target. | H7 | `CommandWatch.HoldsWhereTheArmIsOnceTheDeadlineHasPassed` |
 | AR-08 | **A hold lasts.** Nothing that arrives later ends a hold. Only a new start of the arm's side does. | H7 | `CommandWatch.NothingThatArrivesLaterEndsAHold` |
+| AR-09 | **Asked to stop.** With the switch for it on, the arm is held as soon as a person asks for it or the gate decides to hold, whatever command comes with it. | H7 | `CommandWatch.AskedToStopItStopsWhereTheArmIsAndNotWhereACommandSays`<br>`CommandWatch.AStopBeforeTheFirstCommandCounts` |
 
 A gate that has not been activated is silent, and one that has been stopped cannot be
 activated again (`managed_safety_gate_node`). These two are checked by the rehearsal with real

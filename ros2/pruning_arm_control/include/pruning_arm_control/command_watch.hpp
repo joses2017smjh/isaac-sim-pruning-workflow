@@ -26,6 +26,7 @@ enum class Reason : std::uint8_t
   kUnusableCommand = 2,  ///< a value that is not a number, a direction that is none, another frame, a jaw beyond 0..1
   kBackInTime = 3,       ///< older than one already obeyed: a second sender, or a replay
   kUnusableArm = 4,      ///< the arm's own measured pose is not usable
+  kStopAsked = 5,        ///< somebody who may stop the arm has asked for it
 };
 
 /// x, y, z in metres, then the direction as w, x, y, z.
@@ -66,9 +67,9 @@ public:
   bool start(const Target & measured, std::int64_t now_ns);
 
   /// One control update: where the arm is told to be now. ``newest`` is the last command that arrived, if any; it may
-  /// be the same one as in the update before.
+  /// be the same one as in the update before. ``stop`` holds at once, before any command is looked at.
   const Target & update(
-    const Target & measured, const std::optional<Command> & newest, std::int64_t now_ns);
+    const Target & measured, const std::optional<Command> & newest, std::int64_t now_ns, bool stop = false);
 
   State state() const {return state_;}
   Reason reason() const {return reason_;}

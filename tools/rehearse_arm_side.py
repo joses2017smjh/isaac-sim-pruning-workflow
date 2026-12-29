@@ -34,7 +34,7 @@ STEP_M = 0.008
 MOUTH = np.array([0.0, 0.0, 0.07])
 SPUR = np.array([0.0, 0.0, 0.19])
 STATES = ("waiting", "following", "held")
-REASONS = ("none", "no_command", "unusable_command", "command_back_in_time", "unusable_arm")
+REASONS = ("none", "no_command", "unusable_command", "command_back_in_time", "unusable_arm", "stop_asked")
 GATE_PARAMETERS = {"selected_target_id": "spur_1"}
 
 
@@ -54,7 +54,7 @@ class Bench:
         from sensor_msgs.msg import Image, JointState
 
         self.rclpy, self.install, self.folder = rclpy, Path(install), Path(folder)
-        self.deadline_s = deadline_s
+        self.deadline_s, self.arm_parameters = deadline_s, {}
         self.types = {"pose": PoseStamped, "jaw": JointState, "wrench": WrenchStamped, "image": Image}
         self.types.update(target=TargetEstimate, proposal=ControllerProposal)
         rclpy.init()
@@ -98,8 +98,11 @@ class Bench:
         command = ["/opt/ros/humble/lib/controller_manager/ros2_control_node", "--ros-args"]
         command += ["--params-file", described, "--params-file", share / "controllers.yaml"]
         if self.deadline_s is not None:
-            changed = self.folder / "deadline.yaml"
-            changed.write_text(f"gated_tool_controller:\n  ros__parameters:\n    deadline_s: {self.deadline_s}\n")
+            self.arm_parameters["deadline_s"] = self.deadline_s
+        if self.arm_parameters:
+            changed = self.folder / "changed.yaml"
+            lines = "".join(f"    {key}: {value}\n" for key, value in self.arm_parameters.items())
+            changed.write_text(f"gated_tool_controller:\n  ros__parameters:\n{lines}")
             command += ["--params-file", changed]
         return self.start("ros2_control_node", command)
 

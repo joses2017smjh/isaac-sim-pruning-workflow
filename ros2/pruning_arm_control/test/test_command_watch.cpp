@@ -151,3 +151,25 @@ TEST(CommandWatch, IsHeldBeforeAnyStartAndRefusesLimitsOfZero)
   EXPECT_THROW(CommandWatch(Limits{0, 1}), std::invalid_argument);
   EXPECT_THROW(CommandWatch(Limits{1, 0}), std::invalid_argument);
 }
+
+TEST(CommandWatch, AskedToStopItStopsWhereTheArmIsAndNotWhereACommandSays)
+{
+  Arm arm;
+  arm.step(1110, command(1100, 0.1), at(0.0));
+  // A new command comes in the same update, for a place the arm has already left.
+  const Target held = arm.watch.update(at(0.06, 0.4), command(1200, 0.02), 1210 * kMs, true);
+  EXPECT_EQ(held.pose[0], 0.06);
+  EXPECT_EQ(held.jaw, 0.4);
+  EXPECT_EQ(arm.watch.reason(), Reason::kStopAsked);
+  // Nobody asks any more, and commands go on. It stays held.
+  EXPECT_EQ(arm.step(1310, command(1300, 0.1), at(0.06)).pose[0], 0.06);
+  EXPECT_EQ(arm.watch.state(), State::kHeld);
+}
+
+TEST(CommandWatch, AStopBeforeTheFirstCommandCounts)
+{
+  Arm arm;
+  arm.watch.update(at(0.0), std::nullopt, 1010 * kMs, true);
+  EXPECT_EQ(arm.step(1110, command(1100, 0.1), at(0.0)).pose[0], 0.0);
+  EXPECT_EQ(arm.watch.state(), State::kHeld);
+}

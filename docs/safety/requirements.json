@@ -963,6 +963,27 @@
    "evidence": [
     "docs/evidence/arm_side_rehearsal_2026-12-28.json"
    ]
+  },
+  {
+   "id": "AR-09",
+   "title": "Asked to stop",
+   "requirement": "With the switch for it on, the arm is held as soon as a person asks for it or the gate decides to hold, whatever command comes with it.",
+   "hazard": "H7",
+   "reasons": [
+    "kStopAsked"
+   ],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_arm_control/src/command_watch.cpp",
+     "find": "  if (stop) {",
+     "replace": "  if (false) {"
+    }
+   ],
+   "cpp_tests": [
+    "CommandWatch.AskedToStopItStopsWhereTheArmIsAndNotWhereACommandSays",
+    "CommandWatch.AStopBeforeTheFirstCommandCounts"
+   ],
+   "evidence": []
   }
  ],
  "failure_modes": [

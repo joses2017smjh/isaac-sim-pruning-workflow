@@ -273,6 +273,16 @@
    "id": "AR-08",
    "test": "CommandWatch.NothingThatArrivesLaterEndsAHold",
    "fails_without_the_rule": true
+  },
+  {
+   "id": "AR-09",
+   "test": "CommandWatch.AskedToStopItStopsWhereTheArmIsAndNotWhereACommandSays",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "AR-09",
+   "test": "CommandWatch.AStopBeforeTheFirstCommandCounts",
+   "fails_without_the_rule": true
   }
  ]
 }

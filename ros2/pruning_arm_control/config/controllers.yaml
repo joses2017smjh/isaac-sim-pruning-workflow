@@ -11,3 +11,5 @@ gated_tool_controller:
     # An answer to a measurement older than this does not count.
     max_age_s: 0.35
     world_frame: world
+    # true: also stop on the operator's hold and on the gate's decision themselves, where the arm is at that moment.
+    stop_at_the_arm: false
