@@ -64,6 +64,21 @@ jobs:
           colcon test --event-handlers console_direct+
           colcon test-result --verbose
 
+      - name: Replay recorded runs through the gate
+        shell: bash
+        # Every verdict of every bag has to be the recorded one. The second command changes a limit by 1% and has
+        # to be noticed, so that a check that has stopped checking fails too.
+        env:
+          ROS_LOCALHOST_ONLY: "1"
+          PYTHONNOUSERSITE: "1"
+        run: |
+          set -ex
+          source /opt/ros/humble/setup.bash
+          source ws/install/setup.bash
+          GATE=ws/install/pruning_sil_cpp/lib/pruning_sil_cpp/safety_gate_node
+          python3 tools/gate_bags.py check --gate "$GATE"
+          python3 tools/gate_bags.py check --gate "$GATE" --set minimum_clearance_m:=0.0594 --expect-change
+
       - name: Confirm no licensed asset reached the build
         shell: bash
         run: |

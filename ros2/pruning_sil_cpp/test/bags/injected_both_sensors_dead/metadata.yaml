@@ -1,0 +1,80 @@
+rosbag2_bagfile_information:
+  version: 5
+  storage_identifier: mcap
+  duration:
+    nanoseconds: 1500000000
+  starting_time:
+    nanoseconds_since_epoch: 100000000
+  message_count: 113
+  topics_with_message_count:
+    - topic_metadata:
+        name: /pruning/regression/case
+        type: std_msgs/msg/String
+        serialization_format: cdr
+        offered_qos_profiles: ""
+      message_count: 1
+    - topic_metadata:
+        name: /pruning/regression/verdict
+        type: std_msgs/msg/String
+        serialization_format: cdr
+        offered_qos_profiles: ""
+      message_count: 16
+    - topic_metadata:
+        name: /pruning/jaw/ranges
+        type: pruning_sil_msgs/msg/JawRanges
+        serialization_format: cdr
+        offered_qos_profiles: ""
+      message_count: 0
+    - topic_metadata:
+        name: /pruning/perception/target
+        type: pruning_sil_msgs/msg/TargetEstimate
+        serialization_format: cdr
+        offered_qos_profiles: ""
+      message_count: 16
+    - topic_metadata:
+        name: /pruning/operator/hold
+        type: pruning_sil_msgs/msg/OperatorHold
+        serialization_format: cdr
+        offered_qos_profiles: ""
+      message_count: 0
+    - topic_metadata:
+        name: /pruning/contact/wrench
+        type: geometry_msgs/msg/WrenchStamped
+        serialization_format: cdr
+        offered_qos_profiles: ""
+      message_count: 16
+    - topic_metadata:
+        name: /pruning/tool_pose
+        type: geometry_msgs/msg/PoseStamped
+        serialization_format: cdr
+        offered_qos_profiles: ""
+      message_count: 16
+    - topic_metadata:
+        name: /pruning/proposed/proposal
+        type: pruning_sil_msgs/msg/ControllerProposal
+        serialization_format: cdr
+        offered_qos_profiles: ""
+      message_count: 16
+    - topic_metadata:
+        name: /pruning/tof/right/range_image
+        type: sensor_msgs/msg/Image
+        serialization_format: cdr
+        offered_qos_profiles: ""
+      message_count: 16
+    - topic_metadata:
+        name: /pruning/tof/left/range_image
+        type: sensor_msgs/msg/Image
+        serialization_format: cdr
+        offered_qos_profiles: ""
+      message_count: 16
+  compression_format: ""
+  compression_mode: ""
+  relative_file_paths:
+    - injected_both_sensors_dead_0.mcap
+  files:
+    - path: injected_both_sensors_dead_0.mcap
+      starting_time:
+        nanoseconds_since_epoch: 100000000
+      duration:
+        nanoseconds: 1500000000
+      message_count: 113

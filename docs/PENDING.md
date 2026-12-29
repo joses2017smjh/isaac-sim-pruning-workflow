@@ -3,6 +3,16 @@
 Updated December 28, 2026. Job details are in [SLURM_JOBS.md](../SLURM_JOBS.md)
 and results in the [roadmap](ROADMAP.md).
 
+## December 28, 2026, evening: the tracker, and bags for the gate
+
+- **Done: a better tracker on recordings.** [Confirmed on held-back spurs](EVAL_PROTOCOL_TRACKING_BENCHMARK_2026-12-28.md#result-on-the-held-out-half--december-28-2026),
+  18.5 of 21 against 9.6. **Open, needs a GPU budget:** new simulator runs with it. Only
+  they can show whether more cuts are finished. The default stays until then.
+- **Done: recorded runs replayed through the gate in CI**
+  ([section](ROS2_SIL.md#december-28-recorded-runs-as-regression-tests-for-the-gate)).
+  **Open:** the first simulator run that records its own bag, along with the next
+  approved run.
+
 ## December 28, 2026: repeats on the corrected arm
 
 [Protocol and result](EVAL_PROTOCOL_ARM_REPEATS_2026-12-28.md#result--december-28-2026).

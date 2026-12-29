@@ -11,6 +11,13 @@ controller never sees them. Every gate decision (JSON mirror) is appended to
 written to ``<output>/ros2_loop_bringup.json`` when the simulator sends its end
 marker. Runs inside the SIL container on the same node as Isaac Sim.
 
+``--record-bag`` also records the run as an MCAP bag, ``<output>/gate_bag``:
+everything the gate reads, what it decided and what it let through, without
+pictures. ``tools/gate_bags.py check`` replays such a bag through the gate, so a
+live run can become a regression test. The recorder is a process of its own that
+only listens. The gate starts once the recorder hears the simulator, because the
+simulator sends its first bundle as soon as it sees the gate.
+
 ``--kill-gate-after-decisions N`` is fault injection for the gate-loss test and is
 off at its default of 0. With N > 0 this process kills its own gate child (SIGKILL,
 by the handle it started it with) once N decisions are logged, and the summary
@@ -35,6 +42,22 @@ from std_msgs.msg import String
 
 from . import topics as T
 from .live_controller import LATCHED, RELIABLE, LiveController
+
+#: What a run's bag holds. The first is latched, so the bag has it although the recorder starts after it was sent.
+BAG_TOPICS = (
+    T.TOPIC_CONTROLLER_CONFIG,
+    T.TOPIC_TOF_LEFT_RANGE,
+    T.TOPIC_TOF_RIGHT_RANGE,
+    T.TOPIC_TOOL_POSE,
+    T.TOPIC_CONTACT_WRENCH,
+    T.TOPIC_TARGET_ESTIMATE,
+    T.TOPIC_PROPOSAL,
+    T.TOPIC_JAW_RANGES,
+    T.TOPIC_OPERATOR_HOLD,
+    T.TOPIC_SAFETY_DECISION,
+    T.TOPIC_GATED_COMMAND,
+    T.TOPIC_GATED_JAW,
+)
 
 
 class DecisionLog(Node):
@@ -133,6 +156,32 @@ def start_relay(summary_path, log_path):
     return subprocess.Popen(command, stdout=stream, stderr=subprocess.STDOUT, text=True), stream
 
 
+def bag_command(bag):
+    return ["ros2", "bag", "record", "--storage", "mcap", "--output", str(bag), *BAG_TOPICS]
+
+
+def start_recorder(bag, log_path):
+    """The run's bag, in its own process. A recorder that cannot start does not stop the run."""
+    stream = open(log_path, "w", encoding="utf-8")  # noqa: SIM115 - handed to the child
+    try:
+        return subprocess.Popen(bag_command(bag), stdout=stream, stderr=subprocess.STDOUT, text=True), stream
+    except OSError as error:
+        stream.write(f"{error!r}\n")
+        return None, stream
+
+
+def wait_for_recorder(node, recorder, timeout_s=15.0):
+    """Whether the recorder listens to what the simulator and the controller send. Asked before the gate starts,
+    when nobody else listens to these topics."""
+    topics = (T.TOPIC_CONTACT_WRENCH, T.TOPIC_TARGET_ESTIMATE, T.TOPIC_PROPOSAL)
+    deadline = time.monotonic() + timeout_s
+    while recorder is not None and recorder.poll() is None and time.monotonic() < deadline:
+        if all(node.count_subscribers(topic) for topic in topics):
+            return True
+        time.sleep(0.05)
+    return False
+
+
 def stop(process, timeout=10):
     if process is None or process.poll() is not None:
         return None if process is None else process.returncode
@@ -162,6 +211,7 @@ def build_parser():
         default=0,
         help="fault injection, off at 0: SIGKILL the gate child once this many decisions are logged",
     )
+    parser.add_argument("--record-bag", action="store_true", help="also record the run as <output>/gate_bag (MCAP)")
     # Last: everything after --panel belongs to the panel.
     parser.add_argument("--panel", nargs=argparse.REMAINDER, help="panel executable and its arguments")
     return parser
@@ -189,6 +239,12 @@ def main(argv=None):
         args.output_dir = Path(config["output_dir"])
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
+    bag, recorder, recorder_log = args.output_dir / "gate_bag", None, None
+    controller = None
+    if args.record_bag:
+        recorder, recorder_log = start_recorder(bag, args.output_dir / "gate_bag.log")
+        controller = LiveController()
+        summary["gate_bag"] = {"path": str(bag), "listening": wait_for_recorder(controller, recorder)}
     gate, gate_log = start_gate(args.gate, config, args.input_timeout_s, args.output_dir / "safety_gate_node.log")
     relay = relay_log = None
     relay_summary = args.output_dir / "jaw_range_relay.json"
@@ -201,7 +257,7 @@ def main(argv=None):
         command = [part.replace("{output_dir}", str(args.output_dir)) for part in args.panel]
         panel = subprocess.Popen(command, stdout=panel_log, stderr=subprocess.STDOUT, text=True)
 
-    controller = LiveController()
+    controller = controller or LiveController()
     log = DecisionLog(args.output_dir / "ros2_loop_decisions.jsonl")
     executor = SingleThreadedExecutor()
     executor.add_node(controller)
@@ -251,6 +307,9 @@ def main(argv=None):
             summary["jaw_range_relay"] = (
                 json.loads(relay_summary.read_text(encoding="utf-8")) if relay_summary.exists() else None
             )
+        if recorder_log is not None:
+            summary["gate_bag"]["recorder_returncode"] = stop(recorder)
+            recorder_log.close()
         log.close()
         gate_log.close()
         if panel_log:

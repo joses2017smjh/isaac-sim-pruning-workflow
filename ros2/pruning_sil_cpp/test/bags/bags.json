@@ -1,0 +1,117 @@
+{
+ "schema_version": 1,
+ "bags": [
+  {
+   "name": "near_hazard_contact_force_n_higher",
+   "about": "notices hazard_contact_force_n higher, hazard_contact_force_n lower",
+   "source": "artifacts/vision_robustness/tree1-seeded-ten-20260926/run_05_source_tree1_v15599_baseline",
+   "cycles": 35,
+   "first_stop": "hazard_contact"
+  },
+  {
+   "name": "near_max_branch_radius_m_lower",
+   "about": "notices max_branch_radius_m lower",
+   "source": "artifacts/vision_robustness/hold-sweep-20261006/run_06_source_tree0_v11607_planned_pose_jaw_hold_sweep",
+   "cycles": 10,
+   "first_stop": null
+  },
+  {
+   "name": "near_minimum_clearance_m_higher",
+   "about": "notices minimum_clearance_m higher",
+   "source": "artifacts/vision_robustness/perc-both-tree1-20260926/run_05_source_tree1_v19384_similarity_mount",
+   "cycles": 35,
+   "first_stop": "tof_minimum_clearance"
+  },
+  {
+   "name": "near_minimum_clearance_m_lower",
+   "about": "notices minimum_clearance_m lower",
+   "source": "artifacts/vision_robustness/strategy-fine-step-20260923/run_00_source_tree0_v530_fine_step",
+   "cycles": 35,
+   "first_stop": "tof_minimum_clearance"
+  },
+  {
+   "name": "near_mouth_position_tolerance_m_higher",
+   "about": "notices mouth_position_tolerance_m higher",
+   "source": "artifacts/vision_robustness/planned-pose-gpu-r1-20260929/run_00_source_tree0_v530_planned_pose",
+   "cycles": 35,
+   "first_stop": null
+  },
+  {
+   "name": "near_mouth_position_tolerance_m_lower",
+   "about": "notices mouth_position_tolerance_m lower",
+   "source": "artifacts/vision_robustness/lighting-20260919/run_05_evening_clahe",
+   "cycles": 35,
+   "first_stop": null
+  },
+  {
+   "name": "tracker_lost",
+   "about": "the tracker loses the spur",
+   "source": "artifacts/isaac_render/job_21300015",
+   "cycles": 35,
+   "first_stop": "vision_invalid"
+  },
+  {
+   "name": "cut_pose_lost",
+   "about": "the cut pose is lost while the jaw closes",
+   "source": "artifacts/vision_robustness/hold-sweep-ctl-20261006/run_00_source_tree0_v530_planned_pose_jaw_hold_sweep",
+   "cycles": 35,
+   "first_stop": "gate_lost_during_closure"
+  },
+  {
+   "name": "whole_run",
+   "about": "a whole run: approach, cut, release, return",
+   "source": "artifacts/vision_robustness/lighting-20260919/run_00_source_raw",
+   "cycles": 200,
+   "first_stop": null
+  },
+  {
+   "name": "injected_left_sensor_dead",
+   "about": "one range sensor blind for 3 cycles, then for 4",
+   "source": "artifacts/vision_robustness/lighting-20260919/run_00_source_raw, changed by hand",
+   "cycles": 16,
+   "first_stop": "tof_left_missing"
+  },
+  {
+   "name": "injected_both_sensors_dead",
+   "about": "both range sensors blind for 3 cycles, then for 4",
+   "source": "artifacts/vision_robustness/lighting-20260919/run_00_source_raw, changed by hand",
+   "cycles": 16,
+   "first_stop": "both_tof_missing_4_frames"
+  },
+  {
+   "name": "injected_old_picture",
+   "about": "a picture 0.24 s old, then one 0.26 s old",
+   "source": "artifacts/vision_robustness/lighting-20260919/run_00_source_raw, changed by hand",
+   "cycles": 16,
+   "first_stop": "vision_stale_or_future"
+  },
+  {
+   "name": "injected_thick_branch",
+   "about": "a branch of 11.9 mm radius, then of 12.1 mm",
+   "source": "artifacts/vision_robustness/lighting-20260919/run_00_source_raw, changed by hand",
+   "cycles": 16,
+   "first_stop": "branch_exceeds_demo_cut_limit"
+  },
+  {
+   "name": "injected_slanted_branch",
+   "about": "a branch 14.8 degrees from square, then 15.2",
+   "source": "artifacts/vision_robustness/lighting-20260919/run_00_source_raw, changed by hand",
+   "cycles": 16,
+   "first_stop": null
+  },
+  {
+   "name": "injected_person_holds",
+   "about": "a person's hold for one cycle, which has to last",
+   "source": "artifacts/vision_robustness/lighting-20260919/run_00_source_raw, changed by hand",
+   "cycles": 16,
+   "first_stop": "operator_hold"
+  },
+  {
+   "name": "other_wood_in_the_jaw",
+   "about": "the jaw's own ranges refuse the cut",
+   "source": "run_01_source_tree0_v8235_baseline_ground_ros2_delay0_jaw8mm",
+   "cycles": 35,
+   "first_stop": "jaw_reading_refused_during_closure"
+  }
+ ]
+}

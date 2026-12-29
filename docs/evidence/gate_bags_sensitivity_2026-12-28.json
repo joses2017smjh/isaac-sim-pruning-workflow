@@ -1,0 +1,421 @@
+{
+ "schema_version": 1,
+ "what": "Each gate limit changed on its own, and the recorded bags whose replayed verdicts then differ",
+ "command": "tools/gate_bags.py check --gate <safety_gate_node> --set <limit>:=<value> --expect-change",
+ "bags": 16,
+ "cycles": 586,
+ "unchanged_limits_verdicts_that_differ": 0,
+ "changes": [
+  {
+   "limit": "minimum_clearance_m",
+   "recorded": 0.06,
+   "changed_to": 0.0606,
+   "direction": "higher",
+   "percent": 1.0,
+   "noticed_by": [
+    {
+     "bag": "near_minimum_clearance_m_higher",
+     "cycles_that_differ": 1,
+     "first": {
+      "cycle": 43,
+      "expected": {
+       "passed": true,
+       "reason": null,
+       "latched_reason": null,
+       "closure_authorized": false
+      },
+      "got": {
+       "passed": false,
+       "reason": "tof_minimum_clearance",
+       "latched_reason": "tof_minimum_clearance",
+       "closure_authorized": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "limit": "minimum_clearance_m",
+   "recorded": 0.06,
+   "changed_to": 0.0594,
+   "direction": "lower",
+   "percent": -1.0,
+   "noticed_by": [
+    {
+     "bag": "near_minimum_clearance_m_lower",
+     "cycles_that_differ": 10,
+     "first": {
+      "cycle": 130,
+      "expected": {
+       "passed": false,
+       "reason": "tof_minimum_clearance",
+       "latched_reason": "tof_minimum_clearance",
+       "closure_authorized": false
+      },
+      "got": {
+       "passed": true,
+       "reason": null,
+       "latched_reason": null,
+       "closure_authorized": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "limit": "mouth_position_tolerance_m",
+   "recorded": 0.008,
+   "changed_to": 0.00808,
+   "direction": "higher",
+   "percent": 1.0,
+   "noticed_by": [
+    {
+     "bag": "near_mouth_position_tolerance_m_higher",
+     "cycles_that_differ": 1,
+     "first": {
+      "cycle": 69,
+      "expected": {
+       "passed": true,
+       "reason": null,
+       "latched_reason": null,
+       "closure_authorized": false
+      },
+      "got": {
+       "passed": true,
+       "reason": null,
+       "latched_reason": null,
+       "closure_authorized": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "limit": "mouth_position_tolerance_m",
+   "recorded": 0.008,
+   "changed_to": 0.00792,
+   "direction": "lower",
+   "percent": -1.0,
+   "noticed_by": [
+    {
+     "bag": "near_mouth_position_tolerance_m_lower",
+     "cycles_that_differ": 1,
+     "first": {
+      "cycle": 66,
+      "expected": {
+       "passed": true,
+       "reason": null,
+       "latched_reason": null,
+       "closure_authorized": true
+      },
+      "got": {
+       "passed": true,
+       "reason": null,
+       "latched_reason": null,
+       "closure_authorized": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "limit": "alignment_tolerance_deg",
+   "recorded": 15.0,
+   "changed_to": 15.3,
+   "direction": "higher",
+   "percent": 2.0,
+   "noticed_by": [
+    {
+     "bag": "injected_slanted_branch",
+     "cycles_that_differ": 1,
+     "first": {
+      "cycle": 68,
+      "expected": {
+       "passed": true,
+       "reason": null,
+       "latched_reason": null,
+       "closure_authorized": false
+      },
+      "got": {
+       "passed": true,
+       "reason": null,
+       "latched_reason": null,
+       "closure_authorized": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "limit": "alignment_tolerance_deg",
+   "recorded": 15.0,
+   "changed_to": 14.7,
+   "direction": "lower",
+   "percent": -2.0,
+   "noticed_by": [
+    {
+     "bag": "injected_slanted_branch",
+     "cycles_that_differ": 1,
+     "first": {
+      "cycle": 67,
+      "expected": {
+       "passed": true,
+       "reason": null,
+       "latched_reason": null,
+       "closure_authorized": true
+      },
+      "got": {
+       "passed": true,
+       "reason": null,
+       "latched_reason": null,
+       "closure_authorized": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "limit": "max_branch_radius_m",
+   "recorded": 0.012,
+   "changed_to": 0.0122,
+   "direction": "higher",
+   "percent": 1.7,
+   "noticed_by": [
+    {
+     "bag": "injected_thick_branch",
+     "cycles_that_differ": 8,
+     "first": {
+      "cycle": 8,
+      "expected": {
+       "passed": false,
+       "reason": "branch_exceeds_demo_cut_limit",
+       "latched_reason": "branch_exceeds_demo_cut_limit",
+       "closure_authorized": false
+      },
+      "got": {
+       "passed": true,
+       "reason": null,
+       "latched_reason": null,
+       "closure_authorized": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "limit": "max_branch_radius_m",
+   "recorded": 0.012,
+   "changed_to": 0.0118,
+   "direction": "lower",
+   "percent": -1.7,
+   "noticed_by": [
+    {
+     "bag": "injected_thick_branch",
+     "cycles_that_differ": 4,
+     "first": {
+      "cycle": 4,
+      "expected": {
+       "passed": true,
+       "reason": null,
+       "latched_reason": null,
+       "closure_authorized": false
+      },
+      "got": {
+       "passed": false,
+       "reason": "branch_exceeds_demo_cut_limit",
+       "latched_reason": "branch_exceeds_demo_cut_limit",
+       "closure_authorized": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "limit": "vision_max_age_s",
+   "recorded": 0.25,
+   "changed_to": 0.265,
+   "direction": "higher",
+   "percent": 6.0,
+   "noticed_by": [
+    {
+     "bag": "injected_old_picture",
+     "cycles_that_differ": 8,
+     "first": {
+      "cycle": 8,
+      "expected": {
+       "passed": false,
+       "reason": "vision_stale_or_future",
+       "latched_reason": "vision_stale_or_future",
+       "closure_authorized": false
+      },
+      "got": {
+       "passed": true,
+       "reason": null,
+       "latched_reason": null,
+       "closure_authorized": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "limit": "vision_max_age_s",
+   "recorded": 0.25,
+   "changed_to": 0.235,
+   "direction": "lower",
+   "percent": -6.0,
+   "noticed_by": [
+    {
+     "bag": "injected_old_picture",
+     "cycles_that_differ": 4,
+     "first": {
+      "cycle": 4,
+      "expected": {
+       "passed": true,
+       "reason": null,
+       "latched_reason": null,
+       "closure_authorized": false
+      },
+      "got": {
+       "passed": false,
+       "reason": "vision_stale_or_future",
+       "latched_reason": "vision_stale_or_future",
+       "closure_authorized": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "limit": "hazard_contact_force_n",
+   "recorded": 5.0,
+   "changed_to": 5.05,
+   "direction": "higher",
+   "percent": 1.0,
+   "noticed_by": [
+    {
+     "bag": "near_hazard_contact_force_n_higher",
+     "cycles_that_differ": 10,
+     "first": {
+      "cycle": 65,
+      "expected": {
+       "passed": false,
+       "reason": "hazard_contact",
+       "latched_reason": "hazard_contact",
+       "closure_authorized": false
+      },
+      "got": {
+       "passed": true,
+       "reason": null,
+       "latched_reason": null,
+       "closure_authorized": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "limit": "hazard_contact_force_n",
+   "recorded": 5.0,
+   "changed_to": 4.95,
+   "direction": "lower",
+   "percent": -1.0,
+   "noticed_by": [
+    {
+     "bag": "near_hazard_contact_force_n_higher",
+     "cycles_that_differ": 1,
+     "first": {
+      "cycle": 64,
+      "expected": {
+       "passed": true,
+       "reason": null,
+       "latched_reason": null,
+       "closure_authorized": false
+      },
+      "got": {
+       "passed": false,
+       "reason": "hazard_contact",
+       "latched_reason": "hazard_contact",
+       "closure_authorized": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "limit": "tof_sensor_missing_frames",
+   "recorded": 4,
+   "changed_to": 5.0,
+   "direction": "higher",
+   "percent": 25.0,
+   "noticed_by": [
+    {
+     "bag": "injected_left_sensor_dead",
+     "cycles_that_differ": 4,
+     "first": {
+      "cycle": 12,
+      "expected": {
+       "passed": false,
+       "reason": "tof_left_missing",
+       "latched_reason": "tof_left_missing",
+       "closure_authorized": false
+      },
+      "got": {
+       "passed": true,
+       "reason": null,
+       "latched_reason": null,
+       "closure_authorized": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "limit": "tof_sensor_missing_frames",
+   "recorded": 4,
+   "changed_to": 3.0,
+   "direction": "lower",
+   "percent": -25.0,
+   "noticed_by": [
+    {
+     "bag": "injected_both_sensors_dead",
+     "cycles_that_differ": 11,
+     "first": {
+      "cycle": 5,
+      "expected": {
+       "passed": true,
+       "reason": null,
+       "latched_reason": null,
+       "closure_authorized": false
+      },
+      "got": {
+       "passed": false,
+       "reason": "tof_left_missing",
+       "latched_reason": "tof_left_missing",
+       "closure_authorized": false
+      }
+     }
+    },
+    {
+     "bag": "injected_left_sensor_dead",
+     "cycles_that_differ": 7,
+     "first": {
+      "cycle": 5,
+      "expected": {
+       "passed": true,
+       "reason": null,
+       "latched_reason": null,
+       "closure_authorized": false
+      },
+      "got": {
+       "passed": false,
+       "reason": "tof_left_missing",
+       "latched_reason": "tof_left_missing",
+       "closure_authorized": false
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -39,3 +39,28 @@ def test_the_kill_flag_is_read_only_before_the_panels_arguments():
         3600.0,
         None,
     )
+
+
+def test_a_run_is_recorded_only_when_asked_for():
+    parse = live_bringup.build_parser().parse_args
+    assert parse(["--gate", "gate"]).record_bag is False
+    assert parse(["--gate", "gate", "--record-bag"]).record_bag is True
+
+
+def test_the_bag_holds_what_the_gate_reads_and_says():
+    source = Path(__file__).resolve().parents[2] / "pruning_sil_cpp/src/safety_gate_node.cpp"
+    if not source.is_file():
+        pytest.skip("the gate's source is not next to this package")
+    used = {part.split('"')[0] for part in source.read_text().split('"/pruning/')[1:]}
+    # The jaw-presence input belongs to replays only, and the JSON copy of the decision has its own log.
+    used -= {"jaw/presence", "safety/decision_json"}
+    assert {topic.removeprefix("/pruning/") for topic in live_bringup.BAG_TOPICS} == used | {"controller/config"}
+
+
+def test_the_gate_does_not_wait_for_a_recorder_that_is_gone():
+    class Ended:
+        def poll(self):
+            return 1
+
+    assert live_bringup.wait_for_recorder(None, Ended()) is False
+    assert live_bringup.wait_for_recorder(None, None) is False

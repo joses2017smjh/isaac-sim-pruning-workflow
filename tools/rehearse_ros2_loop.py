@@ -180,6 +180,7 @@ def main(argv=None):
     parser.add_argument("--gate", required=True)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--frames", type=int, default=None)
+    parser.add_argument("--record-bag", action="store_true", help="let the bring-up record the rehearsal as a bag")
     parser.add_argument("--panel", help="operator_panel executable: also run the panel, which clicks Hold")
     parser.add_argument("--panel-hold-after", type=int, default=60)
     parser.add_argument("--jaw-readings", type=Path, help="readings from tools/export_jaw_readings.py")
@@ -209,9 +210,10 @@ def main(argv=None):
         panel = ["--panel", args.panel, "--auto-hold-after-cycles", str(args.panel_hold_after)]
         panel += ["--record", "{output_dir}/operator_panel_record.jsonl", "--screenshot-dir", "{output_dir}/panel"]
         panel += ["--screenshot-all-tabs", "--size", "1440x860"]
+    record = ["--record-bag"] if args.record_bag else []
     bringup = subprocess.Popen(
         [sys.executable, "-m", "pruning_sil.live_bringup", "--gate", args.gate, "--output-dir", str(work),
-         "--config-timeout-s", "120", "--input-timeout-s", "10", *panel],
+         "--config-timeout-s", "120", "--input-timeout-s", "10", *record, *panel],
         stdout=bringup_log, stderr=subprocess.STDOUT,
     )  # fmt: skip
     bridge = RosLoopBridge(wait_s=60.0, jaw_ranges=readings is not None)

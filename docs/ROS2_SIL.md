@@ -861,6 +861,59 @@ registered: the batch was frozen before the default changed. The loop is
 lockstep, so this is not a real-time bound, and the hold is the simulator's
 own.
 
+### December 28: recorded runs as regression tests for the gate
+
+The parity check replays 217 captures from a data store that CI does not have. So a change
+to a gate limit could pass CI if no unit test held that number. Now 16 small bags are in
+the repository ([`ros2/pruning_sil_cpp/test/bags`](../ros2/pruning_sil_cpp/test/bags), 0.6
+MB, MCAP). CI starts the gate node, publishes each bag's messages to it, and compares all
+586 verdicts with the recorded ones. A difference names the bag, the cycle, and both
+verdicts:
+
+```text
+CHANGED near_minimum_clearance_m_higher at cycle 43: was go, now stop (tof_minimum_clearance)
+```
+
+**How the bags were chosen.** I moved each limit up and down in small steps over all 217
+captures and kept the run that noticed the smallest change. Three limits had no such run:
+in every recording the branch was well within the angle limit and the picture was fresh, and
+no branch was too thick. For those, and for a dead sensor and a person's hold, a recorded
+approach was changed by hand. Those bags are named `injected_` and say what was changed.
+
+**Does it notice?** Each limit was changed on its own, in both directions
+([evidence](evidence/gate_bags_sensitivity_2026-12-28.json)):
+
+| Limit | Value | Changes noticed | By |
+|---|---:|---|---|
+| Clearance to any surface | 60 mm | 59.4 and 60.6 mm | recorded runs |
+| Distance from the mouth to the cut | 8 mm | 7.92 and 8.08 mm | recorded runs |
+| Contact force | 5 N | 4.95 and 5.05 N | a recorded run |
+| Angle to the branch | 15° | 14.7 and 15.3° | an injected case |
+| Branch radius | 12 mm | 11.8 and 12.2 mm | an injected case |
+| Age of the picture | 0.25 s | 0.235 and 0.265 s | an injected case |
+| Cycles a range sensor may be blind | 4 | 3 and 5 | injected cases |
+
+All 14 changes were noticed, and with the limits as they are no verdict differs. CI also
+makes one of these changes on purpose and fails if nothing notices.
+
+**What this does not show.** A bag says that the gate still decides as it did, not that the
+decision was right. The three limits of the jaw's own range reading are not covered: one
+bag has that reading, and it was not chosen to be near them.
+
+**A live run can record its own bag.** With `--record-bag` the bring-up writes `gate_bag`
+into the run's folder: what the gate read, what it decided and what it let through,
+without pictures. `tools/gate_bags.py check --bags <run>/gate_bag` replays it. It was
+tested with a recorded run played into the live graph, not yet in a simulator run:
+
+- **First try: the first 3 of 201 cycles were missing.** The recorder found the
+  simulator about three seconds late. Now the gate starts only when the recorder listens.
+  The simulator waits for the gate, so nothing is sent before.
+- **Second try:** all 201 cycles, 0.4 MB, and every replayed verdict as recorded. With the
+  mouth limit at 4 mm, 133 cycles differ, the same number as the Python reference gives.
+- A bag with a missing cycle in the middle is refused.
+
+The recorder is off by default, so runs under a registered protocol stay as they are.
+
 ## Running it
 
 Everything runs in an Apptainer image built from the official ROS 2 Humble
@@ -1068,6 +1121,6 @@ and `colcon test` on both packages in a `ros:humble-ros-base` container.
 
 Tests run against the procedural fixture in `ros2/pruning_sil/test/fixture.py`,
 which builds its own textured scene. No orchard mesh, bark texture, mock-pruner
-CAD or recorded capture exists on a clean runner, and the capture-dependent
+CAD or recorded picture exists on a clean runner, and the capture-dependent
 parity test skips itself. A final step fails the build if any 3D asset appears in
 the workspace, so a licensed asset cannot reach CI unnoticed.

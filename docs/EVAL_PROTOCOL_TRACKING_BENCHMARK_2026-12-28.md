@@ -200,3 +200,61 @@ fail even if the tracker is as good as it looks: with no spur worse, the test ne
 least 5 better, and with one worse it needs 7. The recorded stops leave about seven
 spurs where a tracker could do better. On the corrected arm's runs I expect no loss on
 the three that finished. Whether it holds tree1 14884 I cannot say.
+
+---
+
+# Result on the held-out half — December 28, 2026
+
+**Confirmed.** The chosen tracker follows the spur correctly in almost twice as many
+held-out cases as today's, and all three registered conditions hold
+([verdict](evidence/tracking_benchmark_held_out_2026-12-28.json)). It was run once, after
+the choice was committed (`564cf9e`): 111 runs over 21 spurs. Three more had no visible
+spur at the start.
+
+| Condition | Today's tracker | Chosen tracker | Holds |
+|---|---:|---:|---|
+| 1. good spurs of 21 | 9.57 | **18.51** | yes |
+| 2. wrong by more than 10 mm, in spurs | 3.50 | 1.99 | yes |
+| 2. accepted while hidden, in spurs | 0.40 | 0.20 | yes |
+| 3. sign test: 11 spurs better, 2 worse | | p = 0.011 | yes |
+
+In runs: 83 of 111 good against 67, and 12 false stops against 23. The largest error,
+median over the spurs, is 2.4 mm against 5.1 mm.
+
+**What speaks against it.**
+
+- **tree0 530 is followed less well.** In 2 of 16 runs the chosen tracker stops two or
+  three frames before the jaw closes, and today's tracker does not. The nearest-surface
+  rule refuses there: the pixel is not on the nearest surface.
+- **It is wrong more often on two spurs.** On tree0 8175 (1 of 2 runs) it is 10.3 mm off
+  for 7 frames, where today's tracker reaches 8.5 mm. On tree1 30283 it accepts one frame
+  at 11 mm, on which today's tracker stops. The condition is on the total, so this does
+  not change the verdict. On the development half it would have ruled the tracker out.
+- **It costs more time:** 3.4 ms a frame against 2.3 ms on a CPU.
+
+**The parts on their own**, on the same runs and not judged by the rule: camera motion
+alone 16.25 good spurs, nearest surface alone 14.32.
+
+**Does it still stop when something is really in front?** The controls for this are in
+the development half. On tree0 12142 a branch covers the spur in 8 of 9 runs, and both
+trackers stop on that very frame in all 8. On tree1 19444 today's tracker had drifted 29
+mm away in two runs before it stopped. The chosen one stops one frame earlier, at 2.5 mm.
+tree0 3721 is covered from the start, so no tracker is started. It is not perfect: on
+tree1 19264, in one of two runs, both trackers accept all 8 frames in which the spur is
+hidden and follow something else.
+
+**On the corrected arm's four runs** the chosen tracker is good in all four, today's in
+three. The fourth is tree1 14884, which lost its spur at frame 67. The chosen tracker
+accepts that frame, 5.3 mm at most from the truth. The recording ends there, so this does
+not say that the run would have finished.
+
+**Two recordings differ from their replay,** both from frame 39 on. In both the gate was
+killed on purpose at that point: the recorded tracker got no more pictures, and the arm
+stood still. Without them the numbers are 18.51 and 9.56, and p is the same.
+
+**My expectations:** conditions 1 and 2 held, as I expected. I doubted condition 3,
+because I counted about seven spurs with room to improve. Eleven improved.
+
+**What changes now.** Nothing in the runs: the default tracker stays until new runs in
+the simulator show that better following gives more finished cuts (P1.4). That needs GPU
+time.
