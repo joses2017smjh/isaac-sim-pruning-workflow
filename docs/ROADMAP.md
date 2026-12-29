@@ -258,6 +258,9 @@ Hard gate: do not report a learned policy without scripted and oracle baselines.
       **Confirmed on a GPU** with 16 copies ([result](MEASUREMENT_CORRECTED_ARM_2026-12-27.md#gpu-check-result--december-27-2026)),
       and the policy is shown the target the steps are added to. The training
       protocol names both choices.
+      **Repeated on the corrected arm, December 28:** three of five recorded
+      layouts ended as before. On one the tracker now loses the spur just before
+      the cut ([result](EVAL_PROTOCOL_ARM_REPEATS_2026-12-28.md#result--december-28-2026)).
 - [ ] Evaluate a native Lab 3 port before adding further compatibility shims.
       The current pinned-stack smoke passes with the existing surface shims;
       it is not evidence of compatibility with arbitrary future Lab releases.

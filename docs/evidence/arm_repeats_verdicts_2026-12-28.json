@@ -1,0 +1,383 @@
+{
+ "schema_version": 1,
+ "kind": "arm_repeats_verdicts",
+ "protocol": "docs/EVAL_PROTOCOL_ARM_REPEATS_2026-12-28.md",
+ "robot": "light_frames_v1",
+ "tally": {
+  "unchanged": 3,
+  "changed": 2,
+  "not_measured": 0
+ },
+ "registered_but_not_run": [],
+ "smoke": [
+  {
+   "layout": "tree1_15004/straight",
+   "checks": {
+    "the_start_was_written": true,
+    "the_report_names_the_corrected_arm": true,
+    "the_arm_rests_where_forecast": true,
+    "nothing_touches": true
+   },
+   "passed": true,
+   "batch": "arm-repeats-start-20261228"
+  }
+ ],
+ "rows": [
+  {
+   "layout": "tree1_19145/straight",
+   "strategy": "baseline_ground",
+   "run": "run_01_source_tree1_v19145_baseline_ground_light_frames_v1",
+   "preview_only": true,
+   "original_runs": [
+    "tree1-listed-baseline-20260923/run_03_source_tree1_v19145_baseline",
+    "tree1-listed-repeat-r1-20260926/run_03_source_tree1_v19145_baseline",
+    "tree1-listed-repeat-r2-20260926/run_03_source_tree1_v19145_baseline",
+    "tree1-listed-repeat-r3-20260926/run_03_source_tree1_v19145_baseline"
+   ],
+   "original_end": {
+    "outcome": "refused_at_start",
+    "stopped_reason": "startup_contact"
+   },
+   "originals_all_the_same": true,
+   "forecast": "not_visible_at_start",
+   "arm": {
+    "ok": true,
+    "from_the_corrected_arm_m": 7.377285435008255e-06,
+    "from_the_old_arm_m": 0.0321117009781833
+   },
+   "configuration_matches": true,
+   "startup_contact_n": 0.0,
+   "spur_visible": false,
+   "start": "not_visible_at_start",
+   "verdict": "changed",
+   "forecast_fits": true,
+   "batch": "arm-repeats-start-20261228",
+   "code_revision": "2e0d438e5721e8343e37ded93ce0afc66d87d21d"
+  },
+  {
+   "layout": "tree0_8235/straight",
+   "strategy": "baseline_ground",
+   "run": "run_00_source_tree0_v8235_baseline_ground_light_frames_v1",
+   "original_runs": [
+    "fresh-straight-20261216/run_00_source_tree0_v8235_baseline_ground",
+    "lighting-20260919/run_00_source_raw"
+   ],
+   "original_end": {
+    "outcome": "vision_guided_simulated_detachment_and_retreat",
+    "stopped_reason": null,
+    "checks_failed": [],
+    "checks_passed": 17
+   },
+   "originals_all_the_same": true,
+   "forecast": "contact",
+   "end": {
+    "outcome": "vision_guided_simulated_detachment_and_retreat",
+    "stopped_reason": null,
+    "checks_failed": []
+   },
+   "arm": {
+    "ok": true,
+    "from_the_corrected_arm_m": 7.368144151731626e-06,
+    "from_the_old_arm_m": 0.03211128592758277
+   },
+   "configuration_matches": true,
+   "numbers": {
+    "detach_frame": 78,
+    "applied_vision_command_frames": 69,
+    "maximum_captured_contact_force_n": 0.0,
+    "maximum_post_detach_drop_m": 0.8094920702278614,
+    "final_home_error_m": 1.0259100483690802e-06,
+    "post_detach_retreat_frames": 69
+   },
+   "first_tracker_refusal": {
+    "frame": 79,
+    "state": "tracking_lost",
+    "patch_elements_left": null,
+    "jaw_was_closing": true
+   },
+   "verdict": "unchanged",
+   "forecast_fits": false,
+   "original_numbers": [
+    {
+     "detach_frame": 77,
+     "applied_vision_command_frames": 68,
+     "maximum_captured_contact_force_n": 0.0,
+     "maximum_post_detach_drop_m": 0.8094920702278614,
+     "final_home_error_m": 5.670278546345367e-07,
+     "post_detach_retreat_frames": 68
+    },
+    {
+     "detach_frame": 77,
+     "applied_vision_command_frames": 68,
+     "maximum_captured_contact_force_n": 0.0,
+     "maximum_post_detach_drop_m": 0.8094920702278614,
+     "final_home_error_m": 1.1403039973800773e-06,
+     "post_detach_retreat_frames": 68
+    }
+   ],
+   "batch": "arm-repeats-straight-20261228",
+   "code_revision": "2e0d438e5721e8343e37ded93ce0afc66d87d21d"
+  },
+  {
+   "layout": "tree1_14884/straight",
+   "strategy": "baseline_ground",
+   "run": "run_01_source_tree1_v14884_baseline_ground_light_frames_v1",
+   "original_runs": [
+    "fresh-straight-20261216/run_01_source_tree1_v14884_baseline_ground",
+    "tree1-listed-baseline-20260923/run_00_source_tree1_v14884_baseline",
+    "tree1-listed-repeat-r1-20260926/run_00_source_tree1_v14884_baseline",
+    "tree1-listed-repeat-r2-20260926/run_00_source_tree1_v14884_baseline",
+    "tree1-listed-repeat-r3-20260926/run_00_source_tree1_v14884_baseline"
+   ],
+   "original_end": {
+    "outcome": "simulated_detachment_requested",
+    "stopped_reason": null,
+    "checks_failed": [
+     "piece_dropped_after_release"
+    ],
+    "checks_passed": 16
+   },
+   "originals_all_the_same": true,
+   "forecast": "clear",
+   "end": {
+    "outcome": "vision_stopped_failure",
+    "stopped_reason": "vision_invalid",
+    "checks_failed": [
+     "detach_has_completed_certified_closure",
+     "detached_state_consistent_with_event",
+     "no_recorded_stops",
+     "one_matching_detach_event_and_request",
+     "piece_dropped_after_release",
+     "piece_stationary_before_release",
+     "post_detach_retreat_toward_home",
+     "returned_home_and_final_phase_complete"
+    ]
+   },
+   "arm": {
+    "ok": true,
+    "from_the_corrected_arm_m": 7.368144151731626e-06,
+    "from_the_old_arm_m": 0.03211128592758277
+   },
+   "configuration_matches": true,
+   "numbers": {
+    "detach_frame": null,
+    "applied_vision_command_frames": 68,
+    "maximum_captured_contact_force_n": 0.0,
+    "maximum_post_detach_drop_m": null,
+    "final_home_error_m": 0.262977234842412,
+    "post_detach_retreat_frames": 0
+   },
+   "first_tracker_refusal": {
+    "frame": 67,
+    "state": "tracking_lost",
+    "patch_elements_left": null,
+    "jaw_was_closing": false
+   },
+   "verdict": "changed",
+   "forecast_fits": true,
+   "original_numbers": [
+    {
+     "detach_frame": 77,
+     "applied_vision_command_frames": 68,
+     "maximum_captured_contact_force_n": 0.0,
+     "maximum_post_detach_drop_m": 0.0011306405067443848,
+     "final_home_error_m": 5.136039239053156e-07,
+     "post_detach_retreat_frames": 68
+    },
+    {
+     "detach_frame": 77,
+     "applied_vision_command_frames": 68,
+     "maximum_captured_contact_force_n": 0.0,
+     "maximum_post_detach_drop_m": 0.0011306405067443848,
+     "final_home_error_m": 1.0612305292346988e-06,
+     "post_detach_retreat_frames": 68
+    },
+    {
+     "detach_frame": 77,
+     "applied_vision_command_frames": 68,
+     "maximum_captured_contact_force_n": 0.0,
+     "maximum_post_detach_drop_m": 0.0011306405067443848,
+     "final_home_error_m": 7.725644944200349e-07,
+     "post_detach_retreat_frames": 68
+    },
+    {
+     "detach_frame": 77,
+     "applied_vision_command_frames": 68,
+     "maximum_captured_contact_force_n": 0.0,
+     "maximum_post_detach_drop_m": 0.0011306405067443848,
+     "final_home_error_m": 8.242915085517961e-07,
+     "post_detach_retreat_frames": 68
+    },
+    {
+     "detach_frame": 76,
+     "applied_vision_command_frames": 67,
+     "maximum_captured_contact_force_n": 0.0,
+     "maximum_post_detach_drop_m": 0.0011306405067443848,
+     "final_home_error_m": 8.724499445143013e-07,
+     "post_detach_retreat_frames": 67
+    }
+   ],
+   "batch": "arm-repeats-straight-20261228",
+   "code_revision": "2e0d438e5721e8343e37ded93ce0afc66d87d21d"
+  },
+  {
+   "layout": "tree0_12261/planned/60mm",
+   "strategy": "planned_pose_jaw_hold_ground",
+   "run": "run_00_source_tree0_v12261_planned_pose_jaw_hold_ground_light_frames_v1",
+   "original_runs": [
+    "fresh-hold-tree0-20261216/run_01_source_tree0_v12261_planned_pose_jaw_hold_ground",
+    "hold-sweep-20261006/run_08_source_tree0_v12261_planned_pose_jaw_hold_sweep"
+   ],
+   "original_end": {
+    "outcome": "simulated_detachment_requested",
+    "stopped_reason": null,
+    "checks_failed": [
+     "piece_dropped_after_release"
+    ],
+    "checks_passed": 16
+   },
+   "originals_all_the_same": true,
+   "forecast": "clear",
+   "end": {
+    "outcome": "simulated_detachment_requested",
+    "stopped_reason": null,
+    "checks_failed": [
+     "piece_dropped_after_release"
+    ]
+   },
+   "arm": {
+    "ok": true,
+    "from_the_corrected_arm_m": 7.368144151731626e-06,
+    "from_the_old_arm_m": 0.03211128592758277
+   },
+   "configuration_matches": true,
+   "numbers": {
+    "detach_frame": 78,
+    "applied_vision_command_frames": 69,
+    "maximum_captured_contact_force_n": 0.0,
+    "maximum_post_detach_drop_m": 0.0009233355522155762,
+    "final_home_error_m": 1.4367068759434164e-06,
+    "post_detach_retreat_frames": 68
+   },
+   "first_tracker_refusal": {
+    "frame": 74,
+    "state": "jaw_mask_occluded",
+    "patch_elements_left": 137,
+    "jaw_was_closing": true
+   },
+   "verdict": "unchanged",
+   "forecast_fits": true,
+   "original_numbers": [
+    {
+     "detach_frame": 77,
+     "applied_vision_command_frames": 68,
+     "maximum_captured_contact_force_n": 0.0,
+     "maximum_post_detach_drop_m": 0.0009233355522155762,
+     "final_home_error_m": 1.3828406045580126e-06,
+     "post_detach_retreat_frames": 67
+    },
+    {
+     "detach_frame": 77,
+     "applied_vision_command_frames": 68,
+     "maximum_captured_contact_force_n": 0.0,
+     "maximum_post_detach_drop_m": 0.0009233355522155762,
+     "final_home_error_m": 1.2880672684296554e-06,
+     "post_detach_retreat_frames": 67
+    }
+   ],
+   "batch": "arm-repeats-planned-20261228",
+   "code_revision": "2e0d438e5721e8343e37ded93ce0afc66d87d21d"
+  },
+  {
+   "layout": "tree0_21386/planned/60mm",
+   "strategy": "planned_pose_jaw_hold_ground",
+   "run": "run_01_source_tree0_v21386_planned_pose_jaw_hold_ground_light_frames_v1",
+   "original_runs": [
+    "control-rerun-a-20261125/run_00_source_tree0_v21386_planned_pose_jaw_hold_ctl",
+    "control-rerun-b-20261125/run_00_source_tree0_v21386_planned_pose_jaw_hold_ctl",
+    "control-rerun-c-20261125/run_00_source_tree0_v21386_planned_pose_jaw_hold_ctl",
+    "fresh-hold-tree0-20261216/run_03_source_tree0_v21386_planned_pose_jaw_hold_ground",
+    "hold-sweep-20261006/run_14_source_tree0_v21386_planned_pose_jaw_hold_sweep"
+   ],
+   "original_end": {
+    "outcome": "vision_guided_simulated_detachment_and_retreat",
+    "stopped_reason": null,
+    "checks_failed": [],
+    "checks_passed": 17
+   },
+   "originals_all_the_same": true,
+   "forecast": "clear",
+   "end": {
+    "outcome": "vision_guided_simulated_detachment_and_retreat",
+    "stopped_reason": null,
+    "checks_failed": []
+   },
+   "arm": {
+    "ok": true,
+    "from_the_corrected_arm_m": 7.368144151731626e-06,
+    "from_the_old_arm_m": 0.03211128592758277
+   },
+   "configuration_matches": true,
+   "numbers": {
+    "detach_frame": 79,
+    "applied_vision_command_frames": 70,
+    "maximum_captured_contact_force_n": 0.0,
+    "maximum_post_detach_drop_m": 0.8090108814649284,
+    "final_home_error_m": 1.1557769435444663e-06,
+    "post_detach_retreat_frames": 69
+   },
+   "first_tracker_refusal": {
+    "frame": 75,
+    "state": "jaw_mask_occluded",
+    "patch_elements_left": 116,
+    "jaw_was_closing": true
+   },
+   "verdict": "unchanged",
+   "forecast_fits": true,
+   "original_numbers": [
+    {
+     "detach_frame": 77,
+     "applied_vision_command_frames": 68,
+     "maximum_captured_contact_force_n": 0.0,
+     "maximum_post_detach_drop_m": 0.8090108814649284,
+     "final_home_error_m": 9.960398058336021e-07,
+     "post_detach_retreat_frames": 68
+    },
+    {
+     "detach_frame": 77,
+     "applied_vision_command_frames": 68,
+     "maximum_captured_contact_force_n": 0.0,
+     "maximum_post_detach_drop_m": 0.8090108814649284,
+     "final_home_error_m": 1.212775108180988e-06,
+     "post_detach_retreat_frames": 68
+    },
+    {
+     "detach_frame": 77,
+     "applied_vision_command_frames": 68,
+     "maximum_captured_contact_force_n": 0.0,
+     "maximum_post_detach_drop_m": 0.8090108814649284,
+     "final_home_error_m": 1.0749512193722386e-06,
+     "post_detach_retreat_frames": 68
+    },
+    {
+     "detach_frame": 77,
+     "applied_vision_command_frames": 68,
+     "maximum_captured_contact_force_n": 0.0,
+     "maximum_post_detach_drop_m": 0.8090108814649284,
+     "final_home_error_m": 8.371217194311702e-07,
+     "post_detach_retreat_frames": 68
+    },
+    {
+     "detach_frame": 77,
+     "applied_vision_command_frames": 68,
+     "maximum_captured_contact_force_n": 0.0,
+     "maximum_post_detach_drop_m": 0.8090108814649284,
+     "final_home_error_m": 1.1234329238516548e-06,
+     "post_detach_retreat_frames": 68
+    }
+   ],
+   "batch": "arm-repeats-planned-20261228",
+   "code_revision": "2e0d438e5721e8343e37ded93ce0afc66d87d21d"
+  }
+ ]
+}

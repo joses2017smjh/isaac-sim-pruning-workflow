@@ -5,9 +5,15 @@ and results in the [roadmap](ROADMAP.md).
 
 ## December 28, 2026: repeats on the corrected arm
 
-[Protocol](EVAL_PROTOCOL_ARM_REPEATS_2026-12-28.md). The preparation is done
-and used no GPU. **The user approved the runs the same day, at most 190
-GPU-minutes.**
+[Protocol and result](EVAL_PROTOCOL_ARM_REPEATS_2026-12-28.md#result--december-28-2026).
+**Done, with 106 of the 190 approved GPU-minutes. Three of five ended as before.**
+On tree1 14884 the tracker now loses the spur just before the cut, and tree1 19145
+now starts. My forecast was right on one of its four clear expectations.
+
+- **Open, not approved:** one run of 14884 with the old arm and today's code,
+  about 27 GPU-minutes. It would tell the arm's effect from the code's.
+
+What was planned before the runs:
 
 - **Chosen by a rule registered first:** tree1 14884 and tree0 8235 straight,
   tree0 12261 and 21386 planned with the hold, and tree1 19145 as a preview.

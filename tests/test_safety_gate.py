@@ -99,6 +99,22 @@ def test_cut_check_failures_hold_with_their_first_reason(change, reason):
     assert SafetyGateReference(demo_cut_config(TARGET)).step(cycle(**change)).reason == reason
 
 
+@pytest.mark.parametrize(
+    "change,reason",
+    [
+        ({"mouth_position_w": (0.27, 0.63, 0.81)}, "outside_mouth_tolerance"),
+        ({"cutter_closing_axis_w": (0.0, 0.0, 1.0)}, "closing_axis_not_perpendicular"),
+        ({"cutter_closing_axis_w": (0.96, 0.0, 0.28)}, "closing_axis_not_perpendicular"),  # 16.3 degrees, limit 15
+    ],
+)
+def test_the_arm_may_go_on_but_the_jaw_may_not_close(change, reason):
+    good = SafetyGateReference(demo_cut_config(TARGET)).step(cycle())
+    assert good.passed and good.closure_authorized
+    verdict = SafetyGateReference(demo_cut_config(TARGET)).step(cycle(**change))
+    assert verdict.passed and not verdict.closure_authorized
+    assert verdict.certificate.reasons == (reason,)
+
+
 def test_operator_hold_wins():
     assert SafetyGateReference(demo_cut_config(TARGET)).step(cycle(operator_hold=True)).reason == "operator_hold"
 

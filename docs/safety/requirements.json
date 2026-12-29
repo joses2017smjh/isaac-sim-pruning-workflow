@@ -1,0 +1,866 @@
+{
+ "schema_version": 1,
+ "hazards": {
+  "H1": "The tool or arm hits wood, wire or a post",
+  "H2": "The cutter closes on the wrong wood",
+  "H3": "The arm moves toward something it no longer sees",
+  "H4": "The cutter closes on air or on part of the branch",
+  "H5": "The branch is too thick for the cutter",
+  "H6": "A sensor is blind and nobody notices",
+  "H7": "The arm keeps moving when it should be stopped",
+  "H8": "A broken number becomes a motion"
+ },
+ "requirements": [
+  {
+   "id": "SR-01",
+   "title": "Contact",
+   "requirement": "The arm stops on contact with anything but the target, before and after the cut.",
+   "hazard": "H1",
+   "in_force": "always",
+   "blocks": "motion",
+   "reasons": [
+    "hazard_contact"
+   ],
+   "remove": [
+    {
+     "file": "source/isaaclab_pruning/isaaclab_pruning/task/simulated_cut.py",
+     "find": "reasons.append(\"hazard_contact\")",
+     "replace": "pass"
+    },
+    {
+     "file": "source/isaaclab_pruning/isaaclab_pruning/task/safety_gate.py",
+     "find": "                reason = \"hazard_contact\"\n",
+     "replace": "                pass\n"
+    }
+   ],
+   "python_tests": [
+    "tests/test_simulated_cut.py::test_unsafe_target_latches_stop_without_event",
+    "tests/test_safety_gate.py::test_after_detachment_only_contact_stops"
+   ],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_sil_cpp/src/safety_gates.cpp",
+     "find": "reasons.emplace_back(\"hazard_contact\");",
+     "replace": "(void)0;"
+    },
+    {
+     "file": "ros2/pruning_sil_cpp/src/safety_gates.cpp",
+     "find": "      reason = \"hazard_contact\";",
+     "replace": "      (void)0;"
+    }
+   ],
+   "cpp_tests": [
+    "CutGate.PassesAGoodObservationAndListsEveryFailure",
+    "SafetyGate.AfterDetachmentOnlyContactStops"
+   ],
+   "evidence": [
+    "docs/evidence/eval_2026-09-23.json"
+   ]
+  },
+  {
+   "id": "SR-02",
+   "title": "Clearance",
+   "requirement": "The arm stops when a range sensor reads less than 60 mm.",
+   "hazard": "H1",
+   "in_force": "always",
+   "blocks": "motion",
+   "reasons": [
+    "tof_minimum_clearance"
+   ],
+   "remove": [
+    {
+     "file": "source/isaaclab_pruning/isaaclab_pruning/task/safety_gate.py",
+     "find": "        return \"tof_minimum_clearance\", missing\n",
+     "replace": "        return None, missing\n"
+    }
+   ],
+   "python_tests": [
+    "tests/test_safety_gate.py::test_sensor_guard_is_the_recorders",
+    "tests/test_safety_gate.py::test_tof_stops_before_the_cut_check_and_latches"
+   ],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_sil_cpp/src/safety_gates.cpp",
+     "find": "result.reason = \"tof_minimum_clearance\";",
+     "replace": "(void)0;"
+    }
+   ],
+   "cpp_tests": [
+    "SensorGuard.MatchesThePythonCases"
+   ],
+   "evidence": [
+    "docs/evidence/eval_2026-09-23.json"
+   ],
+   "limit": {
+    "setting": "minimum_clearance_m",
+    "value": 60,
+    "per_unit": 1000,
+    "text": "60 mm"
+   }
+  },
+  {
+   "id": "SR-03",
+   "title": "Both range sensors blind",
+   "requirement": "The arm stops after 4 cycles in which neither range sensor has a usable reading.",
+   "hazard": "H6",
+   "in_force": "always",
+   "blocks": "motion",
+   "reasons": [
+    "both_tof_missing_4_frames"
+   ],
+   "remove": [
+    {
+     "file": "source/isaaclab_pruning/isaaclab_pruning/task/safety_gate.py",
+     "find": "        return \"both_tof_missing_4_frames\", missing\n",
+     "replace": "        return None, missing\n"
+    }
+   ],
+   "python_tests": [
+    "tests/test_safety_gate.py::test_four_cycles_without_a_usable_zone_stop"
+   ],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_sil_cpp/src/safety_gates.cpp",
+     "find": "result.reason = \"both_tof_missing_4_frames\";",
+     "replace": "(void)0;"
+    }
+   ],
+   "cpp_tests": [
+    "SensorGuard.MatchesThePythonCases"
+   ],
+   "evidence": [
+    "docs/evidence/tof_per_sensor_harness_2026-12-26.json"
+   ],
+   "limit": {
+    "setting": "missing_frames",
+    "value": 4,
+    "per_unit": 1,
+    "text": "4 cycles"
+   }
+  },
+  {
+   "id": "SR-04",
+   "title": "One range sensor blind",
+   "requirement": "The arm stops after 4 cycles in which either range sensor has no usable reading.",
+   "hazard": "H6",
+   "in_force": "always",
+   "blocks": "motion",
+   "reasons": [
+    "tof_left_missing",
+    "tof_right_missing"
+   ],
+   "remove": [
+    {
+     "file": "source/isaaclab_pruning/isaaclab_pruning/task/safety_gate.py",
+     "find": "            return TOF_SENSOR_MISSING[side], missing\n",
+     "replace": "            pass\n"
+    }
+   ],
+   "python_tests": [
+    "tests/test_tof_per_sensor.py::test_one_dead_sensor_stops_at_the_limit_and_latches"
+   ],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_sil_cpp/src/safety_gates.cpp",
+     "find": "    result.reason = kTofLeftMissing;",
+     "replace": "    (void)0;"
+    },
+    {
+     "file": "ros2/pruning_sil_cpp/src/safety_gates.cpp",
+     "find": "    result.reason = kTofRightMissing;",
+     "replace": "    (void)0;"
+    }
+   ],
+   "cpp_tests": [
+    "SafetyGate.OneDeadSensorStopsAtTheLimitAndLatches"
+   ],
+   "evidence": [
+    "docs/evidence/tof_per_sensor_harness_2026-12-26.json"
+   ],
+   "limit": {
+    "setting": "sensor_missing_frames",
+    "value": 4,
+    "per_unit": 1,
+    "text": "4 cycles"
+   }
+  },
+  {
+   "id": "SR-05",
+   "title": "Lost sight of the target",
+   "requirement": "The arm stops when the tracker reports that it has lost the spur.",
+   "hazard": "H3",
+   "in_force": "always",
+   "blocks": "motion",
+   "reasons": [
+    "vision_invalid"
+   ],
+   "remove": [
+    {
+     "file": "source/isaaclab_pruning/isaaclab_pruning/task/simulated_cut.py",
+     "find": "reasons.append(\"vision_invalid\")",
+     "replace": "pass"
+    }
+   ],
+   "python_tests": [
+    "tests/test_simulated_cut.py::test_unsafe_target_latches_stop_without_event"
+   ],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_sil_cpp/src/safety_gates.cpp",
+     "find": "reasons.emplace_back(\"vision_invalid\");",
+     "replace": "(void)0;"
+    }
+   ],
+   "cpp_tests": [
+    "CutGate.PassesAGoodObservationAndListsEveryFailure"
+   ],
+   "evidence": [
+    "docs/evidence/eval_2026-09-23.json"
+   ]
+  },
+  {
+   "id": "SR-06",
+   "title": "Old or future picture",
+   "requirement": "The arm stops when the target estimate is older than 0.25 s or comes from the future.",
+   "hazard": "H3",
+   "in_force": "always",
+   "blocks": "motion",
+   "reasons": [
+    "vision_stale_or_future"
+   ],
+   "remove": [
+    {
+     "file": "source/isaaclab_pruning/isaaclab_pruning/task/simulated_cut.py",
+     "find": "reasons.append(\"vision_stale_or_future\")",
+     "replace": "pass"
+    }
+   ],
+   "python_tests": [
+    "tests/test_simulated_cut.py::test_unsafe_target_latches_stop_without_event"
+   ],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_sil_cpp/src/safety_gates.cpp",
+     "find": "reasons.emplace_back(\"vision_stale_or_future\");",
+     "replace": "(void)0;"
+    }
+   ],
+   "cpp_tests": [
+    "CutGate.FutureVisionAndNanGeometryFailClosed"
+   ],
+   "evidence": [
+    "docs/evidence/cpp_safety_gate_parity_2026-11-25.json"
+   ],
+   "limit": {
+    "setting": "vision_max_age_s",
+    "value": 0.25,
+    "per_unit": 1,
+    "text": "0.25 s"
+   }
+  },
+  {
+   "id": "SR-07",
+   "title": "Unknown source of the target",
+   "requirement": "The arm stops when the target estimate does not say where it comes from.",
+   "hazard": "H3",
+   "in_force": "always",
+   "blocks": "motion",
+   "reasons": [
+    "invalid_vision_source"
+   ],
+   "remove": [
+    {
+     "file": "source/isaaclab_pruning/isaaclab_pruning/task/simulated_cut.py",
+     "find": "reasons.append(\"invalid_vision_source\")",
+     "replace": "pass"
+    }
+   ],
+   "python_tests": [
+    "tests/test_simulated_cut.py::test_an_unknown_vision_source_stops"
+   ],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_sil_cpp/src/safety_gates.cpp",
+     "find": "reasons.emplace_back(\"invalid_vision_source\");",
+     "replace": "(void)0;"
+    }
+   ],
+   "cpp_tests": [
+    "CutGate.ClosureHoldListsWaivedChecks"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "SR-08",
+   "title": "Another target",
+   "requirement": "The arm stops when the estimate is of another branch than the one selected.",
+   "hazard": "H2",
+   "in_force": "always",
+   "blocks": "motion",
+   "reasons": [
+    "wrong_target_id"
+   ],
+   "remove": [
+    {
+     "file": "source/isaaclab_pruning/isaaclab_pruning/task/simulated_cut.py",
+     "find": "reasons.append(\"wrong_target_id\")",
+     "replace": "pass"
+    }
+   ],
+   "python_tests": [
+    "tests/test_simulated_cut.py::test_unsafe_target_latches_stop_without_event"
+   ],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_sil_cpp/src/safety_gates.cpp",
+     "find": "reasons.emplace_back(\"wrong_target_id\");",
+     "replace": "(void)0;"
+    }
+   ],
+   "cpp_tests": [
+    "CutGate.PassesAGoodObservationAndListsEveryFailure"
+   ],
+   "evidence": [
+    "docs/evidence/cpp_safety_gate_parity_2026-11-25.json"
+   ]
+  },
+  {
+   "id": "SR-09",
+   "title": "Not a branch",
+   "requirement": "The arm stops when the target is a trunk, post or anything else but a branch or spur.",
+   "hazard": "H2",
+   "in_force": "always",
+   "blocks": "motion",
+   "reasons": [
+    "target_not_branch"
+   ],
+   "remove": [
+    {
+     "file": "source/isaaclab_pruning/isaaclab_pruning/task/simulated_cut.py",
+     "find": "reasons.append(\"target_not_branch\")",
+     "replace": "pass"
+    }
+   ],
+   "python_tests": [
+    "tests/test_simulated_cut.py::test_unsafe_target_latches_stop_without_event"
+   ],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_sil_cpp/src/safety_gates.cpp",
+     "find": "reasons.emplace_back(\"target_not_branch\");",
+     "replace": "(void)0;"
+    }
+   ],
+   "cpp_tests": [
+    "CutGate.PassesAGoodObservationAndListsEveryFailure"
+   ],
+   "evidence": [
+    "docs/evidence/cpp_safety_gate_parity_2026-11-25.json"
+   ]
+  },
+  {
+   "id": "SR-10",
+   "title": "Too thick",
+   "requirement": "The arm stops when the branch's radius is above the demo limit of 12 mm.",
+   "hazard": "H5",
+   "in_force": "always",
+   "blocks": "motion",
+   "reasons": [
+    "branch_exceeds_demo_cut_limit"
+   ],
+   "remove": [
+    {
+     "file": "source/isaaclab_pruning/isaaclab_pruning/task/simulated_cut.py",
+     "find": "reasons.append(\"branch_exceeds_demo_cut_limit\")",
+     "replace": "pass"
+    }
+   ],
+   "python_tests": [
+    "tests/test_simulated_cut.py::test_unsafe_target_latches_stop_without_event"
+   ],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_sil_cpp/src/safety_gates.cpp",
+     "find": "reasons.emplace_back(\"branch_exceeds_demo_cut_limit\");",
+     "replace": "(void)0;"
+    }
+   ],
+   "cpp_tests": [
+    "CutGate.PassesAGoodObservationAndListsEveryFailure"
+   ],
+   "evidence": [
+    "docs/evidence/cpp_safety_gate_parity_2026-11-25.json"
+   ],
+   "limit": {
+    "setting": "max_branch_radius_m",
+    "value": 12,
+    "per_unit": 1000,
+    "text": "12 mm"
+   }
+  },
+  {
+   "id": "SR-11",
+   "title": "No usable radius",
+   "requirement": "The arm stops when the branch's radius is zero, negative or not a number.",
+   "hazard": "H8",
+   "in_force": "always",
+   "blocks": "motion",
+   "reasons": [
+    "invalid_branch_radius"
+   ],
+   "remove": [
+    {
+     "file": "source/isaaclab_pruning/isaaclab_pruning/task/simulated_cut.py",
+     "find": "reasons.append(\"invalid_branch_radius\")",
+     "replace": "pass"
+    }
+   ],
+   "python_tests": [
+    "tests/test_simulated_cut.py::test_unsafe_target_latches_stop_without_event"
+   ],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_sil_cpp/src/safety_gates.cpp",
+     "find": "reasons.emplace_back(\"invalid_branch_radius\");",
+     "replace": "(void)0;"
+    }
+   ],
+   "cpp_tests": [
+    "CutGate.EachClosureConditionIsNamed"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "SR-12",
+   "title": "Broken geometry",
+   "requirement": "The arm stops when a position or direction is missing or not a number.",
+   "hazard": "H8",
+   "in_force": "always",
+   "blocks": "motion",
+   "reasons": [
+    "invalid_geometry"
+   ],
+   "remove": [
+    {
+     "file": "source/isaaclab_pruning/isaaclab_pruning/task/simulated_cut.py",
+     "find": "reasons.append(\"invalid_geometry\")",
+     "replace": "pass"
+    }
+   ],
+   "python_tests": [
+    "tests/test_simulated_cut.py::test_unsafe_target_latches_stop_without_event"
+   ],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_sil_cpp/src/safety_gates.cpp",
+     "find": "reasons.emplace_back(\"invalid_geometry\");",
+     "replace": "(void)0;"
+    }
+   ],
+   "cpp_tests": [
+    "CutGate.FutureVisionAndNanGeometryFailClosed"
+   ],
+   "evidence": [
+    "docs/evidence/cpp_safety_gate_parity_2026-11-25.json"
+   ]
+  },
+  {
+   "id": "SR-13",
+   "title": "Branch not in the mouth",
+   "requirement": "The jaw does not close while the target is more than 8 mm from the middle of the cutter's mouth.",
+   "hazard": "H4",
+   "in_force": "always",
+   "blocks": "closing",
+   "reasons": [
+    "outside_mouth_tolerance"
+   ],
+   "remove": [
+    {
+     "file": "source/isaaclab_pruning/isaaclab_pruning/task/simulated_cut.py",
+     "find": "reasons.append(\"outside_mouth_tolerance\")",
+     "replace": "pass"
+    }
+   ],
+   "python_tests": [
+    "tests/test_safety_gate.py::test_the_arm_may_go_on_but_the_jaw_may_not_close"
+   ],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_sil_cpp/src/safety_gates.cpp",
+     "find": "reasons.emplace_back(\"outside_mouth_tolerance\");",
+     "replace": "(void)0;"
+    }
+   ],
+   "cpp_tests": [
+    "CutGate.EachClosureConditionIsNamed"
+   ],
+   "evidence": [
+    "ros2/pruning_sil_cpp/test/safety_gate_fixture.txt"
+   ],
+   "limit": {
+    "setting": "mouth_position_tolerance_m",
+    "value": 8,
+    "per_unit": 1000,
+    "text": "8 mm"
+   }
+  },
+  {
+   "id": "SR-14",
+   "title": "Branch not across the jaw",
+   "requirement": "The jaw does not close while the branch is more than 15 degrees from square to it.",
+   "hazard": "H4",
+   "in_force": "always",
+   "blocks": "closing",
+   "reasons": [
+    "closing_axis_not_perpendicular"
+   ],
+   "remove": [
+    {
+     "file": "source/isaaclab_pruning/isaaclab_pruning/task/simulated_cut.py",
+     "find": "reasons.append(\"closing_axis_not_perpendicular\")",
+     "replace": "pass"
+    }
+   ],
+   "python_tests": [
+    "tests/test_safety_gate.py::test_the_arm_may_go_on_but_the_jaw_may_not_close"
+   ],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_sil_cpp/src/safety_gates.cpp",
+     "find": "reasons.emplace_back(\"closing_axis_not_perpendicular\");",
+     "replace": "(void)0;"
+    }
+   ],
+   "cpp_tests": [
+    "CutGate.EachClosureConditionIsNamed"
+   ],
+   "evidence": [
+    "ros2/pruning_sil_cpp/test/safety_gate_fixture.txt"
+   ],
+   "limit": {
+    "setting": "alignment_tolerance_deg",
+    "value": 15,
+    "per_unit": 1,
+    "text": "15 degrees"
+   }
+  },
+  {
+   "id": "SR-15",
+   "title": "Cut pose lost while closing",
+   "requirement": "A jaw that has started to close stops when a condition for closing no longer holds.",
+   "hazard": "H4",
+   "in_force": "always",
+   "blocks": "motion",
+   "reasons": [
+    "gate_lost_during_closure"
+   ],
+   "remove": [
+    {
+     "file": "source/isaaclab_pruning/isaaclab_pruning/task/safety_gate.py",
+     "find": "            reason = GATE_LOST_DURING_CLOSURE\n",
+     "replace": "            pass\n"
+    }
+   ],
+   "python_tests": [
+    "tests/test_safety_gate.py::test_losing_readiness_while_closing_stops"
+   ],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_sil_cpp/src/safety_gates.cpp",
+     "find": "    reason = kGateLostDuringClosure;",
+     "replace": "    (void)0;"
+    }
+   ],
+   "cpp_tests": [
+    "SafetyGate.LosingReadinessDuringClosureStops"
+   ],
+   "evidence": [
+    "docs/evidence/hold_sweep_verdicts_2026-11-22.json"
+   ]
+  },
+  {
+   "id": "SR-16",
+   "title": "No beam count",
+   "requirement": "With the beam-count rule on, the arm stops when the jaw's sensor gives no count.",
+   "hazard": "H6",
+   "in_force": "optional, off by default",
+   "blocks": "motion",
+   "reasons": [
+    "jaw_presence_missing"
+   ],
+   "remove": [
+    {
+     "file": "source/isaaclab_pruning/isaaclab_pruning/task/safety_gate.py",
+     "find": "            reason = JAW_PRESENCE_MISSING\n",
+     "replace": "            pass\n"
+    }
+   ],
+   "python_tests": [
+    "tests/test_safety_gate.py::test_a_required_reading_that_is_absent_holds"
+   ],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_sil_cpp/src/safety_gates.cpp",
+     "find": "    reason = kJawPresenceMissing;",
+     "replace": "    (void)0;"
+    }
+   ],
+   "cpp_tests": [
+    "SafetyGate.ARequiredJawReadingThatIsAbsentHolds"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "SR-17",
+   "title": "Nothing between the jaws",
+   "requirement": "With the beam-count rule on, a closing jaw stops when too few beams are blocked.",
+   "hazard": "H4",
+   "in_force": "optional, off by default",
+   "blocks": "motion",
+   "reasons": [
+    "jaw_empty_during_closure"
+   ],
+   "remove": [
+    {
+     "file": "source/isaaclab_pruning/isaaclab_pruning/task/safety_gate.py",
+     "find": "            reason = JAW_EMPTY_DURING_CLOSURE\n",
+     "replace": "            pass\n"
+    }
+   ],
+   "python_tests": [
+    "tests/test_safety_gate.py::test_closing_on_an_empty_jaw_stops_and_latches"
+   ],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_sil_cpp/src/safety_gates.cpp",
+     "find": "    reason = kJawEmptyDuringClosure;",
+     "replace": "    (void)0;"
+    }
+   ],
+   "cpp_tests": [
+    "SafetyGate.ClosingOnAnEmptyJawStopsAndLatches"
+   ],
+   "evidence": [
+    "docs/evidence/jaw_reading_verdicts_2026-11-25.json"
+   ]
+  },
+  {
+   "id": "SR-18",
+   "title": "No jaw ranges",
+   "requirement": "With the jaw-reading rule on, the arm stops when the jaw's sensor gives no complete reading.",
+   "hazard": "H6",
+   "in_force": "optional, off by default",
+   "blocks": "motion",
+   "reasons": [
+    "jaw_reading_missing"
+   ],
+   "remove": [
+    {
+     "file": "source/isaaclab_pruning/isaaclab_pruning/task/safety_gate.py",
+     "find": "            reason = JAW_READING_MISSING\n",
+     "replace": "            pass\n"
+    }
+   ],
+   "python_tests": [
+    "tests/test_jaw_reading_gate.py::test_a_required_reading_that_is_missing_or_unusable_holds"
+   ],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_sil_cpp/src/safety_gates.cpp",
+     "find": "    reason = kJawReadingMissing;",
+     "replace": "    (void)0;"
+    }
+   ],
+   "cpp_tests": [
+    "SafetyGateJawReading.AMissingOrUnusableReadingHolds"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "SR-19",
+   "title": "Other wood between the jaws",
+   "requirement": "With the jaw-reading rule on, a closing jaw stops unless the ranges show one centred spur and nothing else.",
+   "hazard": "H2",
+   "in_force": "optional, off by default",
+   "blocks": "motion",
+   "reasons": [
+    "jaw_reading_refused_during_closure"
+   ],
+   "remove": [
+    {
+     "file": "source/isaaclab_pruning/isaaclab_pruning/task/safety_gate.py",
+     "find": "            reason = JAW_READING_REFUSED_DURING_CLOSURE\n",
+     "replace": "            pass\n"
+    }
+   ],
+   "python_tests": [
+    "tests/test_jaw_reading_gate.py::test_closing_on_other_wood_stops_and_latches"
+   ],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_sil_cpp/src/safety_gates.cpp",
+     "find": "    reason = kJawReadingRefusedDuringClosure;",
+     "replace": "    (void)0;"
+    }
+   ],
+   "cpp_tests": [
+    "SafetyGateJawReading.ClosingOnOtherWoodStopsAndLatches"
+   ],
+   "evidence": [
+    "docs/evidence/jaw_reading_live_verdicts_2026-12-26.json"
+   ]
+  },
+  {
+   "id": "SR-20",
+   "title": "A person's hold",
+   "requirement": "The arm stops when a person holds it, whatever else is true.",
+   "hazard": "H7",
+   "in_force": "always",
+   "blocks": "motion",
+   "reasons": [
+    "operator_hold"
+   ],
+   "remove": [
+    {
+     "file": "source/isaaclab_pruning/isaaclab_pruning/task/safety_gate.py",
+     "find": "            reason = OPERATOR_HOLD\n",
+     "replace": "            pass\n"
+    }
+   ],
+   "python_tests": [
+    "tests/test_safety_gate.py::test_operator_hold_wins"
+   ],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_sil_cpp/src/safety_gates.cpp",
+     "find": "    reason = kOperatorHold;",
+     "replace": "    (void)0;"
+    }
+   ],
+   "cpp_tests": [
+    "SafetyGate.OperatorHoldWinsAndLatches"
+   ],
+   "evidence": [
+    "docs/evidence/ros2_live_loop_rehearsal_2026-11-05.json"
+   ]
+  },
+  {
+   "id": "SR-21",
+   "title": "Stops stay stopped",
+   "requirement": "After the first stop the gate does not let the arm move again, even if the cause is gone.",
+   "hazard": "H7",
+   "in_force": "always",
+   "blocks": "motion",
+   "reasons": [],
+   "remove": [
+    {
+     "file": "source/isaaclab_pruning/isaaclab_pruning/task/safety_gate.py",
+     "find": "        passed = self.latched_reason is None\n",
+     "replace": "        passed = reason is None\n"
+    }
+   ],
+   "python_tests": [
+    "tests/test_safety_gate.py::test_tof_stops_before_the_cut_check_and_latches"
+   ],
+   "remove_cpp": [
+    {
+     "file": "ros2/pruning_sil_cpp/src/safety_gates.cpp",
+     "find": "  verdict.passed = latched_reason_.empty();",
+     "replace": "  verdict.passed = reason.empty();"
+    }
+   ],
+   "cpp_tests": [
+    "SafetyGate.LatchesTheFirstHoldWithTheRecorderPrecedence"
+   ],
+   "evidence": []
+  },
+  {
+   "id": "SR-22",
+   "title": "The gate itself is silent",
+   "requirement": "The arm's side holds the measured pose when the gate's answer does not come in time.",
+   "hazard": "H7",
+   "in_force": "always",
+   "blocks": "motion",
+   "reasons": [
+    "ros2_loop_timeout"
+   ],
+   "remove": [
+    {
+     "file": "hpc/inner/ros2_loop_bridge.py",
+     "find": "            return pose, \"stopped_failure\", {\"state\": \"hold\", \"reason\": self.timed_out and \"ros2_loop_timeout\"}\n",
+     "replace": "            return pose, None, {\"state\": \"move\"}\n"
+    }
+   ],
+   "python_tests": [
+    "tests/test_ros2_loop_gate_loss.py::test_the_arm_side_holds_at_the_measured_pose_when_no_gated_command_arrives"
+   ],
+   "remove_cpp": [],
+   "cpp_tests": [],
+   "evidence": [
+    "docs/evidence/gate_kill_live_verdicts_2026-12-26.json"
+   ]
+  }
+ ],
+ "failure_modes": [
+  {
+   "what": "A range sensor dies",
+   "detected": "No usable reading for 4 cycles",
+   "then": "Stop (SR-03, SR-04)",
+   "covered": "yes"
+  },
+  {
+   "what": "The tracker loses the spur and says so",
+   "detected": "The tracker's own checks",
+   "then": "Stop (SR-05)",
+   "covered": "yes"
+  },
+  {
+   "what": "The camera or its topic freezes",
+   "detected": "The target estimate grows old",
+   "then": "Stop after 0.25 s (SR-06)",
+   "covered": "yes"
+  },
+  {
+   "what": "The gate's process dies",
+   "detected": "No answer in time",
+   "then": "The arm's side holds (SR-22)",
+   "covered": "yes"
+  },
+  {
+   "what": "A person sees something wrong",
+   "detected": "The hold button",
+   "then": "Stop (SR-20)",
+   "covered": "yes"
+  },
+  {
+   "what": "The tracker follows the wrong wood and is sure of it",
+   "detected": "Only by the jaw's own ranges, and only at the cut",
+   "then": "The jaw does not close (SR-19), if that rule is on",
+   "covered": "partly: the rule is off by default"
+  },
+  {
+   "what": "Wood is near the arm but outside both range sensors' view",
+   "detected": "Not before contact",
+   "then": "Stop on contact (SR-01)",
+   "covered": "partly: after the touch"
+  },
+  {
+   "what": "The robot's joint readings are wrong",
+   "detected": "Not detected",
+   "then": "Nothing",
+   "covered": "no"
+  },
+  {
+   "what": "The arm does not follow a hold command",
+   "detected": "Not detected by the gate",
+   "then": "Nothing. A real robot has its own protective stop for this",
+   "covered": "no"
+  },
+  {
+   "what": "A person's hand is in the workspace",
+   "detected": "Not detected",
+   "then": "Nothing, unless a range sensor happens to see it",
+   "covered": "no"
+  }
+ ]
+}

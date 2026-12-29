@@ -130,6 +130,31 @@ TEST(CutGate, FutureVisionAndNanGeometryFailClosed)
   EXPECT_FALSE(certificate.mouth_distance_m.has_value());
 }
 
+TEST(CutGate, EachClosureConditionIsNamed)
+{
+  using Reasons = std::vector<std::string>;
+  for (const double radius : {0.0, -0.001, kNan}) {
+    auto observation = good_observation();
+    observation.target_radius_m = radius;
+    const auto certificate = pruning_sil_cpp::evaluate_cut_gate(observation, demo_config());
+    EXPECT_EQ(certificate.reasons, Reasons{"invalid_branch_radius"});
+    EXPECT_FALSE(certificate.safe_to_approach);
+  }
+  // Too far from the mouth, or not across the jaw: the arm may go on, the jaw may not close.
+  auto far = good_observation();
+  far.mouth_position_w = {0.27, 0.63, 0.81};
+  auto certificate = pruning_sil_cpp::evaluate_cut_gate(far, demo_config());
+  EXPECT_EQ(certificate.reasons, Reasons{"outside_mouth_tolerance"});
+  EXPECT_TRUE(certificate.safe_to_approach);
+  EXPECT_FALSE(certificate.ready_to_close);
+  auto along = good_observation();
+  along.cutter_closing_axis_w = along.target_axis_w;
+  certificate = pruning_sil_cpp::evaluate_cut_gate(along, demo_config());
+  EXPECT_EQ(certificate.reasons, Reasons{"closing_axis_not_perpendicular"});
+  EXPECT_TRUE(certificate.safe_to_approach);
+  EXPECT_FALSE(certificate.ready_to_close);
+}
+
 TEST(CutGate, ClosureHoldListsWaivedChecks)
 {
   auto observation = good_observation();
@@ -140,8 +165,8 @@ TEST(CutGate, ClosureHoldListsWaivedChecks)
   EXPECT_NEAR(*certificate.held_target_age_s, 0.2, 1e-12);
   observation.vision_source = "made_up";
   EXPECT_EQ(
-    pruning_sil_cpp::evaluate_cut_gate(observation, demo_config()).reasons.front(),
-    "invalid_vision_source");
+    pruning_sil_cpp::evaluate_cut_gate(observation, demo_config()).reasons,
+    std::vector<std::string>{"invalid_vision_source"});
 }
 
 TEST(SafetyGate, LatchesTheFirstHoldWithTheRecorderPrecedence)

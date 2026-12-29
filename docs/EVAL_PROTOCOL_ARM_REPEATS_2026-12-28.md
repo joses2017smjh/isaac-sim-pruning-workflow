@@ -288,3 +288,51 @@ rule, 15.7 CPU-hours and no GPU.
 The search code was checked first. From the old rest pose it gives the stored answers.
 From the new one, its clearance at the start is the forecast's on all 86 spurs that
 are in both.
+
+---
+
+# Result — December 28, 2026
+
+**Three of the five ended as before and two did not. One of the two is a run that used
+to reach the cut and now loses the spur just before it.** So the arm's extra mass can
+change how a run ends, and a finished run on the old arm cannot be assumed to hold for
+the new one ([verdicts](evidence/arm_repeats_verdicts_2026-12-28.json)).
+
+| spur | approach | old arm | corrected arm | verdict | my expectation |
+|---|---|---|---|---|---|
+| tree0 8235 | straight | 17 of 17 | 17 of 17, cut at frame 78 (77 before) | **unchanged** | too close to call; the planner said contact, and there was none |
+| tree1 14884 | straight | 16 of 17, the piece did not fall | tracker lost the spur at frame 67, no cut | **changed** | the same: **wrong** |
+| tree0 12261 | planned with hold | 16 of 17, the piece did not fall | 16 of 17, the piece did not fall, cut at frame 78 (77 before) | **unchanged** | stops before the cut: **wrong** |
+| tree0 21386 | planned with hold | 17 of 17 | 17 of 17, cut at frame 79 (77 before) | **unchanged** | stops before the cut: **wrong** |
+| tree1 19145 | straight | refused at the start | starts, and the camera does not see the spur | **changed** | as expected |
+
+All used the corrected arm, which rested within 0.01 mm of the forecast. The start gate
+passed before any full run was sent. The runs used **106 of the 190 approved
+GPU-minutes** (jobs `22564125`, `22564147`, `22564505`). None was repeated.
+
+**What happened on 14884.** The path stayed clear, as forecast, and nothing touched. At
+frame 66 the tool was 11.9 mm from the spur and the patch's match fell from 0.99 to
+0.75. One frame later 3 of 8 tracking points agreed, the tracker needs 4, and the gate
+stopped the arm. All five runs on the old arm got past this point.
+
+**Where my forecast was wrong.** Of four clear expectations one held.
+
+- **The planner's jaw count is a poor guide.** For 12261 it said 134 visible elements
+  on the way in, and the run had 148 at the least. For 21386 it said 143, and the run
+  had 144. I had measured that the planner says too much, by up to 25, and concluded
+  that both would stop. On 12261 it said too little, by 14. That is outside the range I
+  had measured (25 lower to 2 higher).
+- **So the count does not say which plans will stop.** "10 of 34 registered plans still
+  pass" and "25 new plans qualify" are statements about the planner's rule. They are
+  not predictions of what a run does.
+- **"Clear path" is not "will finish".** The planner does not see the tracker, and it was
+  the tracker that failed on 14884.
+
+**What this cannot show**
+
+- **One run each.** The simulator repeats closely but not exactly, and these runs also
+  used today's code. On 14884 the old runs are from September and December 16. One run
+  of the old arm with today's code would tell the arm from the code. It is not
+  approved.
+- **Five spurs, chosen by a rule and not at random.** Two in five is not a rate.
+- Nothing here says that the corrected arm is better or worse at cutting.

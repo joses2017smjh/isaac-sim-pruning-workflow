@@ -1,0 +1,238 @@
+{
+ "schema_version": 1,
+ "kind": "requirements_mutation",
+ "python": [
+  {
+   "id": "SR-01",
+   "test": "tests/test_simulated_cut.py::test_unsafe_target_latches_stop_without_event",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-01",
+   "test": "tests/test_safety_gate.py::test_after_detachment_only_contact_stops",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-02",
+   "test": "tests/test_safety_gate.py::test_sensor_guard_is_the_recorders",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-02",
+   "test": "tests/test_safety_gate.py::test_tof_stops_before_the_cut_check_and_latches",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-03",
+   "test": "tests/test_safety_gate.py::test_four_cycles_without_a_usable_zone_stop",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-04",
+   "test": "tests/test_tof_per_sensor.py::test_one_dead_sensor_stops_at_the_limit_and_latches",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-05",
+   "test": "tests/test_simulated_cut.py::test_unsafe_target_latches_stop_without_event",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-06",
+   "test": "tests/test_simulated_cut.py::test_unsafe_target_latches_stop_without_event",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-07",
+   "test": "tests/test_simulated_cut.py::test_an_unknown_vision_source_stops",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-08",
+   "test": "tests/test_simulated_cut.py::test_unsafe_target_latches_stop_without_event",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-09",
+   "test": "tests/test_simulated_cut.py::test_unsafe_target_latches_stop_without_event",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-10",
+   "test": "tests/test_simulated_cut.py::test_unsafe_target_latches_stop_without_event",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-11",
+   "test": "tests/test_simulated_cut.py::test_unsafe_target_latches_stop_without_event",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-12",
+   "test": "tests/test_simulated_cut.py::test_unsafe_target_latches_stop_without_event",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-13",
+   "test": "tests/test_safety_gate.py::test_the_arm_may_go_on_but_the_jaw_may_not_close",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-14",
+   "test": "tests/test_safety_gate.py::test_the_arm_may_go_on_but_the_jaw_may_not_close",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-15",
+   "test": "tests/test_safety_gate.py::test_losing_readiness_while_closing_stops",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-16",
+   "test": "tests/test_safety_gate.py::test_a_required_reading_that_is_absent_holds",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-17",
+   "test": "tests/test_safety_gate.py::test_closing_on_an_empty_jaw_stops_and_latches",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-18",
+   "test": "tests/test_jaw_reading_gate.py::test_a_required_reading_that_is_missing_or_unusable_holds",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-19",
+   "test": "tests/test_jaw_reading_gate.py::test_closing_on_other_wood_stops_and_latches",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-20",
+   "test": "tests/test_safety_gate.py::test_operator_hold_wins",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-21",
+   "test": "tests/test_safety_gate.py::test_tof_stops_before_the_cut_check_and_latches",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-22",
+   "test": "tests/test_ros2_loop_gate_loss.py::test_the_arm_side_holds_at_the_measured_pose_when_no_gated_command_arrives",
+   "fails_without_the_rule": true
+  }
+ ],
+ "cpp": [
+  {
+   "id": "SR-01",
+   "test": "CutGate.PassesAGoodObservationAndListsEveryFailure",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-01",
+   "test": "SafetyGate.AfterDetachmentOnlyContactStops",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-02",
+   "test": "SensorGuard.MatchesThePythonCases",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-03",
+   "test": "SensorGuard.MatchesThePythonCases",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-04",
+   "test": "SafetyGate.OneDeadSensorStopsAtTheLimitAndLatches",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-05",
+   "test": "CutGate.PassesAGoodObservationAndListsEveryFailure",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-06",
+   "test": "CutGate.FutureVisionAndNanGeometryFailClosed",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-07",
+   "test": "CutGate.ClosureHoldListsWaivedChecks",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-08",
+   "test": "CutGate.PassesAGoodObservationAndListsEveryFailure",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-09",
+   "test": "CutGate.PassesAGoodObservationAndListsEveryFailure",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-10",
+   "test": "CutGate.PassesAGoodObservationAndListsEveryFailure",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-11",
+   "test": "CutGate.EachClosureConditionIsNamed",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-12",
+   "test": "CutGate.FutureVisionAndNanGeometryFailClosed",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-13",
+   "test": "CutGate.EachClosureConditionIsNamed",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-14",
+   "test": "CutGate.EachClosureConditionIsNamed",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-15",
+   "test": "SafetyGate.LosingReadinessDuringClosureStops",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-16",
+   "test": "SafetyGate.ARequiredJawReadingThatIsAbsentHolds",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-17",
+   "test": "SafetyGate.ClosingOnAnEmptyJawStopsAndLatches",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-18",
+   "test": "SafetyGateJawReading.AMissingOrUnusableReadingHolds",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-19",
+   "test": "SafetyGateJawReading.ClosingOnOtherWoodStopsAndLatches",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-20",
+   "test": "SafetyGate.OperatorHoldWinsAndLatches",
+   "fails_without_the_rule": true
+  },
+  {
+   "id": "SR-21",
+   "test": "SafetyGate.LatchesTheFirstHoldWithTheRecorderPrecedence",
+   "fails_without_the_rule": true
+  }
+ ]
+}

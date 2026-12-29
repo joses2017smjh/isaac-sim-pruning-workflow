@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 600" width="660" height="600" role="img" aria-label="Where 88 spurs ended, by cause" font-family="system-ui, sans-serif" font-size="13">
+<rect width="660" height="600" fill="#ffffff"/>
+<text x="24" y="30" font-size="17" font-weight="600" fill="#191919">Where 88 spurs ended</text>
+<text x="24" y="50" fill="#666666">Spurs, each counted once: complete if any run was, else its most frequent ending</text>
+<text x="24" y="88" font-weight="600" fill="#191919">Before the start</text>
+<text x="240" y="112" text-anchor="end" fill="#666666">Layout refused by the audit</text>
+<path fill="#257de0" d="M250 100h88.4a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-88.4z"/>
+<text x="350.4" y="112" fill="#191919">7</text>
+<text x="240" y="136" text-anchor="end" fill="#666666">Robot would start in contact</text>
+<path fill="#257de0" d="M250 124h326.0a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-326.0z"/>
+<text x="588.0" y="136" fill="#191919">25</text>
+<text x="24" y="172" font-weight="600" fill="#191919">Seeing the spur</text>
+<text x="240" y="196" text-anchor="end" fill="#666666">Spur hidden at the start</text>
+<path fill="#257de0" d="M250 184h75.2a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-75.2z"/>
+<text x="337.2" y="196" fill="#191919">6</text>
+<text x="240" y="220" text-anchor="end" fill="#666666">Tracking never started</text>
+<path fill="#257de0" d="M250 208h22.4a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-22.4z"/>
+<text x="284.4" y="220" fill="#191919">2</text>
+<text x="240" y="244" text-anchor="end" fill="#666666">Tracking points lost</text>
+<path fill="#257de0" d="M250 232h62.0a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-62.0z"/>
+<text x="324.0" y="244" fill="#191919">5</text>
+<text x="240" y="268" text-anchor="end" fill="#666666">Spur looks different</text>
+<path fill="#257de0" d="M250 256h22.4a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-22.4z"/>
+<text x="284.4" y="268" fill="#191919">2</text>
+<text x="240" y="292" text-anchor="end" fill="#666666">Depth unusable</text>
+<path fill="#257de0" d="M250 280h141.2a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-141.2z"/>
+<text x="403.2" y="292" fill="#191919">11</text>
+<text x="240" y="316" text-anchor="end" fill="#666666">Jaw covers the spur</text>
+<path fill="#257de0" d="M250 304h75.2a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-75.2z"/>
+<text x="337.2" y="316" fill="#191919">6</text>
+<text x="240" y="340" text-anchor="end" fill="#666666">Target jumped</text>
+<path fill="#257de0" d="M250 328h9.2a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-9.2z"/>
+<text x="271.2" y="340" fill="#191919">1</text>
+<text x="240" y="364" text-anchor="end" fill="#666666">Low confidence</text>
+<path fill="#257de0" d="M250 352h9.2a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-9.2z"/>
+<text x="271.2" y="364" fill="#191919">1</text>
+<text x="24" y="400" font-weight="600" fill="#191919">Moving to it</text>
+<text x="240" y="424" text-anchor="end" fill="#666666">Too close to something</text>
+<path fill="#257de0" d="M250 412h75.2a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-75.2z"/>
+<text x="337.2" y="424" fill="#191919">6</text>
+<text x="240" y="448" text-anchor="end" fill="#666666">Touched other wood</text>
+<path fill="#257de0" d="M250 436h62.0a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-62.0z"/>
+<text x="324.0" y="448" fill="#191919">5</text>
+<text x="24" y="484" font-weight="600" fill="#191919">Cutting</text>
+<text x="240" y="508" text-anchor="end" fill="#666666">Cut, but the piece stayed</text>
+<path fill="#257de0" d="M250 496h35.6a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-35.6z"/>
+<text x="297.6" y="508" fill="#191919">3</text>
+<text x="24" y="544" font-weight="600" fill="#191919">Done</text>
+<text x="240" y="568" text-anchor="end" fill="#666666">Complete</text>
+<path fill="#257de0" d="M250 556h101.6a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-101.6z"/>
+<text x="363.6" y="568" fill="#191919">8</text>
+<path d="M250 72V580" stroke="#d8d7d2"/>
+</svg>
