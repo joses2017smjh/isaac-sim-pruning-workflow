@@ -10,6 +10,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,7 +37,7 @@ def test_the_recorder_does_not_load_torch_before_the_simulator_because_of_it():
     assert subprocess.run([sys.executable, "-c", code], env=environment, check=False).returncode == 0
 
 
-def test_a_start_is_read_and_is_for_previews_only():
+def test_a_start_is_read_and_is_for_a_preview_or_a_planned_run():
     asked = {"PRUNING_START_JOINTS_RAD": JOINTS, "PRUNING_MAP_ERROR_M": "0.01,0,-0.02"}
     assert ChosenStart.from_environment(asked, True) == ChosenStart(
         (0.1, -0.7, 1.2, -0.5, -0.7, 0.0), (0.01, 0.0, -0.02)
@@ -44,8 +45,51 @@ def test_a_start_is_read_and_is_for_previews_only():
     at_home = ChosenStart.from_environment({"PRUNING_MAP_ERROR_M": "0.01,0,0"}, True)
     assert at_home.joints_rad is None and at_home.map_error_m == (0.01, 0.0, 0.0)
     for one in asked:
-        with pytest.raises(ValueError, match="previews only"):
+        with pytest.raises(ValueError, match="planned approach"):
             ChosenStart.from_environment({one: asked[one]}, preview_only=False)
+        assert ChosenStart.from_environment({one: asked[one]}, preview_only=False, planned=True)
+
+
+CAMERA = np.array([[320.0, 0, 240], [0, 320, 160], [0, 0, 1]])
+
+
+def upright_shoot(x_px=200, depth_m=0.30):
+    """A picture of nothing but a 10 mm shoot that stands upright, 0.3 m away."""
+    picture = np.full((320, 480), np.inf)
+    picture[60:260, x_px - 5 : x_px + 6] = depth_m
+    return picture
+
+
+def in_camera(x_px, y_px, depth_m):
+    return depth_m * np.linalg.inv(CAMERA) @ np.array([x_px, y_px, 1.0])
+
+
+def test_a_run_begins_on_the_wood_the_picture_shows_and_not_where_the_map_points():
+    told = in_camera(200, 160, 0.30) + [0.012, 0, 0]
+    seed = start_pose.first_seed(upright_shoot(), CAMERA, told, [0, 1, 0])
+    assert "refused" not in seed and seed["off_the_map_deg"] < 5
+    assert 195 <= seed["pixel_xy"][0] <= 205 and seed["point_optical_m"][2] == pytest.approx(0.30)
+    assert 0.005 < seed["gap_to_map_m"] < 0.012
+    json.dumps(seed, allow_nan=False)
+
+
+def test_a_run_does_not_begin_on_nothing_or_on_wood_that_runs_another_way():
+    told = in_camera(200, 160, 0.30)
+    assert start_pose.first_seed(np.full((320, 480), np.inf), CAMERA, told, [0, 1, 0])["refused"]
+    across = start_pose.first_seed(upright_shoot(), CAMERA, told, [1, 0, 0])
+    assert "another way" in across["refused"] and across["off_the_map_deg"] > 80
+    # The direction of a shoot has no sign.
+    assert "refused" not in start_pose.first_seed(upright_shoot(), CAMERA, told, [0, -1, 0])
+
+
+def test_the_recorder_takes_the_true_place_only_for_a_preview_or_a_run_from_home():
+    """The recorder cannot be imported without the simulator, so this reads it."""
+    source = (ROOT / "hpc/inner/render_pruning_workflow.py").read_text()
+    seeding = source[source.index("optical_target = rotation.T") : source.index('report["initial_live_vision"]')]
+    assert seeding.count('if chosen_start and preview_only != "1":') == 1
+    asked = seeding[seeding.index("map_seed = first_seed(") : seeding.index('report["map_seed"]')]
+    assert "told_position" in asked and "target_position" not in asked
+    assert 'raise ValueError("a chosen start runs without the ROS 2 loop")' in source
 
 
 @pytest.mark.parametrize("joints", ("1,2,3", "a,0,0,0,0,0", "nan,0,0,0,0,0", "9,0,0,0,0,0", ""))
@@ -115,6 +159,18 @@ def test_the_job_runs_under_its_own_protocol_and_every_row_carries_its_start(tmp
     assert list(read.map_error_m) == row["chosen_start"]["map_error_m"]
     with pytest.raises(ValueError, match="only a preview"):
         runner.run_environment(plan, {**row, "preview_only": False}, tmp_path, tmp_path / "out", {})
+    # A run goes on from there only with an approach planned from there, and without the live gate.
+    way = {"mode": "planned_pose_standoff", "standoff_m": 0.06, "max_step_m": 0.004}
+    way |= {"name": "way", "planned_tool_quat_wxyz": [1.0, 0.0, 0.0, 0.0]}
+    run = {**row, "preview_only": False, "strategy": way}
+    asked = runner.run_environment(plan, run, tmp_path, tmp_path / "out", {})
+    assert "PRUNING_PREVIEW_ONLY" not in asked and asked["PRUNING_START_JOINTS_RAD"] == env["PRUNING_START_JOINTS_RAD"]
+    assert ChosenStart.from_environment(asked, False, planned=True) == read
+    with pytest.raises(ValueError, match="only a preview"):
+        no_plan = {**run, "strategy": {**way, "planned_tool_quat_wxyz": None}}
+        runner.run_environment(plan, no_plan, tmp_path, tmp_path / "out", {"PRUNING_PLANNED_TOOL_QUAT": "1,0,0,0"})
+    with pytest.raises(ValueError, match="live loop"):
+        runner.run_environment(plan, {**run, "ros2_loop": {"delay_steps": 0}}, tmp_path, tmp_path / "out", {})
 
 
 def test_the_list_is_what_the_study_and_the_seed_give():

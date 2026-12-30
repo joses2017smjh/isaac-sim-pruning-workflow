@@ -30,8 +30,9 @@ and results in the [roadmap](ROADMAP.md).
   not in 3.3%. **And three of the 197 accepted starts reach into the arm itself**, which the simulator does not notice:
   [without them](EVAL_PROTOCOL_START_PREVIEW_2026-12-29.md#added-on-december-29-after-the-result-the-simulator-does-not-notice-an-arm-that-reaches-into-itself)
   it is 193 of 197 starts and 43 of 47 pictures.
-  **Open:** a recorded run that begins at the point the picture found. The recorder's change is written and waits for its
-  protocol and a GPU budget.
+  **Registered, on CPU:** [the same ways in the simulator's physics](EVAL_PROTOCOL_WAYS_IN_PHYSICS_2026-12-30.md), with the
+  recorder's controller and without a camera. **Open:** a recorded run that begins at the point the picture found. The
+  recorder's change for it is written and has unit tests, and has never run in the simulator. It needs a GPU budget.
 - **Found: the drawn jaws went through other wood in 10 of 104 cuts**, all on tree0 8235 and 8175
   ([measurement](MEASUREMENT_JAW_CLEARANCE_2026-12-28.md)). On 8175 the jaw reading takes the other shoot for the spur.
   Since December 29 a batch is refused if the planned cut leaves the jaws less than 15 mm to other wood. **Open:** jaws

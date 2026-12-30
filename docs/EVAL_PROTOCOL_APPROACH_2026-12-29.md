@@ -186,3 +186,10 @@ Where the home pose is clear the two groups agree: 62% and 59%. The rule and its
 changes no statement. It does mean that 59% belongs to these spurs, on two trees, and is no rate for an orchard.
 
 **What follows.** All five hold, so the recorder learns to go on from such a start, and I ask for one simulator job.
+
+### Added on December 30: the simulator accepts all 125 starts
+
+Checked after the result, with one map error each and on a CPU (job `22593201`,
+[every start](evidence/planned_starts_arm_test_2026-12-30.json)). The arm waits where it was put and touches nothing. This was
+the arm of all recorded runs, which carries 8 kg too much. How the corrected arm does, at the start and on the way, is the
+subject of [another protocol](EVAL_PROTOCOL_WAYS_IN_PHYSICS_2026-12-30.md).

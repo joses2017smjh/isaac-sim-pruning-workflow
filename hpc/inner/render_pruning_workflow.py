@@ -171,7 +171,7 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
     from isaaclab_pruning.sim.capture_end import capture_end, final_since, last_frame_to_record
     from isaaclab_pruning.sim.late_images import ImageFault, LateImages
     from isaaclab_pruning.sim.render_quality import CaptureQuality, apply_capture_quality, settings_readback
-    from isaaclab_pruning.sim.start_pose import HOME_TOOL_POSE_WXYZ, ChosenStart, carry_the_weight
+    from isaaclab_pruning.sim.start_pose import HOME_TOOL_POSE_WXYZ, ChosenStart, carry_the_weight, first_seed
     from isaaclab_pruning.sim.vision_demo_controller import CLOSING_POINTS, ApproachStrategy, closing_axis_tool_at
     from isaaclab_pruning.task.simulated_cut import CLOSURE_HOLD_WAIVED_CHECKS
 
@@ -281,10 +281,17 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
         raise ValueError(
             "PRUNING_PREVIEW_ONLY needs PRUNING_RENDER_MODE=blender_vision and runs without the ROS 2 loop"
         )
-    # Another start than the home pose, for a preview only (isaaclab_pruning.sim.start_pose). Default: none.
-    chosen_start = ChosenStart.from_environment(os.environ, preview_only == "1")
     preview_clock = {"recorder_start_unix_s": time_module.time()}
     planned_quat = os.environ.get("PRUNING_PLANNED_TOOL_QUAT")
+    # Another start than the home pose (isaaclab_pruning.sim.start_pose): for a preview, or for a run with an approach
+    # planned from there. Default: none.
+    chosen_start = ChosenStart.from_environment(
+        os.environ,
+        preview_only == "1",
+        planned=bool(planned_quat) and os.environ.get("PRUNING_APPROACH_MODE") == "planned_pose_standoff",
+    )
+    if chosen_start and ros2_loop == "1":
+        raise ValueError("a chosen start runs without the ROS 2 loop")
     approach = ApproachStrategy(
         mode=os.environ.get("PRUNING_APPROACH_MODE", "straight"),
         standoff_m=float(os.environ.get("PRUNING_STANDOFF_M", "0")),
@@ -1153,12 +1160,33 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
             projected = camera_matrix @ optical_target
             seed_pixel = projected[:2] / projected[2]
             preview_rgb = np.asarray(wrist_rgb.get_data())[..., :3].copy()
-            visibility = seed_visibility(preview_depth, seed_pixel, optical_target[2])
+            seed_depth_m, seed_source = (
+                optical_target[2],
+                ("Known selected component projected once; no per-frame oracle update or automatic reseeding"),
+            )
+            map_seed = None
+            if chosen_start and preview_only != "1":
+                # A run from a chosen start does not know where the target is, only where the map said.
+                map_seed = first_seed(
+                    preview_depth,
+                    camera_matrix,
+                    rotation.T @ (told_position - position),
+                    rotation.T @ np.asarray(env.blender_scene.target_axis_w),
+                )
+                report["map_seed"] = map_seed
+                if "pixel_xy" in map_seed:
+                    seed_pixel, seed_depth_m = np.asarray(map_seed["pixel_xy"], float), map_seed["point_optical_m"][2]
+                seed_source = (
+                    "The map's point, matched once to the wood in the first picture; the true place is not used"
+                )
+            visibility = seed_visibility(preview_depth, seed_pixel, seed_depth_m)
+            if map_seed and "refused" in map_seed:
+                visibility = {**visibility, "visible": False, "reason": "no_seed_from_the_map"}
             if not visibility["visible"]:
-                demo.stop("initial_target_not_visible")
+                demo.stop("no_seed_from_the_map" if map_seed else "initial_target_not_visible")
             report["vision_initialization"] = {
                 "pixel_xy": seed_pixel.tolist(),
-                "source": "Known selected component projected once; no per-frame oracle update or automatic reseeding",
+                "source": seed_source,
                 "visibility": visibility,
                 "tracker": demo.initialize(
                     preview_rgb,
