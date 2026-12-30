@@ -1533,3 +1533,83 @@ def test_a_cut_pose_nobody_measured_is_listed_and_not_refused(scripts):
     ):
         record = launcher.refuse_jaws_that_do_not_fit([target], strategy, False)
         assert record["not_checked"] == [[0, target["component_first_vertex"]]] and record["tight"] == []
+
+
+def _a_way(tmp_path, ends=("cut", "cut"), robot="light_frames_v1"):
+    start, quat = [0.1, -1.0, 2.0, -1.0, -0.5, 0.2], [0.5, 0.5, 0.5, 0.5]
+    way = {"target": "tree1_7", "open": {"joints_rad": start, "plan": {"quat_wxyz": quat, "standoff_m": 0.1}}}
+    tried = [{"target": "tree1_7", "start": f"rehearsal{k}", "ends": end} for k, end in enumerate(ends)]
+    # How the way did with the errors it is judged with is no part of the trial.
+    tried.append({"target": "tree1_7", "start": "draw0", "ends": "touched"})
+    (tmp_path / "ways.json").write_text(json.dumps({"rows": [way]}))
+    (tmp_path / "tried.json").write_text(json.dumps({"robot": robot, "rows": tried}))
+    target = {
+        "target_tree_index": 1,
+        "component_first_vertex": 7,
+        "planned_final_tool_quat_wxyz": quat,
+        "planned_standoff_m": 0.1,
+        "chosen_start": {"joints_rad": start, "map_error_m": [0.01, 0.0, -0.01]},
+    }
+    return target, {"ways_path": tmp_path / "ways.json", "tried_path": tmp_path / "tried.json"}
+
+
+def test_a_run_from_a_chosen_start_needs_a_way_that_passed_its_trial(tmp_path, monkeypatch, scripts):
+    sweep, _ = scripts
+    strategy, robot = sweep.STRATEGIES["planned_pose_jaw_hold_ground"], "light_frames_v1"
+    target, files = _a_way(tmp_path)
+    monkeypatch.setattr(sweep, "CHOSEN_START_PROTOCOL", None)
+    with pytest.raises(ValueError, match="no protocol"):
+        sweep.ways_that_passed([target], strategy, robot, **files)
+    monkeypatch.setattr(sweep, "CHOSEN_START_PROTOCOL", "docs/its_protocol.md")
+    assert sweep.ways_that_passed([target], strategy, robot, **files)["targets"] == [
+        {"target": "tree1_7", "trial": ["cut", "cut"]}
+    ]
+    elsewhere = {**target, "chosen_start": {**target["chosen_start"], "joints_rad": [0.0] * 6}}
+    for wrong, words in (
+        (elsewhere, "not the way"),
+        ({**target, "planned_standoff_m": 0.06}, "not the way"),
+        ({**target, "component_first_vertex": 8}, "not the way"),
+        ({key: value for key, value in target.items() if key != "chosen_start"}, "not both"),
+    ):
+        with pytest.raises(ValueError, match=words):
+            sweep.ways_that_passed([wrong], strategy, robot, **files)
+    with pytest.raises(ValueError, match="planned approach"):
+        sweep.ways_that_passed([target], sweep.STRATEGIES["baseline_ground"], robot, **files)
+    with pytest.raises(ValueError, match="tried with the robot"):
+        sweep.ways_that_passed([target], strategy, None, **files)
+    for ends in (("cut", "stopped"), ()):
+        target, files = _a_way(tmp_path, ends)
+        with pytest.raises(ValueError, match="did not pass its trial"):
+            sweep.ways_that_passed([target], strategy, robot, **files)
+
+
+def test_a_plan_row_carries_the_chosen_start_and_the_capture_must_show_it(tmp_path, monkeypatch, scripts):
+    sweep, runner = scripts
+    target, _ = _a_way(tmp_path)
+    robot = {"name": "light_frames_v1", "asset_id": "x"}
+    monkeypatch.setattr(sweep, "CHOSEN_START_PROTOCOL", "docs/its_protocol.md")
+    plan = sweep.experiment_plan([target], strategy="planned_pose_jaw_hold_ground", robot=robot)
+    row = plan["runs"][0]
+    assert plan["protocol"] == "docs/its_protocol.md"
+    assert (
+        row["strategy"]["standoff_m"] == 0.1 and sweep.STRATEGIES["planned_pose_jaw_hold_ground"]["standoff_m"] == 0.06
+    )
+    env = runner.run_environment(plan, row, tmp_path, tmp_path / "out", {})
+    assert env["PRUNING_STANDOFF_M"] == "0.1"
+    assert [float(v) for v in env["PRUNING_START_JOINTS_RAD"].split(",")] == target["chosen_start"]["joints_rad"]
+    assert [float(v) for v in env["PRUNING_MAP_ERROR_M"].split(",")] == target["chosen_start"]["map_error_m"]
+
+    wanted = row["chosen_start"]
+    shown = {
+        "chosen_start": {
+            "joints_asked_rad": wanted["joints_rad"],
+            "map_error_m": wanted["map_error_m"],
+            "weight_carried": True,
+        },
+        "map_seed": {"pixel_xy": [1, 2]},
+    }
+    assert runner.chosen_start_matches(shown, wanted) and runner.chosen_start_matches({}, None)
+    assert not runner.chosen_start_matches(shown, None) and not runner.chosen_start_matches({}, wanted)
+    assert not runner.chosen_start_matches({"chosen_start": shown["chosen_start"]}, wanted)  # began at the true place
+    other = {**shown["chosen_start"], "map_error_m": [0.0, 0.0, 0.0]}
+    assert not runner.chosen_start_matches({**shown, "chosen_start": other}, wanted)

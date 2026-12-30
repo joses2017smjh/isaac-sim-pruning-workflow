@@ -13,6 +13,8 @@ range sensors and limits. No picture is rendered, so nothing here says anything 
            The recorder lets go of the piece whenever the cut check agrees, wherever the jaws are, and it does not
            notice an arm that reaches into itself.
 ``sum``    the parts of ``judge`` together, and the shares the protocol asks for.
+``pace``   how long the arm needs for each way in the list, by a calculation without physics.
+``pick``   spurs for whole runs with camera and tracker, as a register for tools/queue_vision_robustness.py.
 """
 
 from __future__ import annotations
@@ -34,6 +36,9 @@ import score_map_seed as sms  # noqa: E402
 CONTACT_N = 5.0
 #: Closer than this to wood or to itself, every picture is looked at.
 CLOSE_M = 0.010
+#: The controller's steps between two pictures, and the share of such a step that the drives cover before the next one.
+#: The share is the one fitted number in ``pace``: on the development ways of December 30, by the picture of the cut.
+STEPS_A_PICTURE, DRIVE_SHARE = 6, 0.36
 #: Every end a draw can have. ``refused`` is a picture the plan would not go by, ``start refused`` the simulator's word.
 WORDS = ("cut", "touched", "wrong", "stopped", "refused", "start refused", "no result")
 #: At the cut the mouth has to be this near the surface of the right shoot. It is the cut check's own limit.
@@ -86,6 +91,46 @@ def ways_to_send(rows, place, draws, rehearsals=0):
     return out
 
 
+def from_recording(report, frames):
+    """A recorded run (report.json, frames.json) in the words of hpc/inner/check_start_pose.py, for ``judged``.
+
+    The recorder decides to let go after it has measured a picture, so the pose of that picture is the one of the cut.
+    A recording keeps the force at its pictures only. The most between two of them is not known."""
+    let_go = next((k for k, one in enumerate(frames) if one["detachment_requested_after_capture"]), len(frames))
+
+    def nearest(one):
+        reads = [np.asarray(one[f"tof_{side}_m"], float) for side in ("left", "right")]
+        good = [np.asarray(one[f"tof_{side}_valid"], bool) for side in ("left", "right")]
+        near = np.concatenate([read[valid & (read > 0)] for read, valid in zip(reads, good)])
+        return round(1000 * float(near.min()), 1) if near.size else None
+
+    asked = report.get("chosen_start") or {}
+    return {
+        "ok": bool(frames),
+        "refused": False,
+        "robot": report["provenance"].get("asset_id"),
+        "map_error_m": asked.get("map_error_m", [0.0, 0.0, 0.0]),
+        "way": {
+            "ended": frames[-1]["phase"],
+            "stopped_reason": report["stopped_reason"],
+            "target_axis_w": report["blender_scene"]["target"]["axis_w"],
+            "jaws_drawn_along": report.get("planned_closing_axis_tool"),
+            "frames": [
+                {
+                    "joints_rad": one["joint_position_rad"],
+                    "tool_pose_wxyz": one["tool_pose_wxyz"],
+                    "behind_mm": round(1000 * one["tracking_error_m"], 2),
+                    "contact_n": one["contact_force_n"],
+                    "most_contact_n": one["contact_force_n"],
+                    "range_mm": nearest(one),
+                    "detached": k >= let_go,
+                }
+                for k, one in enumerate(frames)
+            ],
+        },
+    }
+
+
 def look_closely(pictures, room_at, also=()):
     """The room at every third picture, as often as the plan looked, and at every picture around one that is close.
 
@@ -107,6 +152,10 @@ def judged(sent, report, way):
     if report["refused"]:
         return {**row, "ends": "start refused"}
     row.update({key: report[key] for key in ("robot", "robot_kg") if key in report})
+    if report["way"].get("jaws_drawn_along"):
+        # A plan of tools/plan_from_start.py takes the jaws as they are. The recorder turns them for any planned pose.
+        way.closing = np.asarray(report["way"]["jaws_drawn_along"], float)
+        way.roll = float(np.arctan2(way.closing[1], way.closing[0]))
     run, shift = report["way"], np.asarray(sent["map_error_m"], float)
     goal, frames = np.asarray(sent["seed_w_m"], float) - shift, run["frames"]
     let_go = next((k for k, frame in enumerate(frames) if frame["detached"]), None)
@@ -228,22 +277,101 @@ def summary(rows, listed):
     }
 
 
+def pace(way, sent, share=DRIVE_SHARE, pictures=400):
+    """How long the arm needs for a way, without physics: the recorder's controller with the arm's own damped steps.
+
+    The plan lets the arm arrive at every picture. The real controller has six small steps for it, each held back near a
+    pose in which the arm can hardly move one way, and the drives cover only a share of each."""
+    from isaaclab_pruning.sim.point_tracker import follow_a_point
+    from isaaclab_pruning.sim.vision_demo_controller import (
+        ApproachStrategy,
+        VisionPruningDemo,
+        closing_axis_tool_at,
+        quat_to_matrix,
+    )
+
+    kin, quat = way.robot.kin, tuple(sent["quat_wxyz"])
+
+    def pose(q):
+        position, rotation = kin.tool_pose(q)
+        return np.r_[position, way.kmp.R_to_quat_wxyz(rotation)]
+
+    q, cut_at = np.asarray(sent["joints_rad"], float), None
+    demo = VisionPruningDemo(
+        sent["target"],
+        way.axis,
+        way.radius,
+        pose(q),
+        closing_axis_tool=closing_axis_tool_at(quat, way.axis),
+        approach=ApproachStrategy("planned_pose_standoff", sent["standoff_m"], planned_tool_quat_wxyz=quat),
+    )
+    follow_a_point(demo, sent["seed_w_m"])
+    demo.observe(None, None, None, None, 0.0, pose(q))
+    for k in range(pictures):
+        command, phase, _ = demo.command(pose(q), k / 10)
+        for _ in range(STEPS_A_PICTURE):
+            q = q + share * (kin.ik_step(q, command[:3], quat_to_matrix(command[3:]))[0] - q)
+        demo.observe(None, None, None, None, (k + 1) / 10, pose(q))
+        if cut_at is None and demo.cut_step.detached:
+            cut_at = k
+        if phase in ("complete", "stopped_failure"):
+            break
+    return {"target": sent["target"], "start": sent["start"], "cut_at": cut_at, "pictures": k + 1, "ended": phase}
+
+
+def pick(plans, tried, listed, count, start="draw0"):
+    """Spurs for whole runs: the way passed its trial on the map, and there is none from the home pose. One of each
+    shoot, by lot. How the way did with the errors it is judged with is written down and plays no part."""
+    word = {(row["target"], row["start"]): row["ends"] for row in tried}
+    asked = {(one["target"], one["start"]): one for one in listed}
+    lot = {row["target"]: float(sms.generator(row["target"], "chosen start live", 0).random()) for row in plans}
+    of_shoot = {}
+    for row in sorted(plans, key=lambda row: lot[row["target"]]):
+        key, plan = row["target"], row["open"].get("plan")
+        trial = [end for (target, name), end in word.items() if target == key and name.startswith("rehearsal")]
+        if plan and set(trial) == {"cut"} and not (row.get("home") or {}).get("plan"):
+            of_shoot.setdefault(row["shoot"], (row, plan))
+    chosen = []
+    for row, plan in list(of_shoot.values())[:count]:
+        tree, vertex = (int(value) for value in row["target"][4:].split("_"))
+        one = asked[row["target"], start]
+        chosen.append({
+            "target_tree_index": tree,
+            "component_first_vertex": vertex,
+            "shoot": row["shoot"],
+            "planned_final_tool_quat_wxyz": plan["quat_wxyz"],
+            "planned_standoff_m": plan["standoff_m"],
+            "chosen_start": {"joints_rad": row["open"]["joints_rad"], "map_error_m": one["map_error_m"]},
+            "without_a_camera": word.get((row["target"], start), "refused"),
+        })  # fmt: skip
+    return chosen, len(of_shoot)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("list", "judge", "sum"))
+    parser.add_argument("command", choices=("list", "judge", "sum", "pick", "pace"))
     parser.add_argument("ways", type=Path, help="list: an evidence file of plan_from_start; judge and sum: the list")
-    parser.add_argument("--parts", type=Path, nargs="+", help="sum: what judge wrote")
+    parser.add_argument("--parts", type=Path, nargs="+", help="sum: what judge wrote; pick: the list and the sum")
+    parser.add_argument("--count", type=int, default=8, help="pick: so many spurs")
     parser.add_argument("--reports", type=Path, help="judge: the folder with the simulator's reports")
     parser.add_argument("--draws", type=int, nargs="*", default=[0])
     parser.add_argument("--rehearsals", type=int, default=0, help="list: so many of the plan's own map errors as well")
     parser.add_argument("--robot", help="list: another robot of config/robot/ur5e_pruner.yaml")
     parser.add_argument("--export", type=Path, help="list, judge: known_map_planner.stream_export, stored")
     parser.add_argument("--ground", type=Path, help="list, judge: orchard_ground.stream_ground, stored")
+    parser.add_argument("--only", default="", help="pace: starts whose name begins like this")
     parser.add_argument("--shard", default="1/1")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     part, parts = (int(value) for value in args.shard.split("/"))
     rows, more = json.loads(args.ways.read_text()), {}
+    if args.command == "pick":
+        listed, tried = (json.loads(path.read_text()) for path in args.parts)
+        chosen, of = pick(rows["rows"], tried["rows"], listed["starts"], args.count)
+        rule = " ".join(pick.__doc__.split())
+        document = {"selection_rule": rule, "shoots_to_draw_from": of, "robot": listed["robot"], "targets": chosen}
+        args.output.write_text(json.dumps({**document, "target_count": len(chosen)}, indent=1) + "\n")
+        return 0
     if args.command == "sum":
         listed = rows["starts"]
         rows = [row for path in args.parts for row in json.loads(path.read_text())["rows"]]
@@ -263,6 +391,14 @@ def main(argv=None):
         more = {"robot": args.robot, "robot_environment": robot_environment(args.robot, ".")}
         place = scene(args.export, args.ground)
         name, rows = "starts", ways_to_send(rows["rows"][part - 1 :: parts], place, args.draws, args.rehearsals)
+    elif args.command == "pace":
+        place, name = scene(args.export, args.ground), "rows"
+        sent = [one for one in rows["starts"] if "refused" not in one and one["start"].startswith(args.only)]
+        way, rows = {}, []
+        for one in sent[part - 1 :: parts]:
+            way = {one["target"]: way.get(one["target"]) or place(one["target"])}
+            rows.append(pace(way[one["target"]], one))
+            print(json.dumps(rows[-1]), flush=True)
     else:
         place, sent = scene(args.export, args.ground), [one for one in rows["starts"] if "refused" not in one]
         name, rows = "rows", []

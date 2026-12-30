@@ -628,12 +628,55 @@ def forecast_for_robot(targets, strategy, robot, allow_beneath=False, forecast_p
     return {"forecast": "docs/evidence/arm_repeats_forecast_2026-12-28.json", "robot": robot, "targets": rows}
 
 
+#: A way from a chosen start (tools/plan_from_start.py), and what the simulator's physics made of it on the map
+#: (tools/check_ways.py). No protocol for such runs is registered, so the launcher refuses them. When there is one, it
+#: is named here.
+CHOSEN_START_PROTOCOL = None
+WAYS = Path(__file__).resolve().parents[1] / "docs/evidence/approach_2026-12-29.json"
+WAYS_TRIED = Path(__file__).resolve().parents[1] / "docs/evidence/ways_in_physics_2026-12-30.json"
+
+
+def ways_that_passed(targets, strategy, robot, ways_path=WAYS, tried_path=WAYS_TRIED):
+    """The trial on the map of every way in the batch, for the plan. Raises for a way that has none or failed it.
+
+    It stands in for the checks of a run from the home pose: the ground, the jaws' room and the path were looked at when
+    the way was planned, and only for exactly this start, orientation and standoff."""
+    if CHOSEN_START_PROTOCOL is None:
+        raise ValueError("no protocol for a whole run from a chosen start is registered")
+    if (strategy or {}).get("mode") != "planned_pose_standoff":
+        raise ValueError("a run from a chosen start needs a strategy with a planned approach")
+    plans = {row["target"]: row["open"] for row in json.loads(Path(ways_path).read_text(encoding="utf-8"))["rows"]}
+    tried = json.loads(Path(tried_path).read_text(encoding="utf-8"))
+    if tried["robot"] != robot:
+        raise ValueError(f"the ways were tried with the robot {tried['robot']!r} and not with {robot!r}")
+    found = []
+    for target in targets:
+        name = f"tree{int(target['target_tree_index'])}_{int(target['component_first_vertex'])}"
+        start, way = target.get("chosen_start"), plans.get(name) or {}
+        if not start:
+            raise ValueError(f"{name} has no chosen start; a batch is from chosen starts or from home, not both")
+        plan = way.get("plan")
+        if not plan or (
+            list(start["joints_rad"]) != way["joints_rad"]
+            or list(target["planned_final_tool_quat_wxyz"]) != plan["quat_wxyz"]
+            or float(target["planned_standoff_m"]) != plan["standoff_m"]
+        ):
+            raise ValueError(f"this is not the way that was planned for {name}")
+        trial = [row["ends"] for row in tried["rows"] if row["target"] == name and row["start"].startswith("rehearsal")]
+        if not trial or set(trial) != {"cut"}:
+            raise ValueError(f"the way of {name} did not pass its trial on the map: {trial}")
+        found.append({"target": name, "trial": trial})
+    return {"check": "docs/evidence/ways_in_physics_2026-12-30.json", "robot": robot, "targets": found}
+
+
 def _strategy_row(strategy, target):
     """The strategy as frozen in one plan row; a planned approach carries this target's own orientation."""
     row = {k: v for k, v in strategy.items() if k != "frames"}
     if strategy["mode"] == "planned_pose_standoff":
         planned = target.get("planned_final_tool_quat_wxyz")
         row["planned_tool_quat_wxyz"] = None if planned is None else [float(v) for v in planned]
+        if target.get("planned_standoff_m") is not None:
+            row["standoff_m"] = float(target["planned_standoff_m"])
     return row
 
 
@@ -679,6 +722,7 @@ def experiment_plan(targets=None, daylight="source", photometric_normalization="
             "component_first_vertex": int(target["component_first_vertex"]),
             **({"strategy": _strategy_row(STRATEGIES[strategy], target)} if strategy is not None else {}),
             **({"robot": dict(robot)} if robot is not None else {}),
+            **({"chosen_start": dict(target["chosen_start"])} if target.get("chosen_start") else {}),
         }
         for index, target in enumerate(targets)
     ]
@@ -694,7 +738,9 @@ def experiment_plan(targets=None, daylight="source", photometric_normalization="
             "orientation and local occlusion at a canonicalized approach pose. Not a field "
             "success rate and not a reachability study."
         ),
-        "protocol": ARM_REPEATS_PROTOCOL
+        "protocol": CHOSEN_START_PROTOCOL
+        if CHOSEN_START_PROTOCOL and any("chosen_start" in run for run in runs)
+        else ARM_REPEATS_PROTOCOL
         if robot is not None
         else "docs/EVAL_PROTOCOL_2026-09-23.md"
         if strategy is None
@@ -955,12 +1001,16 @@ def main():
     if args.targets_file is not None:
         targets, provenance = load_targets(args.targets_file)
         strategy = STRATEGIES.get(args.strategy) if args.strategy else None
-        if robot is not None:
+        chosen = any(target.get("chosen_start") for target in targets)
+        if chosen:
+            provenance["ways_tried"] = ways_that_passed(targets, strategy, args.robot)
+        elif robot is not None:
             provenance["robot_forecast"] = forecast_for_robot(targets, strategy, args.robot, args.allow_beneath_ground)
         else:
             provenance["ground_screen"] = refuse_beneath_ground(targets, args.allow_beneath_ground)
             provenance["path_ground"] = refuse_path_beneath_ground(targets, strategy, args.allow_beneath_ground)
-        provenance["jaw_room"] = refuse_jaws_that_do_not_fit(targets, strategy, args.allow_tight_jaws)
+        if not chosen:
+            provenance["jaw_room"] = refuse_jaws_that_do_not_fit(targets, strategy, args.allow_tight_jaws)
 
     if args.submit:
         result = queue_batch(

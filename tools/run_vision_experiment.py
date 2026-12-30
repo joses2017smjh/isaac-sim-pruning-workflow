@@ -259,6 +259,7 @@ def configuration_matches(report, row, plan):
                     and all(abs(float(a) - float(b)) < 1e-6 for a, b in zip(recorded_quat, wanted_quat, strict=True))
                 )
     matches = matches and robot_matches(report.get("provenance") or {}, row.get("robot"))
+    matches = matches and chosen_start_matches(report, row.get("chosen_start"))
     loop = report.get("ros2_loop") or {}
     if "ros2_loop" in row:
         matches = matches and loop.get("enabled") is True and loop.get("delay_steps") == row["ros2_loop"]["delay_steps"]
@@ -321,6 +322,24 @@ def robot_matches(provenance, wanted):
     if wanted is None:
         return provenance.get("robot_name") is None
     return provenance.get("robot_name") == wanted["name"] and provenance.get("asset_id") == wanted["asset_id"]
+
+
+def chosen_start_matches(report, wanted):
+    """Whether the arm began where the row says, with that map error. A row that says nothing must have begun at home
+    with an exact map. A run from a chosen start must also show that it looked for its first point from the map."""
+    block = report.get("chosen_start")
+    if wanted is None:
+        return block is None and report.get("map_seed") is None
+    if (
+        not block
+        or report.get("map_seed") is None
+        or block.get("weight_carried") is not (wanted["joints_rad"] is not None)
+    ):
+        return False
+    pairs = [(block["map_error_m"], wanted["map_error_m"])]
+    if wanted["joints_rad"] is not None:
+        pairs.append((block["joints_asked_rad"], wanted["joints_rad"]))
+    return all(abs(float(a) - float(b)) < 1e-6 for some in pairs for a, b in zip(*some, strict=True))
 
 
 def tof_per_sensor_matches(loop, wanted, live=True):

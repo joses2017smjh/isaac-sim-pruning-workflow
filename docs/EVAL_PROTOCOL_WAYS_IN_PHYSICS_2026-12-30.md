@@ -104,3 +104,67 @@ shoots is given beside it. For W5 it already begins at 81% in development, so a 
 - The point to cut at stands still and is the right one from the start. A tracker's point moves a little.
 - The simulator has the arm's own collisions off. The arm's room to itself is computed afterwards.
 - Two trees, and a map that is moved and neither turned nor bent.
+
+## Result
+
+December 30, 2026. Run once from `6e48b91`, jobs `22595473` and `22595474`, no GPU. 745 runs, all of them finished
+([every run](evidence/ways_in_physics_2026-12-30.json)). Five more draws were refused at the picture. Every report has the
+corrected arm's 23.1 kg.
+
+| | Statement | Test | |
+|---|---|---|---|
+| W1 | At least 85% of the ways pass the trial on the map | **100 of 125, 80%** | **fails** |
+| W2 | On ways that pass, at least 90% of draws end in a cut | **94.0%** [91.5, 96.3] | holds |
+| W3 | On ways that pass, at most 3% of draws touch something | 0.7% [0, 1.6] | holds |
+| W4 | On ways that pass, at most 2% of draws are a cut at the wrong place or not square | 1.1% [0, 2.5] | holds |
+| W5 | With the trial in front, at least 80% of the draws on all ways end in a cut | **76.3%** [68.7, 83.3] | **fails** |
+
+**The trial does what it is for.** Without it 83% of all draws end in a cut (413 of 500). On the 100 ways that pass it is 378
+of 400, and the 25 that fail would have given 35 of 100. **But too many ways fail it.** A recorded run was to be asked for if
+all five hold, so none is asked for with this version of the plan.
+
+### Why 25 ways fail
+
+| | Ways |
+|---|---|
+| The arm is on its way back when the 200 pictures end | 15 |
+| A range sensor reads less than 60 mm. In 8 of the 9 that is 3 to 7 pictures after the cut, as with the falling piece in development | 9 |
+| The cut is 21 degrees off square | 1 |
+
+One of the 15 also reaches into itself by up to 4 mm, `tree1_22474`. The plan had left it more than 5 mm.
+
+### What the plan had left out (looked at after the result)
+
+**The plan lets the arm arrive at every picture, and the real controller does not.** Between two pictures it has six small
+steps. Each is held back near a pose in which the arm can hardly move one way, and the drives cover only a part of it. So the
+plan gives nearly every way the same 69 pictures to the cut, and in physics it took 70 to 142.
+
+In development I had seen this at the second wrist joint near 0 degrees and took it for the reason. It is one case of it. In
+9 of the 16 ways that ran out of pictures in the test the joint is at 20 degrees or more, and a rule about that joint would
+have passed them.
+
+A calculation with the same controller and those held-back steps, without physics, has one number to fit: the share of a step
+that the drives cover. It was fitted on development, 0.36, and then applied to the test
+([each way](evidence/ways_in_physics_pace_2026-12-30.json), `tools/check_ways.py pace`). There it puts the
+cut 3 pictures from where physics had it (median, 16 at most). For the first trial of each way it names 10 of the 14 that ran
+out of pictures, and two that did not. The other four come out at 186 to 197.
+
+**The 200 pictures are a limit of the recording and not of the arm.** They are 20 seconds. By the calculation the slowest way
+of the test needs 228 pictures and the slowest of development 253. Physics is somewhat slower than that on slow ways. So 300
+should be enough for all of them. That has not been run.
+
+### Also seen
+
+- **A blow between two pictures goes unnoticed.** On the way back from `tree1_892` one draw has 41 N for a moment, and 0 N at
+  the next picture. The recorder looks at its limit of 5 N once a picture, so it went on. Among 1,161 runs this is the only
+  one. It is no cut here, because the planning study has a touch for the same draw.
+- In four runs a range sensor stopped the arm before the cut, once at the first picture. That is what it is for. The plan asks
+  for 70 mm of range on the map and the gate for 60 mm in the true tree.
+
+### What follows
+
+- The next version of the plan has to reckon with the arm's real pace. The calculation above can do that before anything
+  moves.
+- **There are no unseen spurs left for it.** The development group and this test group are all the spurs of the two trees that
+  this study can use. A test of the next version needs the arm at another place in front of them, or another tree.
+- What the gate should do in the moments after a cut, when the piece falls past its sensors, is a question of its own.

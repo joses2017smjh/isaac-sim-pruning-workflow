@@ -192,3 +192,83 @@ def test_a_word_nobody_counts_is_an_error():
     row = {"target": "a", "shoot": "s", "start": "draw0", "geometry": "cut", "ends": "lost", "stopped_reason": None}
     with pytest.raises(ValueError, match="lost"):
         check_ways.summary([row], [{"target": "a", "start": "draw0"}])
+
+
+def test_spurs_for_whole_runs_are_drawn_without_looking_at_the_judged_draws():
+    def plan_row(target, shoot, home=None, plan=True):
+        way = {"quat_wxyz": [1.0, 0.0, 0.0, 0.0], "standoff_m": 0.06}
+        return {
+            "target": target,
+            "shoot": shoot,
+            **({"home": {"plan": home}} if home else {}),
+            "open": {"joints_rad": [0.0] * 6, "plan": way if plan else None},
+        }
+
+    plans = [
+        plan_row("tree0_1", "a"),
+        plan_row("tree0_2", "a"),  # the same shoot
+        plan_row("tree0_3", "b", home={"standoff_m": 0.06}),  # home can do it
+        plan_row("tree0_4", "c"),  # fails its trial
+        plan_row("tree0_5", "d", plan=False),
+        plan_row("tree1_6", "e"),
+    ]
+    names = ("rehearsal0", "rehearsal1", "draw0")
+    ends = {row["target"]: ["cut", "cut", "cut"] for row in plans if row["open"]["plan"]}
+    ends["tree0_4"][1] = "stopped"
+
+    def rows():
+        return [
+            {"target": key, "start": name, "ends": end} for key, some in ends.items() for name, end in zip(names, some)
+        ]
+
+    listed = [{"target": key, "start": name, "map_error_m": [0.0, 0.0, 0.01]} for key in ends for name in names]
+    chosen, of = check_ways.pick(plans, rows(), listed, 5)
+    drawn = [(one["target_tree_index"], one["component_first_vertex"]) for one in chosen]
+    assert (
+        of == 2
+        and len(drawn) == 2
+        and (1, 6) in drawn
+        and drawn != []
+        and {one["shoot"] for one in chosen} == {"a", "e"}
+    )
+    assert len(check_ways.pick(plans, rows(), listed, 1)[0]) == 1
+    for key in ends:
+        ends[key][2] = "touched"
+    again = check_ways.pick(plans, rows(), listed, 5)[0]
+    assert [one["component_first_vertex"] for one in again] == [vertex for _, vertex in drawn]
+    assert {one["without_a_camera"] for one in again} == {"touched"}
+
+
+def test_a_slow_drive_needs_more_pictures_for_the_same_way():
+    """An arm that moves its tool freely, in place of the robot: only the share of a step decides the time."""
+
+    class Arm:
+        def tool_pose(self, q):
+            return np.asarray(q[:3], float), quat_to_matrix(QUAT)
+
+        def ik_step(self, q, position, rotation):
+            return np.r_[position, q[3:]], 0.0, 0.0
+
+    class Place:
+        robot = type("Robot", (), {"kin": Arm()})
+        kmp = type("Planner", (), {"R_to_quat_wxyz": staticmethod(lambda rotation: np.asarray(QUAT, float))})
+        axis, radius = AXIS, 0.005
+
+    # The tool's own axis across the shoot, so that the cut is square from the start.
+    forward = np.cross(AXIS, [0.0, 0.0, 1.0])
+    half = np.arccos(forward[2] / np.linalg.norm(forward)) / 2
+    turn = np.cross([0.0, 0.0, 1.0], forward)
+    QUAT = np.r_[np.cos(half), np.sin(half) * turn / np.linalg.norm(turn)]
+    begin = np.r_[GOAL - 0.33 * quat_to_matrix(QUAT)[:, 2], 0.0, 0.0, 0.0]
+    sent = {
+        "target": "t",
+        "start": "draw0",
+        "joints_rad": begin.tolist(),
+        "quat_wxyz": QUAT.tolist(),
+        "standoff_m": 0.06,
+        "seed_w_m": GOAL.tolist(),
+    }
+    quick, slow = check_ways.pace(Place, sent, share=1.0), check_ways.pace(Place, sent, share=0.1)
+    assert quick["ended"] == slow["ended"] == "complete"
+    # 1 - 0.9**6 = 0.47 of every commanded step is covered.
+    assert 1.8 < slow["cut_at"] / quick["cut_at"] < 2.3 and 1.8 < slow["pictures"] / quick["pictures"] < 2.3

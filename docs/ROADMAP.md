@@ -635,8 +635,13 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       simulator does not notice. Without them: 193 of 197, and 43 of 47.
       **The way to the cut, by geometry:** there is one for 125 of 228 spurs,
       against 31 from the fixed pose, and 96% of draws on those end in a cut
-      ([result](EVAL_PROTOCOL_APPROACH_2026-12-29.md#result)). No run has gone
-      on from such a start yet.
+      ([result](EVAL_PROTOCOL_APPROACH_2026-12-29.md#result)).
+      **December 30, the same ways in the simulator's physics, on a CPU:** 100
+      of the 125 pass a trial on the map, and 94% of draws on those end in a
+      cut. Two of five statements failed, because most of the others run out of
+      the recording's 200 pictures
+      ([result](EVAL_PROTOCOL_WAYS_IN_PHYSICS_2026-12-30.md#result)). No run
+      with camera and tracker has gone on from such a start yet.
 - [x] A jerk term in the reward, on a toy (registered and run December 16):
       a small policy on a fast cut-approach task with exact positions, cloned
       from a scripted demonstrator and fine-tuned with a group-relative update
