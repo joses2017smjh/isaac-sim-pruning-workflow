@@ -631,7 +631,10 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       **December 29, in the simulator:** it accepts 196 of 197 such starts, and
       45 of 49 first pictures find the right shoot
       ([result](EVAL_PROTOCOL_START_PREVIEW_2026-12-29.md#result-of-part-b)).
-      No run has gone on from one yet.
+      Three of the accepted starts reach into the arm itself, which the
+      simulator does not notice. Without them: 193 of 197, and 43 of 47.
+      No run has gone on from one yet. The way from a start to the cut is
+      [registered](EVAL_PROTOCOL_APPROACH_2026-12-29.md), on a CPU.
 - [x] A jerk term in the reward, on a toy (registered and run December 16):
       a small policy on a fast cut-approach task with exact positions, cloned
       from a scripted demonstrator and fine-tuned with a group-relative update

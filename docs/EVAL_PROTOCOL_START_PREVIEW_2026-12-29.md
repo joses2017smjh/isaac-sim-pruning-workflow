@@ -165,3 +165,22 @@ visible if the depth there is right within 20 mm. For 44 of the 49 it is. The ot
 The seed found the right shoot beside the spot, so B2 counts them rightly. But a recorded run as it is today begins at the
 exact spot and refuses to start tracking when it is covered. It would begin for **40** of the 49 with a good seed as well. For
 the other five the run has to begin at the seed.
+
+### Added on December 29, after the result: the simulator does not notice an arm that reaches into itself
+
+In this simulator the arm may pass through itself, so "accepted" says nothing about that. Three of the 197 chosen starts put
+the last wrist part 25 mm into the upper arm
+([start-view study](EVAL_PROTOCOL_START_VIEW_2026-12-28.md#added-on-december-29-three-of-the-starts-reach-into-the-arm-itself)):
+tree0 5150, 5210 and 14404. Two of them, 5210 and 14404, are among the 49 pictures, and both pictures were good.
+
+A real arm cannot wait there. With the three counted as not started, all statements still hold:
+
+| | Statement | Registered | Without the three |
+|---|---|---|---|
+| A1 | The simulator accepts at least 97% of the chosen starts | 196 of 197 | 193 of 197, 98.0% |
+| A3 | More spurs can be started than from home | 85% against 45%, +39 [30, 48] | 84% against 45%, +38 [29, 47] |
+| B1 | A picture for at least 95% | 49 of 49 | 47 of 47 |
+| B2 | A good seed for at least 80% | 45 of 49 | 43 of 47, 91% [83, 98] |
+| B3 | On wrong wood in at most 15% | 2 of 49 | 2 of 47 |
+| B4 | Good or not good as the model said | 49 of 49 | 47 of 47 |
+| B5 | The depth picture within 2 mm | 48 of 49 | 46 of 47 |

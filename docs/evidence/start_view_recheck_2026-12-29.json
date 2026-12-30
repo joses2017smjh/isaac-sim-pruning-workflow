@@ -1,0 +1,698 @@
+{
+ "schema_version": 1,
+ "kind": "start_view_recheck",
+ "before": {
+  "spurs": 257,
+  "shoots": 132,
+  "has_a_start": {
+   "mean": 0.8301193755739209,
+   "low": 0.7651515151515151,
+   "high": 0.8901515151515151,
+   "shoots": 132
+  },
+  "good_at_home": {
+   "mean": 0.3337307736455464,
+   "low": 0.26583146808999086,
+   "high": 0.4053573734504133,
+   "shoots": 132
+  },
+  "good_where_chosen": {
+   "mean": 0.7597930058157331,
+   "low": 0.6961848121365165,
+   "high": 0.8212948136669729,
+   "shoots": 132
+  },
+  "chosen_minus_home": {
+   "mean": 0.4260622321701867,
+   "low": 0.34661601813590454,
+   "high": 0.5038145422023262
+  },
+  "of_those_with_a_start": {
+   "clear": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "shoots": 112
+   },
+   "good_seed": {
+    "mean": 0.9158482142857143,
+    "low": 0.8814360119047618,
+    "high": 0.9452762276785714,
+    "shoots": 112
+   },
+   "wrong_wood": {
+    "mean": 0.03314732142857143,
+    "low": 0.019083891369047618,
+    "high": 0.049182477678571423,
+    "shoots": 112
+   }
+  },
+  "clear_at_home_but_hidden": {
+   "spurs": 15,
+   "good_at_home": {
+    "mean": 0.35795454545454547,
+    "low": 0.1534090909090909,
+    "high": 0.5909090909090909,
+    "shoots": 11
+   },
+   "good_where_chosen": {
+    "mean": 0.8068181818181818,
+    "low": 0.6193181818181818,
+    "high": 0.9602272727272727,
+    "shoots": 11
+   }
+  },
+  "turned_deg": {
+   "0": 74,
+   "15": 151,
+   "30": 199,
+   "45": 212,
+   "75": 217
+  },
+  "statements": {
+   "S1 a start for at least 60%": true,
+   "S2 clear in at least 97%": true,
+   "S3 a good seed in at least 85%": true,
+   "S4 wrong wood in at most 5%": true,
+   "S5 ahead of the one home pose": true
+  }
+ },
+ "after": {
+  "spurs": 257,
+  "shoots": 132,
+  "has_a_start": {
+   "mean": 0.8301193755739209,
+   "low": 0.7651515151515151,
+   "high": 0.8901515151515151,
+   "shoots": 132
+  },
+  "good_at_home": {
+   "mean": 0.34325499311294766,
+   "low": 0.27325707357667584,
+   "high": 0.417729496671258,
+   "shoots": 132
+  },
+  "good_where_chosen": {
+   "mean": 0.781680372447418,
+   "low": 0.7171391522776467,
+   "high": 0.8425439100829726,
+   "shoots": 132
+  },
+  "chosen_minus_home": {
+   "mean": 0.43842537933447023,
+   "low": 0.35758503596571783,
+   "high": 0.5186854270519043
+  },
+  "of_those_with_a_start": {
+   "clear": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "shoots": 112
+   },
+   "good_seed": {
+    "mean": 0.9416958971088435,
+    "low": 0.9104193904124149,
+    "high": 0.9672755899234694,
+    "shoots": 112
+   },
+   "wrong_wood": {
+    "mean": 0.01257440476190476,
+    "low": 0.005022321428571429,
+    "high": 0.022507440476190476,
+    "shoots": 112
+   }
+  },
+  "clear_at_home_but_hidden": {
+   "spurs": 15,
+   "good_at_home": {
+    "mean": 0.3522727272727273,
+    "low": 0.1532670454545456,
+    "high": 0.5795454545454546,
+    "shoots": 11
+   },
+   "good_where_chosen": {
+    "mean": 0.8409090909090909,
+    "low": 0.6647727272727273,
+    "high": 0.9772727272727273,
+    "shoots": 11
+   }
+  },
+  "turned_deg": {
+   "0": 74,
+   "15": 151,
+   "30": 199,
+   "45": 212,
+   "75": 217
+  },
+  "statements": {
+   "S1 a start for at least 60%": true,
+   "S2 clear in at least 97%": true,
+   "S3 a good seed in at least 85%": true,
+   "S4 wrong wood in at most 5%": true,
+   "S5 ahead of the one home pose": true
+  }
+ },
+ "seeds_from_chosen_starts": {
+  "before": {
+   "another shoot": 22,
+   "branch": 7,
+   "not wood": 41,
+   "refused": 49,
+   "right": 1617
+  },
+  "after": {
+   "another shoot": 22,
+   "branch": 7,
+   "not wood": 9,
+   "refused": 49,
+   "right": 1649
+  }
+ },
+ "spurs_changed": 31,
+ "changes": [
+  {
+   "target": "tree0_14285",
+   "home_seeds": [
+    [
+     "not wood",
+     "right"
+    ]
+   ],
+   "chosen_seeds": [
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ]
+   ]
+  },
+  {
+   "target": "tree0_14763",
+   "chosen_seeds": [
+    [
+     "right",
+     "refused"
+    ]
+   ]
+  },
+  {
+   "target": "tree0_14823",
+   "home_rooms_mm": [
+    [
+     -50.4,
+     -22.3
+    ]
+   ]
+  },
+  {
+   "target": "tree0_15002",
+   "home_rooms_mm": [
+    [
+     -45.9,
+     -13.9
+    ]
+   ]
+  },
+  {
+   "target": "tree0_16072",
+   "home_seeds": [
+    [
+     "not wood",
+     "right"
+    ]
+   ],
+   "chosen_seeds": [
+    [
+     "not wood",
+     "right"
+    ]
+   ]
+  },
+  {
+   "target": "tree0_19265",
+   "home_seeds": [
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ]
+   ],
+   "chosen_seeds": [
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ]
+   ]
+  },
+  {
+   "target": "tree0_20564",
+   "home_rooms_mm": [
+    [
+     -175.1,
+     -30.1
+    ]
+   ]
+  },
+  {
+   "target": "tree0_22691",
+   "home_seeds": [
+    [
+     "refused",
+     "right"
+    ]
+   ],
+   "chosen_seeds": [
+    [
+     "refused",
+     "right"
+    ]
+   ]
+  },
+  {
+   "target": "tree0_24113",
+   "chosen_seeds": [
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "refused",
+     "right"
+    ]
+   ]
+  },
+  {
+   "target": "tree0_25238",
+   "home_seeds": [
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ]
+   ],
+   "chosen_seeds": [
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ]
+   ]
+  },
+  {
+   "target": "tree0_26958",
+   "home_seeds": [
+    [
+     "refused",
+     "another shoot"
+    ],
+    [
+     "another shoot",
+     "right"
+    ]
+   ],
+   "chosen_seeds": [
+    [
+     "refused",
+     "another shoot"
+    ],
+    [
+     "another shoot",
+     "right"
+    ]
+   ]
+  },
+  {
+   "target": "tree0_2720",
+   "home_rooms_mm": [
+    [
+     -53.8,
+     -22.2
+    ]
+   ]
+  },
+  {
+   "target": "tree0_2899",
+   "chosen_seeds": [
+    [
+     "right",
+     "refused"
+    ]
+   ]
+  },
+  {
+   "target": "tree0_30626",
+   "chosen_seeds": [
+    [
+     "not wood",
+     "right"
+    ]
+   ]
+  },
+  {
+   "target": "tree0_4971",
+   "home_seeds": [
+    [
+     "not wood",
+     "right"
+    ]
+   ],
+   "chosen_seeds": [
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ]
+   ]
+  },
+  {
+   "target": "tree0_6813",
+   "home_seeds": [
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "another shoot"
+    ]
+   ],
+   "chosen_seeds": [
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "another shoot"
+    ]
+   ]
+  },
+  {
+   "target": "tree1_14177",
+   "home_seeds": [
+    [
+     "not wood",
+     "right"
+    ]
+   ]
+  },
+  {
+   "target": "tree1_16187",
+   "home_seeds": [
+    [
+     "not wood",
+     "refused"
+    ],
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ]
+   ],
+   "chosen_seeds": [
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ]
+   ]
+  },
+  {
+   "target": "tree1_16535",
+   "home_seeds": [
+    [
+     "another shoot",
+     "right"
+    ],
+    [
+     "another shoot",
+     "right"
+    ]
+   ]
+  },
+  {
+   "target": "tree1_17426",
+   "chosen_seeds": [
+    [
+     "refused",
+     "right"
+    ]
+   ]
+  },
+  {
+   "target": "tree1_17963",
+   "home_seeds": [
+    [
+     "not wood",
+     "refused"
+    ]
+   ]
+  },
+  {
+   "target": "tree1_21766",
+   "chosen_seeds": [
+    [
+     "not wood",
+     "right"
+    ]
+   ]
+  },
+  {
+   "target": "tree1_22064",
+   "home_seeds": [
+    [
+     "refused",
+     "right"
+    ],
+    [
+     "right",
+     "another shoot"
+    ]
+   ]
+  },
+  {
+   "target": "tree1_23063",
+   "home_seeds": [
+    [
+     "refused",
+     "right"
+    ],
+    [
+     "refused",
+     "right"
+    ]
+   ],
+   "chosen_seeds": [
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ]
+   ]
+  },
+  {
+   "target": "tree1_28018",
+   "chosen_seeds": [
+    [
+     "another shoot",
+     "refused"
+    ],
+    [
+     "right",
+     "refused"
+    ]
+   ]
+  },
+  {
+   "target": "tree1_28675",
+   "home_seeds": [
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ]
+   ],
+   "chosen_seeds": [
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ]
+   ]
+  },
+  {
+   "target": "tree1_29333",
+   "home_seeds": [
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ]
+   ],
+   "chosen_seeds": [
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ],
+    [
+     "not wood",
+     "right"
+    ]
+   ]
+  },
+  {
+   "target": "tree1_299",
+   "home_rooms_mm": [
+    [
+     -114.4,
+     -59.4
+    ]
+   ]
+  },
+  {
+   "target": "tree1_6704",
+   "home_seeds": [
+    [
+     "not wood",
+     "right"
+    ]
+   ]
+  },
+  {
+   "target": "tree1_7354",
+   "home_seeds": [
+    [
+     "another shoot",
+     "right"
+    ],
+    [
+     "another shoot",
+     "right"
+    ]
+   ]
+  },
+  {
+   "target": "tree1_892",
+   "home_rooms_mm": [
+    [
+     -169.2,
+     -6.0
+    ]
+   ]
+  }
+ ]
+}

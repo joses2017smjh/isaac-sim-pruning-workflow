@@ -24,8 +24,14 @@ and results in the [roadmap](ROADMAP.md).
   A start chosen from the map is good in 76% of draws, from the fixed pose in 33%. **December 29, in the simulator:**
   [all eight statements held](EVAL_PROTOCOL_START_PREVIEW_2026-12-29.md#result-of-part-b). 196 of 197 chosen starts are
   accepted, 85% of the spurs can be started against 45% from home, and 45 of 49 first pictures find the right shoot.
-  **Open:** an approach planned from such a start, and a run that begins at the seed: in 5 of the 45 the exact target point
-  is covered. Then a recorded run, which needs a protocol and a GPU budget.
+  **Registered, on CPU:** [the way from a start to the cut and back](EVAL_PROTOCOL_APPROACH_2026-12-29.md), for the 228 spurs
+  above the ground. Working on it showed [two faults](EVAL_PROTOCOL_START_VIEW_2026-12-28.md#added-on-december-29-two-faults-in-the-geometry-and-the-study-repeated-without-them)
+  in the study's geometry. Without them its starts and its statements stay, and a seed is on wrong wood in 1.3% of draws and
+  not in 3.3%. **And three of the 197 accepted starts reach into the arm itself**, which the simulator does not notice:
+  [without them](EVAL_PROTOCOL_START_PREVIEW_2026-12-29.md#added-on-december-29-after-the-result-the-simulator-does-not-notice-an-arm-that-reaches-into-itself)
+  it is 193 of 197 starts and 43 of 47 pictures.
+  **Open:** a run that begins at the seed: in 5 of the 45 the exact target point is covered. It needs a protocol and a GPU
+  budget.
 - **Found: the drawn jaws went through other wood in 10 of 104 cuts**, all on tree0 8235 and 8175
   ([measurement](MEASUREMENT_JAW_CLEARANCE_2026-12-28.md)). On 8175 the jaw reading takes the other shoot for the spur.
   Since December 29 a batch is refused if the planned cut leaves the jaws less than 15 mm to other wood. **Open:** jaws

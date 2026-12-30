@@ -130,3 +130,53 @@ Without the 29 spurs, 228 of 118 shoots are left, and **the five statements stil
 | S5 good starts, chosen against home | 76% against 33%, +43 [35, 50] | 78% against 36%, +43 [34, 51] |
 
 No start that is above the ground at home went beneath it by turning. The next step leaves the 29 out.
+
+### Added on December 29: two faults in the geometry, and the study repeated without them
+
+Planning the [way from a start to the cut](EVAL_PROTOCOL_APPROACH_2026-12-29.md) brought up two faults that this study had
+as well. Both could only make its results look worse than they were.
+
+- **Contacts that were none.** The library that measures distances asks one ray whether a point is inside a part of the arm,
+  and a ray that meets an edge can answer wrongly. Single far points then read as deep in wood.
+- **A picture of the hull.** The depth picture was cast against the convex hull of the target spur. In a bent spur the hull
+  fills the bend, and a seed on it lies up to 9 mm beside the wood. It was counted as "not wood".
+
+`tools/recheck_start_view.py` repeats the whole study with both corrected: same spurs, rule, map errors and judge
+([evidence](evidence/start_view_recheck_2026-12-29.json)). **Every chosen start is the same, and the five statements still
+hold.**
+
+| | As registered | Corrected | Corrected, without the 29 beneath the ground |
+|---|---|---|---|
+| S1 a start | 83.0% | 83.0% | 85.1% |
+| S2 clear | 100% | 100% | 100% |
+| S3 a good seed | 91.6% [88, 95] | **94.2%** [91, 97] | 95.0% [92, 97] |
+| S4 on wrong wood | 3.3% [1.9, 4.9] | **1.3%** [0.5, 2.3] | 1.3% [0.5, 2.4] |
+| S5 good starts, chosen against home | 76% against 33%, +43 [35, 50] | 78% against 34%, +44 [36, 52] | 81% against 37%, +44 [35, 53] |
+
+**One sentence above is wrong.** It says that 41 of the 1,736 seeds lay "on a wire or post". The judge only knew that no
+wood was near, and the wire was my reading of that. 31 of the 41 lie on the right shoot once the picture shows the spur
+itself, and one on another shoot. Nine still have no wood within 5 mm.
+
+The contacts changed nothing that was decided. Six draws from the home pose had read as deeper than they are, and all six
+are contacts either way. The simulator's own recordings do not use this geometry. The plan search of October does. There a
+contact that is none can only have cost a spur its plan, so its count of spurs with a plan may be a little too low. That
+search was not repeated.
+
+### Added on December 29: three of the starts reach into the arm itself
+
+The rule asks for room between the arm and the wood, the pedestal and the floor. It never asks whether the arm has room to
+itself, and neither does the simulator, in which the arm may pass through itself. Looked at afterwards, 3 of the 217 chosen
+starts put the last wrist part 25 mm into the upper arm: tree0 5150, 5210 and 14404, all three with the same turn of
+45 degrees and tilt of 15. The other 214 keep 23 mm or more, as much as at home.
+
+A real arm cannot take these three, so they are not starts. Counted as spurs without one, the five statements still hold:
+
+| | As registered | Without the three | Corrected, without the three |
+|---|---|---|---|
+| S1 a start | 83.0% | 82.1% | 82.1% |
+| S3 a good seed | 91.6% | 91.5% | 94.2% |
+| S4 on wrong wood | 3.3% | 3.4% | 1.3% |
+| S5 good starts, chosen against home | +43 [35, 50] | +42 [34, 50] | +43 [35, 51] |
+
+S2 stays at 100%. The [way to the cut](EVAL_PROTOCOL_APPROACH_2026-12-29.md) now asks for 5 mm of room between the arm's own
+parts, at the start and all along.
