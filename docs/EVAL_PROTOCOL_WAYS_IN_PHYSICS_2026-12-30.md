@@ -168,3 +168,32 @@ should be enough for all of them. That has not been run.
 - **There are no unseen spurs left for it.** The development group and this test group are all the spurs of the two trees that
   this study can use. A test of the next version needs the arm at another place in front of them, or another tree.
 - What the gate should do in the moments after a cut, when the piece falls past its sensors, is a question of its own.
+
+## Correction, the same day: some spurs have never been looked at
+
+Above it says that no unseen spurs are left. I had added up the groups of this study and not looked at what the pool leaves
+out. The pool is the 442 pieces that October's search took for thin enough. The [audit](AUDIT_SPUR_PIECES_2026-12-28.md) had
+already found that the exported radius of a bent piece holds its bend, so thin pieces were left out as well
+([each one](evidence/spurs_never_offered_2026-12-30.json)):
+
+| | Pieces |
+|---|---|
+| Never offered, of 709 | 267 |
+| Of those, at most 12 mm in radius everywhere | 43 |
+| Of those, with the spur and the arm above the ground | 37 |
+| Of those, on a shoot that no development or test spur is on | **14**, on 14 shoots |
+
+**They cannot be used today.** 36 of the 37 have more than 12 mm in the export, and the scene and the cut check refuse them.
+The other one was left out of the search by name. With a corrected export they could be used, and that needs a protocol of
+its own. They are also a special kind, since nearly all are bent, and with 14 shoots an interval is about 20 points wide to
+each side. So a test as precise as this one still needs the arm at another place in front of the trees, or another tree.
+
+## Three notes on the calculation of the pace
+
+- **How 0.36 was chosen.** Four shares, 0.25, 0.32, 0.40 and 0.50, were tried on 18 of the 70 development ways. 0.36 lies
+  between the two that came nearest and was not tried before it was used on all ways. Before that I had run the calculation
+  with full steps on some ways of both groups, and saw that it was too fast. No other share was used on the test.
+- **Where the summary comes from.** `tools/check_ways.py pace` writes the rows. The counts above them were made by a script
+  that is not in the repository. They can be recounted from the rows.
+- **14, 15 and 16 ways out of pictures.** 14 ways run out in their first trial, which is what the calculation covers.
+  `tree1_31588` does so in its second trial, so 15 ways fail for it. `tree1_20338` passes and runs out in one judged draw.
