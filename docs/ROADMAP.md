@@ -633,8 +633,10 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       ([result](EVAL_PROTOCOL_START_PREVIEW_2026-12-29.md#result-of-part-b)).
       Three of the accepted starts reach into the arm itself, which the
       simulator does not notice. Without them: 193 of 197, and 43 of 47.
-      No run has gone on from one yet. The way from a start to the cut is
-      [registered](EVAL_PROTOCOL_APPROACH_2026-12-29.md), on a CPU.
+      **The way to the cut, by geometry:** there is one for 125 of 228 spurs,
+      against 31 from the fixed pose, and 96% of draws on those end in a cut
+      ([result](EVAL_PROTOCOL_APPROACH_2026-12-29.md#result)). No run has gone
+      on from such a start yet.
 - [x] A jerk term in the reward, on a toy (registered and run December 16):
       a small policy on a fast cut-approach task with exact positions, cloned
       from a scripted demonstrator and fine-tuned with a group-relative update

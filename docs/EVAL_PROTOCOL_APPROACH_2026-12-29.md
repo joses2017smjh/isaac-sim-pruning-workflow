@@ -144,3 +144,45 @@ A1 is the one I am least sure of.
 - The jaws lie across the map's direction, which is the true one here: the map is moved but not turned.
 - How the arm gets to its start is not planned.
 - The recorder takes a chosen start for previews only so far.
+
+## Result
+
+Job `22587948` at `2946795`, no GPU, once: all 228 spurs finished, the longest in 77 minutes on one core. None was run again.
+[Every spur and every draw](evidence/approach_2026-12-29.json).
+
+| | Statement | Measured | |
+|---|---|---|---|
+| A1 | There is a way for at least 25% | **59%** [51, 68] of shoots, 125 of 228 spurs | holds |
+| A2 | On spurs with a way, at least 90% of draws end in a cut | **96.0%** [94.4, 97.4] | holds |
+| A3 | On spurs with a way, at most 3% of draws touch wood or the arm itself | 0.4% [0.1, 0.9] | holds |
+| A4 | On spurs with a way, at most 2% of draws end on wrong wood or not square | 0.5% [0.1, 1.0] | holds |
+| A5 | More cuts than from the home pose, over all spurs, interval above zero | 57% against 16%, **+42 points** [33, 50] | holds |
+
+- **97 spurs have a way that the home pose has not.** From home there is one for 31 spurs. Three of those have none from a
+  chosen start.
+- **Where home overlaps the tree** 74 of 141 spurs have a way, where it does not 51 of 87.
+- **Of 1,000 draws 959 end in a cut.** 22 are stopped, most of them because the spur gets hidden or a range sensor reads
+  under 60 mm. 10 are refused at the picture, because the wood there runs more than 15 degrees off the map's direction: nine
+  times it is the right shoot, bent, and once a branch. 5 touch wood, by 4 mm at most. In 4 the jaws are not square to the
+  shoot. No cut is on another shoot.
+- **For 97 of the 125 all eight draws end in a cut,** and for none fewer than five.
+- **What stops the other 103:** for 30 no direction keeps the tool's and the jaws' room at the cut, for 34 the arm has no
+  place to wait, for 12 the arm itself does not fit at the cut, for 20 a rehearsal failed, and 7 fail on the way.
+
+### Why the forecast was wrong
+
+I had expected a way for 32% of the spurs, and it is 55%. The forecast took the development group's rate for spurs whose home
+pose overlaps the tree, 12 of 91, and that group was not like this one. All of this was looked up after the result:
+
+- **33 of the development spurs would have the arm beneath the orchard's ground.** The test group leaves such spurs out. I had
+  not left them out of the development group. Without them development has a way for 69 of 152 spurs, and the forecast would
+  have been 38%.
+- **The rest of those development spurs are lower and nearly all on tree 1,** 70 of 75. Tree 1 is harder in both groups: in
+  the test group 24 of 71 such spurs have a way there, and 50 of 70 on tree 0.
+- With height, tree and the amount of wood around the spur taken into account, the group itself explains little more. Its
+  weight in such a model is 0.44 with an interval from -0.01 to 1.08. So a part of the difference may be left unexplained.
+
+Where the home pose is clear the two groups agree: 62% and 59%. The rule and its limits were fixed before, so the forecast
+changes no statement. It does mean that 59% belongs to these spurs, on two trees, and is no rate for an orchard.
+
+**What follows.** All five hold, so the recorder learns to go on from such a start, and I ask for one simulator job.
