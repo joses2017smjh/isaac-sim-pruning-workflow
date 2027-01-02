@@ -1,0 +1,154 @@
+{
+ "schema_version": 1,
+ "kind": "ways_repaired_gate_as_it_is",
+ "made": "2027-01-02",
+ "what": "The 745 runs of docs/evidence/ways_repaired_2027-01-02.json with 300 pictures. A run in which the check passed over a near range reading after the cut is counted as stopped, as the safety gate as it is would stop it. Nothing was run again.",
+ "runs_with_a_reading_passed_over": 24,
+ "of_those_in_trials": 10,
+ "ways_with_such_a_run": 11,
+ "fail_only_because_the_gate_stops_after_the_cut": [
+  "tree0_12855",
+  "tree0_14823",
+  "tree0_15361",
+  "tree0_15834",
+  "tree0_6098",
+  "tree1_28495",
+  "tree1_32068",
+  "tree1_37616"
+ ],
+ "with_both_repairs": {
+  "passed_the_trial": 121,
+  "cut_with_the_trial_in_front": {
+   "mean": 0.9217187499999999,
+   "low": 0.87765234375,
+   "high": 0.9568749999999999
+  }
+ },
+ "summary": {
+  "ways": 125,
+  "shoots": 80,
+  "passed_the_trial": 113,
+  "failed_the_trial": {
+   "tree0_12855": [
+    "stopped",
+    "cut"
+   ],
+   "tree0_14644": [
+    "cut",
+    "stopped"
+   ],
+   "tree0_14823": [
+    "stopped",
+    "cut"
+   ],
+   "tree0_15361": [
+    "cut",
+    "stopped"
+   ],
+   "tree0_15834": [
+    "stopped",
+    "stopped"
+   ],
+   "tree0_21862": [
+    "wrong",
+    "cut"
+   ],
+   "tree0_25238": [
+    "cut",
+    "no result"
+   ],
+   "tree0_6098": [
+    "stopped",
+    "cut"
+   ],
+   "tree1_22474": [
+    "touched",
+    "touched"
+   ],
+   "tree1_28495": [
+    "stopped",
+    "stopped"
+   ],
+   "tree1_32068": [
+    "stopped",
+    "cut"
+   ],
+   "tree1_37616": [
+    "stopped",
+    "cut"
+   ]
+  },
+  "draws_of_those_that_passed": {
+   "cut": 428,
+   "no result": 1,
+   "refused": 4,
+   "stopped": 12,
+   "touched": 4,
+   "wrong": 3
+  },
+  "draws_of_those_that_failed": {
+   "cut": 34,
+   "refused": 1,
+   "stopped": 11,
+   "touched": 2
+  },
+  "of_those_that_passed": {
+   "cut": {
+    "mean": 0.9433333333333334,
+    "low": 0.92,
+    "high": 0.965
+   },
+   "touched": {
+    "mean": 0.006666666666666667,
+    "low": 0.0,
+    "high": 0.015
+   },
+   "wrong": {
+    "mean": 0.01,
+    "low": 0.0,
+    "high": 0.023333333333333334
+   },
+   "stopped": {
+    "mean": 0.030833333333333334,
+    "low": 0.014166666666666666,
+    "high": 0.049166666666666664
+   },
+   "refused": {
+    "mean": 0.0075,
+    "low": 0.0008333333333333334,
+    "high": 0.016666666666666666
+   },
+   "start refused": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "no result": {
+    "mean": 0.0016666666666666668,
+    "low": 0.0,
+    "high": 0.005
+   }
+  },
+  "cut_with_the_trial_in_front": {
+   "mean": 0.85125,
+   "low": 0.7884375,
+   "high": 0.90625
+  },
+  "geometry_against_physics": {
+   "cut, cut": 697,
+   "cut, no result": 2,
+   "cut, stopped": 25,
+   "cut, touched": 3,
+   "cut, wrong": 1,
+   "stopped, cut": 6,
+   "stopped, stopped": 3,
+   "touched, cut": 1,
+   "touched, touched": 3,
+   "wrong, touched": 1,
+   "wrong, wrong": 3
+  },
+  "stopped_because": {
+   "tof_minimum_clearance": 28
+  }
+ }
+}

@@ -132,3 +132,23 @@ Added later. Nothing above is changed.
 Asked whether the safety gate should get the second repair, the owner of the project answered: "I'm fine with the safety
 decision. Precautious." I read that as: the gate stays as it is. It stops the arm when a range reading is too near, also
 after the cut. The rule that goes on after the cut stays a switch of the check on processors, off unless asked for.
+
+### What the decision leaves of the result
+
+The 121 of 125 rest on the second repair, and a recorded run will not have it. So the same 745 runs were counted once
+more with no run repeated: where the check passed over a near reading after the cut, the run counts as stopped there, as
+the gate would stop it ([the count](evidence/ways_repaired_gate_as_it_is_2027-01-02.json)). That leaves the first repair
+alone, the 300 pictures.
+
+| | December | 300 pictures, the gate as it is | Both repairs |
+|---|---|---|---|
+| Ways of 125 that pass their trial | 100 | **113** | 121 |
+| Draws that end in a cut, the trial in front | 76.3% | **85.1%** [78.8, 90.6] | 92.2% [87.8, 95.7] |
+| Draws on the ways that pass: cut | 94.0% | 94.3% [92.0, 96.5] | 95.4% |
+| Draws on the ways that pass: stopped | | 3.1% [1.4, 4.9] | 2.2% |
+
+- 24 of the 745 runs had a reading passed over, 10 of them in a trial, on 11 ways. Eight ways pass only with the second
+  repair.
+- The next rule for planned ways is to be tried with the gate as it is. 113 and 85% are what it starts from.
+- The stop for missing range readings after the cut (`tree1_37083`) is the same matter, and stays as well.
+- This is a count after the fact on the ways the repairs were made for. It registers nothing.
