@@ -1,0 +1,120 @@
+# Protocol: whole runs from a chosen start, with camera and tracker (January 2, 2027)
+
+Written and pushed before any run of it.
+
+## Why these runs are made now
+
+[The ways in the simulator's physics](EVAL_PROTOCOL_WAYS_IN_PHYSICS_2026-12-30.md#result) failed two of their five
+statements, and that protocol's rule was to ask for recorded runs only if all five hold. I did not ask. On January 2, 2027
+the owner of the project decided to record runs anyway, on ways that passed their trial, within about 240 GPU-minutes. This
+protocol is for those runs. The rule of December 30 stays as it was written, and this is a decision against it.
+
+## The question
+
+In every recorded run until now the arm began at one fixed pose and was told the exact place of the spur. By geometry and in
+the simulator's physics a chosen start and a planned way work for many spurs
+([ways](EVAL_PROTOCOL_APPROACH_2026-12-29.md#result)). In both, the point to cut stood still and was known.
+
+**Does a whole run work: from a map that is off, over the first picture, along the planned way, to the cut and back, with the
+rendered camera and the tracker of the recorded runs?**
+
+## What is run
+
+- **Start and way:** those of [the plan](evidence/approach_2026-12-29.json), unchanged. At the start the tool already has
+  the direction of the cut, so the way is a straight approach without a turn.
+- **Map error:** the first of the eight errors each spur was judged with (12 mm standard deviation per axis). The tree
+  stands that far from where the arm is told. The first point comes from the map and the first picture
+  (`sim/start_pose.py`), not from the true place.
+- **Strategy:** `planned_pose_jaw_hold_ground`, as in the recorded runs of December 28. **Robot:** `light_frames_v1`, the
+  corrected arm, with which the ways were tried. **Tracker:** the default one of all recorded runs. 200 pictures.
+- **The trial carries over:** it ran with the same controller, step limit (4 mm), turn limit (1.5 degrees), cut check,
+  range sensors and ground. It had no picture, so the jaw mask and the closure hold played no part in it.
+
+## The spurs, by lot
+
+`tools/check_ways.py pick` takes the spurs whose way passed its trial on the map and that have no way from the home pose,
+one of each shoot, in an order fixed by lot. There are 55 such shoots.
+[The first eight](evidence/chosen_start_live_register_2027-01-02.json) are scored, in that order:
+
+| | Spur | Map error | Without a camera, same error | Pictures until home |
+|---|---|---|---|---|
+| 1 | `tree0_23405` | 20 mm | cut | 161 |
+| 2 | `tree1_33475` | 22 mm | cut | 151 |
+| 3 | `tree1_36316` | 24 mm | cut | 153 |
+| 4 | `tree0_27966` | 17 mm | cut | 152 |
+| 5 | `tree0_5270` | 5 mm | cut | 151 |
+| 6 | `tree1_15956` | 37 mm | cut | 160 |
+| 7 | `tree0_10598` | 17 mm | cut | 163 |
+| 8 | `tree1_16187` | 23 mm | cut | 184 |
+
+How each way did without a camera is written down and played no part in the lot. All eight happen to be cuts. So another end
+here is the doing of the camera, the tracker or the renderer. The list of starts that `pick` reads is what
+`tools/check_ways.py list` makes of the plan, with two rehearsals and draws 0 to 3.
+
+## One run first, not scored
+
+[`tree0_15002`](evidence/chosen_start_live_smoke_2027-01-02.json). The recorder's part for a chosen start has unit tests and
+has never run in the simulator. The ninth spur by lot has a map error of 3 mm, and at that size an error taken the wrong way
+round would not show. So the run is the tenth, the next with more than 15 mm (18 mm). The ninth is not used. Whatever this
+run ends in is not counted.
+
+It has to show all of this (`tools/check_ways.py recorded --smoke`), or no scored run is sent and I ask first:
+
+1. The run has the row's start, map error, robot and strategy.
+2. The arm rests within 0.02 rad of the joints it was asked for.
+3. The first point is from the map and the first picture.
+4. That point, taken into the tree's frame with the map error, lies within 5 mm of wood of the true tree.
+5. The arm comes at least 5 cm nearer to the spur.
+
+The recorder does not write the arm's mass into a recording. The robot is known by its asset, as in the runs of December 28.
+
+## The budget, and what stops
+
+**240 GPU-minutes in all, the first run included.** Recorded runs have taken 20 to 33 minutes.
+
+- One run at a time, in the order of the lot. Every run has a limit of 38 minutes.
+- A scored run starts only while at most 202 minutes are used. Spurs that no longer start are **not run**. They drop off the
+  end of the order, so the lot is not disturbed, and the statements count the runs that ran.
+- A run that its limit ends, or that ends without a recording, is not run either, and is named.
+- No run is repeated.
+
+## How a run is judged
+
+By `tools/check_ways.py recorded`, which is the judge of the ways without a camera, fed with the recording: the joints
+measured at every picture, the true shoot and the map error. The recorder lets go of the piece whenever its cut check agrees,
+wherever the jaws are, so its own word is not taken.
+
+- **cut:** the arm came back, the mouth was within 8 mm of the right shoot and within 15 degrees of square when it let go,
+  and nothing was touched.
+- **touched:** the arm or the drawn jaws in wood, in the ground or in the arm itself, or more than 5 N at a picture.
+- **wrong:** it let go at another place or not square.
+- **stopped:** no cut, or not back home when the 200 pictures end. Such a run is named as out of pictures.
+- **refused:** the first picture gave no point to begin on.
+
+Control: on the four recorded runs of December 28 it says cut, cut, touched and stopped, as
+[found before](EVAL_PROTOCOL_WAYS_IN_PHYSICS_2026-12-30.md). Those began at home with an exact map. A run with a map error
+has not been judged before the first run above.
+
+## Forecast and statements
+
+Eight runs give counts and no rate. My forecast is a cut in six of eight, and I cannot say which two: without a camera each
+is a cut, and the tracker has so far lost the spur in many runs from the home pose, where the tool also turns on its
+way. Here it does not turn.
+
+| | Statement, over the runs that ran | Forecast for eight |
+|---|---|---|
+| L1 | In all but one at most, the first picture gives a point on the right shoot | 8 |
+| L2 | At least half end in a cut | 6 |
+| L3 | None touches anything | 0 |
+| L4 | At most one lets go at a wrong place or not square | 0 |
+| L5 | None is out of pictures on its way back | 0 |
+
+## What follows
+
+- **L2 and L3 hold:** on these spurs a chosen start and a planned way work with the camera too. A rate needs more spurs and
+  the next version of the plan, and its own request.
+- **L2 fails:** each lost run is looked at picture by picture. If the tracker lost the spur, the repaired tracker is the
+  next thing to try from chosen starts, under a protocol of its own. No more runs with this setup.
+- **L3 fails:** no further live run before the contact is understood by replay on a CPU.
+- **L1 fails:** the point from a rendered picture differs from the one geometry gave, and that comes first.
+- **L5 fails:** the time limit of a recording belongs to the next plan, as the physics check already said.

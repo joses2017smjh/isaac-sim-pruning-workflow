@@ -15,6 +15,8 @@ range sensors and limits. No picture is rendered, so nothing here says anything 
 ``sum``    the parts of ``judge`` together, and the shares the protocol asks for.
 ``pace``   how long the arm needs for each way in the list, by a calculation without physics.
 ``pick``   spurs for whole runs with camera and tracker, as a register for tools/queue_vision_robustness.py.
+``recorded`` such runs, judged like the ways without a camera: from the measured joints and the true shoot.
+           ``--smoke`` is the list a first, unscored run has to pass before the others are sent.
 """
 
 from __future__ import annotations
@@ -43,6 +45,11 @@ STEPS_A_PICTURE, DRIVE_SHARE = 6, 0.36
 WORDS = ("cut", "touched", "wrong", "stopped", "refused", "start refused", "no result")
 #: At the cut the mouth has to be this near the surface of the right shoot. It is the cut check's own limit.
 MOUTH_M = 0.008
+#: In a recorded run the tracker's first point has to lie this near wood of the true tree. A map error taken the wrong
+#: way round would put it about 40 mm off.
+SEED_ON_WOOD_M = 0.005
+#: A smoke run: the arm rests this near the joints it was asked for, and comes this much nearer to the spur.
+AT_REST_RAD, NEARER_M = 0.02, 0.05
 
 
 def scene(export, ground):
@@ -319,7 +326,108 @@ def pace(way, sent, share=DRIVE_SHARE, pictures=400):
     return {"target": sent["target"], "start": sent["start"], "cut_at": cut_at, "pictures": k + 1, "ended": phase}
 
 
-def pick(plans, tried, listed, count, start="draw0"):
+def first_point(frames):
+    """The first point the tracker gave in a recorded run, in the world. None if it never had one."""
+    for one in frames:
+        point = ((one.get("live_vision") or {}).get("measurement") or {}).get("target_position_world_m")
+        if point is not None:
+            return [float(value) for value in point]
+    return None
+
+
+def on_wood(way, point):
+    """The wood nearest to a point in the frame where the tree has not moved: its name, and how far it is."""
+    from scipy.spatial import cKDTree
+
+    points, names = way.wood[0] @ way.turn.T + way.move, way.wood[1]
+    gap, nearest = cKDTree(points).query(np.asarray(point, float))
+    return str(names[nearest]), float(gap)
+
+
+def recorded(row, report, frames, way):
+    """A registered run with camera and tracker, in the words of ``judged``. ``row`` is the register's.
+
+    ``refused``: the first picture gave no point to begin on. ``not run``: there is no recording."""
+    name = f"tree{row['target_tree_index']}_{row['component_first_vertex']}"
+    out = {"target": name, "start": "recorded", "shoot": way.shoot, "without_a_camera": row["without_a_camera"]}
+    if report is None or not frames:
+        return {**out, "ends": "not run"}
+    shift, seed, point = np.asarray(row["chosen_start"]["map_error_m"], float), report.get("map_seed") or {}, None
+    out["recorder"] = {"task_outcome": report.get("task_outcome"), "stopped_reason": report.get("stopped_reason")}
+    out["seed"] = {key: seed[key] for key in ("refused", "gap_to_map_m", "off_the_map_deg") if key in seed}
+    if "refused" not in seed:
+        point = first_point(frames)
+    if point is not None:
+        wood, gap = on_wood(way, np.asarray(point) - shift)
+        out["seed"].update(on=wood, to_wood_mm=round(1000 * gap, 1), right_shoot=wood == way.shoot)
+    sent = {
+        "target": name,
+        "start": "recorded",
+        "geometry": row["without_a_camera"],
+        "map_error_m": shift.tolist(),
+        "seed_w_m": point if point is not None else report["target_position_m"],
+    }
+    found = judged(sent, from_recording(report, frames), way)
+    if "refused" in seed:
+        found["ends"] = "refused"
+    return {**out, **{key: value for key, value in found.items() if key not in ("geometry", "start")}}
+
+
+def smoke_list(row, report, frames, result, found):
+    """What a first run has to show before any scored run is sent. Every entry must be true."""
+    start, asked = report.get("chosen_start") or {}, row["chosen_start"]
+    rest = np.asarray(start.get("joints_at_rest_rad", [np.inf] * 6), float)
+    far = [one["target_distance_m"] for one in frames]
+    return {
+        "the run has the row's start, map error, robot and strategy": bool(result.get("configuration_matches")),
+        "the arm rests where it was asked to start": bool(
+            np.abs(rest - np.asarray(asked["joints_rad"], float)).max() < AT_REST_RAD
+        ),
+        "the first point is from the map and not from the true place": "refused" not in (report.get("map_seed") or {})
+        and str(report.get("vision_initialization", {}).get("source", "")).startswith("The map's point"),
+        "that point lies on wood of the true tree": found.get("seed", {}).get("to_wood_mm", np.inf)
+        <= 1000 * SEED_ON_WOOD_M,
+        "the arm came nearer to the spur": bool(far) and min(far) < far[0] - NEARER_M,
+    }
+
+
+def live_summary(rows):
+    """Counts. Eight runs give no rate. ``ran`` leaves out what the budget did not reach."""
+    ran = [row for row in rows if row["ends"] != "not run"]
+    return {
+        "registered": len(rows),
+        "ran": len(ran),
+        "ends": {word: sum(row["ends"] == word for row in ran) for word in WORDS},
+        "not_run": [row["target"] for row in rows if row["ends"] == "not run"],
+        "began_on_the_right_shoot": sum(bool(row.get("seed", {}).get("right_shoot")) for row in ran),
+        "out_of_pictures": [row["target"] for row in ran if row.get("simulator") == "retreat"],
+        "stopped_because": {
+            str(reason): sum(row["ends"] == "stopped" and row.get("stopped_reason") == reason for row in ran)
+            for reason in sorted({row.get("stopped_reason") for row in ran if row["ends"] == "stopped"}, key=str)
+        },
+        "without_and_with_a_camera": {
+            f"{before}, {after}": sum((row["without_a_camera"], row["ends"]) == (before, after) for row in ran)
+            for before, after in sorted({(row["without_a_camera"], row["ends"]) for row in ran})
+        },
+    }
+
+
+def read_recording(batch, row):
+    """``(report, frames, experiment_result)`` of the row's run in a batch folder; Nones if it is not there."""
+    name = f"tree{row['target_tree_index']}_v{row['component_first_vertex']}_"
+    found = sorted(path for path in Path(batch).glob("run_*") if name in path.name)
+    if len(found) != 1 or not (found[0] / "report.json").is_file() or not (found[0] / "frames.json").is_file():
+        return None, None, None
+    frames = json.loads((found[0] / "frames.json").read_text())
+    result = found[0] / "experiment_result.json"
+    return (
+        json.loads((found[0] / "report.json").read_text()),
+        frames["frames"] if isinstance(frames, dict) else frames,
+        json.loads(result.read_text()) if result.is_file() else {},
+    )
+
+
+def pick(plans, tried, listed, count, start="draw0", skip=0):
     """Spurs for whole runs: the way passed its trial on the map, and there is none from the home pose. One of each
     shoot, by lot. How the way did with the errors it is judged with is written down and plays no part."""
     word = {(row["target"], row["start"]): row["ends"] for row in tried}
@@ -332,7 +440,7 @@ def pick(plans, tried, listed, count, start="draw0"):
         if plan and set(trial) == {"cut"} and not (row.get("home") or {}).get("plan"):
             of_shoot.setdefault(row["shoot"], (row, plan))
     chosen = []
-    for row, plan in list(of_shoot.values())[:count]:
+    for row, plan in list(of_shoot.values())[skip : skip + count]:
         tree, vertex = (int(value) for value in row["target"][4:].split("_"))
         one = asked[row["target"], start]
         chosen.append({
@@ -349,11 +457,15 @@ def pick(plans, tried, listed, count, start="draw0"):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("list", "judge", "sum", "pick", "pace"))
+    parser.add_argument("command", choices=("list", "judge", "sum", "pick", "pace", "recorded"))
     parser.add_argument("ways", type=Path, help="list: an evidence file of plan_from_start; judge and sum: the list")
     parser.add_argument("--parts", type=Path, nargs="+", help="sum: what judge wrote; pick: the list and the sum")
     parser.add_argument("--count", type=int, default=8, help="pick: so many spurs")
-    parser.add_argument("--reports", type=Path, help="judge: the folder with the simulator's reports")
+    parser.add_argument("--skip", type=int, default=0, help="pick: leave out so many, the first by lot")
+    parser.add_argument(
+        "--smoke", action="store_true", help="recorded: the list of a first run; fails if one is not met"
+    )
+    parser.add_argument("--reports", type=Path, help="judge: the simulator's reports; recorded: the batch's folder")
     parser.add_argument("--draws", type=int, nargs="*", default=[0])
     parser.add_argument("--rehearsals", type=int, default=0, help="list: so many of the plan's own map errors as well")
     parser.add_argument("--robot", help="list: another robot of config/robot/ur5e_pruner.yaml")
@@ -367,11 +479,27 @@ def main(argv=None):
     rows, more = json.loads(args.ways.read_text()), {}
     if args.command == "pick":
         listed, tried = (json.loads(path.read_text()) for path in args.parts)
-        chosen, of = pick(rows["rows"], tried["rows"], listed["starts"], args.count)
+        chosen, of = pick(rows["rows"], tried["rows"], listed["starts"], args.count, skip=args.skip)
         rule = " ".join(pick.__doc__.split())
         document = {"selection_rule": rule, "shoots_to_draw_from": of, "robot": listed["robot"], "targets": chosen}
+        document["left_out_first_by_lot"] = args.skip
         args.output.write_text(json.dumps({**document, "target_count": len(chosen)}, indent=1) + "\n")
         return 0
+    if args.command == "recorded":
+        place, name, rows, lists = scene(args.export, args.ground), "rows", [], {}
+        for row in json.loads(args.ways.read_text())["targets"]:
+            report, frames, result = read_recording(args.reports, row)
+            key = f"tree{row['target_tree_index']}_{row['component_first_vertex']}"
+            rows.append(recorded(row, report, frames, place(key)))
+            if args.smoke:
+                lists[key] = smoke_list(row, report, frames, result, rows[-1]) if report else {"there is a run": False}
+            print(json.dumps(rows[-1]), flush=True)
+        more = {"batch": args.reports.name, "summary": live_summary(rows), **({"smoke": lists} if args.smoke else {})}
+        print(json.dumps(more, indent=1))
+        body = ",\n".join("  " + json.dumps(row) for row in rows)
+        head = json.dumps({"schema_version": 1, "kind": "ways_recorded", **more}, indent=1)[:-2]
+        args.output.write_text(f'{head},\n "{name}": [\n{body}\n ]\n}}\n')
+        return 0 if all(all(one.values()) for one in lists.values()) else 1
     if args.command == "sum":
         listed = rows["starts"]
         rows = [row for path in args.parts for row in json.loads(path.read_text())["rows"]]

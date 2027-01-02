@@ -629,9 +629,8 @@ def forecast_for_robot(targets, strategy, robot, allow_beneath=False, forecast_p
 
 
 #: A way from a chosen start (tools/plan_from_start.py), and what the simulator's physics made of it on the map
-#: (tools/check_ways.py). No protocol for such runs is registered, so the launcher refuses them. When there is one, it
-#: is named here.
-CHOSEN_START_PROTOCOL = None
+#: (tools/check_ways.py). Without a registered protocol for such runs the launcher refuses them.
+CHOSEN_START_PROTOCOL = "docs/EVAL_PROTOCOL_CHOSEN_START_LIVE_2027-01-02.md"
 WAYS = Path(__file__).resolve().parents[1] / "docs/evidence/approach_2026-12-29.json"
 WAYS_TRIED = Path(__file__).resolve().parents[1] / "docs/evidence/ways_in_physics_2026-12-30.json"
 

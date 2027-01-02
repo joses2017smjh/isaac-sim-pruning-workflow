@@ -1,0 +1,233 @@
+{
+ "selection_rule": "Spurs for whole runs: the way passed its trial on the map, and there is none from the home pose. One of each shoot, by lot. How the way did with the errors it is judged with is written down and plays no part.",
+ "shoots_to_draw_from": 55,
+ "robot": "light_frames_v1",
+ "targets": [
+  {
+   "target_tree_index": 0,
+   "component_first_vertex": 23405,
+   "shoot": "tree0_23345",
+   "planned_final_tool_quat_wxyz": [
+    -0.083318,
+    -0.440877,
+    0.830538,
+    0.329987
+   ],
+   "planned_standoff_m": 0.06,
+   "chosen_start": {
+    "joints_rad": [
+     0.2988,
+     -0.6603,
+     0.3158,
+     2.2509,
+     0.9545,
+     -2.3546
+    ],
+    "map_error_m": [
+     -0.0057,
+     0.00902,
+     -0.01673
+    ]
+   },
+   "without_a_camera": "cut"
+  },
+  {
+   "target_tree_index": 1,
+   "component_first_vertex": 33475,
+   "shoot": "tree1_33306",
+   "planned_final_tool_quat_wxyz": [
+    -0.259265,
+    -0.315777,
+    0.845252,
+    0.344405
+   ],
+   "planned_standoff_m": 0.06,
+   "chosen_start": {
+    "joints_rad": [
+     0.2853,
+     -0.8283,
+     0.6091,
+     -0.6686,
+     -0.9456,
+     0.9146
+    ],
+    "map_error_m": [
+     -0.01655,
+     -0.00433,
+     0.01399
+    ]
+   },
+   "without_a_camera": "cut"
+  },
+  {
+   "target_tree_index": 1,
+   "component_first_vertex": 36316,
+   "shoot": "tree1_36256",
+   "planned_final_tool_quat_wxyz": [
+    -0.129367,
+    -0.29986,
+    0.858827,
+    0.39467
+   ],
+   "planned_standoff_m": 0.06,
+   "chosen_start": {
+    "joints_rad": [
+     0.159,
+     -1.3271,
+     1.3632,
+     -1.1059,
+     -0.8424,
+     0.8648
+    ],
+    "map_error_m": [
+     0.0142,
+     0.01887,
+     0.00339
+    ]
+   },
+   "without_a_camera": "cut"
+  },
+  {
+   "target_tree_index": 0,
+   "component_first_vertex": 27966,
+   "shoot": "tree0_27846",
+   "planned_final_tool_quat_wxyz": [
+    -0.189619,
+    -0.122718,
+    0.742141,
+    0.63104
+   ],
+   "planned_standoff_m": 0.06,
+   "chosen_start": {
+    "joints_rad": [
+     -0.162,
+     -1.0777,
+     1.8376,
+     -0.9831,
+     -0.6284,
+     0.3099
+    ],
+    "map_error_m": [
+     0.01652,
+     -0.00111,
+     -0.00073
+    ]
+   },
+   "without_a_camera": "cut"
+  },
+  {
+   "target_tree_index": 0,
+   "component_first_vertex": 5270,
+   "shoot": "tree0_5090",
+   "planned_final_tool_quat_wxyz": [
+    -0.259175,
+    -0.282217,
+    0.788154,
+    0.481659
+   ],
+   "planned_standoff_m": 0.06,
+   "chosen_start": {
+    "joints_rad": [
+     0.1223,
+     -0.4465,
+     0.6591,
+     2.3357,
+     0.8084,
+     -2.5552
+    ],
+    "map_error_m": [
+     0.00162,
+     0.00344,
+     -0.0037
+    ]
+   },
+   "without_a_camera": "cut"
+  },
+  {
+   "target_tree_index": 1,
+   "component_first_vertex": 15956,
+   "shoot": "tree1_15896",
+   "planned_final_tool_quat_wxyz": [
+    -0.152324,
+    -0.165986,
+    0.733677,
+    0.641065
+   ],
+   "planned_standoff_m": 0.06,
+   "chosen_start": {
+    "joints_rad": [
+     -0.1581,
+     -1.0692,
+     1.8278,
+     -0.9831,
+     -0.6246,
+     0.1942
+    ],
+    "map_error_m": [
+     0.03409,
+     0.01466,
+     -0.00157
+    ]
+   },
+   "without_a_camera": "cut"
+  },
+  {
+   "target_tree_index": 0,
+   "component_first_vertex": 10598,
+   "shoot": "tree0_10419",
+   "planned_final_tool_quat_wxyz": [
+    0.055772,
+    -0.206259,
+    0.827621,
+    0.519027
+   ],
+   "planned_standoff_m": 0.06,
+   "chosen_start": {
+    "joints_rad": [
+     -0.2562,
+     -1.9085,
+     2.2313,
+     -1.2463,
+     -0.6034,
+     0.4768
+    ],
+    "map_error_m": [
+     0.00364,
+     -0.01453,
+     0.00845
+    ]
+   },
+   "without_a_camera": "cut"
+  },
+  {
+   "target_tree_index": 1,
+   "component_first_vertex": 16187,
+   "shoot": "tree1_16128",
+   "planned_final_tool_quat_wxyz": [
+    -0.047772,
+    -0.086776,
+    0.792656,
+    0.601568
+   ],
+   "planned_standoff_m": 0.06,
+   "chosen_start": {
+    "joints_rad": [
+     -0.3393,
+     -1.6236,
+     2.2838,
+     -1.1672,
+     -0.5872,
+     0.4028
+    ],
+    "map_error_m": [
+     0.02037,
+     0.00621,
+     -0.00976
+    ]
+   },
+   "without_a_camera": "cut"
+  }
+ ],
+ "left_out_first_by_lot": 0,
+ "target_count": 8
+}

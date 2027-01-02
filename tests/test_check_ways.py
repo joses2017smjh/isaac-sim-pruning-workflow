@@ -1,5 +1,6 @@
 """The way of a planned approach through the recorder's own controller, without a camera and without the simulator."""
 
+import json
 import sys
 from pathlib import Path
 
@@ -237,6 +238,103 @@ def test_spurs_for_whole_runs_are_drawn_without_looking_at_the_judged_draws():
     again = check_ways.pick(plans, rows(), listed, 5)[0]
     assert [one["component_first_vertex"] for one in again] == [vertex for _, vertex in drawn]
     assert {one["without_a_camera"] for one in again} == {"touched"}
+
+
+def test_the_smoke_spur_is_the_next_by_lot_after_those_left_out():
+    way = {"quat_wxyz": [1.0, 0, 0, 0], "standoff_m": 0.06}
+    plans = [
+        {"target": f"tree0_{k}", "shoot": f"s{k}", "open": {"joints_rad": [0.0] * 6, "plan": way}} for k in range(6)
+    ]
+    tried = [
+        {"target": row["target"], "start": name, "ends": "cut"} for row in plans for name in ("rehearsal0", "draw0")
+    ]
+    listed = [{"target": row["target"], "start": "draw0", "map_error_m": [0.0, 0.0, 0.0]} for row in plans]
+    every = [one["component_first_vertex"] for one in check_ways.pick(plans, tried, listed, 6)[0]]
+    after = check_ways.pick(plans, tried, listed, 1, skip=4)[0]
+    assert [one["component_first_vertex"] for one in after] == every[4:5]
+
+
+def a_recording(tmp_path, name, frames):
+    run = tmp_path / name
+    run.mkdir()
+    (run / "report.json").write_text(json.dumps({"stopped_reason": None}))
+    (run / "frames.json").write_text(json.dumps(frames))
+    return run
+
+
+def test_a_recording_is_found_by_its_spur_and_a_missing_one_is_not_run(tmp_path):
+    row = {"target_tree_index": 1, "component_first_vertex": 42, "chosen_start": {"map_error_m": [0.0] * 3}}
+    row["without_a_camera"] = "cut"
+    way = type("Way", (), {"shoot": "tree1_40"})()
+    assert check_ways.read_recording(tmp_path, row) == (None, None, None)
+    assert check_ways.recorded(row, None, None, way)["ends"] == "not run"
+    a_recording(tmp_path, "run_03_source_tree1_v421_planned", [{"index": 0}])  # another spur
+    assert check_ways.read_recording(tmp_path, row)[0] is None
+    a_recording(tmp_path, "run_00_source_tree1_v42_planned", {"frames": [{"index": 0}]})
+    report, frames, result = check_ways.read_recording(tmp_path, row)
+    assert report == {"stopped_reason": None} and frames == [{"index": 0}] and result == {}
+
+
+def test_the_first_point_of_a_recording_is_the_trackers_first():
+    frames = [
+        {"live_vision": {"measurement": {"target_position_world_m": None}}},
+        {"live_vision": {"measurement": {"target_position_world_m": [0.1, 0.2, 0.3]}}},
+        {"live_vision": {"measurement": {"target_position_world_m": [9.0, 9.0, 9.0]}}},
+    ]
+    assert check_ways.first_point(frames) == [0.1, 0.2, 0.3]
+    assert check_ways.first_point(frames[:1]) is None and check_ways.first_point([{}]) is None
+
+
+def a_smoke(**change):
+    row = {"chosen_start": {"joints_rad": [0.1] * 6, "map_error_m": [0.01, 0.0, 0.0]}}
+    report = {
+        "chosen_start": {"joints_at_rest_rad": [0.101] * 6},
+        "map_seed": {"pixel_xy": [1, 2]},
+        "vision_initialization": {"source": "The map's point, matched once to the wood in the first picture"},
+    }
+    frames = [{"target_distance_m": far} for far in (0.33, 0.30, 0.09, 0.20)]
+    found = {"seed": {"to_wood_mm": 1.2}}
+    parts = {"row": row, "report": report, "frames": frames, "result": {"configuration_matches": True}, "found": found}
+    parts.update(change)
+    return check_ways.smoke_list(**parts)
+
+
+def test_a_good_first_run_passes_its_list():
+    assert all(a_smoke().values()) and len(a_smoke()) == 5
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"result": {"configuration_matches": False}},
+        {"report": {"chosen_start": {"joints_at_rest_rad": [0.2] * 6}, "map_seed": {}, "vision_initialization": {}}},
+        {"report": {"chosen_start": {"joints_at_rest_rad": [0.1] * 6}, "map_seed": {"refused": "no wood"}}},
+        {"found": {"seed": {"to_wood_mm": 38.0}}},  # a map error taken the wrong way round
+        {"found": {}},
+        {"frames": [{"target_distance_m": 0.33}, {"target_distance_m": 0.31}]},
+    ],
+)
+def test_a_first_run_fails_its_list(change):
+    assert not all(a_smoke(**change).values())
+
+
+def test_runs_are_counted_and_what_the_budget_did_not_reach_is_named():
+    def row(target, ends, simulator="complete", right=True, **more):
+        seed = {"seed": {"right_shoot": right}, "simulator": simulator} if ends != "not run" else {}
+        return {"target": target, "ends": ends, "without_a_camera": "cut", **seed, **more}
+
+    rows = [
+        row("a", "cut"),
+        row("b", "stopped", "retreat", stopped_reason=None),
+        row("c", "stopped", "stopped_failure", right=False, stopped_reason="vision_invalid"),
+        row("d", "not run"),
+    ]
+    found = check_ways.live_summary(rows)
+    assert (found["registered"], found["ran"], found["not_run"]) == (4, 3, ["d"])
+    assert found["ends"]["cut"] == 1 and found["ends"]["stopped"] == 2 and sum(found["ends"].values()) == 3
+    assert found["began_on_the_right_shoot"] == 2 and found["out_of_pictures"] == ["b"]
+    assert found["stopped_because"] == {"None": 1, "vision_invalid": 1}
+    assert found["without_and_with_a_camera"] == {"cut, cut": 1, "cut, stopped": 2}
 
 
 def test_a_slow_drive_needs_more_pictures_for_the_same_way():

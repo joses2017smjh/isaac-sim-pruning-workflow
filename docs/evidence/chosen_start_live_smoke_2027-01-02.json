@@ -1,0 +1,37 @@
+{
+ "selection_rule": "Spurs for whole runs: the way passed its trial on the map, and there is none from the home pose. One of each shoot, by lot. How the way did with the errors it is judged with is written down and plays no part.",
+ "shoots_to_draw_from": 55,
+ "robot": "light_frames_v1",
+ "targets": [
+  {
+   "target_tree_index": 0,
+   "component_first_vertex": 15002,
+   "shoot": "tree0_14464",
+   "planned_final_tool_quat_wxyz": [
+    -0.13229,
+    -0.085928,
+    0.770357,
+    0.617791
+   ],
+   "planned_standoff_m": 0.06,
+   "chosen_start": {
+    "joints_rad": [
+     -0.2509,
+     -1.3342,
+     2.0851,
+     -1.1108,
+     -0.6023,
+     0.4003
+    ],
+    "map_error_m": [
+     0.01336,
+     0.0039,
+     0.01209
+    ]
+   },
+   "without_a_camera": "cut"
+  }
+ ],
+ "left_out_first_by_lot": 9,
+ "target_count": 1
+}
