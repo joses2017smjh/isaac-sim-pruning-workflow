@@ -53,11 +53,33 @@ def test_a_start_is_read_and_is_for_a_preview_or_a_planned_run():
 CAMERA = np.array([[320.0, 0, 240], [0, 320, 160], [0, 0, 1]])
 
 
-def upright_shoot(x_px=200, depth_m=0.30):
+def upright_shoot(x_px=200, depth_m=0.30, behind_m=np.inf, half_px=5):
     """A picture of nothing but a 10 mm shoot that stands upright, 0.3 m away."""
-    picture = np.full((320, 480), np.inf)
-    picture[60:260, x_px - 5 : x_px + 6] = depth_m
+    picture = np.full((320, 480), behind_m)
+    picture[60:260, x_px - half_px : x_px + half_px + 1] = depth_m
     return picture
+
+
+def tracker_numbers(window_px=1):
+    """The tracker's configuration, as the recorder writes it into a report."""
+    from dataclasses import asdict
+
+    from isaaclab_pruning.perception.visual_servo import VisualServoConfig
+
+    return asdict(VisualServoConfig(depth_radius_px=window_px))
+
+
+def first_seed(picture, told, axis, window_px=1):
+    return start_pose.first_seed(picture, CAMERA, told, axis, tracker_numbers(window_px))
+
+
+def the_tracker(picture, window_px=1):
+    """The tracker's own answer to whether it can begin at a pixel."""
+    from isaaclab_pruning.perception.visual_servo import VisualServoConfig, VisualServoTracker
+
+    tracker = VisualServoTracker(VisualServoConfig(depth_radius_px=window_px))
+    tracker._previous_gray = np.zeros(picture.shape, np.uint8)
+    return lambda pixel: tracker._depth_sample(picture, np.asarray(pixel, float))[1]["depth_reason"] is None
 
 
 def in_camera(x_px, y_px, depth_m):
@@ -66,7 +88,7 @@ def in_camera(x_px, y_px, depth_m):
 
 def test_a_run_begins_on_the_wood_the_picture_shows_and_not_where_the_map_points():
     told = in_camera(200, 160, 0.30) + [0.012, 0, 0]
-    seed = start_pose.first_seed(upright_shoot(), CAMERA, told, [0, 1, 0])
+    seed = first_seed(upright_shoot(), told, [0, 1, 0])
     assert "refused" not in seed and seed["off_the_map_deg"] < 5
     assert 195 <= seed["pixel_xy"][0] <= 205 and seed["point_optical_m"][2] == pytest.approx(0.30)
     assert 0.005 < seed["gap_to_map_m"] < 0.012
@@ -75,11 +97,57 @@ def test_a_run_begins_on_the_wood_the_picture_shows_and_not_where_the_map_points
 
 def test_a_run_does_not_begin_on_nothing_or_on_wood_that_runs_another_way():
     told = in_camera(200, 160, 0.30)
-    assert start_pose.first_seed(np.full((320, 480), np.inf), CAMERA, told, [0, 1, 0])["refused"]
-    across = start_pose.first_seed(upright_shoot(), CAMERA, told, [1, 0, 0])
+    assert first_seed(np.full((320, 480), np.inf), told, [0, 1, 0])["refused"]
+    across = first_seed(upright_shoot(), told, [1, 0, 0])
     assert "another way" in across["refused"] and across["off_the_map_deg"] > 80
     # The direction of a shoot has no sign.
-    assert "refused" not in start_pose.first_seed(upright_shoot(), CAMERA, told, [0, -1, 0])
+    assert "refused" not in first_seed(upright_shoot(), told, [0, -1, 0])
+
+
+@pytest.mark.parametrize("window_px", (1, 2))
+@pytest.mark.parametrize("behind_m", (np.inf, 2.3))
+@pytest.mark.parametrize("side_m", (-0.012, 0.0, 0.012))
+def test_the_tracker_can_begin_where_a_run_begins(window_px, behind_m, side_m):
+    """The first recorded run from a chosen start stopped at its first picture, on the edge of the shoot."""
+    picture = upright_shoot(behind_m=behind_m)
+    seed = first_seed(picture, in_camera(200, 160, 0.30) + [side_m, 0, 0], [0, 1, 0], window_px)
+    begins = the_tracker(picture, window_px)
+    assert begins(seed["pixel_xy"]) and seed["point_optical_m"][2] == pytest.approx(0.30)
+    # Towards the middle of the shoot, which is 11 pixels wide, and not along it.
+    assert abs(seed["pixel_xy"][0] - 200) <= 1 and seed["pixel_xy"][1] == seed["nearest_pixel_xy"][1]
+    assert seed["moved_into_the_wood_m"] <= seed["radius_m"]
+    if side_m:
+        # The wood nearest to a point beside the shoot is its edge, and there the tracker does not begin.
+        assert seed["nearest_pixel_xy"][0] in (195, 205) and seed["moved_into_the_wood_m"] > 0.003
+        assert not begins(seed["nearest_pixel_xy"])
+    else:
+        assert seed["nearest_pixel_xy"][0] == 200
+
+
+def test_a_run_does_not_begin_on_wood_too_thin_for_the_tracker():
+    told = in_camera(200, 160, 0.30) + [0.012, 0, 0]
+    assert "refused" not in first_seed(upright_shoot(half_px=2), told, [0, 1, 0], window_px=2)
+    thin = first_seed(upright_shoot(half_px=1), told, [0, 1, 0], window_px=2)
+    assert "cannot begin" in thin["refused"] and "pixel_xy" not in thin and thin["nearest_pixel_xy"] == [201, 160]
+    json.dumps(thin, allow_nan=False)
+
+
+def test_the_first_pixel_is_tested_as_the_tracker_tests_it():
+    """``tracker_begins`` repeats the tracker's test of the depth around a pixel. This holds the two together."""
+    draw = np.random.default_rng(3)
+    picture = upright_shoot(behind_m=2.3) + draw.normal(0, 0.004, (320, 480))
+    picture[draw.random(picture.shape) < 0.08] = np.inf
+    picture[150:170, 190:196] = 0.01  # nearer than the tracker takes
+    for window_px in (0, 1, 2):
+        begins, numbers = the_tracker(picture, window_px), tracker_numbers(window_px)
+        answers = [
+            (start_pose.tracker_begins(picture, (x, y), numbers), begins((x, y)))
+            for y in range(140, 180)
+            for x in range(185, 215)
+        ]
+        assert all(mine == its for mine, its in answers) and 100 < sum(its for _, its in answers) < len(answers) - 100
+    edges = [(0, 160), (479, 160), (200, 0), (200, 319)]
+    assert [start_pose.tracker_begins(picture, pixel, tracker_numbers()) for pixel in edges] == [False] * 4
 
 
 def test_the_recorder_takes_the_true_place_only_for_a_preview_or_a_run_from_home():
@@ -89,6 +157,7 @@ def test_the_recorder_takes_the_true_place_only_for_a_preview_or_a_run_from_home
     assert seeding.count('if chosen_start and preview_only != "1":') == 1
     asked = seeding[seeding.index("map_seed = first_seed(") : seeding.index('report["map_seed"]')]
     assert "told_position" in asked and "target_position" not in asked
+    assert 'report["tracker_config"],' in asked
     assert 'raise ValueError("a chosen start runs without the ROS 2 loop")' in source
 
 

@@ -1,0 +1,39 @@
+{
+ "schema_version": 1,
+ "kind": "ways_recorded",
+ "batch": "chosen-start-smoke-20270102",
+ "summary": {
+  "registered": 1,
+  "ran": 1,
+  "ends": {
+   "cut": 0,
+   "touched": 0,
+   "wrong": 0,
+   "stopped": 1,
+   "refused": 0,
+   "start refused": 0,
+   "no result": 0
+  },
+  "not_run": [],
+  "began_on_the_right_shoot": 0,
+  "out_of_pictures": [],
+  "stopped_because": {
+   "vision_invalid": 1
+  },
+  "without_and_with_a_camera": {
+   "cut, stopped": 1
+  }
+ },
+ "smoke": {
+  "tree0_15002": {
+   "the run has the row's start, map error, robot and strategy": true,
+   "the arm rests where it was asked to start": true,
+   "the first point is from the map and not from the true place": true,
+   "that point lies on wood of the true tree": false,
+   "the arm came nearer to the spur": false
+  }
+ },
+ "rows": [
+  {"target": "tree0_15002", "start": "recorded", "shoot": "tree0_14464", "without_a_camera": "cut", "recorder": {"task_outcome": "vision_stopped_failure", "stopped_reason": "vision_invalid"}, "seed": {"gap_to_map_m": 0.01021405596467169, "off_the_map_deg": 4.871575228783428}, "robot": "ur5e_mock_pruner_light_frames_v1", "simulator": "stopped_failure", "stopped_reason": "vision_invalid", "pictures": 200, "cut_at": null, "behind_mm": 0.0, "contact_n": 0.0, "most_contact_n": 0.0, "range_mm": 333.7, "axes_apart_deg": 0.47, "arm_mm": 89.9, "self_mm": 23.1, "under_ground": false, "ends": "stopped"}
+ ]
+}

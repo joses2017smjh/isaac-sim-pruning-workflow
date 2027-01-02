@@ -118,3 +118,54 @@ way. Here it does not turn.
 - **L3 fails:** no further live run before the contact is understood by replay on a CPU.
 - **L1 fails:** the point from a rendered picture differs from the one geometry gave, and that comes first.
 - **L5 fails:** the time limit of a recording belongs to the next plan, as the physics check already said.
+
+## The first run did not meet its list (January 2, 2027, 03:00)
+
+Added after the first run. Nothing above is changed. No scored run has been sent.
+
+The run on `tree0_15002` ([judged](evidence/chosen_start_live_first_run_2027-01-02.json)) took 24 GPU-minutes. Entries 1 to
+3 of its list hold: the start, the map error and the arm are as asked, and the first point is from the map. Entries 4 and 5
+fail. The tracker refused that point at the first picture, so it never gave a point of its own and the arm never moved.
+
+**Why.** `first_seed` gave the tracker the pixel whose wood is nearest to the map's point. When the map is off to the side,
+that is the edge of the shoot. The tracker begins on a window of 3 by 3 pixels of depth and refuses a window that holds two
+surfaces. At the edge it holds the shoot and the ground 2 m behind it.
+
+**Why nothing caught it.** The runs without a camera use a stand-in for the tracker that takes any point. The score of the
+map's first point asked whether the point is on the right wood, and the preview of starts asked the same. None ran the
+tracker's own test. The unit test drew a shoot with nothing behind it and did not ask the tracker either.
+
+**How common.** Every test start, drawn on a CPU and put to the tracker's test
+([evidence](evidence/first_point_tracker_window_2027-01-02.json)):
+
+| | Starts of 745 | |
+|---|---|---|
+| The tracker can begin on the nearest pixel | 238 | 32% |
+| The tracker can begin on the repaired pixel | 745 | 100% |
+| The repaired pixel is on the right shoot | 745 | 100% |
+
+Every one of the 125 ways has a start the tracker would have refused. **Of the eight registered starts it is six.** I drew
+those eight pictures to find this out, so the repair was made knowing them. With it the tracker can begin on all eight.
+No scored run has run, with or without it. These pictures are drawn from the orchard's shapes and not rendered.
+
+**The repair** (`sim/start_pose.py`). The first pixel goes from the edge towards the middle of the wood, across the view by
+no more than the radius measured for that wood. Of the pixels that near on which the tracker can begin, it takes the one
+furthest from the edge. It took three tries. The first refused two starts that had worked, and the second could not reach
+into a round shoot. The table is the third.
+
+`tracker_begins` repeats the tracker's test with the tracker's own numbers, and a unit test holds the two together. If
+there is no such pixel the run is **refused**, as before. The run's report names both pixels. `seed_from_map` is not
+changed, so no number of an earlier page moves.
+
+**Checked on the first run's own picture, on a CPU.** With the repaired pixel the tracker begins, with 12 features. Its
+first point, taken into the tree's frame with the map error as the judge does it, is 1.0 mm from wood of the right shoot.
+Taken the wrong way round it is 10 mm or 23 mm off, so entry 4 can tell. The judge's path for a tree that stands beside the
+map has now run on a real recording.
+
+**What stays.** The eight spurs, their order, the strategy, the judge, the statements and the forecasts. A run that is
+refused at its first picture counts against L1, as it did.
+
+**What is open.** The list says I ask before anything more is sent. That question goes to the owner with this page. A
+second unscored run on `tree0_15002` with the repair would take about 24 more minutes, under the same list and the same
+gate. Its minutes and the first run's count against the 240. Under the rule of 202 minutes five to seven of the eight
+scored runs could then start.

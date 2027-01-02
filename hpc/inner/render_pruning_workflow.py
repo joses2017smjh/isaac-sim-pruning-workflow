@@ -1172,6 +1172,7 @@ def main() -> int:  # noqa: C901 - the simulator is imported only after AppLaunc
                     camera_matrix,
                     rotation.T @ (told_position - position),
                     rotation.T @ np.asarray(env.blender_scene.target_axis_w),
+                    report["tracker_config"],
                 )
                 report["map_seed"] = map_seed
                 if "pixel_xy" in map_seed:

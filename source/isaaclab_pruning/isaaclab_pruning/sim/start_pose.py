@@ -20,14 +20,18 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
+import cv2
 import numpy as np
 
-from isaaclab_pruning.perception.map_seed import seed_from_map
+from isaaclab_pruning.perception.map_seed import seed_from_map, surface_points
 
 JOINTS = 6
 #: Wood in the first picture that runs further than this from the map's direction would not be cut square, or is not the
 #: wood the map meant. It is the cut check's own limit.
 SEED_OFF_MAP_DEG = 15.0
+#: The wood nearest to the map's point is the edge of the shoot whenever the map is off to the side. The tracker begins
+#: on a small window of depth around its first pixel, and refuses a window that holds the shoot and what is behind it.
+#: So the first pixel is moved towards the middle of that wood, by no more than the radius measured for it.
 #: The tool at rest at home, x y z w qx qy qz in the world. Every recorded run began here to within 5 mm. The camera and
 #: the jaws are fixed to the tool as they are at home: a tool does not change when the arm waits elsewhere.
 HOME_TOOL_POSE_WXYZ = (0.456810, 0.366885, 0.751828, -0.290633, -0.192608, 0.644367, 0.680607)
@@ -68,24 +72,71 @@ class ChosenStart:
         )
 
 
-def first_seed(depth_m, camera_matrix, map_point, map_axis):
+def tracker_begins(depth, pixel_xy, tracker):
+    """Whether the tracker can begin at a pixel: its own test of the depth around it, with its own numbers.
+
+    ``tracker`` is its configuration as a report has it. A test holds this to the tracker's ``_depth_sample``."""
+    (x, y), reach = pixel_xy, int(tracker["depth_radius_px"])
+    if x - reach < 0 or y - reach < 0 or x + reach >= depth.shape[1] or y + reach >= depth.shape[0]:
+        return False
+    values = depth[y - reach : y + reach + 1, x - reach : x + reach + 1]
+    valid = np.isfinite(values) & (values >= tracker["min_depth_m"]) & (values <= tracker["max_depth_m"])
+    if valid.mean() < tracker["min_depth_valid_fraction"]:
+        return False
+    low, middle, high = np.percentile(values[valid], [10, 50, 90])
+    if high - low > tracker["max_depth_spread_m"]:
+        return False
+    return bool(valid[reach, reach]) and abs(values[reach, reach] - middle) <= tracker["max_depth_spread_m"]
+
+
+def into_the_wood(depth, points, pixel_xy, radius_m, tracker):
+    """From the pixel nearest to the map's point towards the middle of the wood it lies on, or None.
+
+    Of the pixels no further than ``radius_m`` from it across the view on which the tracker can begin, the one furthest
+    from the edge of that wood in the picture, and of those the nearest. Across the view and not in space: at the edge
+    of a round shoot the surface falls away, and a radius in space reaches one pixel."""
+    x, y = pixel_xy
+    with np.errstate(invalid="ignore"):
+        wood = np.abs(depth - depth[y, x]) <= tracker["max_depth_spread_m"]
+        near = np.linalg.norm(points[..., :2] - points[y, x, :2], axis=-1)
+    from_edge = cv2.distanceTransform(np.pad(wood, 1).astype(np.uint8), cv2.DIST_L2, 3)[1:-1, 1:-1]
+    rows, columns = np.nonzero(wood & (near <= radius_m))
+    order = np.lexsort((near[rows, columns], -np.round(from_edge[rows, columns])))
+    for row, column in zip(rows[order], columns[order], strict=True):
+        if tracker_begins(depth, (int(column), int(row)), tracker):
+            return int(column), int(row)
+    return None
+
+
+def first_seed(depth_m, camera_matrix, map_point, map_axis, tracker):
     """Where the tracker shall begin, from the first picture and the map, both in the camera's frame.
 
     ``pixel_xy``, ``point_optical_m``, ``axis_optical``, ``radius_m`` and ``off_the_map_deg``, with ``refused`` when
-    there is no wood to begin on or it runs another way than the map says. Ready for a report."""
+    there is no wood to begin on or it runs another way than the map says. Ready for a report.
+
+    ``tracker`` is the tracker's configuration as a report has it. ``nearest_pixel_xy`` is the wood nearest to the map's
+    point, and ``pixel_xy`` the middle of that wood, where the tracker can begin."""
     seed = seed_from_map(depth_m, camera_matrix, map_point)
     if "refused" in seed:
         return {"refused": seed["refused"]}
+    nearest = [int(value) for value in seed["pixel_xy"]]
+    points = surface_points(depth_m, camera_matrix)
+    pixel = into_the_wood(points[..., 2], points, nearest, seed["radius_m"], tracker)
+    if pixel is None:
+        return {"refused": "the tracker cannot begin on the wood near the map point", "nearest_pixel_xy": nearest}
+    point = points[pixel[1], pixel[0]]
     axis, told = np.asarray(seed["axis"], float), np.asarray(map_axis, float)
     along = abs(float(axis @ told)) / (np.linalg.norm(axis) * np.linalg.norm(told))
     off = math.degrees(math.acos(min(1.0, along)))
     found = {
-        "pixel_xy": [int(value) for value in seed["pixel_xy"]],
-        "point_optical_m": [float(value) for value in seed["point"]],
+        "pixel_xy": list(pixel),
+        "point_optical_m": [float(value) for value in point],
         "axis_optical": axis.tolist(),
         "radius_m": float(seed["radius_m"]),
         "gap_to_map_m": float(seed["gap_m"]),
         "off_the_map_deg": off,
+        "nearest_pixel_xy": nearest,
+        "moved_into_the_wood_m": float(np.linalg.norm(point - np.asarray(seed["point"], float))),
     }
     if off > SEED_OFF_MAP_DEG:
         found["refused"] = "the wood near the map point runs another way than the map says"

@@ -127,3 +127,13 @@ Good seeds, by map error (depth with errors; exact for the network):
 place the camera from the map point. A run needs an approved GPU budget. A network for this task has to beat 93.5%, so
 training one on close-ups is not proposed now. It could still earn its place where geometry has nothing to say: *which*
 shoot to cut, and what is behind leaves. Neither is in this orchard.
+
+## Note: the tracker cannot begin on most of these points as they are (January 2, 2027)
+
+Added later. Nothing above is changed.
+
+"Good" above means a point on the right shoot with the right direction. Whether the tracker can begin there was named as
+outside this page, and the [first recorded run from a chosen start](EVAL_PROTOCOL_CHOSEN_START_LIVE_2027-01-02.md) showed
+that it often cannot. The point is the wood nearest to the map's point. With a map that is off to the side, that is the
+edge of the shoot, where the tracker's window of depth holds the shoot and what is behind it. The recorder now moves the
+first pixel towards the middle of that wood. This module and the numbers above are as they were.

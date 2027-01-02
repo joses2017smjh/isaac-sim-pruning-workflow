@@ -38,6 +38,9 @@ and results in the [roadmap](ROADMAP.md).
   also sees what happens between two pictures. **After that:** a recorded run that begins at the point the picture found. The
   recorder's change for it and the launcher's check of each way are written and have unit tests, and have never run in the
   simulator. It needs its own protocol, without which the launcher refuses, and a GPU budget.
+  **January 2, 2027, the first run:** it [did not meet its list](EVAL_PROTOCOL_CHOSEN_START_LIVE_2027-01-02.md). The
+  tracker refused the first point, which lay on the edge of the shoot. That is repaired and checked on processors. No
+  scored run has been sent. A second unscored run waits for the owner's yes.
   **January 2, 2027, on processors:** [two repairs](EVAL_PROTOCOL_WAYS_REPAIRED_2027-01-02.md) for the ways that failed
   their trial are registered: 300 pictures, and a near range reading no longer stops the arm once it has let go. On the
   development ways both do what they are for.
