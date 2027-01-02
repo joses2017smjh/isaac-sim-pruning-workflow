@@ -40,11 +40,12 @@ and results in the [roadmap](ROADMAP.md).
   simulator. It needs its own protocol, without which the launcher refuses, and a GPU budget.
   **January 2, 2027, the first run:** it [did not meet its list](EVAL_PROTOCOL_CHOSEN_START_LIVE_2027-01-02.md). The
   tracker refused the first point, which lay on the edge of the shoot. That is repaired and checked on processors. No
-  scored run has been sent. A second unscored run waits for the owner's yes.
+  scored run has been sent. The owner said yes to a second unscored run and raised the budget to 330 GPU-minutes, so that
+  all eight scored runs can start.
   **January 2, 2027, on processors:** [two repairs](EVAL_PROTOCOL_WAYS_REPAIRED_2027-01-02.md#result) for the ways that
   failed their trial: 300 pictures, and a near range reading no longer stops the arm once it has let go. With both, 121 of
-  the 125 ways pass and 92% of all draws end in a cut. These are the ways the repairs were made for. **Open:** the same on
-  a new layout, and whether the safety gate gets the second repair, which is the owner's decision.
+  the 125 ways pass and 92% of all draws end in a cut. These are the ways the repairs were made for. The owner decided
+  that the safety gate stays as it is. **Open:** the same on a new layout.
   **January 2, 2027:** both are there. [The protocol](EVAL_PROTOCOL_CHOSEN_START_LIVE_2027-01-02.md) is registered: one
   unscored run and eight scored ones by lot, on ways that passed their trial, within 240 GPU-minutes.
 - **Found: the drawn jaws went through other wood in 10 of 104 cuts**, all on tree0 8235 and 8175

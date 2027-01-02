@@ -124,3 +124,11 @@ would pass, which was the forecast. The registered number stays 121.
 - The next version of the rule has 300 pictures and the second repair, and is tested on a new layout before anything is
   claimed for it.
 - Recorded runs keep 200 pictures until then. The eight registered ones passed their trial within 200.
+
+## The owner's decision on the safety gate (January 2, 2027)
+
+Added later. Nothing above is changed.
+
+Asked whether the safety gate should get the second repair, the owner of the project answered: "I'm fine with the safety
+decision. Precautious." I read that as: the gate stays as it is. It stops the arm when a range reading is too near, also
+after the cut. The rule that goes on after the cut stays a switch of the check on processors, off unless asked for.

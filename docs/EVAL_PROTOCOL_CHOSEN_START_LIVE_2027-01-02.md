@@ -201,3 +201,20 @@ its point at all. The forecasts and L4 stay as written. A wrong cut there would 
 **Across the view, not in space.** The repaired pixel is at most 7 pixels from the nearest one on the 745 starts. In space
 that is up to 19 mm, because the edge of a shoot lies deeper than its middle and a shoot may run away from the camera. Every
 repaired point is within 1.6 mm of wood of the right shoot, so none has gone over to other wood.
+
+## The owner's answer: a second first run, and 330 GPU-minutes (January 2, 2027, 10:00)
+
+Added before anything more is sent. Nothing above is changed.
+
+Asked as the list requires, the owner of the project said: "raise the cap for the GPU, run them."
+
+- **One more unscored run** on `tree0_15002`, with the repaired recorder (`14cca51`), under the same list of five and the
+  same gate. The first run is not counted and neither is this one. If it does not meet its list, nothing more is sent and I
+  ask again.
+- **330 GPU-minutes in all**, both unscored runs included. 24 are used. A scored run starts only while at most 292 are
+  used, which is 330 less one run's limit of 38. With that all eight can start unless runs take longer than any has so far.
+- "No run is repeated" stands for the scored runs. The unscored run goes a second time because the recorder has changed.
+- The spurs, their order, the judge, the statements and the forecasts are as written.
+- **The safety gate stays as it is.** The owner was asked whether the gate should go on after the cut when a range reading
+  is too near, as the [check on processors](EVAL_PROTOCOL_WAYS_REPAIRED_2027-01-02.md#result) now can, and chose the
+  cautious way. So a scored run may stop when the cut piece falls past a range sensor. It then counts as stopped.
