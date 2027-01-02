@@ -177,3 +177,27 @@ once with the repaired one. With the pixel it had, the controller stops with `vi
 run did. With the repaired pixel the tracker follows through the first four pictures, and the controller asks for a step of
 4 mm, its largest, straight towards the spur, with the tool turned as planned. The arm in that recording never moved, so
 this says nothing beyond the first step.
+
+### The trials again, from the repaired point (January 2, 2027, 04:45)
+
+The eight ways passed their trial, and were cuts without a camera, from the point of the nearest pixel. The repaired point is
+0 to 12 mm from it. So the protocol's sentence that another end "is the doing of the camera, the tracker or the renderer"
+did not hold for the repaired recorder until the ways were tried from its point. The eight ways and the first run's way went
+through the physics check again on processors: all six starts each, from the point the repaired recorder would take, with
+200 pictures and the gate as it is ([every run](evidence/chosen_start_live_retrial_2027-01-02.json)).
+
+| | From the nearest point | From the repaired point |
+|---|---|---|
+| Ways of 9 that pass their trial | 9 | 9 |
+| Runs of 54 that end in a cut | 52 | 53 |
+| The eight registered runs and the first run | 9 cuts | 9 cuts |
+| Most pictures until the arm is home | 194 | 194 |
+| From the mouth to the shoot when it lets go: median, most | 3.8 mm, 6.7 mm | 5.0 mm, 7.2 mm |
+
+**The room at the cut is smaller.** The judge calls a cut wrong beyond 8 mm. The nine registered runs let go at 4.6 to
+7.2 mm from the repaired point, where they had 1.3 to 5.6 mm. `tree0_27966` has 0.8 mm left before a real tracker has moved
+its point at all. The forecasts and L4 stay as written. A wrong cut there would not surprise me.
+
+**Across the view, not in space.** The repaired pixel is at most 7 pixels from the nearest one on the 745 starts. In space
+that is up to 19 mm, because the edge of a shoot lies deeper than its middle and a shoot may run away from the camera. Every
+repaired point is within 1.6 mm of wood of the right shoot, so none has gone over to other wood.
