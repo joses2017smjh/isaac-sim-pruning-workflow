@@ -218,3 +218,55 @@ Asked as the list requires, the owner of the project said: "raise the cap for th
 - **The safety gate stays as it is.** The owner was asked whether the gate should go on after the cut when a range reading
   is too near, as the [check on processors](EVAL_PROTOCOL_WAYS_REPAIRED_2027-01-02.md#result) now can, and chose the
   cautious way. So a scored run may stop when the cut piece falls past a range sensor. It then counts as stopped.
+
+## The second first run met its list and stopped before the cut (January 2, 2027, 12:35)
+
+Added while the first scored run is still going. Nothing above is changed.
+
+The second unscored run on `tree0_15002` (job 22647492, 16 GPU-minutes) met all five checks of its list. The first pixel
+was as the check on processors had foretold: the nearest pixel at (232, 91), the repaired one at (229, 90), 4.6 mm into
+the wood. The tracker began and held the shoot. So the gate sent the eight scored runs at 12:19 (array 22648855), and the
+first began at 12:23. The two unscored runs used 40 of the 330 GPU-minutes.
+
+The list does not ask for a cut, and this run did not cut. **It stopped at picture 80, on its last stretch, 12 mm before
+the cut, with `vision_invalid`.**
+
+**Checked.**
+
+- At picture 80 the tracker's window of 3 by 3 depth pixels holds two surfaces, the shoot at 0.166 m and something at
+  0.115 m. The tracker refuses such a window, and the controller stops at the first refused picture of an approach. One
+  picture later the tracker was right again.
+- That nearer surface is at the same pixels in every picture from the first: columns 245 to 289, from row 254 to the
+  lower edge. In the wrist picture it is an orange block of the tool, between the two drawn jaws.
+- It is not in the model of the jaws that the tracker leaves out of its pictures.
+- As the arm nears, the spur moves down the picture towards the mouth of the jaws. From this run's camera the mouth is
+  at pixel (258, 266), behind the block.
+
+**Inferred, not checked.** The wrist camera is set at a right angle to the direction the jaws close along. A planned way
+has the jaws square to the shoot, so they close nearly along the tool's x, and the camera then stands near the tool's -y,
+where the block is. In the recorded run of December 28 on `tree0_21386` the jaws closed along another direction, and the
+block stood 7 pixels beside the spur at the cut. From that run and this one I take it that the block hides the mouth
+while the camera stands within about 5 degrees of one line around the tool. The rule rests on two runs.
+
+By that rule, in the order in which the runs go (`tree0_15002` stood 1.7 degrees from the line):
+
+| Run | Spur | Camera, degrees from that line | What I expect at this point |
+|---|---|---|---|
+| 1 | `tree0_23405` | 61.5 | passes |
+| 2 | `tree1_33475` | 4.9 | undecided |
+| 3 | `tree1_36316` | 6.6 | undecided |
+| 4 | `tree0_27966` | 29.1 | passes |
+| 5 | `tree0_5270` | 0.9 | stops as this run did |
+| 6 | `tree1_15956` | 3.5 | stops as this run did |
+| 7 | `tree0_10598` | 16.5 | passes |
+| 8 | `tree1_16187` | 0.2 | stops as this run did |
+
+To pass this point is not yet to cut.
+
+**What stays.** The eight runs go as registered. None is held back, moved or changed, and the recorder is not touched.
+The statements and the forecast of six cuts stay as written. With what is above I now expect three to five, so L2 may
+fail. A tool that hides the spur from its own camera belongs to what these runs test, so such a stop is a result and
+not a fault of the run.
+
+**Why no earlier check saw it.** The check in physics has no camera. The pictures drawn on processors show the wood and
+the ground, and not the tool.
