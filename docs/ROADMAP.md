@@ -640,8 +640,16 @@ not the full autonomous pruning workflow. [Video and reproduction](ISAAC_RENDER.
       of the 125 pass a trial on the map, and 94% of draws on those end in a
       cut. Two of five statements failed, because most of the others run out of
       the recording's 200 pictures
-      ([result](EVAL_PROTOCOL_WAYS_IN_PHYSICS_2026-12-30.md#result)). No run
-      with camera and tracker has gone on from such a start yet.
+      ([result](EVAL_PROTOCOL_WAYS_IN_PHYSICS_2026-12-30.md#result)).
+      **January 2, 2027, two repairs on a CPU:** with 300 pictures and a range
+      reading that no longer stops the arm after the cut, 121 of the 125 pass
+      and 92% of all draws end in a cut
+      ([result](EVAL_PROTOCOL_WAYS_REPAIRED_2027-01-02.md#result)). These are
+      the ways the repairs were made for.
+      **January 2, 2027, the first run with camera and tracker from such a
+      start** stopped at its first picture: the tracker refused a first point
+      on the edge of the shoot. That is repaired, and no scored run has gone
+      yet ([what happened](EVAL_PROTOCOL_CHOSEN_START_LIVE_2027-01-02.md)).
 - [x] A jerk term in the reward, on a toy (registered and run December 16):
       a small policy on a fast cut-approach task with exact positions, cloned
       from a scripted demonstrator and fine-tuned with a group-relative update

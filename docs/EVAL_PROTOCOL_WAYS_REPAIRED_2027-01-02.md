@@ -75,3 +75,52 @@ A run that crashes while the simulator starts is run again once; about one launc
 - **V1 fails:** the limit is set from the pace calculation for each way, and not by one number.
 - **V2 fails:** going on after the cut is not safe as it is. The falling piece is then a question for the gate alone.
 - **V3 fails:** the simulator's physics is not repeatable enough on a CPU for counts like these, and that is looked at first.
+
+## Result
+
+January 2, 2027. Run once from `b8023b1`, jobs `22644363` to `22644367`, no GPU
+([every run](evidence/ways_repaired_2027-01-02.json)). 27 of the 745 runs crashed while the simulator started and were run
+again once. Two crashed again and have **no result**: `tree0_25238` in its second trial and `tree1_31588` in one draw.
+
+| | Statement | Test | |
+|---|---|---|---|
+| V1 | Every run that was out of pictures (82) is home within 300 | **81 of 82**, the slowest after 260. One has no result | holds for all that ran |
+| V2 | Every run that a near reading stopped after the cut (24) comes home, with at most 5 N at any step | **24 of 24**, at most 0.21 N, all cuts | holds |
+| V3 | Of the 628 runs that ended in a cut, at most 6 end otherwise | 1, the one without a result | holds |
+| V4 | At least 115 of 125 ways pass their trial | **121** (100 before) | holds |
+| V5 | With the trial in front, at least 88% of the draws on all ways end in a cut | **92.2%** [87.8, 95.7] (76.3% before) | holds |
+
+V1 cannot hold as written for a run that did not run, so it is not counted as shown in full. The five draws that geometry
+refuses at the picture are in V5's count, as on December 30.
+
+**Both repairs do what they are for, and nothing else moved.** Every run that ended in a cut before and ran again is a cut
+again. On the 121 ways that pass, 95.4% of the draws end in a cut [93.3, 97.3], 0.6% touch something and 0.8% let go at a
+wrong place or not square.
+
+### The four ways that still fail
+
+| Way | Why | |
+|---|---|---|
+| `tree0_14644` | A range sensor reads less than 60 mm before the cut, in the second trial | What the sensor is for |
+| `tree0_21862` | The cut is 21 degrees off square in the first trial | The export's direction on a bent shoot |
+| `tree1_22474` | The arm reaches into itself by up to 4 mm, in both trials. It comes home now | The plan had left it more than 5 mm |
+| `tree0_25238` | No result in the second trial | The simulator did not start |
+
+**Outside the count:** the two runs without a result were run a third time afterwards
+([both](evidence/ways_repaired_extra_2027-01-02.json)). Both end in a cut, after 174 and 205 pictures. With them 122 ways
+would pass, which was the forecast. The registered number stays 121.
+
+### What this does not show
+
+- **The ways are the ones the repairs were made for.** A way on a spur nobody has looked at may fail for a reason that is not
+  in here.
+- **The second repair is in the check and not in the safety gate.** A recorded run still stops when the piece falls past a
+  range sensor. Changing the gate is the owner's decision. It has two implementations that must agree.
+- **Two missing sensors after the cut** still stop the arm (`tree1_37083` in development). No test way has it.
+- **300 pictures is one number for all ways.** The slowest test way needs 260 and the slowest development way 293.
+
+### What follows
+
+- The next version of the rule has 300 pictures and the second repair, and is tested on a new layout before anything is
+  claimed for it.
+- Recorded runs keep 200 pictures until then. The eight registered ones passed their trial within 200.
