@@ -169,3 +169,11 @@ refused at its first picture counts against L1, as it did.
 second unscored run on `tree0_15002` with the repair would take about 24 more minutes, under the same list and the same
 gate. Its minutes and the first run's count against the 240. Under the rule of 202 minutes five to seven of the eight
 scored runs could then start.
+
+### The next hand-off, also on a CPU (January 2, 2027, 04:00)
+
+The first run's pictures went through the recorder's own controller (`VisionPruningDemo`), once with the pixel it had and
+once with the repaired one. With the pixel it had, the controller stops with `vision_invalid` at the first picture, as the
+run did. With the repaired pixel the tracker follows through the first four pictures, and the controller asks for a step of
+4 mm, its largest, straight towards the spur, with the tool turned as planned. The arm in that recording never moved, so
+this says nothing beyond the first step.
