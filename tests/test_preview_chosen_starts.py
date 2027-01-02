@@ -127,6 +127,15 @@ def constants(path):
     return found
 
 
+def test_the_two_repairs_of_the_check_are_off_unless_asked_for():
+    text = (ROOT / "hpc/inner/check_start_pose.py").read_text()
+    assert constants("hpc/inner/check_start_pose.py")["FRAMES"] == 200
+    assert 'PICTURES = int(os.environ.get("PRUNING_FRAMES", str(FRAMES)))' in text
+    assert 'AFTER_THE_CUT = os.environ.get("PRUNING_RANGE_AFTER_THE_CUT", "stops")' in text
+    # Only a reading that is too near is passed over, and only once the arm has let go.
+    assert 'reason == "tof_minimum_clearance" and AFTER_THE_CUT == "goes_on" and demo.cut_step.detached' in text
+
+
 def test_the_check_without_a_gpu_uses_the_recorders_own_numbers():
     recorder, check = constants("hpc/inner/render_pruning_workflow.py"), constants("hpc/inner/check_start_pose.py")
     assert check["HOME_JOINTS_RAD"] == recorder["INITIAL_JOINT_POSITION_RAD"]

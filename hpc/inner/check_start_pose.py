@@ -15,6 +15,9 @@ Environment:
   PRUNING_START_NAME                                   what the list calls this start, for the report
   PRUNING_PLANNED_TOOL_QUAT, PRUNING_STANDOFF_M        the way, as the recorder takes it; without it the arm only waits
   PRUNING_SEED_W_M                                     x,y,z of the point to cut at, in the world
+  PRUNING_FRAMES                                       pictures a run may have; 200 as in a recording
+  PRUNING_RANGE_AFTER_THE_CUT                          stops (as the recorder does), or goes_on: once the arm has let
+                                                       go, a range reading that is too near no longer stops it
   BENCH_OUT                                            the report
 """
 
@@ -33,6 +36,11 @@ TARGET_POSITION_M = (0.25123947, 0.63413405, 0.81517712)
 BASE_HEIGHT_M, YAW_DEGREES, SETTLE_STEPS, CONTACT_LIMIT_N = 0.70, 150.0, 120, 5.0
 #: Pictures a second, and how many a run has.
 FPS, FRAMES = 10, 200
+#: Pictures this run may have, and what a range reading that is too near does once the arm has let go of the piece.
+PICTURES = int(os.environ.get("PRUNING_FRAMES", str(FRAMES)))
+AFTER_THE_CUT = os.environ.get("PRUNING_RANGE_AFTER_THE_CUT", "stops")
+if AFTER_THE_CUT not in ("stops", "goes_on") or not 1 <= PICTURES <= 1000:
+    raise ValueError("PRUNING_RANGE_AFTER_THE_CUT is stops or goes_on, PRUNING_FRAMES at most 1000")
 JOINTS = ("shoulder_pan", "shoulder_lift", "elbow", "wrist_1", "wrist_2", "wrist_3")
 
 ROOT = Path(os.environ["PRUNING_ROOT"])
@@ -107,8 +115,8 @@ def go(env, planned, contact_n):
     if stopped:
         demo.stop(stopped)
     demo.observe(None, None, None, None, 0.0, home)
-    steps, frames = round(1.0 / (FPS * env.step_dt)), []
-    for index in range(FRAMES):
+    steps, frames, passed_over = round(1.0 / (FPS * env.step_dt)), [], []
+    for index in range(PICTURES):
         command, phase, _ = demo.command(tool_now(), index / FPS)
         action, most = in_root(command), 0.0
         for _ in range(steps):
@@ -117,6 +125,10 @@ def go(env, planned, contact_n):
         tool, force = tool_now(), contact_n()
         reads, good = pooled(ranges), pooled(valid)
         reason, missing = sensor_guard(reads, good, missing)
+        if reason == "tof_minimum_clearance" and AFTER_THE_CUT == "goes_on" and demo.cut_step.detached:
+            # The sensors look ahead, and from here on the arm only goes back the way it came.
+            passed_over.append(index)
+            reason = None
         if reason and not stopped:
             stopped = reason
             demo.stop(reason)
@@ -147,6 +159,9 @@ def go(env, planned, contact_n):
         "target_radius_m": float(orchard.target_radius_m),
         "ended": frames[-1]["phase"],
         "stopped_reason": demo.external_stop_reason or demo.cut_step.stopped_reason,
+        "pictures_allowed": PICTURES,
+        "range_after_the_cut": AFTER_THE_CUT,
+        "near_readings_passed_over_at": passed_over,
         "frames": frames,
     }
 

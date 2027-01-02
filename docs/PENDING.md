@@ -38,6 +38,9 @@ and results in the [roadmap](ROADMAP.md).
   also sees what happens between two pictures. **After that:** a recorded run that begins at the point the picture found. The
   recorder's change for it and the launcher's check of each way are written and have unit tests, and have never run in the
   simulator. It needs its own protocol, without which the launcher refuses, and a GPU budget.
+  **January 2, 2027, on processors:** [two repairs](EVAL_PROTOCOL_WAYS_REPAIRED_2027-01-02.md) for the ways that failed
+  their trial are registered: 300 pictures, and a near range reading no longer stops the arm once it has let go. On the
+  development ways both do what they are for.
   **January 2, 2027:** both are there. [The protocol](EVAL_PROTOCOL_CHOSEN_START_LIVE_2027-01-02.md) is registered: one
   unscored run and eight scored ones by lot, on ways that passed their trial, within 240 GPU-minutes.
 - **Found: the drawn jaws went through other wood in 10 of 104 cuts**, all on tree0 8235 and 8175
