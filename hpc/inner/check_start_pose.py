@@ -18,6 +18,8 @@ Environment:
   PRUNING_FRAMES                                       pictures a run may have; 200 as in a recording
   PRUNING_RANGE_AFTER_THE_CUT                          stops (as the recorder does), or goes_on: once the arm has let
                                                        go, a range reading that is too near no longer stops it
+  PRUNING_ORCHARD_YAW_DEG                              the orchard turned to another side than the recorder's 150
+                                                       degrees: the same trees from elsewhere, to test a plan
   BENCH_OUT                                            the report
 """
 
@@ -41,6 +43,10 @@ PICTURES = int(os.environ.get("PRUNING_FRAMES", str(FRAMES)))
 AFTER_THE_CUT = os.environ.get("PRUNING_RANGE_AFTER_THE_CUT", "stops")
 if AFTER_THE_CUT not in ("stops", "goes_on") or not 1 <= PICTURES <= 1000:
     raise ValueError("PRUNING_RANGE_AFTER_THE_CUT is stops or goes_on, PRUNING_FRAMES at most 1000")
+#: The side of the trees the arm stands on. A recording has one; a plan can be tried on another.
+YAW = float(os.environ.get("PRUNING_ORCHARD_YAW_DEG", str(YAW_DEGREES)))
+if not 0 <= YAW < 360:
+    raise ValueError("PRUNING_ORCHARD_YAW_DEG is at least 0 and under 360")
 JOINTS = ("shoulder_pan", "shoulder_lift", "elbow", "wrist_1", "wrist_2", "wrist_3")
 
 ROOT = Path(os.environ["PRUNING_ROOT"])
@@ -53,6 +59,7 @@ report = {
     "target": f"tree{os.environ['PRUNING_TARGET_TREE']}_{os.environ['PRUNING_COMPONENT_VERTEX']}",
     "asked_for": os.environ.get("PRUNING_START_NAME"),
     "robot": os.environ.get("PRUNING_ASSET_ID", "the default robot"),
+    "orchard_yaw_deg": YAW,
     "job_id": os.environ.get("SLURM_JOB_ID"),
     "node": os.environ.get("SLURMD_NODENAME"),
 }
@@ -198,7 +205,7 @@ try:
                 ROOT / "artifacts/blender_scene/orchard_two_trees_v1",
                 target_position_w=target,
                 base_height=BASE_HEIGHT_M,
-                yaw_degrees=YAW_DEGREES,
+                yaw_degrees=YAW,
                 component_first_vertex=int(os.environ["PRUNING_COMPONENT_VERTEX"]),
                 target_tree_index=int(os.environ["PRUNING_TARGET_TREE"]),
                 tree_count=2,

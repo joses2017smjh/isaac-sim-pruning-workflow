@@ -205,6 +205,14 @@ def test_the_two_repairs_of_the_check_are_off_unless_asked_for():
     assert 'reason == "tof_minimum_clearance" and AFTER_THE_CUT == "goes_on" and demo.cut_step.detached' in text
 
 
+def test_the_check_stands_where_the_recorder_stands_unless_asked_for_another_side():
+    text = (ROOT / "hpc/inner/check_start_pose.py").read_text()
+    assert 'YAW = float(os.environ.get("PRUNING_ORCHARD_YAW_DEG", str(YAW_DEGREES)))' in text
+    assert "yaw_degrees=YAW," in text and '"orchard_yaw_deg": YAW,' in text
+    # The recorder has no such word: a recording is always from the one side.
+    assert "PRUNING_ORCHARD_YAW_DEG" not in (ROOT / "hpc/inner/render_pruning_workflow.py").read_text()
+
+
 def test_the_check_without_a_gpu_uses_the_recorders_own_numbers():
     recorder, check = constants("hpc/inner/render_pruning_workflow.py"), constants("hpc/inner/check_start_pose.py")
     assert check["HOME_JOINTS_RAD"] == recorder["INITIAL_JOINT_POSITION_RAD"]
